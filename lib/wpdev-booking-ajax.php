@@ -103,7 +103,7 @@ function wpdev_bk_ajax_responder() {
 
                 $approved_id_str = join( ',', $approved_id);
 
-                if ( false === $wpdb->query( $wpdb->prepare("UPDATE ".$wpdb->prefix ."bookingdates SET approved = '".$is_approve_or_pending."' WHERE booking_id IN ($approved_id_str)") ) ){
+                if ( false === $wpdb->query( wpdevbk_db_prepare("UPDATE ".$wpdb->prefix ."bookingdates SET approved = '".$is_approve_or_pending."' WHERE booking_id IN ($approved_id_str)") ) ){
                     ?> <script type="text/javascript"> document.getElementById('ajax_message').innerHTML = '<div style=&quot;height:20px;width:100%;text-align:center;margin:15px auto;&quot;><?php bk_error('Error during updating to DB' ,__FILE__,__LINE__); ?></div>'; </script> <?php
                     die();
                 }
@@ -144,12 +144,12 @@ function wpdev_bk_ajax_responder() {
                 sendDeclineEmails($approved_id_str, $is_send_emeils,$denyreason);
 
 
-                if ( false === $wpdb->query( $wpdb->prepare("DELETE FROM ".$wpdb->prefix ."bookingdates WHERE booking_id IN ($approved_id_str)") ) ){
+                if ( false === $wpdb->query( wpdevbk_db_prepare("DELETE FROM ".$wpdb->prefix ."bookingdates WHERE booking_id IN ($approved_id_str)") ) ){
                     ?> <script type="text/javascript"> document.getElementById('ajax_message').innerHTML = '<div style=&quot;height:20px;width:100%;text-align:center;margin:15px auto;&quot;><?php bk_error('Error during deleting dates at DB' ,__FILE__,__LINE__); ?></div>'; </script> <?php
                     die();
                 }
 
-                if ( false === $wpdb->query($wpdb->prepare( "DELETE FROM ".$wpdb->prefix ."booking WHERE booking_id IN ($approved_id_str)") ) ){
+                if ( false === $wpdb->query(wpdevbk_db_prepare( "DELETE FROM ".$wpdb->prefix ."booking WHERE booking_id IN ($approved_id_str)") ) ){
                     ?> <script type="text/javascript"> document.getElementById('ajax_message').innerHTML = '<div style=&quot;height:20px;width:100%;text-align:center;margin:15px auto;&quot;><?php bk_error('Error during deleting reservation at DB',__FILE__,__LINE__ ); ?></div>'; </script> <?php
                     die();
                 }
@@ -360,20 +360,20 @@ function wpdev_bk_insert_new_booking(){
                     </script> <?php
                 }
                 $update_sql = "UPDATE ".$wpdb->prefix ."booking AS bk SET bk.form='$formdata', bk.booking_type=$bktype , bk.modification_date=".$my_modification_date." WHERE bk.booking_id=$my_booking_id;";
-                if ( false === $wpdb->query($wpdb->prepare( $update_sql ) ) ){
+                if ( false === $wpdb->query(wpdevbk_db_prepare( $update_sql ) ) ){
                     ?> <script type="text/javascript"> document.getElementById('submiting<?php echo $bktype; ?>').innerHTML = '<div style=&quot;height:20px;width:100%;text-align:center;margin:15px auto;&quot;><?php bk_error('Error during updating exist booking in BD',__FILE__,__LINE__); ?></div>'; </script> <?php
                     die();
                 }
 
                 // Check if dates already aproved or no
                 $slct_sql = "SELECT approved FROM ".$wpdb->prefix ."bookingdates WHERE booking_id IN ($my_booking_id) LIMIT 0,1";
-                $slct_sql_results  = $wpdb->get_results( $wpdb->prepare($slct_sql) );
+                $slct_sql_results  = $wpdb->get_results( wpdevbk_db_prepare($slct_sql) );
                 if ( count($slct_sql_results) > 0 ) {
                     $is_approved_dates = $slct_sql_results[0]->approved;
                 }
 
                 $delete_sql = "DELETE FROM ".$wpdb->prefix ."bookingdates WHERE booking_id IN ($my_booking_id)";
-                if ( false === $wpdb->query($wpdb->prepare( $delete_sql ) ) ){
+                if ( false === $wpdb->query(wpdevbk_db_prepare( $delete_sql ) ) ){
                     ?> <script type="text/javascript"> document.getElementById('submiting<?php echo $bktype; ?>').innerHTML = '<div style=&quot;height:20px;width:100%;text-align:center;margin:15px auto;&quot;><?php bk_error('Error during updating exist booking for deleting dates in BD' ,__FILE__,__LINE__); ?></div>'; </script> <?php
                     die();
                 }
@@ -383,7 +383,7 @@ function wpdev_bk_insert_new_booking(){
 
                 $sql_insertion = "INSERT INTO ".$wpdb->prefix ."booking (form, booking_type, modification_date) VALUES ('$formdata',  $bktype, ".$my_modification_date." )" ;
 //debuge($formdata);
-                if ( false === $wpdb->query($wpdb->prepare( $sql_insertion ) ) ){
+                if ( false === $wpdb->query(wpdevbk_db_prepare( $sql_insertion ) ) ){
                     ?> <script type="text/javascript"> document.getElementById('submiting<?php echo $bktype; ?>').innerHTML = '<div style=&quot;height:20px;width:100%;text-align:center;margin:15px auto;&quot;><?php bk_error('Error during inserting into BD',__FILE__,__LINE__); ?></div>'; </script> <?php
                     die();
                 }
@@ -480,7 +480,7 @@ function wpdev_bk_insert_new_booking(){
             /**/
 
             if ( !empty($insert) )
-                if ( false === $wpdb->query($wpdb->prepare("INSERT INTO ".$wpdb->prefix ."bookingdates (booking_id, booking_date, approved) VALUES " . $insert) ) ){
+                if ( false === $wpdb->query(wpdevbk_db_prepare("INSERT INTO ".$wpdb->prefix ."bookingdates (booking_id, booking_date, approved) VALUES " . $insert) ) ){
                     ?> <script type="text/javascript"> document.getElementById('submiting<?php echo $bktype; ?>').innerHTML = '<div style=&quot;height:20px;width:100%;text-align:center;margin:15px auto;&quot;><?php bk_error('Error during inserting into BD - Dates',__FILE__,__LINE__); ?></div>'; </script> <?php
                     die();
                 }

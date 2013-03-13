@@ -16,7 +16,7 @@
             if (strpos($tablename, $wpdb->prefix) ===false) $tablename = $wpdb->prefix . $tablename ;
             $sql_check_table = "SHOW COLUMNS FROM " . $tablename ;
 
-            $res = $wpdb->get_results($wpdb->prepare($sql_check_table));
+            $res = $wpdb->get_results(wpdevbk_db_prepare($sql_check_table));
 
             foreach ($res as $fld) {
                 if ($fld->Field == $fieldname) return 1;
@@ -31,7 +31,7 @@
             global $wpdb;
             if (strpos($tablename, $wpdb->prefix) ===false) $tablename = $wpdb->prefix . $tablename ;
             $sql_check_table = "SHOW INDEX FROM ". $tablename ." WHERE Key_name = '".$fieldindex."'; ";
-            $res = $wpdb->get_results($wpdb->prepare($sql_check_table));
+            $res = $wpdb->get_results(wpdevbk_db_prepare($sql_check_table));
             if (count($res)>0) return 1;
             else               return 0;
         }
@@ -242,7 +242,7 @@
     // Get dates 4 emeil
     function get_dates_str ($approved_id_str) {
         global $wpdb;
-        $dates_approve = $wpdb->get_results( $wpdb->prepare(
+        $dates_approve = $wpdb->get_results( wpdevbk_db_prepare(
                 "SELECT DISTINCT booking_date FROM ".$wpdb->prefix ."bookingdates WHERE  booking_id IN ($approved_id_str) ORDER BY booking_date" ));
         $dates_str = '';
         // loop with all dates which is selected by someone
@@ -505,7 +505,7 @@
 //debuge($approved_id_str, $is_send_emeils);
                 global $wpdb;
                 $sql = "SELECT * FROM ".$wpdb->prefix ."booking as bk WHERE bk.booking_id IN ($approved_id_str)";
-                $result = $wpdb->get_results( $wpdb->prepare($sql ) );
+                $result = $wpdb->get_results( wpdevbk_db_prepare($sql ) );
 //debuge($result);
                 $mail_sender    =  htmlspecialchars_decode( get_bk_option( 'booking_email_approval_adress') ) ; //'"'. 'Booking sender' . '" <' . $booking_form_show['email'].'>';
                 $mail_subject   =  htmlspecialchars_decode( get_bk_option( 'booking_email_approval_subject') );
@@ -583,7 +583,7 @@
                 $sql = "SELECT *    FROM ".$wpdb->prefix ."booking as bk
                                     WHERE bk.booking_id IN ($approved_id_str)";
 
-                $result = $wpdb->get_results( $wpdb->prepare($sql) );
+                $result = $wpdb->get_results( wpdevbk_db_prepare($sql) );
 
                 $mail_sender    =  htmlspecialchars_decode( get_bk_option( 'booking_email_deny_adress') ) ;
                 $mail_subject   =  htmlspecialchars_decode( get_bk_option( 'booking_email_deny_subject') );
@@ -1035,7 +1035,7 @@
           $sql_req = apply_bk_filter('get_sql_for_checking_new_bookings', $sql_req );
           $sql_req = apply_bk_filter('get_sql_for_checking_new_bookings_multiuser', $sql_req );
 
-          $bookings = $wpdb->get_results( $wpdb->prepare($sql_req) );
+          $bookings = $wpdb->get_results( wpdevbk_db_prepare($sql_req) );
 
           return count($bookings) ;
         
@@ -1054,7 +1054,7 @@
             
             $update_sql = "UPDATE ".$wpdb->prefix ."booking AS bk SET bk.is_new = ".$is_new." WHERE bk.booking_id IN  ( ".$id_of_new_bookings." ) ";
 
-            if ( false === $wpdb->query( $wpdb->prepare($update_sql) ) ) {
+            if ( false === $wpdb->query( wpdevbk_db_prepare($update_sql) ) ) {
                 bk_error('Error during updating status of bookings at DB',__FILE__,__LINE__);
                 die();
             }

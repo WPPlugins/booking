@@ -211,7 +211,7 @@ if (!class_exists('wpdev_booking')) {
             if ($my_resources!='') $sql_req .=     " WHERE  bk.booking_type IN ($my_resources)";
             $sql_req .=     "ORDER BY dt.booking_date" ;
 
-            $sql_results =  $wpdb->get_results(  $wpdb->prepare($sql_req) ) ;
+            $sql_results =  $wpdb->get_results(  wpdevbk_db_prepare($sql_req) ) ;
 
             $bk_array = array();
             if (! empty($sql_results))
@@ -885,7 +885,7 @@ if (!class_exists('wpdev_booking')) {
 
                     // This function is run when a button is clicked. It creates a dialog box for the user to input the data.
                     function booking_click( tag ) {
-                        wpdev_bk_DialogClose(); // Close any existing copies of the dialog
+                       // wpdev_bk_DialogClose(); // Close any existing copies of the dialog
                         wpdev_bk_DialogMaxHeight = wpdev_bk_DialogDefaultHeight + wpdev_bk_DialogDefaultExtraHeight;
 
 
@@ -946,9 +946,11 @@ if (!class_exists('wpdev_booking')) {
 
                 // Close + reset
                 function wpdev_bk_DialogClose() {
-                    jQuery(".ui-dialog").height(wpdev_bk_DialogDefaultHeight);
-                    jQuery(".ui-dialog").width(wpdev_bk_DialogDefaultWidth);
-                    jQuery("#wpdev_bk-dialog").dialog("close");
+
+                        jQuery(".ui-dialog").height(wpdev_bk_DialogDefaultHeight);
+                        jQuery(".ui-dialog").width(wpdev_bk_DialogDefaultWidth);
+                        jQuery("#wpdev_bk-dialog").dialog("close");
+                    
                 }
 
                 // Callback function for the "Okay" button
@@ -1171,6 +1173,7 @@ if (!class_exists('wpdev_booking')) {
             width:16px;
             height:16px;
         }
+        #wpdev_bk-dialog  .button-secondary {margin-right:10px;}
         #wpdev_bk-dialog .field {height:30px;
     line-height:25px;
     margin:0px 0px 5px;}
@@ -1238,7 +1241,7 @@ if (!class_exists('wpdev_booking')) {
                 WHERE table_schema = '". DB_NAME ."'
                 AND table_name = '" . $tablename . "'";
 
-            $res = $wpdb->get_results($wpdb->prepare($sql_check_table));
+            $res = $wpdb->get_results(wpdevbk_db_prepare($sql_check_table));
             return $res[0]->count;
 
         }
@@ -1249,7 +1252,7 @@ if (!class_exists('wpdev_booking')) {
             if (strpos($tablename, $wpdb->prefix) ===false) $tablename = $wpdb->prefix . $tablename ;
             $sql_check_table = "SHOW COLUMNS FROM " . $tablename ;
 
-            $res = $wpdb->get_results($wpdb->prepare($sql_check_table));
+            $res = $wpdb->get_results(wpdevbk_db_prepare($sql_check_table));
 
             foreach ($res as $fld) {
                 if ($fld->Field == $fieldname) return 1;
@@ -1263,7 +1266,7 @@ if (!class_exists('wpdev_booking')) {
             global $wpdb;
             if (strpos($tablename, $wpdb->prefix) ===false) $tablename = $wpdb->prefix . $tablename ;
             $sql_check_table = "SHOW INDEX FROM ". $tablename ." WHERE Key_name = '".$fieldindex."'; ";
-            $res = $wpdb->get_results($wpdb->prepare($sql_check_table));
+            $res = $wpdb->get_results(wpdevbk_db_prepare($sql_check_table));
             if (count($res)>0) return 1;
             else               return 0;
         }
@@ -1376,7 +1379,7 @@ if (!class_exists('wpdev_booking')) {
 
                          ORDER BY dt.booking_date", $bk_type_additional, $approved );
 
-                $dates_approve = apply_bk_filter('get_bk_dates', $wpdb->get_results($wpdb->prepare( $sql_req )), $approved, 0,$bk_type );
+                $dates_approve = apply_bk_filter('get_bk_dates', $wpdb->get_results(wpdevbk_db_prepare( $sql_req )), $approved, 0,$bk_type );
             }
 
 
@@ -3629,25 +3632,25 @@ add_bk_option( 'booking_is_not_load_bs_script_in_client' , 'Off' );
                          booking_type bigint(10) NOT NULL default 1,
                          PRIMARY KEY  (booking_id)
                         ) $charset_collate;";
-                $wpdb->query($wpdb->prepare($simple_sql));
+                $wpdb->query(wpdevbk_db_prepare($simple_sql));
             } elseif  ($this->is_field_in_table_exists('booking','form') == 0) {
                 $wp_queries[]  = "ALTER TABLE ".$wpdb->prefix ."booking ADD form TEXT AFTER booking_id";
-                //$wpdb->query($wpdb->prepare($simple_sql));
+                //$wpdb->query(wpdevbk_db_prepare($simple_sql));
             }
 
             if  ($this->is_field_in_table_exists('booking','modification_date') == 0) {
                 $wp_queries[]  = "ALTER TABLE ".$wpdb->prefix ."booking ADD modification_date datetime AFTER booking_id";
-                //$wpdb->query($wpdb->prepare($simple_sql));
+                //$wpdb->query(wpdevbk_db_prepare($simple_sql));
             }
 
             if  ($this->is_field_in_table_exists('booking','status') == 0) {
                 $wp_queries[]  = "ALTER TABLE ".$wpdb->prefix ."booking ADD status varchar(200) NOT NULL default '' AFTER booking_id";
-                //$wpdb->query($wpdb->prepare($simple_sql));
+                //$wpdb->query(wpdevbk_db_prepare($simple_sql));
             }
 
             if  ($this->is_field_in_table_exists('booking','is_new') == 0) {
                 $wp_queries[]  = "ALTER TABLE ".$wpdb->prefix ."booking ADD is_new bigint(10) NOT NULL default 1 AFTER booking_id";
-                //$wpdb->query($wpdb->prepare($simple_sql));
+                //$wpdb->query(wpdevbk_db_prepare($simple_sql));
             }
 
             if ( ! $this->is_table_exists('bookingdates') ) { // Cehck if tables not exist yet
@@ -3656,7 +3659,7 @@ add_bk_option( 'booking_is_not_load_bs_script_in_client' , 'Off' );
                          booking_date datetime NOT NULL default '0000-00-00 00:00:00',
                          approved bigint(20) unsigned NOT NULL default 0
                         ) $charset_collate;";
-                $wpdb->query($wpdb->prepare($simple_sql));
+                $wpdb->query(wpdevbk_db_prepare($simple_sql));
 
                 if( $this->wpdev_bk_personal == false ) {
                     $wp_queries[] = "INSERT INTO ".$wpdb->prefix ."booking ( form, modification_date ) VALUES (
@@ -3664,22 +3667,22 @@ add_bk_option( 'booking_is_not_load_bs_script_in_client' , 'Off' );
                 }
             }
 
-            if (!class_exists('wpdev_bk_biz_l')) {
+            /*if (!class_exists('wpdev_bk_biz_l')) {
                 if  ($this->is_index_in_table_exists('bookingdates','booking_id_dates') == 0) {
                     $simple_sql = "CREATE UNIQUE INDEX booking_id_dates ON ".$wpdb->prefix ."bookingdates (booking_id, booking_date);";
-                    $wpdb->query($wpdb->prepare($simple_sql));
+                    $wpdb->query(wpdevbk_db_prepare($simple_sql));
                 }
             } else {
                 if  ($this->is_index_in_table_exists('bookingdates','booking_id_dates') != 0) {
                     $simple_sql = "DROP INDEX booking_id_dates ON  ".$wpdb->prefix ."bookingdates ;";
-                    $wpdb->query($wpdb->prepare($simple_sql));
+                    $wpdb->query(wpdevbk_db_prepare($simple_sql));
                 }
-            }
+            }/**/
             
 
             if (count($wp_queries)>0) {
                 foreach ($wp_queries as $wp_q)
-                    $wpdb->query($wpdb->prepare($wp_q));
+                    $wpdb->query(wpdevbk_db_prepare($wp_q));
 
                 if( $this->wpdev_bk_personal == false ) {
                     $temp_id = $wpdb->insert_id;
@@ -3690,7 +3693,7 @@ add_bk_option( 'booking_is_not_load_bs_script_in_client' , 'Off' );
                             ( ". $temp_id .", CURDATE()+ INTERVAL 2 day ),
                             ( ". $temp_id .", CURDATE()+ INTERVAL 3 day ),
                             ( ". $temp_id .", CURDATE()+ INTERVAL 4 day );";
-                    $wpdb->query($wpdb->prepare($wp_queries_sub));
+                    $wpdb->query(wpdevbk_db_prepare($wp_queries_sub));
                 }
             }
 
@@ -3784,17 +3787,17 @@ add_bk_option( 'booking_is_not_load_bs_script_in_client' , 'Off' );
                 delete_bk_option( 'booking_widget_last_field');
 
                 global $wpdb;
-                $wpdb->query($wpdb->prepare('DROP TABLE IF EXISTS ' . $wpdb->prefix . 'booking'));
-                $wpdb->query($wpdb->prepare('DROP TABLE IF EXISTS ' . $wpdb->prefix . 'bookingdates'));
+                $wpdb->query(wpdevbk_db_prepare('DROP TABLE IF EXISTS ' . $wpdb->prefix . 'booking'));
+                $wpdb->query(wpdevbk_db_prepare('DROP TABLE IF EXISTS ' . $wpdb->prefix . 'bookingdates'));
 
-                // Delete all users booking windows states   //if ( false === $wpdb->query($wpdb->prepare( "DELETE FROM ". $wpdb->usermeta ." WHERE meta_key LIKE '%_booking_win_%'") ) ){  // Only WIN states
-                if ( false === $wpdb->query($wpdb->prepare( "DELETE FROM ". $wpdb->usermeta ) . " WHERE meta_key LIKE '%booking_%'" ) ){    // All users data
+                // Delete all users booking windows states   //if ( false === $wpdb->query(wpdevbk_db_prepare( "DELETE FROM ". $wpdb->usermeta ." WHERE meta_key LIKE '%_booking_win_%'") ) ){  // Only WIN states
+                if ( false === $wpdb->query(wpdevbk_db_prepare( "DELETE FROM ". $wpdb->usermeta ) . " WHERE meta_key LIKE '%booking_%'" ) ){    // All users data
                     bk_error('Error during deleting user meta at DB',__FILE__,__LINE__);
                     die();
                 }
                 // Delete or Drafts and Pending from demo sites
                 if ( wpdev_bk_is_this_demo() ) {  // Delete all temp posts at the demo sites: (post_status = pending || draft) && ( post_type = post ) && (post_author != 1)
-                      $postss = $wpdb->get_results($wpdb->prepare("SELECT * FROM $wpdb->posts WHERE ( post_status = 'pending' OR  post_status = 'draft' OR  post_status = 'auto-draft' OR  post_status = 'trash' OR  post_status = 'inherit' ) AND ( post_type='post' OR  post_type='revision') AND post_author != 1"));
+                      $postss = $wpdb->get_results(wpdevbk_db_prepare("SELECT * FROM $wpdb->posts WHERE ( post_status = 'pending' OR  post_status = 'draft' OR  post_status = 'auto-draft' OR  post_status = 'trash' OR  post_status = 'inherit' ) AND ( post_type='post' OR  post_type='revision') AND post_author != 1"));
                       foreach ($postss as $pp) { wp_delete_post( $pp->ID , true ); }
                  }
 
@@ -3840,7 +3843,7 @@ add_bk_option( 'booking_is_not_load_bs_script_in_client' , 'Off' );
 
                 $wp_bk_querie = "INSERT INTO ".$wpdb->prefix ."booking ( form, booking_type, cost, hash ) VALUES
                                                    ( '".$form."', ".$bk_type .", ".rand(0,1000).", MD5('". time() . '_' . rand(1000,1000000)."') ) ;";
-                $wpdb->query($wpdb->prepare($wp_bk_querie));
+                $wpdb->query(wpdevbk_db_prepare($wp_bk_querie));
 
                 $temp_id = $wpdb->insert_id;
                 $wp_queries_sub = "INSERT INTO ".$wpdb->prefix ."bookingdates (
@@ -3850,7 +3853,7 @@ add_bk_option( 'booking_is_not_load_bs_script_in_client' , 'Off' );
                                     ( ". $temp_id .", CURDATE()+ INTERVAL ".(2*$i*$evry_one+2)." day ),
                                     ( ". $temp_id .", CURDATE()+ INTERVAL ".(2*$i*$evry_one+3)." day ),
                                     ( ". $temp_id .", CURDATE()+ INTERVAL ".(2*$i*$evry_one+4)." day );";
-                $wpdb->query($wpdb->prepare($wp_queries_sub));
+                $wpdb->query(wpdevbk_db_prepare($wp_queries_sub));
             }
         }
 

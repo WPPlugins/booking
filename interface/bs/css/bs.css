@@ -3468,7 +3468,7 @@
   }
 }
 @media (min-width: 768px) and (max-width: 980px) {
-  .row {
+ .wpdevbk .row {
     margin-left: -20px;
     *zoom: 1;
   }
@@ -3749,7 +3749,7 @@
   }
 }
 @media (min-width: 1200px) {
-  .row {
+ .wpdevbk .row {
     margin-left: -30px;
     *zoom: 1;
   }

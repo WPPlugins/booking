@@ -3,7 +3,12 @@
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     //  S u p p o r t    f u n c t i o n s       ///////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    
+    function wpdevbk_db_prepare($sql_req){                                      // Compatibility with WordPress 3.5 function
+         global $wpdb;
+         return $wpdb->prepare( $sql_req, array() );
+    }
+
+
     // Change date format
     function wpdevbk_get_date_in_correct_format( $dt ) {
 
@@ -1095,10 +1100,10 @@ if (empty( $num_per_page_check)) {
         $page_start = ( $page_num - 1 ) * $page_items_count ;
 
         // Get Bookings Array
-        $bookings_res = $wpdb->get_results($wpdb->prepare( $sql_start_select . $sql . $sql_where . $sql_order . $sql_limit ));
+        $bookings_res = $wpdb->get_results(wpdevbk_db_prepare( $sql_start_select . $sql . $sql_where . $sql_order . $sql_limit ));
 
         // Get Number of booking for the pages
-        $bookings_count = $wpdb->get_results($wpdb->prepare( $sql_start_count . $sql . $sql_where   ));
+        $bookings_count = $wpdb->get_results(wpdevbk_db_prepare( $sql_start_count . $sql . $sql_where   ));
 
         // Get NUMBER of Bookings
         if (count($bookings_count)>0)   $bookings_count = $bookings_count[0]->count ;
@@ -1142,7 +1147,7 @@ if (empty( $num_per_page_check)) {
             else
                 $sql .= " ORDER BY booking_id, booking_date   ";
 
-            $booking_dates = $wpdb->get_results($wpdb->prepare( $sql ));
+            $booking_dates = $wpdb->get_results(wpdevbk_db_prepare( $sql ));
         } else
             $booking_dates = array();
 
@@ -1593,7 +1598,7 @@ if (empty( $num_items_per_page)) {
                     }
                 );
 
-                jQuery('# a.popover_here').popover( {
+                jQuery('#a.popover_here').popover( {
                     placement: 'bottom'
                   , delay: { show: 100, hide: 100 }
                   , content: ''

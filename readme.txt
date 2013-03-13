@@ -2,9 +2,9 @@
 Contributors: wpdevelop
 Donate link: http://wpbookingcalendar.com/buy/
 Tags:  Booking calendar, Booking, Book, to book, calendar, Reservation, Calendar, hotel, rooms, rent, appointment, scheduling, availability, availability calendar, event, events, event calendar, resource scheduling, Rental, Meeting scheduling, reservation plugin, accommodations, bookable, bookable events
-Requires at least: 2.7
-Tested up to: 3.4
-Stable tag: 4.0.1
+Requires at least: 3.4
+Tested up to: 3.5
+Stable tag: 4.0.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -65,7 +65,8 @@ If you have any further questions, please fill free to <a href="mailto:info@wpbo
 9. General Booking Settings page. 
 
 == Changelog ==
-
+= 4.0.2 =
+ * WordPress 3.5 compatibility.
 = 4.0.1 =
  * Fix issue of not posbility to make the reservation, when using only the booking form, without calendar.
  * Load the jQuery 1.7.1, if the theme is loaded older version by default
@@ -92,6 +93,8 @@ If you have any further questions, please fill free to <a href="mailto:info@wpbo
 * Many new features in other versions of Booking Calendar, please check the full list <a href="http://wpbookingcalendar.com/changelog/" title="changelog">here</a>. <br /><br />See full change logs at this <a href="http://wpbookingcalendar.com/changelog/" title="changelog">page</a>.
 
 == Upgrade Notice ==
+= 4.0.2 =
+WordPress 3.5 compatibility.
 = 4.0.1 =
 Fix some issues raltive to the loading of the old jquery library by theme and as result the calendar was invisible.
 = 4.0 =
