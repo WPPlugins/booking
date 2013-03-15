@@ -229,7 +229,7 @@ font-weight:normal;
     color:#fff !important;
 }/**/
 
-.datepick-inline .datepick td.datepick-current-day a {         /* SELECTED DAYs*/
+.booking_form_div .datepick-inline .datepick-one-month .datepick  .datepick-current-day a {         /* SELECTED DAYs*/
 background-color:#3a5 !important;
 border:1px solid #EEE !important;
 color:#FFFFFF !important;
@@ -245,6 +245,40 @@ cursor: pointer;
 .widget_wpdev_booking .block_text { height:20px; line-height:20px; }
 .wpdev_clear_hint{ height:1px; clear:both; }
 .datepick .datepick-days-cell a, .datepick .datepick-days-cell a:hover{ cursor:pointer;}
+
+
+/* Check In/Out Times styles */
+
+td.timespartly.check_in_time div{
+    border-top-color: #F2F2F2 !important;
+    border-right-width: 42px !important;
+    border-top-width: 42px !important;
+    margin: -1px !important;
+}
+td.timespartly.check_out_time div{
+    border-right-color: #F2F2F2 !important;
+    border-right-width: 42px !important;
+    border-top-width: 42px !important;
+    margin: -1px !important;
+}
+
+.datepick td.datepick-days-cell.timespartly.check_in_time a, .datepick td.datepick-days-cell.timespartly.check_out_time a  {
+    color: #21759B !important;
+    font-weight: bold !important;
+    text-shadow: 0 0px 0 #bbb !important;
+}
+
+.widget_wpdev_booking td.timespartly.check_in_time div, .widget_wpdev_booking td.timespartly.check_out_time div {
+    border-right-width: 27px !important;
+    border-top-width: 27px !important;
+    margin: -1px !important;
+}
+
+td.timespartly.check_in_time, td.timespartly.check_out_time{
+    text-decoration: none !important;
+}
+/* End Check In/Out Times styles */
+
 
 /*
 .datepick  .date_cleaning  { color:#79c  !important; background-color: #66cc00 !important;   color:#fff !important; }

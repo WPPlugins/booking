@@ -1,3 +1,4 @@
+    var is_booking_without_payment = false;
     var date_approved = [];
     var date2approve = [];
     var date_admin_blank = [];
@@ -10,8 +11,7 @@
     var wpdev_bk_calendarViewMode = '';    
     var numbb = 0;
     var is_use_visitors_number_for_availability ;
-    var timeoutID_of_thank_you_page = null;
-    
+    var timeoutID_of_thank_you_page = null;    
 
     // Initialisation
     function init_datepick_cal(bk_type,  date_approved_par, my_num_month, start_day_of_week, start_bk_month  ){
@@ -25,6 +25,7 @@
             }
 
             function selectDay(date) {
+
                 if(typeof( selectDayPro_rangeSelection ) == 'function') { // Check if this minimum BS version, and then proced
                     jQuery('.datepick-days-cell' ).popover('hide');
                 }
@@ -46,7 +47,15 @@
 
             function applyCSStoDays(date ){
                 var class_day = (date.getMonth()+1) + '-' + date.getDate() + '-' + date.getFullYear();
-    
+                var additional_class = ' ';
+
+                if(typeof( prices_per_day  ) !== 'undefined')
+                    if(typeof(  prices_per_day[bk_type] ) !== 'undefined')
+                        if(typeof(  prices_per_day[bk_type][class_day] ) !== 'undefined') {
+                            additional_class += ' rate_'+prices_per_day[bk_type][class_day];
+                        }
+
+
                 var my_test_date = new Date();  //Anxo customizarion
                 my_test_date.setFullYear(wpdev_bk_today[0],(wpdev_bk_today[1]-1), wpdev_bk_today[2] ,0,0,0); //Get today           //Anxo customizarion
                 if ( (days_between( date, my_test_date)+1) < block_some_dates_from_today ) return [false, 'cal4date-' + class_day +' date_user_unavailable']; //Anxo customizarion
@@ -89,32 +98,52 @@
                 // Select dates which need to approve, its exist only in Admin
                 if(typeof(date2approve[ bk_type ]) !== 'undefined')
                    if(typeof(date2approve[ bk_type ][ class_day ]) !== 'undefined') {
-                      th = date2approve[ bk_type ][ class_day ][0][3];
-                      tm = date2approve[ bk_type ][ class_day ][0][4];
-                      ts = date2approve[ bk_type ][ class_day ][0][5];
-                      if ( ( th == 0 ) && ( tm == 0 ) && ( ts == 0 ) )
-                          return [false, 'cal4date-' + class_day +' date2approve' + blank_admin_class_day]; // Orange
-                      else {
-                          time_return_value = [true, 'cal4date-' + class_day +' date2approve timespartly']; // Times
-                          if(typeof( isDayFullByTime ) == 'function') {
-                              if ( isDayFullByTime(bk_type, class_day ) ) return [false, 'cal4date-' + class_day +' date2approve' + blank_admin_class_day]; // Orange
+
+                      for (var ia=0;ia<date2approve[ bk_type ][ class_day ].length;ia++) {
+
+
+                          th = date2approve[ bk_type ][ class_day ][ia][3];
+                          tm = date2approve[ bk_type ][ class_day ][ia][4];
+                          ts = date2approve[ bk_type ][ class_day ][ia][5];
+                          if ( ( th == 0 ) && ( tm == 0 ) && ( ts == 0 ) )
+                              return [false, 'cal4date-' + class_day +' date2approve' + blank_admin_class_day]; // Orange
+                          else {
+                              if ( is_booking_used_check_in_out_time === true ) {
+                                  if (ts == '1')  additional_class += ' check_in_time';
+                                  if (ts == '2')  additional_class += ' check_out_time';
+                              }
+                              time_return_value = [true, 'cal4date-' + class_day +' date2approve timespartly' + additional_class]; // Times
+                              if(typeof( isDayFullByTime ) == 'function') {
+                                  if ( isDayFullByTime(bk_type, class_day ) ) return [false, 'cal4date-' + class_day +' date2approve' + blank_admin_class_day]; // Orange
+                              }
                           }
-                      }                          
+
+                      }
+
                    }
 
                 //select Approved dates
                 if(typeof(date_approved[ bk_type ]) !== 'undefined')
                   if(typeof(date_approved[ bk_type ][ class_day ]) !== 'undefined') {
-                      th = date_approved[ bk_type ][ class_day ][0][3];
-                      tm = date_approved[ bk_type ][ class_day ][0][4];
-                      ts = date_approved[ bk_type ][ class_day ][0][5];
-                      if ( ( th == 0 ) && ( tm == 0 ) && ( ts == 0 ) )
-                        return [false, 'cal4date-' + class_day +' date_approved' + blank_admin_class_day]; //Blue or Grey in client
-                      else {
-                        time_return_value = [true,  'cal4date-' + class_day +' date_approved timespartly']; // Times
-                        if(typeof( isDayFullByTime ) == 'function') {
-                            if ( isDayFullByTime(bk_type, class_day ) ) return [false, 'cal4date-' + class_day +' date_approved' + blank_admin_class_day]; // Blue or Grey in client
-                        }
+
+                      for (var ia=0;ia<date_approved[ bk_type ][ class_day ].length;ia++) {
+
+                          th = date_approved[ bk_type ][ class_day ][ia][3];
+                          tm = date_approved[ bk_type ][ class_day ][ia][4];
+                          ts = date_approved[ bk_type ][ class_day ][ia][5];
+                          if ( ( th == 0 ) && ( tm == 0 ) && ( ts == 0 ) )
+                            return [false, 'cal4date-' + class_day +' date_approved' + blank_admin_class_day]; //Blue or Grey in client
+                          else {
+                              if ( is_booking_used_check_in_out_time === true ) {
+                                  if (ts == '1')  additional_class += ' check_in_time';
+                                  if (ts == '2')  additional_class += ' check_out_time';
+                              }
+                            time_return_value = [true,  'cal4date-' + class_day +' date_approved timespartly' + additional_class]; // Times
+                            if(typeof( isDayFullByTime ) == 'function') {
+                                if ( isDayFullByTime(bk_type, class_day ) ) return [false, 'cal4date-' + class_day +' date_approved' + blank_admin_class_day]; // Blue or Grey in client
+                            }
+                          }
+
                       }
                   }
 
@@ -123,9 +152,14 @@
                     if (date.getDay()==user_unavilable_days[i])   return [false, 'cal4date-' + class_day +' date_user_unavailable' ];
                 }
 
+                var is_datepick_unselectable = '';
+                var is_calendar_booking_unselectable= jQuery('#calendar_booking_unselectable' + bk_type);
+                if (is_calendar_booking_unselectable.length != 0 ) {
+                    is_datepick_unselectable = 'datepick-unselectable'; //  //datepick-unselectable
+                }
 
                 if ( time_return_value !== false )  return time_return_value;
-                else                                return [true, 'cal4date-' + class_day +' reserved_days_count' + reserved_days_count + ' ' ];
+                else                                return [true, 'cal4date-' + class_day +' reserved_days_count' + reserved_days_count + ' '  + is_datepick_unselectable + additional_class+ ' '];
             }
 
             function changeMonthYear(year, month){
@@ -139,6 +173,7 @@
                 }
             }
             // Configure and show calendar
+            jQuery('#calendar_booking'+ bk_type).text('');
             jQuery('#calendar_booking'+ bk_type).datepick(
                     {beforeShowDay: applyCSStoDays,
                         onSelect: selectDay,
@@ -199,12 +234,28 @@
 
     // Set Booking listing row as   R e a d
     function set_booking_row_read(booking_id){
-        jQuery('#booking_mark_'+booking_id + '').removeClass('hidden_items');
+        jQuery('#booking_mark_'+booking_id + '').addClass('hidden_items');
+        decrese_new_counter();
     }
 
     // Set Booking listing row as   U n R e a d
     function set_booking_row_unread(booking_id){
-        jQuery('#booking_mark_'+booking_id + '').addClass('hidden_items');
+        jQuery('#booking_mark_'+booking_id + '').removeClass('hidden_items');
+        increase_new_counter();
+    }
+
+    function increase_new_counter () {
+        var my_num = parseInt(jQuery('.bk-update-count').html());
+        my_num = my_num + 1;
+        jQuery('.bk-update-count').html(my_num);
+    }
+
+    function decrese_new_counter () {
+        var my_num = parseInt(jQuery('.bk-update-count').html());
+        if (my_num>0){
+            my_num = my_num - 1;
+            jQuery('.bk-update-count').html(my_num);
+        }
     }
 
     // Set Booking listing   R O W   Approved
@@ -315,7 +366,7 @@
                 data:{
                     ajax_action : ajax_type_action,         // Action
                     booking_id : booking_id,                  // ID of Booking  - separator |
-                    is_approve_or_pending : is_approve_or_pending,           // Approve: 1, Unapprove: 0
+                    is_approve_or_pending : is_approve_or_pending,           // Approve: 1, Reject: 0
                     is_send_emeils : is_send_emeils,
                     denyreason: denyreason,
                     user_id: user_id,
@@ -436,7 +487,7 @@
 
 
     // Send booking Cacel by visitor
-    function bookingCancelByVisitor(booking_hash, bk_type){
+    function bookingCancelByVisitor(booking_hash, bk_type, wpdev_active_locale){
 
         
         if (booking_hash!='') {
@@ -457,7 +508,8 @@
                 data:{
                     ajax_action : ajax_type_action,
                     booking_hash : booking_hash,
-                    bk_type : bk_type
+                    bk_type : bk_type,
+                    wpdev_active_locale:wpdev_active_locale                    
                 }
             });
             return false;
@@ -534,7 +586,7 @@
                     if ( document.getElementById('paypalbooking_form'+bk_type) != null )
                         if ( document.getElementById('paypalbooking_form'+bk_type).innerHTML != '' ) is_pay_now = true;
 
-                if (! is_pay_now) {
+                if ( (! is_pay_now) || ( is_booking_without_payment == true ) ) {
                         if (type_of_thank_you_message == 'page') {      // Page
                             // thank_you_page_URL
                            // location.href= thank_you_page_URL;
@@ -544,6 +596,7 @@
                             //new_booking_title_time;
                             document.getElementById('submiting'+bk_type).innerHTML = '<div class=\"submiting_content\" >'+new_booking_title+'</div>';
                             jQuery('.submiting_content').fadeOut( new_booking_title_time );
+                            //setTimeout(function ( ) {location.reload(true);} ,new_booking_title_time);
                         }
                     }
 
@@ -705,11 +758,15 @@
 
             if (wpdev_bk_edit_id_hash != '') my_booking_hash = wpdev_bk_edit_id_hash;
 
-            var is_send_emeils= jQuery('#is_send_email_for_new_booking').attr('checked' );
-            if (is_send_emeils == undefined) {is_send_emeils =1 ;}            
-            if (is_send_emeils) is_send_emeils = 1;
-            else                is_send_emeils = 0;
-
+            var is_send_emeils= jQuery('#is_send_email_for_new_booking')
+            if (is_send_emeils.length == 0 ) {
+                is_send_emeils = 1;
+            } else {
+                is_send_emeils = is_send_emeils.attr('checked' );
+                if (is_send_emeils == undefined) {is_send_emeils = 0 ;}
+                if (is_send_emeils) is_send_emeils = 1;
+                else                is_send_emeils = 0;
+            }
             send_ajax_submit(bk_type,formdata,captcha_chalange,user_captcha,is_send_emeils,my_booking_hash,my_booking_form,wpdev_active_locale   ); // Ajax sending request
 
             var formdata_additional_arr;

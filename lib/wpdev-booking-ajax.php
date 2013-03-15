@@ -66,9 +66,9 @@ function wpdev_bk_ajax_responder() {
             ?>  <script type="text/javascript">
                     <?php foreach ($arrayof_bookings_id as $bk_id) {
                             if ($is_new == '1') { ?>
-                                set_booking_row_read(<?php echo $bk_id ?>);
-                            <?php } else { ?>
                                 set_booking_row_unread(<?php echo $bk_id ?>);
+                            <?php } else { ?>
+                                set_booking_row_read(<?php echo $bk_id ?>);                                
                             <?php }?>
                     <?php } ?>
                     <?php if ($is_new == '1') { ?>
@@ -88,7 +88,7 @@ function wpdev_bk_ajax_responder() {
 
             make_bk_action('check_multiuser_params_for_client_side_by_user_id', $_POST['user_id'] );
 
-            // Approve or Unapprove
+            // Approve or Reject
             $is_approve_or_pending = $_POST[ "is_approve_or_pending" ];
             if ($is_approve_or_pending == 1)   $is_approve_or_pending = '1';
             else                        $is_approve_or_pending = '0';
@@ -108,6 +108,8 @@ function wpdev_bk_ajax_responder() {
                     die();
                 }
 
+                renew_NumOfNewBookings( explode(',', $approved_id_str) );
+
                 if ($is_approve_or_pending == '1')
                     sendApproveEmails($approved_id_str, $is_send_emeils);
                 else
@@ -117,6 +119,7 @@ function wpdev_bk_ajax_responder() {
                         <?php foreach ($approved_id as $bk_id) {
                                 if ($is_approve_or_pending == '1') { ?>
                                     set_booking_row_approved(<?php echo $bk_id ?>);
+                                    set_booking_row_read(<?php echo $bk_id ?>);
                                 <?php } else { ?>
                                     set_booking_row_pending(<?php echo $bk_id ?>);
                                 <?php }?>
@@ -133,7 +136,7 @@ function wpdev_bk_ajax_responder() {
 
             $booking_id       = $_POST[ "booking_id" ];         // Booking ID
             $denyreason     = $_POST["denyreason"];
-            if ( ( $denyreason == __('Reason of cancellation here', 'wpdev-booking')) || ( $denyreason == 'Reason of cancel here') )  $denyreason = '';
+            if ( ( $denyreason == __('Reason for cancellation here', 'wpdev-booking')) || ( $denyreason == __('Reason of cancellation here', 'wpdev-booking')) || ( $denyreason == 'Reason of cancel here') )  $denyreason = '';
             $is_send_emeils = $_POST["is_send_emeils"];
             $approved_id    = explode('|',$booking_id);
 
@@ -253,12 +256,10 @@ function wpdev_bk_ajax_responder() {
 
 
 
-function wpdev_bk_insert_new_booking(){
-
+function wpdev_bk_insert_new_booking(){  global $wpdb;
 
             make_bk_action('check_multiuser_params_for_client_side', $_POST[  "bktype" ] );
-
-            global $wpdb;
+            
             ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
             // Define init variables
             ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -274,6 +275,10 @@ function wpdev_bk_insert_new_booking(){
 
             $my_booking_id  = 0;
             $my_booking_hash= '';
+
+
+            if (function_exists ('get_booking_title')) $bk_title = get_booking_title( $bktype );
+            else $bk_title = '';
 
             if (isset($_POST['my_booking_hash'])) {
                 $my_booking_hash = $_POST['my_booking_hash'];
@@ -315,7 +320,7 @@ function wpdev_bk_insert_new_booking(){
                         document.getElementById('captcha_img<?php echo $bktype; ?>').src = '<?php echo $captcha_url; ?>';
                         document.getElementById('wpdev_captcha_challenge_<?php echo $bktype; ?>').value = '<?php echo $ref; ?>';
                         document.getElementById('captcha_msg<?php echo $bktype; ?>').innerHTML =
-                            '<div style=&quot;height:20px;width:100%;text-align:center;margin:15px auto;&quot;><?php echo __('Your entered code is incorrect', 'wpdev-booking'); ?></div>';
+                            '<div style=&quot;height:20px;width:100%;text-align:center;margin:15px auto;&quot;><?php echo __('The code you entered is incorrect', 'wpdev-booking'); ?></div>';
                         document.getElementById('submiting<?php echo $bktype; ?>').innerHTML ='';
                         jQuery('#captcha_input<?php echo $bktype; ?>')
                         .fadeOut( 350 ).fadeIn( 300 )
@@ -333,18 +338,15 @@ function wpdev_bk_insert_new_booking(){
                 }
             }//////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-            $booking_form_show = get_form_content ($formdata, $bktype);
             ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
             ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
             ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
             ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
             ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-
 
 
             $my_modification_date = "'" . date_i18n( 'Y-m-d H:i:s'  ) ."'" ;    // Localize booking modification date
-            $my_modification_date = 'NOW()';                                    // Server value modification date
+            //$my_modification_date = 'NOW()';                                    // Server value modification date
 
             if ($my_booking_id>0) {                  // Edit exist booking
 
@@ -382,13 +384,15 @@ function wpdev_bk_insert_new_booking(){
             } else {                                // Add new booking
 
                 $sql_insertion = "INSERT INTO ".$wpdb->prefix ."booking (form, booking_type, modification_date) VALUES ('$formdata',  $bktype, ".$my_modification_date." )" ;
-//debuge($formdata);
+
                 if ( false === $wpdb->query(wpdevbk_db_prepare( $sql_insertion ) ) ){
                     ?> <script type="text/javascript"> document.getElementById('submiting<?php echo $bktype; ?>').innerHTML = '<div style=&quot;height:20px;width:100%;text-align:center;margin:15px auto;&quot;><?php bk_error('Error during inserting into BD',__FILE__,__LINE__); ?></div>'; </script> <?php
                     die();
                 }
                 // Make insertion into BOOKINGDATES
                 $booking_id = (int) $wpdb->insert_id;       //Get ID  of reservation
+
+
 
                 $is_approved_dates = '0';
                 $auto_approve_new_bookings_is_active       =  get_bk_option( 'booking_auto_approve_new_bookings_is_active' );
@@ -401,11 +405,11 @@ function wpdev_bk_insert_new_booking(){
 
 
 
-            $sdform = $_POST['form'];
+            
             $my_dates = explode(",",$dates);
             $i=0; foreach ($my_dates as $md) {$my_dates[$i] = trim($my_dates[$i]) ; $i++; }
 
-            $start_end_time = get_times_from_bk_form($sdform, $my_dates, $bktype);
+            $start_end_time = get_times_from_bk_form($formdata, $my_dates, $bktype);
             $start_time = $start_end_time[0];
             $end_time = $start_end_time[1];
             $my_dates = $start_end_time[2];
@@ -467,17 +471,13 @@ function wpdev_bk_insert_new_booking(){
             $my_dates4emeil = substr($my_dates4emeil,0,-1);
 
             $my_dates4emeil_check_in_out = explode(',',$my_dates4emeil);
-            $my_check_in_date = change_date_format($my_dates4emeil_check_in_out[0] );
+            $my_check_in_date  = change_date_format($my_dates4emeil_check_in_out[0] );
             $my_check_out_date = change_date_format($my_dates4emeil_check_in_out[ count($my_dates4emeil_check_in_out)-1 ] );
-            /* // This add 1 more day for check out day
-            $my_check_out_date = $my_dates4emeil_check_in_out[ count($my_dates4emeil_check_in_out)-1 ];
-            $dt = trim($my_check_out_date);
-            $dta = explode(' ',$dt);
-            $dta = $dta[0];
-            $dta = explode('-',$dta);
-            $my_check_out_date = date('Y-m-d H:i:s' , mktime(0, 0, 0, $dta[1], ($dta[2]+1), $dta[0] ));
-            $my_check_out_date = change_date_format($my_check_out_date);
-            /**/
+
+            // Save the sort date
+            $sql_sort_date  = "UPDATE ".$wpdb->prefix ."booking SET sort_date = '".$my_dates4emeil_check_in_out[0]. "' WHERE booking_id  = ". $booking_id . " ";
+            $wpdb->query( $sql_sort_date );
+
 
             if ( !empty($insert) )
                 if ( false === $wpdb->query(wpdevbk_db_prepare("INSERT INTO ".$wpdb->prefix ."bookingdates (booking_id, booking_date, approved) VALUES " . $insert) ) ){
@@ -485,186 +485,46 @@ function wpdev_bk_insert_new_booking(){
                     die();
                 }
 
-            if (function_exists ('get_booking_title')) $bk_title = get_booking_title( $bktype );
-            else $bk_title = '';
-
             if ($my_booking_id>0) { // For editing exist booking
 
-
-                $mail_sender    =  htmlspecialchars_decode( get_bk_option( 'booking_email_modification_adress') ) ;
-                $mail_subject   =  htmlspecialchars_decode( get_bk_option( 'booking_email_modification_subject') );
-                $mail_body      =  htmlspecialchars_decode( get_bk_option( 'booking_email_modification_content') );
-                $mail_subject =  apply_bk_filter('wpdev_check_for_active_language', $mail_subject );
-                $mail_body    =  apply_bk_filter('wpdev_check_for_active_language', $mail_body );
-
-                if (function_exists ('get_booking_title')) $bk_title = get_booking_title( $bktype );
-                else $bk_title = '';
-
-                $booking_form_show = get_form_content ($formdata, $bktype);
-
-                $mail_body_to_send = str_replace('[bookingtype]', $bk_title, $mail_body);
-                if (get_bk_option( 'booking_date_view_type') == 'short') $my_dates_4_send = get_dates_short_format( get_dates_str($booking_id) );
-                else                                                  $my_dates_4_send = change_date_format(get_dates_str($booking_id));
-                $mail_body_to_send = str_replace('[dates]',$my_dates_4_send , $mail_body_to_send);
-                $mail_body_to_send = str_replace('[check_in_date]',$my_check_in_date , $mail_body_to_send);
-                $mail_body_to_send = str_replace('[check_out_date]',$my_check_out_date , $mail_body_to_send);
-                $mail_body_to_send = str_replace('[id]', $booking_id , $mail_body_to_send);
-
-
-                $mail_body_to_send = str_replace('[content]', $booking_form_show['content'], $mail_body_to_send);
-                if (! isset($denyreason)) $denyreason = '';
-                $mail_body_to_send = str_replace('[denyreason]', $denyreason, $mail_body_to_send);
-                $mail_body_to_send = str_replace('[name]', $booking_form_show['name'], $mail_body_to_send);
-                $mail_body_to_send = str_replace('[cost]', $my_cost, $mail_body_to_send);
-                if ( isset($booking_form_show['secondname']) ) $mail_body_to_send = str_replace('[secondname]', $booking_form_show['secondname'], $mail_body_to_send);
-                $mail_body_to_send = str_replace('[siteurl]', htmlspecialchars_decode( '<a href="'.site_url().'">' . site_url() . '</a>'), $mail_body_to_send);
-                $mail_body_to_send = apply_bk_filter('wpdev_booking_set_booking_edit_link_at_email', $mail_body_to_send, $booking_id );
-
-                $mail_subject = str_replace('[name]', $booking_form_show['name'], $mail_subject);
-                if ( isset($booking_form_show['secondname']) ) $mail_subject = str_replace('[secondname]', $booking_form_show['secondname'], $mail_subject);
-
-                $mail_recipient =  $booking_form_show['email'];
-
-                $mail_headers = "From: $mail_sender\n";
-                $mail_headers .= "Content-Type: text/html\n";
-
-                if (get_bk_option( 'booking_is_email_modification_adress'  ) != 'Off') {
-                    // Send to the Visitor
-                    if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
-                        if ($is_send_emeils != 0 )
-                            @wp_mail($mail_recipient, $mail_subject, $mail_body_to_send, $mail_headers);
-
-                    // Send to the Admin also
-                    $mail_recipient =  htmlspecialchars_decode( get_bk_option( 'booking_email_reservation_adress') );
-                    $is_email_modification_send_copy_to_admin = get_bk_option( 'booking_is_email_modification_send_copy_to_admin' );
-                    if ( $is_email_modification_send_copy_to_admin == 'On')
-                        if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
-                            if ($is_send_emeils != 0 )
-                                @wp_mail($mail_recipient, $mail_subject, $mail_body_to_send, $mail_headers);
-                }
-//debuge($_SERVER);
+                if ($is_send_emeils != 0 )
+                    sendModificationEmails($booking_id, $bktype, $formdata  );
 
                 if ( strpos($_SERVER['HTTP_REFERER'],'wp-admin/admin.php?') ===false ) {
-                    do_action('wpdev_new_booking',$booking_id, $bktype, str_replace('|',',',$dates), array($start_time, $end_time ) ,$sdform );
+                    do_action('wpdev_new_booking',$booking_id, $bktype, str_replace('|',',',$dates), array($start_time, $end_time ) ,$formdata );
                 }
 
                 ?> <script type="text/javascript">
                 <?php
                 if ( strpos($_SERVER['HTTP_REFERER'],'wp-admin/admin.php?') ===false ) { ?>
-                            //document.getElementById('submiting<?php echo $bktype; ?>').innerHTML = '<div class=\"submiting_content\" ><?php echo get_bk_option( 'booking_title_after_reservation'); ?></div>';
-                            //jQuery('.submiting_content').fadeOut(<?php echo get_bk_option( 'booking_title_after_reservation_time'); ?>);
                             setReservedSelectedDates('<?php echo $bktype; ?>');
                     <?php }  else { ?>
                             document.getElementById('ajax_message').innerHTML = '<?php echo __('Updated successfully', 'wpdev-booking'); ?>';
                             jQuery('#ajax_message').fadeOut(1000);
                             document.getElementById('submiting<?php echo $bktype; ?>').innerHTML = '<div style=&quot;height:20px;width:100%;text-align:center;margin:15px auto;&quot;><?php echo __('Updated successfully', 'wpdev-booking'); ?></div>';
-                            location.href='admin.php?page=<?php echo WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME ;?>wpdev-booking&booking_type=<?php echo $bktype; ?>&booking_id_selection=<?php echo  $my_booking_id;?>';
+                            location.href='admin.php?page=<?php echo WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME ;?>wpdev-booking&view_mode=vm_listing&tab=actions&wh_booking_id=<?php echo  $my_booking_id;?>';
                     <?php } ?>
                     </script> <?php
 
-
             } else {
-                    if ( count($my_dates) > 0 ) {
-                        //// For inserting NEW booking
-                        // Sending mail ///////////////////////////////////////////////////////
-                        $mail_sender    =  htmlspecialchars_decode( get_bk_option( 'booking_email_reservation_from_adress') ) ; //'"'. 'Booking sender' . '" <' . $booking_form_show['email'].'>';
-                        $mail_recipient =  htmlspecialchars_decode( get_bk_option( 'booking_email_reservation_adress') );//'"Booking receipent" <' .get_option('admin_email').'>';
-                        $mail_subject   =  htmlspecialchars_decode( get_bk_option( 'booking_email_reservation_subject') );
-                        $mail_body      =  htmlspecialchars_decode( get_bk_option( 'booking_email_reservation_content') );
-                        $mail_subject =  apply_bk_filter('wpdev_check_for_active_language', $mail_subject );
-                        $mail_body    =  apply_bk_filter('wpdev_check_for_active_language', $mail_body );
 
-                        $mail_body = str_replace('[bookingtype]', $bk_title, $mail_body);
-                        if (get_bk_option( 'booking_date_view_type') == 'short') $my_dates_4_send = get_dates_short_format( $my_dates4emeil );
-                        else                                                  $my_dates_4_send = change_date_format($my_dates4emeil);
-                        $mail_body = str_replace('[dates]',  $my_dates_4_send , $mail_body);
-                        $mail_body = str_replace('[check_in_date]',$my_check_in_date , $mail_body);
-                        $mail_body = str_replace('[check_out_date]',$my_check_out_date , $mail_body);
-                        $mail_body = str_replace('[id]',$booking_id , $mail_body);
+                // For inserting NEW booking
+                if ( count($my_dates) > 0 )                    
+                    if ($is_send_emeils != 0 )
+                        sendNewBookingEmails($booking_id, $bktype, $formdata) ;
+                
+                do_action('wpdev_new_booking',$booking_id, $bktype, str_replace('|',',',$dates), array($start_time, $end_time ) ,$formdata );
 
-                        $mail_body = str_replace('[content]', $booking_form_show['content'], $mail_body);
-                        $mail_body = str_replace('[name]', $booking_form_show['name'], $mail_body);
-                        $mail_body = str_replace('[cost]', $my_cost, $mail_body);
-                        $mail_body = str_replace('[siteurl]', htmlspecialchars_decode( '<a href="'.site_url().'">' . site_url() . '</a>'), $mail_body);
-                        $mail_body = str_replace('[moderatelink]', htmlspecialchars_decode(
-                                '<a href="'.site_url()  . '/wp-admin/admin.php?page='. WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME .'wpdev-booking&booking_type='.$bktype.'&moderate_id='. $booking_id .'">'
-                                . __('here','wpdev-booking') . '</a>'), $mail_body);
-
-
-                        $mail_body = apply_bk_filter('wpdev_booking_set_booking_edit_link_at_email', $mail_body, $booking_id );
-
-
-
-                        if ( isset($booking_form_show['secondname']) ) $mail_body = str_replace('[secondname]', $booking_form_show['secondname'], $mail_body);
-
-                        $mail_subject = str_replace('[name]', $booking_form_show['name'], $mail_subject);
-                        if ( isset($booking_form_show['secondname']) ) $mail_subject = str_replace('[secondname]', $booking_form_show['secondname'], $mail_subject);
-
-                        $mail_headers = "From: $mail_sender\n";
-                        $mail_headers .= "Content-Type: text/html\n";
-
-                        if ( strpos($mail_recipient,'[visitoremeil]') !== false ) {
-                            $mail_recipient = str_replace('[visitoremeil]',$booking_form_show['email'],$mail_recipient);
-                        }
-
-                        if (get_bk_option( 'booking_is_email_reservation_adress'  ) != 'Off')
-                            if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body,'admin@blank.com') === false ) )
-                                if ($is_send_emeils != 0 )
-                                    @wp_mail($mail_recipient, $mail_subject, $mail_body, $mail_headers);
-                        /////////////////////////////////////////////////////////////////////////
-
-                        if (get_bk_option( 'booking_is_email_newbookingbyperson_adress'  ) == 'On') {
-
-                            $mail_sender    =  htmlspecialchars_decode( get_bk_option( 'booking_email_newbookingbyperson_adress') ) ; //'"'. 'Booking sender' . '" <' . $booking_form_show['email'].'>';
-                            $mail_recipient =  $booking_form_show['email'];
-                            $mail_subject   =  htmlspecialchars_decode( get_bk_option( 'booking_email_newbookingbyperson_subject') );
-                            $mail_body      =  htmlspecialchars_decode( get_bk_option( 'booking_email_newbookingbyperson_content') );
-                            $mail_subject =  apply_bk_filter('wpdev_check_for_active_language', $mail_subject );
-                            $mail_body    =  apply_bk_filter('wpdev_check_for_active_language', $mail_body );
-
-                            
-                            $mail_body = str_replace('[bookingtype]', $bk_title, $mail_body);
-                            if (get_bk_option( 'booking_date_view_type') == 'short') $my_dates_4_send = get_dates_short_format( $my_dates4emeil );
-                            else                                                  $my_dates_4_send = change_date_format($my_dates4emeil);
-                            $mail_body = str_replace('[dates]',  $my_dates_4_send , $mail_body);
-                            $mail_body = str_replace('[check_in_date]',$my_check_in_date , $mail_body);
-                            $mail_body = str_replace('[check_out_date]',$my_check_out_date , $mail_body);
-                            $mail_body = str_replace('[id]',$booking_id , $mail_body);
-
-
-                            $mail_body = str_replace('[content]', $booking_form_show['content'], $mail_body);
-                            $mail_body = str_replace('[name]', $booking_form_show['name'], $mail_body);
-                            $mail_body = str_replace('[cost]', $my_cost, $mail_body);
-                            $mail_body = str_replace('[siteurl]', htmlspecialchars_decode( '<a href="'.site_url().'">' . site_url() . '</a>'), $mail_body);
-                            $mail_body = apply_bk_filter('wpdev_booking_set_booking_edit_link_at_email', $mail_body, $booking_id );
-
-                            if ( isset($booking_form_show['secondname']) ) $mail_body = str_replace('[secondname]', $booking_form_show['secondname'], $mail_body);
-
-                            $mail_subject = str_replace('[name]', $booking_form_show['name'], $mail_subject);
-                            if ( isset($booking_form_show['secondname']) ) $mail_subject = str_replace('[secondname]', $booking_form_show['secondname'], $mail_subject);
-
-                            $mail_headers = "From: $mail_sender\n";
-                            $mail_headers .= "Content-Type: text/html\n";
-
-                            if ( strpos($mail_recipient,'[visitoremeil]') !== false ) {
-                                $mail_recipient = str_replace('[visitoremeil]',$booking_form_show['email'],$mail_recipient);
-                            }
-                            if ( strpos($mail_recipient,'@blank.com') === false )
-                                if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body,'admin@blank.com') === false ) )
-                                    if ($is_send_emeils != 0 )
-                                        @wp_mail($mail_recipient, $mail_subject, $mail_body, $mail_headers);
-
-                        }
-                    }
-                do_action('wpdev_new_booking',$booking_id, $bktype, str_replace('|',',',$dates), array($start_time, $end_time ) ,$sdform );
-
+                $auto_approve_new_bookings_is_active       =  get_bk_option( 'booking_auto_approve_new_bookings_is_active' );
+                if ( trim($auto_approve_new_bookings_is_active) == 'On') {
+                    sendApproveEmails($booking_id, 1);
+                }
                 ?> <script type="text/javascript"> setReservedSelectedDates('<?php echo $bktype; ?>'); </script>  <?php
-
             }
 
             // ReUpdate booking resource TYPE if its needed here
             if (! empty($dates) ) // check to have dates not empty
-                make_bk_action('wpdev_booking_reupdate_bk_type_to_childs', $booking_id, $bktype, str_replace('|',',',$dates),  array($start_time, $end_time ) , $sdform );
+                make_bk_action('wpdev_booking_reupdate_bk_type_to_childs', $booking_id, $bktype, str_replace('|',',',$dates),  array($start_time, $end_time ) , $formdata );
 
 }
 ?>

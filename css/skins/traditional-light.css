@@ -282,3 +282,36 @@ font-family:Verdana;
     font-size:13px;
     font-family:Verdana;
 }
+
+
+/* Check In/Out Times styles */
+
+td.timespartly.check_in_time div{
+    border-right-width: 40px !important;
+    border-top-color: #05D002 !important;
+    border-top-width: 42px !important;
+    margin: -1px 0 !important;
+}
+td.timespartly.check_out_time div{
+    border-right-color: #05D002 !important;
+    border-right-width: 42px !important;
+    border-top-width: 42px !important;
+    margin: -1px !important;
+}
+
+.datepick td.datepick-days-cell.timespartly.check_in_time a, .datepick td.datepick-days-cell.timespartly.check_out_time a  {
+    color: #FFF !important;
+    font-weight: normal !important;
+    text-shadow: 0 1px 0 #bbb !important;
+}
+
+.widget_wpdev_booking td.timespartly.check_in_time div, .widget_wpdev_booking td.timespartly.check_out_time div {
+    border-right-width: 28px !important;
+    border-top-width: 28px !important;
+    margin: -1px !important;
+}
+
+td.timespartly.check_in_time, td.timespartly.check_out_time{
+    text-decoration: none !important;
+}
+/* End Check In/Out Times styles */

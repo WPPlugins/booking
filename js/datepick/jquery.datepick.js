@@ -751,8 +751,8 @@ $.extend(Datepick.prototype, {
 	_doHover: function(td, id, year, month) {
 		var inst = this._getInst($(id)[0]);
 		var useTR = $.datepick._get(inst, 'useThemeRoller') ? 1 : 0;
-		if ($(td).hasClass(this._unselectableClass[useTR]))
-			return;
+		//if ($(td).hasClass(this._unselectableClass[useTR]))
+		//	return;
 		var onHover = this._get(inst, 'onHover');
 		var date = (year ?
 			this._daylightSavingAdjust(new Date(year, month, $(td).text())) : null);
@@ -2068,7 +2068,7 @@ $.extend(Datepick.prototype, {
 							inst.id + '\',' + printDate.getTime() + ')"' +
 							' onmouseout="jQuery.datepick._doMouseOut(this,\'' + inst.id + '\')"' +
 							' onclick="jQuery.datepick._selectDay(this,\'#' + // Select
-							inst.id + '\',' + printDate.getTime() + ')"') + '>' +
+							inst.id + '\',' + printDate.getTime() + ')"') + '><div></div>' +
 							(empty ? '&#xa0;' : // Not showing other months
 							(unselectable ? printDate.getDate() : '<a>' + printDate.getDate() + '</a>')) + '</td>';
 						printDate.setDate(printDate.getDate() + 1);

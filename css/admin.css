@@ -379,7 +379,7 @@ input.wpdev-validates-as-time{
     padding: 1px;
 }
 .edited_row_now{
-    background: #ffffaa;
+    background: #ffffaa !important;
 }
 
 /* Hided table */
@@ -475,6 +475,7 @@ a.bktypetitlenew:hover {
 .topmenuitemborder {
     -moz-border-radius:4px 4px 4px 4px;
     -webkit-border-radius:4px;
+    border-radius:4px;
     background:none repeat scroll 0 0 #FCFCFF;
     border:1px solid #AABBBB;
     float:left;
@@ -559,6 +560,7 @@ span.bktypecount a{
 
 .bookingpage .meta-box .postbox .handlediv {
     background:url("../../../../wp-admin/images/menu-bits.gif?ver=20100610") no-repeat scroll left -111px transparent;
+    background:url("../../../../wp-admin/images/arrows.png") no-repeat scroll 6px 7px transparent;
 }
 .bookingpage .meta-box .postbox .handlediv:hover{
     cursor:pointer !important;
@@ -1171,6 +1173,7 @@ html[xmlns] .clearfix-height.hidden_items {
 #bk_booking_filters_form .form-actions {
     margin-top:0px;
 }
+
 /* Resources   M E N U  ************************************************************************************************************************/
 .settings-resource-title {
     color:#464646 !important;
@@ -1294,11 +1297,12 @@ html[xmlns] .clearfix-height.hidden_items {
     font-size: 11px;
 }
 
+
 /* TOP TAB Menu line *************************************************************************************************************************/
 
 /* MENU */
 #menu-wpdevplugin {
-    margin-right:20px;
+    margin-right:0px;
     margin-top:-3px;
     position:relative;
     width:auto;
@@ -1367,6 +1371,8 @@ html[xmlns] .clearfix-height.hidden_items {
     padding:0px;
     font-size:10px;
 }
+
+
 
 /* SUBMENU  */
 .booking-submenu-tab, .wpdevbk .booking-submenu-tab{
@@ -1449,6 +1455,7 @@ html[xmlns] .clearfix-height.hidden_items {
 .booking-submenu-tab input, .wpdevbk .booking-submenu-tab input{
     line-height:1px;
     margin:-2px 0px 0px 8px;
+    vertical-align: text-bottom;
 }
 .booking-submenu-tab-container, .wpdevbk .booking-submenu-tab-container{
     height:auto;
@@ -1490,6 +1497,26 @@ html[xmlns] .clearfix-height.hidden_items {
     border-top-color: #CFCFCF;
     margin-top: -7px;
 }
+
+.booking-submenu-tab.bottom-submenu-tab {
+    border-radius: 0 0 5px 5px;
+    -webkit-border-top-left-radius: 0px;
+    -webkit-border-top-right-radius: 0px;
+    border-top-left-radius: 0px;
+    border-top-right-radius: 0px;
+    -webkit-border-bottom-left-radius: 5px;
+    -webkit-border-bottom-right-radius: 5px;
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+
+
+    border-color:#eee #aaa #aaa;
+}
+
+.booking-submenu-tab.bottom-submenu-tab.booking-submenu-tab-selected {
+    border-color:#888 #aaa #aaa;
+}
+
 .wpdevbk h3.bk-section-header {
     line-height: 16px;
 }
@@ -1503,3 +1530,566 @@ html[xmlns] .clearfix-height.hidden_items {
 .bookingpage .wpdevbk a{ 
     outline: none !important;
 }
+
+
+
+/* Season  Filters interface Styles */
+.range_season_filter {
+    padding: 0px;
+    margin:0px;
+}
+.range_season_filter td{
+    border-bottom: 1px solid #CCCCCC;
+    font-size: 11px;
+    height: 18px;
+    line-height: 18px;
+    margin: 0;
+    padding: 2px 0;
+    text-align: center;
+    width: 25px;
+}
+.range_season_filter td .day_num {
+    font-size: 13px;
+    float:left;
+    font-weight: bold;
+    margin: 1px 0 0 5px;
+}
+.range_season_filter td .day_week {
+    float:left;
+    font-size: 10px;
+    margin: 1px 0 0 5px;
+}
+.range_season_filter td.weekday6, .range_season_filter td.weekday7 {
+    color:#f52;
+}
+.range_season_filter td.checked {
+    background: none repeat scroll 0 0 #DDDDDD;
+}
+.range_season_filter td.month_title {
+    width:75px;
+    text-align: left;
+    font-weight: bold;
+}
+.wpdevbk #menu-wpdevplugin .nav-tab input{
+    height: 14px;
+    line-height: 14px;
+    margin: 0 0 0 4px;
+    vertical-align: text-bottom;
+}
+.wpdevbk .range_season_filter td  input[type="checkbox"]{
+    padding: 0px !important;
+    margin: 0px !important;
+    height:14px;
+}
+.calendar-month {
+    margin-bottom: 20px;
+    clear:both;
+}
+.calendar-month td{
+    border:1px solid #ccc;
+    width:20px;
+    text-align:center;
+}
+.seasonal_rates input,.seasonal_rates select{
+    margin:0px;
+}
+.seasonal_rates .table td{
+    vertical-align: middle !important;
+}
+#seasonfilter_all, input.filter_avalaibility {
+    height: 14px !important;
+}
+.wpdevbk .not_checked {
+    color:#777;
+    font-size:11px;
+}
+.wpdevbk td.checked {
+    color:#000;
+    font-size:12px;
+}
+
+
+
+
+/* Vertical buttons align for the toolbar interface */
+.btn-group-vertical {
+     display: inline-block;
+}
+.btn-group-vertical .btn {
+     border-radius: 0px 0px 0px 0px;
+     display: block;
+     float: none;
+     width: 100%;
+}
+.btn-group-vertical .btn + .btn {
+     margin-left: 0px;
+     margin-top: -1px;
+}
+.btn-group-vertical .btn:first-child {
+    -moz-border-radius:4px 4px 0px 0px !important;
+    -webkit-border-top-left-radius:4px !important;
+    -webkit-border-top-right-radius:4px !important;
+     border-radius: 4px 4px 0px 0px !important;
+}
+.btn-group-vertical .btn:last-child {
+    -moz-border-radius:0px 0px 4px 4px !important;
+    -webkit-border-bottom-left-radius:4px !important;
+    -webkit-border-bottom-right-radius:4px !important;
+     border-radius: 0px 0px 4px 4px !important;
+}
+.btn-group-vertical .btn-large:first-child {
+    -moz-border-radius:6px 6px 0px 0px !important;
+    -webkit-border-top-left-radius:6px !important;
+    -webkit-border-top-right-radius:6px !important;
+     border-radius: 6px 6px 0px 0px !important;
+}
+.btn-group-vertical .btn-large:last-child {
+    -moz-border-radius:0px 0px 6px 6px !important;
+    -webkit-border-bottom-left-radius:6px !important;
+    -webkit-border-bottom-right-radius:6px !important;
+    border-radius: 0px 0px 6px 6px !important;
+}
+.wpdevbk #menu-wpdevplugin, .booking-submenu-tab-container {
+    margin-left: 50px;
+}
+#wpdev-booking-option-general .booking-submenu-tab-container {
+    margin-left: 0px;
+}
+#booking-listing-view-mode-buttons {
+    margin-top: 28px;
+    width: 14px;
+    position:absolute;
+}
+
+
+
+
+/* Calendar Overview admin panel page Styles */
+
+
+
+.bookings_overview_in_calendar{
+    width:auto;
+}
+.bookings_overview_in_calendar .container-fluid {
+    margin:0px;
+    padding:0px;
+}
+.bookings_overview_in_calendar .container-fluid .span12{
+    height: 44px;
+    overflow: hidden;
+    position: relative;
+}
+.bookings_overview_in_calendar .container-fluid .calendar_timeline_scroller{
+    margin-left: -2px;
+    margin-top: -3px;
+    position: absolute;
+    border: 0 none;
+    height:34px;
+}
+.calendar_timeline_frame{
+    /*width:auto;*/
+    width:10000px;
+    overflow: hidden;
+}
+
+.calendar_timeline_header {
+    margin: 2px 0 0;
+    padding: 0;
+    width: 100%;
+}
+.table .calendar_timeline_header td {
+    background: none repeat scroll 0 0 #F5F5F5 !important;
+    border: 1px dashed #DDDDDD;
+    color: #777777;
+    font-size: 10px;
+    height: 44px;
+    line-height: 14px;
+    padding: 4px 0;
+    text-shadow: 0 -1px 0 #FFFFFF;
+    vertical-align: top;
+}
+.calendar_timeline_frame .month_year{
+    color: #CC3322;
+    font-size: 9px;
+    font-weight: bold;
+    margin-left: 2px;
+    margin-top: 27px;
+    padding: 0;
+    position: absolute;
+    width: 130px;
+    word-wrap: inherit;
+}
+.table .calendar_timeline_frame td.new_month {
+    border-left:2px solid #c54;
+}
+.table .calendar_timeline_header td.weekday6, .table .calendar_timeline_header td.weekday7 {
+    color:#e33;
+    font-weight: bold;
+}
+.bookings_overview_in_calendar .resource_dates .container-fluid .span12 {
+height: 34px;
+}
+.resource_dates .calendar_timeline_frame .calendar_timeline_header td{
+ height: 34px;
+ padding:0px;   
+}
+.calendar_timeline_frame .calendar_timeline_header td .day_num, .calendar_timeline_frame .calendar_timeline_header td .day_week {
+    width:31px;
+    padding:0px;
+    text-align: center;
+}
+.resource_dates .calendar_timeline_frame .calendar_timeline_header td .day_line {
+    width:31px;
+    padding:0px;
+}
+/* MENU // TODO: Finish  here  */
+#menu-wpdevplugin-overview {
+    margin-right:20px;
+    margin-top:0px;
+    position:relative;
+    width:auto;
+}
+#menu-wpdevplugin-overview .nav-tabs-wrapper {
+    height:28px;
+    margin-bottom:-1px;
+    width:100%;
+}
+#menu-wpdevplugin-overview .nav-tabs {
+    float:left;
+    margin-left:0;
+    padding-left:0px;
+    border-bottom: none !important;
+}
+#menu-wpdevplugin-overview .nav-tab {
+    -moz-border-radius:0 0 5px 5px;
+    -webkit-border-bottom-left-radius:5px;
+    -webkit-border-bottom-right-radius:5px;
+    border-top-left-radius: 0px;
+    border-top-right-radius: 0px;
+    border-bottom-left-radius: 3px;
+    border-bottom-right-radius: 3px;
+
+    border-color:#BBBBCC #d5d5d5 #d5d5d5 #d5d5d5;
+    border-style:solid;
+    border-width:0 1px 1px;
+    color:#C1C1C1;
+    display:inline-block;
+    font-size:12px;
+    line-height:16px;
+    margin:0 0px -1px 0;
+    padding:4px 14px 6px 32px;
+    text-decoration:none;
+    text-shadow:0 1px 0 #f1f1f1;
+    background:url("../../../../wp-admin/images/gray-grad.png") repeat-x scroll left top #DFDFDF;
+    color:#464646;
+    font-weight:bold;
+    margin-bottom:0;
+    font-family:Arial;
+    font-size:13px;
+    line-height:18px;
+    padding:4px 14px 4px 32px;
+    border-top: none;
+}
+* html #menu-wpdevplugin-overview .nav-tab { padding:4px 14px 5px 32px; } /* IE6 */
+#menu-wpdevplugin-overview a.nav-tab:hover{
+    color:#d54e21 !important;
+    background-color: #e7e7e7 !important;
+}
+#menu-wpdevplugin-overview .nav-tab-active {
+    background:none repeat scroll 0 0 #ECECEC;
+    border-color:#CCCCCC;
+    border-bottom-color:#aab;
+    background:none repeat scroll 0 0 #7A7A88;
+    text-shadow:0 -1px 0 #111111;
+    border-width:1px;
+    color:#FFFFFF;
+}
+.wpdevbk #menu-wpdevplugin-overview .nav-tab-active:hover{
+   color:#fff !important;
+   background: none repeat scroll 0 0 #7A7A88 !important;
+   text-decoration: none;
+   border:#aab solid 1px;
+   border-top: none;
+
+   cursor: pointer;
+}
+.wpdevbk #menu-wpdevplugin-overview {
+    margin-right: 0px;
+}
+.wpdevbk #menu-wpdevplugin-overview .nav-tab input{
+    height: 14px;
+    line-height: 14px;
+    margin: 0 0 0 4px;
+    vertical-align: text-bottom;
+}
+
+
+.bookings_overview_in_calendar .resource_id{
+    float:left;
+    font-size:10px;
+    font-weight:bold;
+    width:20px;
+    padding-right:8px;
+}
+.bookings_overview_in_calendar .resource_title{
+  color: #777777;
+  float: left;
+  text-shadow: 0 -1px 0 #EEEEEE;
+}
+
+.bookings_overview_in_calendar .resource_title.parent{
+    font-weight:bold;
+}
+.bookings_overview_in_calendar .resource_title.child{
+    margin-left:20px;
+}
+
+
+
+.calendar_timeline_frame .calendar_overview_cell {
+    width:31px;
+    height:37px;
+    float:left;
+    border-left:1px dashed #ccc;
+}
+.calendar_timeline_frame .calendar_overview_cell.cell_header {
+    background: none repeat scroll 0 0 #F5F5F5 !important;
+    border-left: 1px dashed #ccc;
+    color: #777777;
+    font-size: 10px;
+    height: 38px;
+    line-height: 14px;
+    padding: 6px 0;
+    text-shadow: 0 -1px 0 #FFFFFF;
+    vertical-align: top;
+    }
+.calendar_timeline_frame .new_month {
+    border-left:2px solid #c54;
+}
+.calendar_timeline_frame .calendar_overview_cell.new_month {
+    border-left:2px solid #c54;
+}
+.calendar_timeline_frame .calendar_overview_cell.weekday6, .calendar_timeline_frame .calendar_overview_cell.weekday7 {
+    color:#e33;
+    font-weight: bold;
+}
+
+.calendar_timeline_frame .calendar_overview_cell.cell_header .day_num,
+.calendar_timeline_frame .calendar_overview_cell.cell_header .day_week {
+    width:auto;
+    padding:0px;
+    text-align: center;
+}
+.time_section_in_day_header {
+    border-right: 1px dotted #CCCCCC !important;
+    font-size: 8px;
+    margin-top: 0 !important;
+    padding: 0px;
+    text-align: left;
+}
+.time_section_in_day {
+    border-right: 1px dotted #fff;
+    float: left;
+    height: 25px;
+    margin: 8px 0;
+}
+.timeslots_in_this_day24.time_section_in_day {
+   border-right: 1px dotted #ccc;
+}
+.time_section_in_day.time_in_days_num_1 {
+    width: 4.069%; /*3.89%;*/
+}
+    .time_in_days_num_1 .day_num {
+        font-size: 11px;
+        font-weight: bold;
+    }
+    .timeslots_in_this_day24.time_section_in_day.time_hour23, .time_in_days_num_1 .time_section_in_day_header.time_hour23 {
+        border-right:none !important;
+    }
+.time_section_in_day.time_in_days_num_7 {
+    width: 24.32%;
+}
+    .timeslots_in_this_day2.time_section_in_day.time_hour12, .time_in_days_num_30 .time_section_in_day_header.time_hour12 {
+        border-right:none !important;
+    }
+.time_section_in_day.time_in_days_num_30 {
+    width: 46%;
+}
+    .time_in_days_num_7 .day_num {
+        font-size: 11px;
+        font-weight: bold;
+    }
+    .timeslots_in_this_day4.time_section_in_day.time_hour18, .time_in_days_num_7 .time_section_in_day_header.time_hour18 {
+        border-right:none !important;
+    }
+.time_section_in_day.time_in_days_num_90 {
+    width: 100%;
+}
+.time_section_in_day.time_in_days_num_365 {
+    width: 100%;
+}
+
+
+.calendar_timeline_frame .calendar_overview_cell.cell_header.time_in_days_num_90{
+    font-size: 8px;
+    
+}
+.calendar_timeline_frame .calendar_overview_cell.cell_header.time_in_days_num_365 div.day_num, .calendar_timeline_frame .calendar_overview_cell.cell_header.time_in_days_num_365 div.day_week{
+
+}
+.calendar_timeline_frame .calendar_overview_cell.cell_header.time_in_days_num_90 div.day_num{
+   display:none;
+}
+.time_booked_in_day{
+    background: none repeat scroll 0 0 #FC4;
+    border-right: 1px dotted #9ab;
+    box-shadow: 1px 1px 2px #AAAAAA;
+    color: #FFFFFF;
+    font-size: 7px;
+    font-weight: normal;
+    text-shadow: none;
+}
+.time_booked_in_day.approved{
+    background: none repeat scroll 0 0 #7788AA;
+}
+
+
+a.first_day_in_bookin {
+  background: none repeat scroll 0 0 #545455;
+  border-radius: 5px 5px 5px 5px;
+  color: #FFFFFF !important;
+  font-size: 9px;
+  font-weight: normal;
+  line-height: 15px;
+  margin: 14px 2px 4px 0px;
+  overflow: visible;
+  padding: 0 3px;
+  position: absolute;
+  text-shadow: 0 -1px 0 #000000;
+  visibility: visible;
+  width: auto !important;
+  word-wrap: break-word;
+  z-index: 0;
+  cursor: pointer;
+  box-shadow: 0 0 1px #FFFFFF;
+  -moz-box-shadow: 0 0 1px #FFFFFF;
+  -webkit-box-shadow: 0 0 1px #FFFFFF;
+  float:left;
+}
+
+.timeslots_in_this_day24 a.first_day_in_bookin  {
+    margin: 4px 2px;
+}
+.wpdevbk .popover-inner {
+    width:350px;
+}
+
+.calendar_timeline_frame .calendar_overview_cell.today_date {
+    /*background: none repeat scroll 0 0 #9F5 !important;*/
+    color: #888888 !important;
+    text-shadow: 0 0 1px #EEEEEE !important;
+}
+
+.calendar_timeline_frame .calendar_overview_cell.today_date .day_line {
+  background: none repeat scroll 0 0 #77DD55;
+  height: 10px;
+  margin: 0;
+  width: 100%;
+}
+
+/* Style for the calendar timeline of the single resource */
+.single_resource .calendar_timeline_frame .month_year {
+    display:none;
+}
+.single_resource .calendar_timeline_frame .calendar_overview_cell.weekday6, .single_resource .calendar_timeline_frame .calendar_overview_cell.weekday7 {
+  color: #777777;
+  font-weight: normal;
+  /*border-bottom: 1px solid #EE3333;*/
+  background: none repeat scroll 0 0 #feb;
+}
+
+.single_resource .calendar_overview_cell.cell_header .time_section_in_day.time_section_in_day_header {
+    display: block;
+}
+.single_resource .calendar_timeline_scroller .calendar_timeline_frame {
+    height: 26px !important;
+}
+.single_resource .time_section_in_day.time_in_days_num_30 {
+    /*border: none;*/
+    width:4%;
+    margin:10px auto !important;
+
+}
+.single_resource .time_section_in_day.time_in_days_num_30.time_section_in_day_header {
+    width:4%;
+    margin:auto !important;
+}
+
+
+.bookings_overview_in_calendar .single_resource .resource_dates .container-fluid .span12 {
+    height: 32px;
+}
+.bookings_overview_in_calendar .single_resource .container-fluid .calendar_timeline_scroller {
+  height: 33px;
+  margin-top: 0;
+}
+.single_resource .calendar_timeline_scroller .calendar_timeline_frame {
+  height: 34px !important;
+}
+.single_resource .calendar_timeline_scroller .calendar_timeline_frame .calendar_overview_cell {
+  height: 34px;
+}
+.single_resource .calendar_timeline_scroller .calendar_timeline_frame .calendar_overview_cell .time_section_in_day {
+  height: 23px;
+  margin: 10px -95% 0px 0;
+}
+.bookings_overview_in_calendar .single_resource.container-fluid .calendar_timeline_scroller {
+    margin-top: 0;
+}
+.single_resource .calendar_timeline_scroller .calendar_timeline_frame .calendar_overview_cell.cell_header {
+    color: #888888;
+    font-size: 9px;
+    font-weight: bold !important;
+    padding: 8px 0;
+    text-shadow: 0 1px 0 #FFFFFF;
+}
+.single_resource.container-fluid .span12{
+    height: 34px;
+}
+td.bk_resource_selector {  
+    border-right: 2px solid #CC5544;
+}
+.bk_resource_selector .control-group {
+    margin: -11px 0 -8px;
+    padding: 0;
+}
+.bk_resource_selector .help-block{
+    display: none;
+}
+.bk_resource_selector #wh_booking_type {
+    margin:0;
+}
+.bk_resource_selector {
+
+}
+
+
+.calendar_inday_title {
+  color: #ccc !important;
+  cursor: pointer;
+  float: right;
+  font-size: 8px;
+  font-weight: normal;
+  line-height: 15px;
+  margin: -4px 0 0;
+  overflow: visible;
+  padding: 0 1px;
+  position: relative;
+  visibility: visible;
+  width: auto !important;
+  word-wrap: break-word;
+  z-index: 0;
+}
+
+#wpdev-booking-general h2, #wpdev-booking-general .icon32 {display:block;}

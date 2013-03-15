@@ -94,31 +94,34 @@
                 }
 
                 /* Widget style customization */
-                .widget_wpdev_booking {
+                .widget_wpdev_booking,
+                div#datepick-div {
                         padding:0px;
                         margin:0px;
                         vertical-align:top;
                 }
-                .widget_wpdev_booking .datepick-inline table.datepick td{
+                .widget_wpdev_booking .datepick-inline table.datepick td,
+                div#datepick-div table.datepick td{
                     height:25px;
                     width:25px;
                     line-height:25px;
                 }
-                .widget_wpdev_booking .datepick-inline table.datepick td a {
+                .widget_wpdev_booking .datepick-inline table.datepick td a ,
+                div#datepick-div table.datepick td a{
                     line-height:25px;
                     height:25px;
                 }
-                .widget_wpdev_booking .datepick-inline {
+                .widget_wpdev_booking .datepick-inline ,
+                div#datepick-div {
                     width:183px !important;
-                    
-
                 }
-                .widget_wpdev_booking .datepick-header {
+                .widget_wpdev_booking .datepick-header ,
+                div#datepick-div .datepick-header{
                     width:183px !important;
-                    
-
                 }
-                .widget_wpdev_booking input, .widget_wpdev_booking select, .widget_wpdev_booking textarea {
+                .widget_wpdev_booking input, .widget_wpdev_booking select, .widget_wpdev_booking textarea 
+                div#datepick-div input, div#datepick-div select, div#datepick-div textarea,
+                {
                     width:95%;
                      margin:1%;
                 }
@@ -174,7 +177,6 @@
                     width:30px;
                     height: 30px;
                     line-height:28px;
-
                     
                     border:1px solid #FFeeaa;
                     
@@ -184,6 +186,10 @@
                     text-align: center;
                     vertical-align: middle;
                     float:left;
+                }
+                .block_pending a, .block_time a, .block_booked a, .block_free a, .block_pending, .block_time, .block_booked, .block_free{
+                 font-size:14px !important;
+                 font-weight:normal !important;
                 }
                 .block_time a{
                     padding:7px 10px 8px 10px;
@@ -206,13 +212,14 @@
                 }
                 div#datepick-div div.datepick-header { /*IE7 issue fixing*/
                     width: auto;
-                    width: 284px !important;
+                    width: 184px !important;
                 }
                 div#datepick-div {
-                    width: 284px !important;
+                    width: 184px !important;
                     z-index: 2147483645 !important;
                 }
-                .widget_wpdev_booking .datepick-inline table.datepick{
+                .widget_wpdev_booking .datepick-inline table.datepick,
+                div#datepick-div table.datepick{
                         width: 184px !important;
                 }
 
@@ -398,3 +405,61 @@
     padding: 14px;
 }
 
+.wpdevbk .popover-content p, .wpdevbk .popover-content ul, .wpdevbk .popover-content ol {
+ color: #111;
+}
+
+
+.block_hints.datepick {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+.booking_form_div {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+/* Check In/Out Times styles */
+td.timespartly.check_in_time div, td.timespartly.check_out_time div{
+    border-right: 34px solid transparent;
+    border-top: 38px solid transparent;
+    height: 0;
+    margin: 3px;
+    position: absolute;
+    width: 0;
+    z-index: 0;
+}
+td.timespartly.check_in_time a, td.timespartly.check_out_time a {
+    z-index: 2;
+    position: relative;
+    background: none repeat scroll 0 0 transparent !important;
+}
+td.timespartly.check_in_time.check_out_time div {
+    background: none;
+    border:none;
+    height: 38px;
+    margin: 3px;
+    position: absolute;
+    width: 34px;
+    z-index: 2;
+}
+.widget_wpdev_booking td.timespartly.check_in_time div,
+.widget_wpdev_booking td.timespartly.check_out_time div,
+div#datepick-div td.timespartly.check_in_time div, 
+div#datepick-div td.timespartly.check_out_time div
+{
+    border-right-width: 20px;
+    border-top-width: 23px;
+    margin: 3px;
+}
+
+td.timespartly.check_in_time div{
+    border-top-color: #778899;
+}
+td.timespartly.check_out_time div{
+    border-right-color: #778899;
+}
+/* End Check In/Out Times styles */

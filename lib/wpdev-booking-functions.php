@@ -3,72 +3,118 @@
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     //  S u p p o r t    f u n c t i o n s       ///////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
     function wpdev_bk_arraytolower( $array ){
-      return unserialize(strtolower(serialize($array)));
+        return unserialize(strtolower(serialize($array)));
     }
+
 
     function wpdev_bk_cost_number_format( $value ){
         return number_format ( $value , 2 , '.' , ' ' );
     }
 
+
     function is_field_in_table_exists($tablename , $fieldname) {
-            global $wpdb;
-            if (strpos($tablename, $wpdb->prefix) ===false) $tablename = $wpdb->prefix . $tablename ;
-            $sql_check_table = "SHOW COLUMNS FROM " . $tablename ;
+        global $wpdb;
+        if (strpos($tablename, $wpdb->prefix) ===false) $tablename = $wpdb->prefix . $tablename ;
+        $sql_check_table = "SHOW COLUMNS FROM " . $tablename ;
 
-            $res = $wpdb->get_results(wpdevbk_db_prepare($sql_check_table));
+        $res = $wpdb->get_results(wpdevbk_db_prepare($sql_check_table));
 
-            foreach ($res as $fld) {
-                if ($fld->Field == $fieldname) return 1;
-            }
+        foreach ($res as $fld) {
+            if ($fld->Field == $fieldname) return 1;
+        }
 
-            return 0;
+        return 0;
 
     }
 
-        // Check if index exist
-        function is_index_in_table_exists( $tablename , $fieldindex) {
-            global $wpdb;
-            if (strpos($tablename, $wpdb->prefix) ===false) $tablename = $wpdb->prefix . $tablename ;
-            $sql_check_table = "SHOW INDEX FROM ". $tablename ." WHERE Key_name = '".$fieldindex."'; ";
-            $res = $wpdb->get_results(wpdevbk_db_prepare($sql_check_table));
-            if (count($res)>0) return 1;
-            else               return 0;
-        }
 
+    // Check if index exist
+    function is_index_in_table_exists( $tablename , $fieldindex) {
+        global $wpdb;
+        if (strpos($tablename, $wpdb->prefix) ===false) $tablename = $wpdb->prefix . $tablename ;
+        $sql_check_table = "SHOW INDEX FROM ". $tablename ." WHERE Key_name = '".$fieldindex."'; ";
+        $res = $wpdb->get_results(wpdevbk_db_prepare($sql_check_table));
+        if (count($res)>0) return 1;
+        else               return 0;
+    }
 
 
     function get_bk_current_user_id() {
-            $user = wp_get_current_user();
-            return ( isset( $user->ID ) ? (int) $user->ID : 0 );
+        $user = wp_get_current_user();
+        return ( isset( $user->ID ) ? (int) $user->ID : 0 );
     }
 
 
     // Get form content for table
     function get_booking_form_show() {
         return '<div style="text-align:left">
-                <strong>'.__('First Name', 'wpdev-booking').'</strong>:<span class="fieldvalue">[name]</span><br/>
-                <strong>'.__('Last Name', 'wpdev-booking').'</strong>:<span class="fieldvalue">[secondname]</span><br/>
-                <strong>'.__('Email', 'wpdev-booking').'</strong>:<span class="fieldvalue">[email]</span><br/>
-                <strong>'.__('Phone', 'wpdev-booking').'</strong>:<span class="fieldvalue">[phone]</span><br/>
-                <strong>'.__('Details', 'wpdev-booking').'</strong>:<br /><span class="fieldvalue"> [details]</span>
-                </div>';
+        <strong>'.__('First Name', 'wpdev-booking').'</strong>:<span class="fieldvalue">[name]</span><br/>
+        <strong>'.__('Last Name', 'wpdev-booking').'</strong>:<span class="fieldvalue">[secondname]</span><br/>
+        <strong>'.__('Email', 'wpdev-booking').'</strong>:<span class="fieldvalue">[email]</span><br/>
+        <strong>'.__('Phone', 'wpdev-booking').'</strong>:<span class="fieldvalue">[phone]</span><br/>
+        <strong>'.__('Details', 'wpdev-booking').'</strong>:<br /><span class="fieldvalue"> [details]</span>
+        </div>';
     }
 
 
     // Parse form content
-    function get_form_content ($formdata, $bktype =-1 , $booking_form_show ='' ) {
-
+    function get_form_content ($formdata, $bktype =-1 , $booking_form_show ='', $extended_params = array() ) {
+//debuge($formdata, $bktype , $booking_form_show, $extended_params);
         if ($bktype == -1) {
             if (function_exists('get__default_type')) $bktype = get__default_type();
             else $bktype=1;
         }
         if ($booking_form_show==='') {
-            if (function_exists ('get_booking_title')) $booking_form_show  = get_bk_option( 'booking_form_show' );
-            else                                       $booking_form_show  = get_booking_form_show();
-            $booking_form_show =  apply_bk_filter('wpdev_check_for_active_language', $booking_form_show );
+            if (function_exists ('get_booking_title')) {
+                
+                //RECHECK  HERE ACCORDING MULTISUSE SPECIFIC BOOKING FORM
+                $booking_form_show  = get_bk_option( 'booking_form_show' );
+
+                if (class_exists('wpdev_bk_biz_m')) {
+
+                    $is_recehck_for_custom_form = true;
+                    $is_can = apply_bk_filter('multiuser_is_user_can_be_here', true, 'only_super_admin');
+
+                    if ( ( class_exists('wpdev_bk_multiuser')) && ($is_can) ){
+
+                          $is_recehck_for_custom_form = false;
+                          $user_bk_id = apply_bk_filter('get_user_of_this_bk_resource', false, $bktype );
+                          $user = wp_get_current_user();
+
+                          if ( ($user_bk_id !== false) && ($user->ID != $user_bk_id) ){ // Only for the Super Booking Admin User, get  the booking form of the specific user
+                              $booking_form_show = get_user_option( 'booking_form_show', $user_bk_id );
+//debuge($booking_form_show);
+                              $my_booking_form_name = apply_bk_filter('wpdev_get_default_booking_form_for_resource', 'standard', $bktype);
+
+                              if ( ($my_booking_form_name!='standard') && (!empty($my_booking_form_name)) ) {
+
+                                  $booking_forms_extended = get_user_option( 'booking_forms_extended', $user_bk_id);
+
+                                  $booking_form_show  = apply_bk_filter('wpdev_get_booking_form_content', $booking_form_show, $my_booking_form_name, $booking_forms_extended );
+                              }
+                          } else $is_recehck_for_custom_form = true;
+                    }
+
+
+                    if ( $is_recehck_for_custom_form ) { // Recheck  for the CUSTOM FORM
+
+                        $my_booking_form_name = apply_bk_filter('wpdev_get_default_booking_form_for_resource', 'standard', $bktype);
+                        if ( ($my_booking_form_name!='standard') && (!empty($my_booking_form_name)) )
+                            $booking_form_show  = apply_bk_filter('wpdev_get_booking_form_content', $booking_form_show, $my_booking_form_name);
+                    }
+
+                }
+                
+            } else // Standard
+                $booking_form_show  = get_booking_form_show();
+
+            $booking_form_show =  apply_bk_filter('wpdev_check_for_active_language', $booking_form_show );  // Translation  recehck
         }
-        //debuge($booking_form_show, $formdata, $bktype);
+
+//debuge($formdata, $bktype, $booking_form_show);
+
         $formdata_array = explode('~',$formdata);
         $formdata_array_count = count($formdata_array);
         $email_adress='';
@@ -79,17 +125,17 @@
         $select_box_selected_items = array();
         $check_box_selected_items = array();
         $all_fields_array = array();
-        $checkbox_values=array();
+        $all_fields_array_without_types = array();
+        $checkbox_value=array();
         for ( $i=0 ; $i < $formdata_array_count ; $i++) {
             $elemnts = explode('^',$formdata_array[$i]);
 
-//debuge($elemnts);
             $type = $elemnts[0];
             $element_name = $elemnts[1];
             $value = $elemnts[2];
 
             $count_pos = strlen( $bktype );
-//debuge(substr( $elemnts[1], 0, -1*$count_pos ))                ;
+
             $type_name = $elemnts[1];
             $type_name = str_replace('[]','',$type_name);
             if ($bktype == substr( $type_name,  -1*$count_pos ) ) $type_name = substr( $type_name, 0, -1*$count_pos ); // $type_name = str_replace($bktype,'',$elemnts[1]);
@@ -100,45 +146,75 @@
             if ( ($type_name == 'secondname') || ($type == 'secondname')  )     $secondname_of_person = $value;
             if ( ($type_name == 'visitors') || ($type == 'visitors')  )         $visitors_count = $value;
 
-
             if ($type == 'checkbox') {
-
+//debuge($type_name , $type,   $element_name, $value);
+//       children   checkbox children11[]    true
                 if ($value == 'true') {
                     $value = __('yes', 'wpdev-booking');
                 }
+
                 if ($value == 'false') {
                     $value = __('no', 'wpdev-booking');
                 }
 
-                if ( ($value !='') && ( $value != __('no', 'wpdev-booking') ) )
+                if  ( $value !='' )
                     if ( ( isset($checkbox_value[ str_replace('[]','',(string) $element_name) ]) ) && ( is_array($checkbox_value[ str_replace('[]','',(string) $element_name) ]) ) ) {
                         $checkbox_value[ str_replace('[]','',(string) $element_name) ][] = $value;
                     } else {
-                        if ($value != __('yes', 'wpdev-booking') )
+                        //if ($value != __('yes', 'wpdev-booking') )
                             $checkbox_value[ str_replace('[]','',(string) $element_name) ] = array($value);
-                        else
-                            $checkbox_value[ str_replace('[]','',(string) $element_name) ] = 'checkbox';
+                        //else
+                            //$checkbox_value[ str_replace('[]','',(string) $element_name) ] = 'checkbox';
                     }
 
                 $value = $value .' ' . '['. $type_name .']';
-
             }
+
             if ($type == 'select-one') { // add all select box selected items to return array
                 $select_box_selected_items[$type_name] = $value;
             }
 
             if ( ($type == 'checkbox') && (isset($checkbox_value)) ) {
-                $all_fields_array[ str_replace('[]','',(string) $element_name) ] = $checkbox_value[ str_replace('[]','',(string) $element_name) ];
-                $check_box_selected_items[$type_name] = $checkbox_value[ str_replace('[]','',(string) $element_name) ];
-            } else                      $all_fields_array[ str_replace('[]','',(string) $element_name) ] = $value;
+                if (is_array(  $checkbox_value[ str_replace('[]','',(string) $element_name) ] ))
+                    $current_checkbox_value = implode(', ', $checkbox_value[ str_replace('[]','',(string) $element_name) ] );
+                else
+                    $current_checkbox_value = $checkbox_value[ str_replace('[]','',(string) $element_name) ] ;
 
+                $all_fields_array[ str_replace('[]','',(string) $element_name) ] = $current_checkbox_value;
+                $all_fields_array_without_types[ substr(   str_replace('[]','',(string) $element_name), 0 , -1*strlen( $bktype ) )  ] = $current_checkbox_value;
+
+                $check_box_selected_items[$type_name] = $current_checkbox_value;
+            } else {
+                $all_fields_array[ str_replace('[]','',(string) $element_name) ] = $value;
+                $all_fields_array_without_types[ substr(   str_replace('[]','',(string) $element_name), 0 , -1*strlen( $bktype ) )   ] = $value;
+            }
             $booking_form_show = str_replace( '['. $type_name .']', $value ,$booking_form_show);
         }
+
 
         // Remove all shortcodes, which is not replaced early.
         $booking_form_show = preg_replace ('/[\s]{0,}\[[a-zA-Z0-9.,-_]{0,}\][\s]{0,}/', '', $booking_form_show);
 
-        $return_array =   array('content' => $booking_form_show, 'email' => $email_adress, 'name' => $name_of_person, 'secondname' => $secondname_of_person , 'visitors' => $visitors_count ,'coupon'=>$coupon_code ,'_all_' => $all_fields_array  ) ;
+        if (! isset($all_fields_array_without_types[ 'booking_resource_id'  ])) $all_fields_array_without_types[ 'booking_resource_id'  ] = $bktype;
+        if (! isset($all_fields_array_without_types[ 'resource_id'  ]))         $all_fields_array_without_types[ 'resource_id'  ] = $bktype;
+        if (! isset($all_fields_array_without_types[ 'type_id'  ]))             $all_fields_array_without_types[ 'type_id'  ] = $bktype;
+
+        if (! isset($all_fields_array_without_types[ 'type'  ]))                $all_fields_array_without_types[ 'type'  ] = $bktype;
+        if (! isset($all_fields_array_without_types[ 'resource'  ]))            $all_fields_array_without_types[ 'resource'  ] = $bktype;
+
+        foreach ($extended_params as $key_param=>$value_param) {
+            if (! isset($all_fields_array_without_types[  $key_param  ]))            $all_fields_array_without_types[ $key_param  ] = $value_param;
+        }
+
+        $return_array =   array('content' => $booking_form_show,
+                                'email' => $email_adress,
+                                'name' => $name_of_person,
+                                'secondname' => $secondname_of_person ,
+                                'visitors' => $visitors_count ,
+                                'coupon'=>$coupon_code ,
+                                '_all_' => $all_fields_array,
+                                '_all_fields_'=>$all_fields_array_without_types
+                               ) ;
 
         foreach ($select_box_selected_items as $key=>$value) {
             if (! isset($return_array[$key])) {
@@ -150,7 +226,7 @@
                 $return_array[$key] = $value;
             }
         }
-        //debuge($return_array);
+//debuge($return_array);
         return $return_array ;
 
     }
@@ -158,7 +234,6 @@
 
     // this function is fixing bug with PHP4 - "Fatal error: Nesting level too deep - recursive dependency"
     function show_booking_widget_php4($args) {
-
 
         extract($args);
 
@@ -195,15 +270,15 @@
     }
 
 
-        // Get version
-        function get_bk_version(){
-            $version = 'free';
-            if (class_exists('wpdev_bk_personal'))     $version = 'personal';
-            if (class_exists('wpdev_bk_biz_s')) $version = 'biz_s';
-            if (class_exists('wpdev_bk_biz_m'))   $version = 'biz_m';
-            if (class_exists('wpdev_bk_biz_l'))          $version = 'biz_l';
-            return $version;
-        }
+    // Get version
+    function get_bk_version(){
+        $version = 'free';
+        if (class_exists('wpdev_bk_personal'))     $version = 'personal';
+        if (class_exists('wpdev_bk_biz_s')) $version = 'biz_s';
+        if (class_exists('wpdev_bk_biz_m'))   $version = 'biz_m';
+        if (class_exists('wpdev_bk_biz_l'))          $version = 'biz_l';
+        return $version;
+    }
 
 
     // Change date format
@@ -288,86 +363,81 @@
     // Get start and end time from booking form data
     function get_times_from_bk_form($sdform, $my_dates, $bktype){
 
-            $start_time = $end_time = '00:00:00';
-            if ( class_exists('wpdev_bk_biz_s')) {
-            if ( strpos($sdform,'rangetime' . $bktype ) !== false ) {   // Get START TIME From form request
-                $pos1 = strpos($sdform,'rangetime' . $bktype );  // Find start time pos
+        $start_time = $end_time = '00:00:00';
+        if ( class_exists('wpdev_bk_biz_s')) {
+
+        if ( strpos($sdform,'rangetime' . $bktype ) !== false ) {   // Get START TIME From form request
+            $pos1 = strpos($sdform,'rangetime' . $bktype );  // Find start time pos
+            $pos1 = strpos($sdform,'^',$pos1)+1;             // Find TIME pos
+            $pos2 = strpos($sdform,'~',$pos1);               // Find TIME length
+            if ($pos2 === false) $pos2 = strlen($sdform);
+            $pos2 = $pos2-$pos1;
+            $range_time = substr( $sdform, $pos1,$pos2)  ;
+
+            $range_time = explode('-',$range_time);
+
+
+            $start_time  = get_time_array_checked_on_AMPM( trim($range_time[0]) );
+            $start_time[2]='01';
+
+            $end_time  = get_time_array_checked_on_AMPM( trim($range_time[1]) );
+            $end_time[2]='02';
+
+            if ( count($my_dates) == 1 ) { // add end date if someone select only 1 day with time range
+                $my_dates[]=$my_dates[0];
+            }
+        } else {
+
+            if ( strpos($sdform,'starttime' . $bktype ) !== false ) {   // Get START TIME From form request
+                $pos1 = strpos($sdform,'starttime' . $bktype );  // Find start time pos
                 $pos1 = strpos($sdform,'^',$pos1)+1;             // Find TIME pos
                 $pos2 = strpos($sdform,'~',$pos1);               // Find TIME length
                 if ($pos2 === false) $pos2 = strlen($sdform);
                 $pos2 = $pos2-$pos1;
-                $range_time = substr( $sdform, $pos1,$pos2)  ;
-
-                $range_time = explode('-',$range_time);
-
-
-                $start_time  = get_time_array_checked_on_AMPM( trim($range_time[0]) );
+                $start_time = substr( $sdform, $pos1,$pos2)  ;
+                $start_time = explode(':',$start_time);
+                if ($start_time == '') $start_time = '00:00';
                 $start_time[2]='01';
+            } else  $start_time = explode(':',$start_time);
 
-                $end_time  = get_time_array_checked_on_AMPM( trim($range_time[1]) );
-                $end_time[2]='02';
+            if ( strpos($sdform,'endtime' . $bktype ) !== false ) {    // Get END TIME From form request
+                $pos1 = strpos($sdform,'endtime' . $bktype );    // Find start time pos
+                $pos1 = strpos($sdform,'^',$pos1)+1;             // Find TIME pos
+                $pos2 = strpos($sdform,'~',$pos1);               // Find TIME length
+                if ($pos2 === false) $pos2 = strlen($sdform);
+                $pos2 = $pos2-$pos1;
+                $end_time = substr( $sdform, $pos1,$pos2)  ;
+                if ($end_time == '') $end_time = '00:00';
 
-
-                //$start_time = explode(':',trim($range_time[0]));
-                //$start_time[2]='01';
-                //$end_time = explode(':',trim($range_time[1]));
-                //$end_time[2]='02';
                 if ( count($my_dates) == 1 ) { // add end date if someone select only 1 day with time range
                     $my_dates[]=$my_dates[0];
                 }
-            } else {
+                $end_time = explode(':',$end_time);
+                $end_time[2]='02';
+            } else  $end_time = explode(':',$end_time);
 
-                if ( strpos($sdform,'starttime' . $bktype ) !== false ) {   // Get START TIME From form request
-                    $pos1 = strpos($sdform,'starttime' . $bktype );  // Find start time pos
-                    $pos1 = strpos($sdform,'^',$pos1)+1;             // Find TIME pos
-                    $pos2 = strpos($sdform,'~',$pos1);               // Find TIME length
-                    if ($pos2 === false) $pos2 = strlen($sdform);
-                    $pos2 = $pos2-$pos1;
-                    $start_time = substr( $sdform, $pos1,$pos2)  ;
-                    $start_time = explode(':',$start_time);
-                    if ($start_time == '') $start_time = '00:00';
-                    $start_time[2]='01';
-                } else  $start_time = explode(':',$start_time);
+            if ( strpos($sdform,'durationtime' . $bktype ) !== false ) {    // Get END TIME From form request
+                $pos1 = strpos($sdform,'durationtime' . $bktype );    // Find start time pos
+                $pos1 = strpos($sdform,'^',$pos1)+1;             // Find TIME pos
+                $pos2 = strpos($sdform,'~',$pos1);               // Find TIME length
+                if ($pos2 === false) $pos2 = strlen($sdform);
+                $pos2 = $pos2-$pos1;
+                $end_time = substr( $sdform, $pos1,$pos2)  ;
 
-                if ( strpos($sdform,'endtime' . $bktype ) !== false ) {    // Get END TIME From form request
-                    $pos1 = strpos($sdform,'endtime' . $bktype );    // Find start time pos
-                    $pos1 = strpos($sdform,'^',$pos1)+1;             // Find TIME pos
-                    $pos2 = strpos($sdform,'~',$pos1);               // Find TIME length
-                    if ($pos2 === false) $pos2 = strlen($sdform);
-                    $pos2 = $pos2-$pos1;
-                    $end_time = substr( $sdform, $pos1,$pos2)  ;
-                    if ($end_time == '') $end_time = '00:00';
-
-                    if ( count($my_dates) == 1 ) { // add end date if someone select only 1 day with time range
-                        $my_dates[]=$my_dates[0];
-                    }
-                    $end_time = explode(':',$end_time);
-                    $end_time[2]='02';
-                } else  $end_time = explode(':',$end_time);
-
-                if ( strpos($sdform,'durationtime' . $bktype ) !== false ) {    // Get END TIME From form request
-                    $pos1 = strpos($sdform,'durationtime' . $bktype );    // Find start time pos
-                    $pos1 = strpos($sdform,'^',$pos1)+1;             // Find TIME pos
-                    $pos2 = strpos($sdform,'~',$pos1);               // Find TIME length
-                    if ($pos2 === false) $pos2 = strlen($sdform);
-                    $pos2 = $pos2-$pos1;
-                    $end_time = substr( $sdform, $pos1,$pos2)  ;
-
-                    if ( count($my_dates) == 1 ) { // add end date if someone select only 1 day with time range
-                        $my_dates[]=$my_dates[0];
-                    }
-                    $end_time = explode(':',$end_time);
-
-                    // Here we are get start time and add duration for end time
-                    $new_end_time = mktime($start_time[0], $start_time[1]);
-                    $new_end_time = $new_end_time + $end_time[0]*60*60 + $end_time[1]*60;
-                    $end_time = date('H:i',$new_end_time);
-                    $end_time = explode(':',$end_time);
-                    $end_time[2]='02';
+                if ( count($my_dates) == 1 ) { // add end date if someone select only 1 day with time range
+                    $my_dates[]=$my_dates[0];
                 }
+                $end_time = explode(':',$end_time);
 
-
+                // Here we are get start time and add duration for end time
+                $new_end_time = mktime($start_time[0], $start_time[1]);
+                $new_end_time = $new_end_time + $end_time[0]*60*60 + $end_time[1]*60;
+                $end_time = date('H:i',$new_end_time);
+                $end_time = explode(':',$end_time);
+                $end_time[2]='02';
             }
+        }
+
         }
         return array($start_time, $end_time, $my_dates );
     }
@@ -423,31 +493,31 @@
 
 
     function wpdevbkGetDaysBetween($sStartDate, $sEndDate){
-      // Firstly, format the provided dates.
-      // This function works best with YYYY-MM-DD
-      // but other date formats will work thanks
-      // to strtotime().
-      $sStartDate = gmdate("Y-m-d", strtotime($sStartDate));
-      $sEndDate = gmdate("Y-m-d", strtotime($sEndDate));
+        // Firstly, format the provided dates.
+        // This function works best with YYYY-MM-DD
+        // but other date formats will work thanks
+        // to strtotime().
+        $sStartDate = gmdate("Y-m-d", strtotime($sStartDate));
+        $sEndDate = gmdate("Y-m-d", strtotime($sEndDate));
 
-      // Start the variable off with the start date
-      $aDays[] = $sStartDate;
+        // Start the variable off with the start date
+        $aDays[] = $sStartDate;
 
-      // Set a 'temp' variable, sCurrentDate, with
-      // the start date - before beginning the loop
-      $sCurrentDate = $sStartDate;
+        // Set a 'temp' variable, sCurrentDate, with
+        // the start date - before beginning the loop
+        $sCurrentDate = $sStartDate;
 
-      // While the current date is less than the end date
-      while($sCurrentDate < $sEndDate){
-        // Add a day to the current date
-        $sCurrentDate = gmdate("Y-m-d", strtotime("+1 day", strtotime($sCurrentDate)));
+        // While the current date is less than the end date
+        while($sCurrentDate < $sEndDate){
+            // Add a day to the current date
+            $sCurrentDate = gmdate("Y-m-d", strtotime("+1 day", strtotime($sCurrentDate)));
 
-        // Add this new day to the aDays array
-        $aDays[] = $sCurrentDate;
-      }
-     // Once the loop has finished, return the
+            // Add this new day to the aDays array
+            $aDays[] = $sCurrentDate;
+        }
+        // Once the loop has finished, return the
         // array of days.
-     return $aDays;
+        return $aDays;
     }
 
     // Check if nowday is tommorow from previosday
@@ -500,150 +570,492 @@
         return $result_string;
     }
 
+    // Replace the shortcodes in the form by values from array
+    function replace_bk_shortcodes_in_form($form, $field_values=array(), $is_delete_unknown_shortcodes = false) {
 
-    function sendApproveEmails($approved_id_str, $is_send_emeils){
-//debuge($approved_id_str, $is_send_emeils);
-                global $wpdb;
-                $sql = "SELECT * FROM ".$wpdb->prefix ."booking as bk WHERE bk.booking_id IN ($approved_id_str)";
-                $result = $wpdb->get_results( wpdevbk_db_prepare($sql ) );
-//debuge($result);
-                $mail_sender    =  htmlspecialchars_decode( get_bk_option( 'booking_email_approval_adress') ) ; //'"'. 'Booking sender' . '" <' . $booking_form_show['email'].'>';
-                $mail_subject   =  htmlspecialchars_decode( get_bk_option( 'booking_email_approval_subject') );
-                $mail_body      =  htmlspecialchars_decode( get_bk_option( 'booking_email_approval_content') );
-                $mail_subject =  apply_bk_filter('wpdev_check_for_active_language', $mail_subject );
-                $mail_body    =  apply_bk_filter('wpdev_check_for_active_language', $mail_body );
+        $new_form = $form;
 
-                foreach ($result as $res) {
-//debuge($res)                    ;
-                    // Sending mail ///////////////////////////////////////////////////////
-                    if (function_exists ('get_booking_title')) $bk_title = get_booking_title( $res->booking_type );
-                    else $bk_title = '';
-//debuge($bk_title);
-                    $booking_form_show = get_form_content ($res->form, $res->booking_type);
-//debuge($booking_form_show);
-                    make_bk_action('booking_aproved', $res, $booking_form_show);
+        // Patern for searching of the shortcodes in some form
+        $any_shortcodes = '[a-zA-Z][0-9a-zA-Z:._-]*';
+        $regex = '%\[\s*(' . $any_shortcodes . ')\s*\]%';
 
-                    $mail_body_to_send = str_replace('[bookingtype]', $bk_title, $mail_body);
-                    if (get_bk_option( 'booking_date_view_type') == 'short') $my_dates_4_send = get_dates_short_format( get_dates_str($res->booking_id) );
-                    else                                                  $my_dates_4_send = change_date_format(get_dates_str($res->booking_id));
-//debuge($my_dates_4_send);
-                    $my_dates4emeil_check_in_out = explode(',',get_dates_str($res->booking_id));
-                    $my_check_in_date = change_date_format($my_dates4emeil_check_in_out[0] );
-                    $my_check_out_date = change_date_format($my_dates4emeil_check_in_out[ count($my_dates4emeil_check_in_out)-1 ] );
+        // Search  any shortcodes in the $form
+        preg_match_all($regex, $form, $matches, PREG_PATTERN_ORDER);   // PREG_PATTERN_ORDER, PREG_SET_ORDER, PREG_OFFSET_CAPTURE
 
-                    $mail_body_to_send = str_replace('[dates]', $my_dates_4_send , $mail_body_to_send);
-                    $mail_body_to_send = str_replace('[check_in_date]',$my_check_in_date , $mail_body_to_send);
-                    $mail_body_to_send = str_replace('[check_out_date]',$my_check_out_date , $mail_body_to_send);
-                    $mail_body_to_send = str_replace('[id]',$res->booking_id , $mail_body_to_send);
+        // Loop  all found shortcodes
+        if (isset($matches[1])) {
+                foreach ($matches[1] as $key=>$field) {
 
+                    //$field             // secondname
+                    //$matches[0][$key]  // [secondname]
+                    //$matches[1][$key]  // secondname
 
-                    $mail_body_to_send = str_replace('[content]', $booking_form_show['content'], $mail_body_to_send);
-                    $mail_body_to_send = str_replace('[name]', $booking_form_show['name'], $mail_body_to_send);
-                    if (isset($res->cost)) $mail_body_to_send = str_replace('[cost]', $res->cost, $mail_body_to_send);
-                    $mail_body_to_send = str_replace('[siteurl]', htmlspecialchars_decode( '<a href="'.site_url().'">' . site_url() . '</a>'), $mail_body_to_send);
-                    $mail_body_to_send = apply_bk_filter('wpdev_booking_set_booking_edit_link_at_email', $mail_body_to_send, $res->booking_id );
+                    if (isset($field_values[$field])) $replace_value = $field_values[$field];
+                    else {
+                        if ($is_delete_unknown_shortcodes) $replace_value = '';
+                        else $replace_value = $matches[0][$key];
+                    }
 
-                    if ( isset($booking_form_show['secondname']) ) $mail_body_to_send = str_replace('[secondname]', $booking_form_show['secondname'], $mail_body_to_send);
-                    $mail_subject1 = $mail_subject;
-                    $mail_subject1 = str_replace('[name]', $booking_form_show['name'], $mail_subject1);
-                    if ( isset($booking_form_show['secondname']) ) $mail_subject1 = str_replace('[secondname]', $booking_form_show['secondname'], $mail_subject1);
-
-
-                    $mail_recipient =  $booking_form_show['email'];
-
-                    $mail_headers = "From: $mail_sender\n";
-                    $mail_headers .= "Content-Type: text/html\n";
-//debuge($mail_recipient, $mail_subject1, $mail_body_to_send, $mail_headers);
-//debuge(get_bk_option( 'booking_is_email_approval_adress'  ));
-
-                    if (get_bk_option( 'booking_is_email_approval_adress'  ) != 'Off')
-                        if ($is_send_emeils != 0 )
-                            if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
-                                @wp_mail($mail_recipient, $mail_subject1, $mail_body_to_send, $mail_headers);
-
-                    // Send to the Admin also
-                    $mail_recipient =  htmlspecialchars_decode( get_bk_option( 'booking_email_reservation_adress') );
-                    $is_email_approval_send_copy_to_admin = get_bk_option( 'booking_is_email_approval_send_copy_to_admin' );
-//debuge($mail_recipient, $is_email_approval_send_copy_to_admin)                    ;
-                    if ( $is_email_approval_send_copy_to_admin == 'On')
-                        if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
-                            if ($is_send_emeils != 0 )
-                                @wp_mail($mail_recipient, $mail_subject1, $mail_body_to_send, $mail_headers);
-
-                    /////////////////////////////////////////////////////////////////////////
-//debuge(';Fin')                            ;die;
-                } //die;
-
+                    $new_form = str_replace( $matches[0][$key] , $replace_value, $new_form);
+                }
+        }
+        return  $new_form;
     }
 
 
-    function sendDeclineEmails($approved_id_str, $is_send_emeils, $denyreason = '') {
-//debuge($approved_id_str, $is_send_emeils);
-                global $wpdb;
-                $sql = "SELECT *    FROM ".$wpdb->prefix ."booking as bk
-                                    WHERE bk.booking_id IN ($approved_id_str)";
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Emails
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Approve Email
+    function sendApproveEmails($approved_id_str, $is_send_emeils){
 
-                $result = $wpdb->get_results( wpdevbk_db_prepare($sql) );
+        global $wpdb;
+        $sql = "SELECT * FROM ".$wpdb->prefix ."booking as bk WHERE bk.booking_id IN ($approved_id_str)";
+        $result = $wpdb->get_results( wpdevbk_db_prepare($sql ) );
 
-                $mail_sender    =  htmlspecialchars_decode( get_bk_option( 'booking_email_deny_adress') ) ;
-                $mail_subject   =  htmlspecialchars_decode( get_bk_option( 'booking_email_deny_subject') );
-                $mail_body      =  htmlspecialchars_decode( get_bk_option( 'booking_email_deny_content') );
-                $mail_subject =  apply_bk_filter('wpdev_check_for_active_language', $mail_subject );
-                $mail_body    =  apply_bk_filter('wpdev_check_for_active_language', $mail_body );
+        $mail_sender    =  htmlspecialchars_decode( get_bk_option( 'booking_email_approval_adress') ) ; //'"'. 'Booking sender' . '" <' . $booking_form_show['email'].'>';
+        $mail_subject   =  htmlspecialchars_decode( get_bk_option( 'booking_email_approval_subject') );
+        $mail_body      =  htmlspecialchars_decode( get_bk_option( 'booking_email_approval_content') );
+        $mail_subject =  apply_bk_filter('wpdev_check_for_active_language', $mail_subject );
+        $mail_body    =  apply_bk_filter('wpdev_check_for_active_language', $mail_body );
 
-                foreach ($result as $res) {
-                    // Sending mail ///////////////////////////////////////////////////////
-                    if (function_exists ('get_booking_title')) $bk_title = get_booking_title( $res->booking_type );
-                    else $bk_title = '';
+        foreach ($result as $res) {
 
-                    $booking_form_show = get_form_content ($res->form, $res->booking_type);
+            $mail_body_to_send      = $mail_body;
+            $mail_subject_to_send   = $mail_subject;
 
-                    $mail_body_to_send = str_replace('[bookingtype]', $bk_title, $mail_body);
-                    if (get_bk_option( 'booking_date_view_type') == 'short') $my_dates_4_send = get_dates_short_format( get_dates_str($res->booking_id) );
-                    else                                                  $my_dates_4_send = change_date_format(get_dates_str($res->booking_id));
-                    $my_dates4emeil_check_in_out = explode(',',get_dates_str($res->booking_id));
-                    $my_check_in_date = change_date_format($my_dates4emeil_check_in_out[0] );
-                    $my_check_out_date = change_date_format($my_dates4emeil_check_in_out[ count($my_dates4emeil_check_in_out)-1 ] );
+            // Sending mail ///////////////////////////////////////////////////////
+            if (function_exists ('get_booking_title')) $bk_title = get_booking_title( $res->booking_type );
+            else $bk_title = '';
 
-                    $mail_body_to_send = str_replace('[dates]',$my_dates_4_send , $mail_body_to_send);
-                    $mail_body_to_send = str_replace('[check_in_date]',$my_check_in_date , $mail_body_to_send);
-                    $mail_body_to_send = str_replace('[check_out_date]',$my_check_out_date , $mail_body_to_send);
-                    $mail_body_to_send = str_replace('[id]',$res->booking_id , $mail_body_to_send);
+            if (get_bk_option( 'booking_date_view_type') == 'short') $my_dates_4_send = get_dates_short_format( get_dates_str($res->booking_id) );
+            else                                                     $my_dates_4_send = change_date_format(get_dates_str($res->booking_id));
 
-                    $mail_body_to_send = str_replace('[content]', $booking_form_show['content'], $mail_body_to_send);
-                    $mail_body_to_send = str_replace('[denyreason]', $denyreason, $mail_body_to_send);
-                    $mail_body_to_send = str_replace('[name]', $booking_form_show['name'], $mail_body_to_send);
-                    if (isset($res->cost)) $mail_body_to_send = str_replace('[cost]', $res->cost, $mail_body_to_send);
-                    $mail_body_to_send = str_replace('[siteurl]', htmlspecialchars_decode( '<a href="'.site_url().'">' . site_url() . '</a>'), $mail_body_to_send);
-                    $mail_body_to_send = apply_bk_filter('wpdev_booking_set_booking_edit_link_at_email', $mail_body_to_send, $res->booking_id );
+            $my_dates4emeil_check_in_out = explode(',',get_dates_str($res->booking_id));
 
-                    if ( isset($booking_form_show['secondname']) ) $mail_body_to_send = str_replace('[secondname]', $booking_form_show['secondname'], $mail_body_to_send);
-                    $mail_subject1 = $mail_subject;
-                    $mail_subject1 = str_replace('[name]', $booking_form_show['name'], $mail_subject1);
-                    if ( isset($booking_form_show['secondname']) ) $mail_subject1 = str_replace('[secondname]', $booking_form_show['secondname'], $mail_subject1);
+            $my_check_in_date  = change_date_format($my_dates4emeil_check_in_out[0] );
+            $my_check_out_date = change_date_format($my_dates4emeil_check_in_out[ count($my_dates4emeil_check_in_out)-1 ] );
+            
 
-                    $mail_recipient =  $booking_form_show['email'];
+            $booking_form_show = get_form_content( $res->form,
+                                                   $res->booking_type,
+                                                   '',
+                                                   array('booking_id'=> $res->booking_id ,
+                                                         'id'=> $res->booking_id ,
+                                                         'dates'=> $my_dates_4_send,
+                                                         'check_in_date' => $my_check_in_date,
+                                                         'check_out_date' => $my_check_out_date,
+                                                         'dates_count' => count($my_dates4emeil_check_in_out),
+                                                         'cost' => (isset($res->cost))?$res->cost:'',
+                                                         'siteurl' => htmlspecialchars_decode( '<a href="'.home_url().'">' . home_url() . '</a>'),
+                                                         'resource_title'=> $bk_title,
+                                                         'bookingtype' => $bk_title
+                                                       )
+                                                 );
 
-                    $mail_headers = "From: $mail_sender\n";
-                    $mail_headers .= "Content-Type: text/html\n";
+            make_bk_action('booking_aproved', $res, $booking_form_show);
 
-                    if (get_bk_option( 'booking_is_email_deny_adress'  ) != 'Off')
-                        if ($is_send_emeils != 0 )
-                            if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
-                                @wp_mail($mail_recipient, $mail_subject1, $mail_body_to_send, $mail_headers);
+            $mail_body_to_send = str_replace('[content]', $booking_form_show['content'], $mail_body_to_send);
+            $mail_body_to_send = apply_bk_filter('wpdev_booking_set_booking_edit_link_at_email', $mail_body_to_send, $res->booking_id );
 
-                    // Send to the Admin also
-                    $mail_recipient =  htmlspecialchars_decode( get_bk_option( 'booking_email_reservation_adress') );
-                    $is_email_deny_send_copy_to_admin = get_bk_option( 'booking_is_email_deny_send_copy_to_admin' );
-                    if ( $is_email_deny_send_copy_to_admin == 'On')
-                        if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
-                            if ($is_send_emeils != 0 )
-                                @wp_mail($mail_recipient, $mail_subject1, $mail_body_to_send, $mail_headers);
+            $mail_subject_to_send = replace_bk_shortcodes_in_form($mail_subject_to_send, $booking_form_show['_all_fields_'], true);
+            $mail_body_to_send    = replace_bk_shortcodes_in_form($mail_body_to_send,    $booking_form_show['_all_fields_'], true);
 
 
-                    /////////////////////////////////////////////////////////////////////////
+            $mail_recipients =  $booking_form_show['email'];
+
+            $mail_headers = "From: $mail_sender\n";
+            $mail_headers .= "Content-Type: text/html\n";
+
+
+            if (strpos($mail_recipients, ',')!==false) {        $mail_recipients= explode(';', $mail_recipients);
+            } else if (strpos($mail_recipients, ';')!==false) { $mail_recipients= explode(';', $mail_recipients);
+            } else {                                            $mail_recipients= array($mail_recipients); }
+
+
+            foreach ($mail_recipients as $mail_recipient) {
+                if ( (get_bk_option( 'booking_is_email_approval_adress'  ) != 'Off')  && ($is_send_emeils != 0 ) ){
+                    if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
+                        @wp_mail($mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers);
+
                 }
 
+                $mail_headers_for_admin = "From: $mail_recipient\nContent-Type: text/html\n";
+                // Send to the Admin also
+                $mail_recipient =  htmlspecialchars_decode( get_bk_option( 'booking_email_reservation_adress') );
+                $is_email_approval_send_copy_to_admin = get_bk_option( 'booking_is_email_approval_send_copy_to_admin' );
+                if ( $is_email_approval_send_copy_to_admin == 'On')
+                    if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
+                        if ($is_send_emeils != 0 )
+                            @wp_mail($mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers_for_admin);
+            }
+
+        }
+
+    }
+
+    // Decline Email
+    function sendDeclineEmails($approved_id_str, $is_send_emeils, $denyreason = '') {
+
+        global $wpdb;
+        $sql = "SELECT *    FROM ".$wpdb->prefix ."booking as bk
+                            WHERE bk.booking_id IN ($approved_id_str)";
+
+        $result = $wpdb->get_results( wpdevbk_db_prepare($sql) );
+
+        $mail_sender    =  htmlspecialchars_decode( get_bk_option( 'booking_email_deny_adress') ) ;
+        $mail_subject   =  htmlspecialchars_decode( get_bk_option( 'booking_email_deny_subject') );
+        $mail_body      =  htmlspecialchars_decode( get_bk_option( 'booking_email_deny_content') );
+        $mail_subject =  apply_bk_filter('wpdev_check_for_active_language', $mail_subject );
+        $mail_body    =  apply_bk_filter('wpdev_check_for_active_language', $mail_body );
+
+        foreach ($result as $res) {
+
+            $mail_body_to_send      = $mail_body;
+            $mail_subject_to_send   = $mail_subject;
+
+
+            // Sending mail ///////////////////////////////////////////////////////
+            if (function_exists ('get_booking_title')) $bk_title = get_booking_title( $res->booking_type );
+            else $bk_title = '';
+
+            if (get_bk_option( 'booking_date_view_type') == 'short') $my_dates_4_send = get_dates_short_format( get_dates_str($res->booking_id) );
+            else                                                     $my_dates_4_send = change_date_format(get_dates_str($res->booking_id));
+
+            $my_dates4emeil_check_in_out = explode(',',get_dates_str($res->booking_id));
+
+            $my_check_in_date  = change_date_format($my_dates4emeil_check_in_out[0] );
+            $my_check_out_date = change_date_format($my_dates4emeil_check_in_out[ count($my_dates4emeil_check_in_out)-1 ] );
+
+
+            $booking_form_show = get_form_content( $res->form,
+                                                   $res->booking_type,
+                                                   '',
+                                                   array('booking_id'=> $res->booking_id ,
+                                                         'id'=> $res->booking_id ,
+                                                         'dates'=> $my_dates_4_send,
+                                                         'check_in_date' => $my_check_in_date,
+                                                         'check_out_date' => $my_check_out_date,
+                                                         'dates_count' => count($my_dates4emeil_check_in_out),
+                                                         'cost' => (isset($res->cost))?$res->cost:'',
+                                                         'siteurl' => htmlspecialchars_decode( '<a href="'.home_url().'">' . home_url() . '</a>'),
+                                                         'resource_title'=> $bk_title,
+                                                         'bookingtype' => $bk_title,
+                                                         'denyreason' => $denyreason
+                                                       )
+                                                 );
+
+            $mail_body_to_send = str_replace('[content]', $booking_form_show['content'], $mail_body_to_send);
+            $mail_body_to_send = apply_bk_filter('wpdev_booking_set_booking_edit_link_at_email', $mail_body_to_send, $res->booking_id );
+
+
+            $mail_subject_to_send = replace_bk_shortcodes_in_form($mail_subject_to_send, $booking_form_show['_all_fields_'], true);
+            $mail_body_to_send    = replace_bk_shortcodes_in_form($mail_body_to_send,    $booking_form_show['_all_fields_'], true);
+
+
+            $mail_recipients =  $booking_form_show['email'];
+
+            $mail_headers = "From: $mail_sender\n";
+            $mail_headers .= "Content-Type: text/html\n";
+
+
+            if (strpos($mail_recipients, ',')!==false) {        $mail_recipients= explode(';', $mail_recipients);
+            } else if (strpos($mail_recipients, ';')!==false) { $mail_recipients= explode(';', $mail_recipients);
+            } else {                                            $mail_recipients= array($mail_recipients); }
+
+
+            foreach ($mail_recipients as $mail_recipient) {
+                if ( (get_bk_option( 'booking_is_email_deny_adress'  ) != 'Off')  && ($is_send_emeils != 0 ) ){
+                    if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
+                        @wp_mail($mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers);
+
+                }
+
+                $mail_headers_for_admin = "From: $mail_recipient\nContent-Type: text/html\n";
+                // Send to the Admin also
+                $mail_recipient =  htmlspecialchars_decode( get_bk_option( 'booking_email_reservation_adress') );
+                $is_email_deny_send_copy_to_admin = get_bk_option( 'booking_is_email_deny_send_copy_to_admin' );
+                if ( $is_email_deny_send_copy_to_admin == 'On')
+                    if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
+                        if ($is_send_emeils != 0 )
+                            @wp_mail($mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers_for_admin);
+            }
+
+        }
+
+    }
+
+    // Modifications Email
+    function sendModificationEmails($booking_id, $bktype, $formdata) {
+
+        $mail_sender    =  htmlspecialchars_decode( get_bk_option( 'booking_email_modification_adress') ) ;
+        $mail_subject   =  htmlspecialchars_decode( get_bk_option( 'booking_email_modification_subject') );
+        $mail_body      =  htmlspecialchars_decode( get_bk_option( 'booking_email_modification_content') );
+        $mail_subject =  apply_bk_filter('wpdev_check_for_active_language', $mail_subject );
+        $mail_body    =  apply_bk_filter('wpdev_check_for_active_language', $mail_body );
+
+        $mail_body_to_send      = $mail_body;
+        $mail_subject_to_send   = $mail_subject;
+
+        if (function_exists ('get_booking_title')) $bk_title = get_booking_title( $bktype );
+        else $bk_title = '';
+
+        $my_dates4emeil = get_dates_str($booking_id) ;
+        if (get_bk_option( 'booking_date_view_type') == 'short') $my_dates_4_send = get_dates_short_format( $my_dates4emeil );
+        else                                                     $my_dates_4_send = change_date_format( $my_dates4emeil );
+
+        $my_dates4emeil_check_in_out = explode(',', $my_dates4emeil );
+
+        $my_check_in_date  = change_date_format($my_dates4emeil_check_in_out[0] );
+        $my_check_out_date = change_date_format($my_dates4emeil_check_in_out[ count($my_dates4emeil_check_in_out)-1 ] );
+
+        $my_cost = apply_bk_filter('get_booking_cost_from_db', '', $booking_id);
+
+        $booking_form_show = get_form_content( $formdata,
+                                               $bktype,
+                                               '',
+                                               array('booking_id'=> $booking_id ,
+                                                     'id'=> $booking_id ,
+                                                     'dates'=> $my_dates_4_send,
+                                                     'check_in_date' => $my_check_in_date,
+                                                     'check_out_date' => $my_check_out_date,
+                                                     'dates_count' => count($my_dates4emeil_check_in_out),
+                                                     'cost' => $my_cost,
+                                                     'siteurl' => htmlspecialchars_decode( '<a href="'.home_url().'">' . home_url() . '</a>'),
+                                                     'resource_title'=> $bk_title,
+                                                     'bookingtype' => $bk_title
+                                                   )
+                                             );
+        $mail_body_to_send = str_replace('[content]', $booking_form_show['content'], $mail_body_to_send);
+        $mail_body_to_send = apply_bk_filter('wpdev_booking_set_booking_edit_link_at_email', $mail_body_to_send, $booking_id );
+
+        $mail_subject_to_send = replace_bk_shortcodes_in_form($mail_subject_to_send, $booking_form_show['_all_fields_'], true);
+        $mail_body_to_send    = replace_bk_shortcodes_in_form($mail_body_to_send,    $booking_form_show['_all_fields_'], true);
+
+
+        $mail_recipients =  $booking_form_show['email'];
+        $mail_headers = "From: $mail_sender\nContent-Type: text/html\n";
+
+        if (strpos($mail_recipients, ',')!==false) {        $mail_recipients= explode(';', $mail_recipients);
+        } else if (strpos($mail_recipients, ';')!==false) { $mail_recipients= explode(';', $mail_recipients);
+        } else {                                            $mail_recipients= array($mail_recipients); }
+
+
+        foreach ($mail_recipients as $mail_recipient) {
+            if (  (get_bk_option( 'booking_is_email_modification_adress'  ) != 'Off')  ){
+                if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
+                    @wp_mail($mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers);
+
+            }
+
+            $mail_headers_for_admin = "From: $mail_recipient\nContent-Type: text/html\n";
+            // Send to the Admin also
+            $mail_recipient =  htmlspecialchars_decode( get_bk_option( 'booking_email_reservation_adress') );
+            $is_email_modification_send_copy_to_admin = get_bk_option( 'booking_is_email_modification_send_copy_to_admin' );
+            if ( $is_email_modification_send_copy_to_admin == 'On')
+                if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
+                        @wp_mail($mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers_for_admin);
+        }
+
+
+    }
+
+    // New Booking Email
+    function sendNewBookingEmails($booking_id, $bktype, $formdata) {
+
+        $mail_sender    =  htmlspecialchars_decode( get_bk_option( 'booking_email_reservation_from_adress') ) ; //'"'. 'Booking sender' . '" <' . $booking_form_show['email'].'>';
+        $mail_recipients =  htmlspecialchars_decode( get_bk_option( 'booking_email_reservation_adress') );//'"Booking receipent" <' .get_option('admin_email').'>';
+        $mail_subject   =  htmlspecialchars_decode( get_bk_option( 'booking_email_reservation_subject') );
+        $mail_body      =  htmlspecialchars_decode( get_bk_option( 'booking_email_reservation_content') );
+        $mail_subject =  apply_bk_filter('wpdev_check_for_active_language', $mail_subject );
+        $mail_body    =  apply_bk_filter('wpdev_check_for_active_language', $mail_body );
+
+        $mail_body_to_send      = $mail_body;
+        $mail_subject_to_send   = $mail_subject;
+
+        if (function_exists ('get_booking_title')) $bk_title = get_booking_title( $bktype );
+        else $bk_title = '';
+
+        $my_dates4emeil = get_dates_str($booking_id) ;
+        if (get_bk_option( 'booking_date_view_type') == 'short') $my_dates_4_send = get_dates_short_format( $my_dates4emeil );
+        else                                                     $my_dates_4_send = change_date_format( $my_dates4emeil );
+
+        $my_dates4emeil_check_in_out = explode(',', $my_dates4emeil );
+
+        $my_check_in_date  = change_date_format($my_dates4emeil_check_in_out[0] );
+        $my_check_out_date = change_date_format($my_dates4emeil_check_in_out[ count($my_dates4emeil_check_in_out)-1 ] );
+
+        $my_cost = apply_bk_filter('get_booking_cost_from_db', '', $booking_id);
+
+        $booking_form_show = get_form_content( $formdata,
+                                               $bktype,
+                                               '',
+                                               array('booking_id'=> $booking_id ,
+                                                     'id'=> $booking_id ,
+                                                     'dates'=> $my_dates_4_send,
+                                                     'check_in_date' => $my_check_in_date,
+                                                     'check_out_date' => $my_check_out_date,
+                                                     'dates_count' => count($my_dates4emeil_check_in_out),
+                                                     'cost' => $my_cost,
+                                                     'siteurl' => htmlspecialchars_decode( '<a href="'.home_url().'">' . home_url() . '</a>'),
+                                                     'resource_title'=> $bk_title,
+                                                     'bookingtype' => $bk_title
+                                                   )
+                                             );
+        $mail_body_to_send = str_replace('[content]', $booking_form_show['content'], $mail_body_to_send);
+        $mail_body_to_send = str_replace('[moderatelink]', htmlspecialchars_decode(
+                '<a href="'.site_url()  . '/wp-admin/admin.php?page='. WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME .'wpdev-booking&view_mode=vm_listing&tab=actions&wh_booking_id='. $booking_id .'">'
+                . __('here','wpdev-booking') . '</a>'), $mail_body_to_send);
+        $mail_body_to_send = apply_bk_filter('wpdev_booking_set_booking_edit_link_at_email', $mail_body_to_send, $booking_id );
+
+        $mail_subject_to_send = replace_bk_shortcodes_in_form($mail_subject_to_send, $booking_form_show['_all_fields_'], true);
+        $mail_body_to_send    = replace_bk_shortcodes_in_form($mail_body_to_send,    $booking_form_show['_all_fields_'], true);
+
+
+        if ( strpos($mail_recipients,'[visitoremail]') !== false ) {
+            $mail_recipients = str_replace('[visitoremail]',$booking_form_show['email'],$mail_recipients);
+        }
+        if ( strpos($mail_sender,'[visitoremail]') !== false ) {
+            $mail_sender = str_replace('[visitoremail]',$booking_form_show['email'],$mail_sender);
+        }
+        $mail_headers = "From: $mail_sender\nContent-Type: text/html\n";
+
+
+        if (strpos($mail_recipients, ',')!==false) {        $mail_recipients= explode(';', $mail_recipients);
+        } else if (strpos($mail_recipients, ';')!==false) { $mail_recipients= explode(';', $mail_recipients);
+        } else {                                            $mail_recipients= array($mail_recipients); }
+
+//debuge($mail_recipients);
+        foreach ($mail_recipients as $mail_recipient) {
+            if (  (get_bk_option( 'booking_is_email_reservation_adress'  ) != 'Off')  ){
+                if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
+                    @wp_mail($mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers);
+
+            }
+        }
+
+        /////////////////////////////////////////////////////////////////////////
+
+        if (get_bk_option( 'booking_is_email_newbookingbyperson_adress'  ) == 'On') {
+
+            $mail_sender    =  htmlspecialchars_decode( get_bk_option( 'booking_email_newbookingbyperson_adress') ) ; //'"'. 'Booking sender' . '" <' . $booking_form_show['email'].'>';
+            $mail_recipients =  $booking_form_show['email'];
+            $mail_subject   =  htmlspecialchars_decode( get_bk_option( 'booking_email_newbookingbyperson_subject') );
+            $mail_body      =  htmlspecialchars_decode( get_bk_option( 'booking_email_newbookingbyperson_content') );
+            $mail_subject =  apply_bk_filter('wpdev_check_for_active_language', $mail_subject );
+            $mail_body    =  apply_bk_filter('wpdev_check_for_active_language', $mail_body );
+
+            $mail_body_to_send      = $mail_body;
+            $mail_subject_to_send   = $mail_subject;
+
+            $mail_body_to_send = str_replace('[content]', $booking_form_show['content'], $mail_body_to_send);
+            $mail_body_to_send = apply_bk_filter('wpdev_booking_set_booking_edit_link_at_email', $mail_body_to_send, $booking_id );
+
+            $mail_subject_to_send = replace_bk_shortcodes_in_form($mail_subject_to_send, $booking_form_show['_all_fields_'], true);
+            $mail_body_to_send    = replace_bk_shortcodes_in_form($mail_body_to_send,    $booking_form_show['_all_fields_'], true);
+
+
+
+
+
+            if ( strpos($mail_recipients,'[visitoremail]') !== false ) {
+                $mail_recipients = str_replace('[visitoremail]',$booking_form_show['email'],$mail_recipients);
+            }
+            if ( strpos($mail_sender,'[visitoremail]') !== false ) {
+                $mail_sender = str_replace('[visitoremail]',$booking_form_show['email'],$mail_sender);
+            }
+            $mail_headers = "From: $mail_sender\nContent-Type: text/html\n";
+
+
+            if (strpos($mail_recipients, ',')!==false) {        $mail_recipients= explode(';', $mail_recipients);
+            } else if (strpos($mail_recipients, ';')!==false) { $mail_recipients= explode(';', $mail_recipients);
+            } else {                                            $mail_recipients= array($mail_recipients); }
+
+//debuge($mail_recipients, 'visitor');
+            foreach ($mail_recipients as $mail_recipient) {
+                    if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
+                        @wp_mail($mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers);
+
+            }
+
+        }
+
+
+    }
+
+    // Payment request Email
+    function sendPaymentRequestEmail($booking_id, $bktype, $formdata, $reason = '' ){
+
+        $mail_sender      = htmlspecialchars_decode( get_bk_option( 'booking_email_payment_request_adress'));
+        $mail_subject     = htmlspecialchars_decode( get_bk_option( 'booking_email_payment_request_subject'));
+        $mail_body        = htmlspecialchars_decode( get_bk_option( 'booking_email_payment_request_content'));
+        $mail_subject =  apply_bk_filter('wpdev_check_for_active_language', $mail_subject );
+        $mail_body    =  apply_bk_filter('wpdev_check_for_active_language', $mail_body );
+
+        $mail_body_to_send      = $mail_body;
+        $mail_subject_to_send   = $mail_subject;
+
+        if (function_exists ('get_booking_title')) $bk_title = get_booking_title( $bktype );
+        else $bk_title = '';
+
+        $my_dates4emeil = get_dates_str($booking_id) ;
+        if (get_bk_option( 'booking_date_view_type') == 'short') $my_dates_4_send = get_dates_short_format( $my_dates4emeil );
+        else                                                     $my_dates_4_send = change_date_format( $my_dates4emeil );
+
+        $my_dates4emeil_check_in_out = explode(',', $my_dates4emeil );
+
+        $my_check_in_date  = change_date_format($my_dates4emeil_check_in_out[0] );
+        $my_check_out_date = change_date_format($my_dates4emeil_check_in_out[ count($my_dates4emeil_check_in_out)-1 ] );
+
+        $my_cost = apply_bk_filter('get_booking_cost_from_db', '', $booking_id);
+
+        $booking_form_show = get_form_content( $formdata,
+                                               $bktype,
+                                               '',
+                                               array('booking_id'=> $booking_id ,
+                                                     'id'=> $booking_id ,
+                                                     'dates'=> $my_dates_4_send,
+                                                     'check_in_date' => $my_check_in_date,
+                                                     'check_out_date' => $my_check_out_date,
+                                                     'dates_count' => count($my_dates4emeil_check_in_out),
+                                                     'cost' => $my_cost,
+                                                     'siteurl' => htmlspecialchars_decode( '<a href="'.home_url().'">' . home_url() . '</a>'),
+                                                     'resource_title'=> $bk_title,
+                                                     'bookingtype' => $bk_title,
+                                                     'paymentreason' => $reason
+                                                   )
+                                             );
+        $mail_body_to_send = str_replace('[content]', $booking_form_show['content'], $mail_body_to_send);
+        $mail_body_to_send = apply_bk_filter('wpdev_booking_set_booking_edit_link_at_email', $mail_body_to_send, $booking_id );
+
+        $mail_subject_to_send = replace_bk_shortcodes_in_form($mail_subject_to_send, $booking_form_show['_all_fields_'], true);
+        $mail_body_to_send    = replace_bk_shortcodes_in_form($mail_body_to_send,    $booking_form_show['_all_fields_'], true);
+
+
+
+        $mail_recipients =  $booking_form_show['email'];
+        $mail_headers = "From: $mail_sender\nContent-Type: text/html\n";
+
+        if (strpos($mail_recipients, ',')!==false) {        $mail_recipients= explode(';', $mail_recipients);
+        } else if (strpos($mail_recipients, ';')!==false) { $mail_recipients= explode(';', $mail_recipients);
+        } else {                                            $mail_recipients= array($mail_recipients); }
+
+
+        foreach ($mail_recipients as $mail_recipient) {
+                if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
+                    @wp_mail($mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers);
+
+
+            $mail_headers_for_admin = "From: $mail_recipient\nContent-Type: text/html\n";
+            // Send to the Admin also
+            $is_email_payment_request_send_copy_to_admin = get_bk_option( 'booking_is_email_payment_request_send_copy_to_admin' );
+            $mail_recipient =  htmlspecialchars_decode( get_bk_option( 'booking_email_reservation_adress') );
+            if ( $is_email_payment_request_send_copy_to_admin == 'On')
+                if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
+                        @wp_mail($mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers_for_admin);
+        }
+        ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+     
     }
 
 
@@ -1228,7 +1640,7 @@
         } else  /**/
             { // Some error appear
             echo '<div id="bk_errror_loading" class="warning_message" style="font-weight:normal;font-size:12px;">';
-            _e('Warning!!! Some error is occuer. ', 'wpdev-booking'); echo '<br /><strong>';
+            _e('Warning!!! Some error is occur. ', 'wpdev-booking'); echo '<br /><strong>';
             if (is_wp_error($result))  echo $result->get_error_message();
             else                       echo $result['response']['message'];
             echo '<br />';

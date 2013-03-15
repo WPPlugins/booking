@@ -27,7 +27,7 @@ class BookingWidget extends WP_Widget {
 
         if ($booking_widget_title != '') echo $before_title . htmlspecialchars_decode($booking_widget_title) . $after_title;
 
-        echo "<div class='widget_wpdev_booking' style='float:left;margin:10px 0px;' >";
+        echo "<div class='widget_wpdev_booking' style='float:left;margin:5px 0px;' >";
         if ($booking_widget_show == 'booking_form') {
             do_action('wpdev_bk_add_form', $booking_widget_type , $booking_widget_calendar_count);
         } else {
@@ -90,7 +90,7 @@ class BookingWidget extends WP_Widget {
 
         <?php
         if ( class_exists('wpdev_bk_personal')) {
-            $types_list = get_bk_types(); ?>
+            $types_list = get_bk_types(false, false); ?>
             <p>
                 <label for="<?php echo $this->get_field_id('booking_widget_type'); ?>"><?php _e('Booking resource', 'wpdev-booking'); ?>:</label><br/>
                 <!--input id="calendar_type"  name="calendar_type" class="input" type="text" -->

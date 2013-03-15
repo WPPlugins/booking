@@ -277,3 +277,34 @@ font-size:15px !important;
 .datepick .datepick-days-cell a, .datepick .datepick-days-cell a:hover{ cursor:pointer;}
 
 
+/* Check In/Out Times styles */
+
+td.timespartly.check_in_time div{
+    border-top-color: #444 !important;
+    border-right-width: 42px !important;
+    border-top-width: 42px !important;
+    margin: -1px !important;
+}
+td.timespartly.check_out_time div{
+    border-right-color: #444 !important;
+    border-right-width: 42px !important;
+    border-top-width: 42px !important;
+    margin: -1px !important;
+}
+
+.datepick td.datepick-days-cell.timespartly.check_in_time a, .datepick td.datepick-days-cell.timespartly.check_out_time a  {
+    color: #FFFFFF !important;
+    font-weight: bold !important;
+}
+
+.widget_wpdev_booking td.timespartly.check_in_time div, .widget_wpdev_booking td.timespartly.check_out_time div {
+    border-right-width: 27px !important;
+    border-top-width: 29px !important;
+    margin: -1px !important;
+}
+
+td.timespartly.check_in_time, td.timespartly.check_out_time{
+    text-decoration: none !important;
+}
+/* End Check In/Out Times styles */
+
