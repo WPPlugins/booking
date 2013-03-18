@@ -430,7 +430,7 @@
                 $end_time = explode(':',$end_time);
 
                 // Here we are get start time and add duration for end time
-                $new_end_time = mktime($start_time[0], $start_time[1]);
+                $new_end_time = mktime(intval($start_time[0]), intval($start_time[1]));
                 $new_end_time = $new_end_time + $end_time[0]*60*60 + $end_time[1]*60;
                 $end_time = date('H:i',$new_end_time);
                 $end_time = explode(':',$end_time);

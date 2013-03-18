@@ -4,7 +4,7 @@ Donate link: http://wpbookingcalendar.com/buy/
 Tags:  booking calendar, booking, bookings, to book, calendar, reservation, calendar, hotel, rooms, rent, appointment, scheduling, availability, availability calendar, event, events, event calendar, resource scheduling, rental, meeting scheduling, reservation plugin, accommodations, bookable, bookable events
 Requires at least: 2.7
 Tested up to: 3.5.2
-Stable tag: 4.1
+Stable tag: 4.1.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -65,7 +65,9 @@ If you have any further questions, please fill free to <a href="mailto:info@wpbo
 9. General Booking Settings page. 
 10. Booking Listing (Filters tab) admin panel. Apply filter, for looking of your required bookings.
 == Changelog ==
-
+= 4.1.1 =
+* Fix issue of showing the warning message "mktime() expects parameter 1 to be long, string given in" if the time is not selected.
+* Fix issue of showing the "You do not have sufficient permissions to access this page" error.
 = 4.1 =
 * Features and issue fixings in All versions:
  * New Calendar Overview page (1 month/ 3 month / Year view mode) for the booking listing in the admin panel.

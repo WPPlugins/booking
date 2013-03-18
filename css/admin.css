@@ -1452,6 +1452,9 @@ html[xmlns] .clearfix-height.hidden_items {
     height:24px;
     line-height: 22px;
 }
+.wpdevbk .btn-group .btn.active {
+    z-index:1;
+}
 .booking-submenu-tab input, .wpdevbk .booking-submenu-tab input{
     line-height:1px;
     margin:-2px 0px 0px 8px;

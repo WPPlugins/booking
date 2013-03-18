@@ -48,8 +48,9 @@
     // Transform the REQESTS parameters (GET and POST) into URL
     function get_params_in_url( $exclude_prms = array(), $only_these_parameters = false ){
 
-        $url_start = 'admin.php?';                          //$url_start = 'admin.php?page='. WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME. 'wpdev-booking';
-
+        //$url_start = 'admin.php?';                          //$url_start = 'admin.php?page='. WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME. 'wpdev-booking';
+        $url_start     = 'admin.php?page=' . WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME . 'wpdev-booking&' ;
+        $exclude_prms[]='page';
         foreach ($_REQUEST as $prm_key => $prm_value) {
             if ( ! in_array($prm_key, $exclude_prms ) )
                     if ( ($only_these_parameters === false) || ( in_array($prm_key, $only_these_parameters ) ) )

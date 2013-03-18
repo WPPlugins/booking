@@ -3,7 +3,7 @@
 Plugin Name: Booking Calendar
 Plugin URI: http://wpbookingcalendar.com/demo/
 Description: Online reservation and availability checking service for your site.
-Version: 4.1
+Version: 4.1.1
 Author: wpdevelop
 Author URI: http://wpbookingcalendar.com/
 Tested WordPress Versions: 2.8.3 - 3.5.2
@@ -33,6 +33,12 @@ Tested WordPress Versions: 2.8.3 - 3.5.2
 -----------------------------------------------
 Change Log and Features for Future Releases :
 -----------------------------------------------
+= 4.1.1 =
+* Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
+ * Fix issue of showing the warning message "mktime() expects parameter 1 to be long, string given in" if the time is not selected.
+* Features and issue fixings in All versions:
+ * Fix issue of showing the "You do not have sufficient permissions to access this page." error.
+
 = 4.1 =
 * Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
  * Check-in and check-out days visible like in the other booking systems (mark half of day,  instead of the clock icon).  This feature is active if the "Use check-in/out time" option is checked at the General Booking Settings page (Business Small/Medium/Large, MultiUser)
@@ -153,5 +159,5 @@ Change Log and Features for Future Releases :
     if (file_exists(WPDEV_BK_PLUGIN_DIR. '/lib/wpdev-booking-ajax.php'))  { require_once(WPDEV_BK_PLUGIN_DIR. '/lib/wpdev-booking-ajax.php' ); }
 
     // RUN //
-    $wpdev_bk = new wpdev_booking(); 
+    $wpdev_bk = new wpdev_booking();
 ?>

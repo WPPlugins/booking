@@ -1821,6 +1821,7 @@ class wpdev_booking {
                                         &bull; <strong>Multiple booking at the same day.</strong> Day will be availbale untill all items (rooms) are not reserved.<br/>
                                         &bull; <strong>"Capacity" of day depends from number of visitors</strong> Selection of visitor number will apply to the capacity of selected day(s).<br/>
                                 </p>
+                                <p>Please read more detail info about versions <a href="http://wpbookingcalendar.com/help/versions-overview/" target="_blank" class="btn">here</a></p>
         <?php if( strpos( strtolower(WPDEV_BK_VERSION) , 'multisite') !== false  ) {
             $multiv = '-multi';
         } else {
@@ -3193,7 +3194,6 @@ if ( jQuery('#togle_settings_range_times').length > 0 )     { jQuery('#togle_set
                 ?> <script type="text/javascript" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/js/datepick/jquery.datepick-<?php echo substr($locale,0,2); ?>.js"></script>  <?php
             }
         ?> <script type="text/javascript" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/js/wpdev.bk.js"></script>  <?php
-        /*?> <script type="text/javascript" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/js/wpdev.calendar.js"></script>  <?php/**/
 
         do_action('wpdev_bk_js_write_files')
                 ?> <!-- End Booking Calendar Scripts --> <?php
