@@ -3,7 +3,7 @@
 Plugin Name: Booking Calendar
 Plugin URI: http://wpbookingcalendar.com/demo/
 Description: Online reservation and availability checking service for your site.
-Version: 4.1.1
+Version: 4.1.2
 Author: wpdevelop
 Author URI: http://wpbookingcalendar.com/
 Tested WordPress Versions: 2.8.3 - 3.5.2
@@ -33,6 +33,18 @@ Tested WordPress Versions: 2.8.3 - 3.5.2
 -----------------------------------------------
 Change Log and Features for Future Releases :
 -----------------------------------------------
+= 4.1.3 =
+* Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
+ *
+* Features and issue fixings in All versions:
+ * 
+
+= 4.1.2 =
+* Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
+ * Fix issue with links in pagination at the Resources page.
+* Features and issue fixings in All versions:
+ * Correct of font size in the links of "Powered by" notice.
+
 = 4.1.1 =
 * Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
  * Fix issue of showing the warning message "mktime() expects parameter 1 to be long, string given in" if the time is not selected.

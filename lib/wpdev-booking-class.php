@@ -2951,7 +2951,7 @@ if ( jQuery('#togle_settings_range_times').length > 0 )     { jQuery('#togle_set
     // Write copyright notice if its saved
     function wp_footer() {
         if ( ( get_bk_option( 'booking_wpdev_copyright' )  == 'On' ) && (! defined('WPDEV_COPYRIGHT')) ) {
-            printf(__('%sPowered by wordpress plugins developed by %s', 'wpdev-booking'),'<center><span style="font-size:9px;text-align:center;margin:0 auto;">','<a href="http://www.wpdevelop.com" target="_blank">www.wpdevelop.com</a></span></center>','&amp;');
+            printf(__('%sPowered by wordpress plugins developed by %s', 'wpdev-booking'),'<center><span style="font-size:9px;text-align:center;margin:0 auto;">','<a style="font-size:9px;" href="http://www.wpdevelop.com" target="_blank">www.wpdevelop.com</a></span></center>','&amp;');
             define('WPDEV_COPYRIGHT',  1 );
         }
     }
@@ -3477,7 +3477,7 @@ if ( jQuery('#togle_settings_range_times').length > 0 )     { jQuery('#togle_set
             $booking_is_show_powered_by_notice = get_bk_option( 'booking_is_show_powered_by_notice' );             // check
             if(  $this->wpdev_bk_personal == false  )   
                     if ($booking_is_show_powered_by_notice == 'On')
-                        $calendar .= '<div style="font-size:9px;text-align:left;">Powered by <a href="http://wpbookingcalendar.com" target="_blank">WP Booking Calendar</a></div>';
+                        $calendar .= '<div style="font-size:9px;text-align:left;">Powered by <a style="font-size:9px;" href="http://wpbookingcalendar.com" target="_blank">WP Booking Calendar</a></div>';
             $calendar .= '<textarea rows="3" cols="50" id="date_booking'.$my_boook_type.'" name="date_booking'.$my_boook_type.'" style="display:none;"></textarea>';   // Calendar code
         } else {
             $calendar = '';
