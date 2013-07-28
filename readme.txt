@@ -4,7 +4,7 @@ Donate link: http://wpbookingcalendar.com/buy/
 Tags:  booking calendar, booking, bookings, to book, calendar, reservation, calendar, hotel, rooms, rent, appointment, scheduling, availability, availability calendar, event, events, event calendar, resource scheduling, rental, meeting scheduling, reservation plugin, accommodations, bookable, bookable events
 Requires at least: 2.7
 Tested up to: 3.5.2
-Stable tag: 4.1.3
+Stable tag: 4.1.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -65,6 +65,10 @@ If you have any further questions, please fill free to <a href="mailto:info@wpbo
 9. General Booking Settings page. 
 10. Booking Listing (Filters tab) admin panel. Apply filter, for looking of your required bookings.
 == Changelog ==
+= 4.1.4 =
+* Fix several warning notices in the plugin, if the WP_DEBUG constant is set to  true at  the config.php file.
+* Showing one calendar and the warning message if at the same visible page is showing booking forms or calendars of the same booking resource more than one time.
+* Block loading of the unused JavaScript at the Booking Listing page.
 = 4.1.3 =
 * Translation of Booking Calendar Plugin, into Hebrew, by Eli Segev.
 * Fix issue of not submiting the booking form, when the blog is installed not to the root of site (when Site URL and WordPress URL at the WordPress Settings are different)

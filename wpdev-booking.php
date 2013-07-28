@@ -3,7 +3,7 @@
 Plugin Name: Booking Calendar
 Plugin URI: http://wpbookingcalendar.com/demo/
 Description: Online reservation and availability checking service for your site.
-Version: 4.1.3
+Version: 4.1.4
 Author: wpdevelop
 Author URI: http://wpbookingcalendar.com/
 Tested WordPress Versions: 2.8.3 - 3.5.2
@@ -33,6 +33,14 @@ Tested WordPress Versions: 2.8.3 - 3.5.2
 -----------------------------------------------
 Change Log and Features for Future Releases :
 -----------------------------------------------
+= 4.1.4 =
+* Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
+ *
+* Features and issue fixings in All versions:
+ * Fix several warning notices in the plugin, if the WP_DEBUG constant is set to  true at  the config.php file.
+ * Showing one calendar and the "Warning" message if at the same visible page is showing booking forms or calendars of the same booking resource more than one time.
+ * Block loading of the unused JavaScript at the Booking Listing page.
+ 
 = 4.1.3 =
 * Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
  *

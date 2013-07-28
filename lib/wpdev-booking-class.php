@@ -46,7 +46,7 @@ class wpdev_booking {
 
         // Load footer data
         add_action( 'wp_footer', array(&$this,'wp_footer') );
-        add_action( 'admin_footer', array(&$this,'print_js_at_footer') );
+        //add_action( 'admin_footer', array(&$this,'print_js_at_footer') );
 
         // User defined - hooks
         add_action( 'wpdev_bk_add_calendar', array(&$this,'add_calendar_action') ,10 , 2);
@@ -3537,12 +3537,13 @@ if ( jQuery('#togle_settings_range_times').length > 0 )     { jQuery('#togle_set
             // Check according already shown Booking Calendar  and set do not visible of it
             $return_form .= '<script type="text/javascript">
                                 jQuery(document).ready( function(){
+                                    jQuery(".widget_wpdev_booking .booking_form.form-horizontal").removeClass("form-horizontal");
                                     var visible_booking_id_on_page_num = visible_booking_id_on_page.length;
                                     if (visible_booking_id_on_page_num !== null ) {
                                         for (var i=0;i< visible_booking_id_on_page_num ;i++){
                                           if ( visible_booking_id_on_page[i]=="booking_form_div'.$my_boook_type.'" ) {
-                                              document.getElementById("'.$my_random_id.'").innerHTML = "'.__('Booking calendar for this booking resource are already at the page','wpdev-booking').'";
-                                              jQuery("#'.$my_random_id.'").fadeOut(5000);
+                                              document.getElementById("'.$my_random_id.'").innerHTML = "'.sprintf(__('%sWarning! Booking calendar for this booking resource are already at the page, please check more about this issue at %sthis page%s','wpdev-booking'),"<span style='color:#A00;font-size:10px;'>","<a target='_blank' href='http://wpbookingcalendar.com/faq/why-the-booking-calendar-widget-not-show-on-page/'>",'</a></span>').'";
+                                              jQuery("#'.$my_random_id.'").animate( {opacity: 1}, 10000 ).fadeOut(5000);
                                               return;
                                           }
                                         }

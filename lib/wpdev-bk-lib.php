@@ -1409,6 +1409,7 @@
         wpdevbk_get_default_bk_listing_filter_set_to_params('default');         // Get saved filters set
 
         if ($_REQUEST['view_mode'] == 'vm_calendar') {                           // { vm_listing | vm_calendar}
+              $args = wpdev_get_args_from_request_in_bk_listing();                    // Get safy PARAMS from REQUEST
               bookings_overview_in_calendar($args);                             // If shoing the Calendar Overview, so then return from  this function
               return;
         }
@@ -2576,7 +2577,7 @@
                 default:  // 30
                     $days_num = 1;
                     $cell_width =  '99%';;
-                    //$dwa = array(1=>__('Mon'),2=>__('Tue'),3=>__('Wed'),4=>__('Thu'),5=>__('Fri'),6=>__('Sat'),7=>__('Sun'),);
+                    $dwa = array(1=>__('Mon'),2=>__('Tue'),3=>__('Wed'),4=>__('Thu'),5=>__('Fri'),6=>__('Sat'),7=>__('Sun'),);
                     $time_selles_num  = 24;//25;
                     //$view_days_num = 1;
                     break;
@@ -2641,6 +2642,8 @@
 
         <div class="calendar_timeline_frame"  style="<?php  if ($is_show_cell_content) echo 'border-bottom: 1px solid #DD8800;height: 33px !important;';  if ($resource_id == '-1') echo ' width:100%; '; ?>">
             <?php
+            $is_approved = false;
+            $previous_month = '';
             for ($d_inc = 0; $d_inc < $days_num; $d_inc++) {
 
                 $real_date = mktime(0, 0, 0, $start_month, ($start_day+$d_inc) , $start_year);

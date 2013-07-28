@@ -175,11 +175,14 @@
             }
 
             if ( ($type == 'checkbox') && (isset($checkbox_value)) ) {
-                if (is_array(  $checkbox_value[ str_replace('[]','',(string) $element_name) ] ))
-                    $current_checkbox_value = implode(', ', $checkbox_value[ str_replace('[]','',(string) $element_name) ] );
-                else
-                    $current_checkbox_value = $checkbox_value[ str_replace('[]','',(string) $element_name) ] ;
-
+                if (isset(  $checkbox_value[ str_replace('[]','',(string) $element_name) ] )) {
+                    if (is_array(  $checkbox_value[ str_replace('[]','',(string) $element_name) ] ))
+                        $current_checkbox_value = implode(', ', $checkbox_value[ str_replace('[]','',(string) $element_name) ] );
+                    else
+                        $current_checkbox_value = $checkbox_value[ str_replace('[]','',(string) $element_name) ] ;
+                } else {
+                    $current_checkbox_value = '';
+                }
                 $all_fields_array[ str_replace('[]','',(string) $element_name) ] = $current_checkbox_value;
                 $all_fields_array_without_types[ substr(   str_replace('[]','',(string) $element_name), 0 , -1*strlen( $bktype ) )  ] = $current_checkbox_value;
 
