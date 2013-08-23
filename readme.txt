@@ -2,14 +2,15 @@
 Contributors: wpdevelop
 Donate link: http://wpbookingcalendar.com/buy/
 Tags:  booking calendar, booking, bookings, to book, calendar, reservation, calendar, hotel, rooms, rent, appointment, scheduling, availability, availability calendar, event, events, event calendar, resource scheduling, rental, meeting scheduling, reservation plugin, accommodations, bookable, bookable events
-Requires at least: 2.7
-Tested up to: 3.5.2
-Stable tag: 4.1.4
+Requires at least: 3.2
+Tested up to: 3.6
+Stable tag: 4.1.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 Booking Calendar - its plugin for online reservation and availability checking service for your site.
 == Description ==
+[Plugin Homepage](http://wpbookingcalendar.com/) | [Features](http://wpbookingcalendar.com/features/) | [Support Forum](http://wpbookingcalendar.com/support/) | [FAQ](http://wpbookingcalendar.com/faq/) | [Premium Demos](http://wpbookingcalendar.com/demo/)
 
 This Wordpress plugin will enable <strong>online booking services</strong> for your site. Visitors to your site will be able to <strong>check availability</strong> of apartments, houses, hotel rooms, or services you offer. They can also <strong>make reservations and appointments</strong> with the ability to choose from multi-day, single day, or by the hour booking. Your clients can even view and register for upcoming events. With integrated payment support of popular payment systems your clients can pay online.
 
@@ -35,8 +36,8 @@ You can view a live demo of Booking Calendar in action <a href="http://wpbooking
 * Booking calendar widget 			
 * Validations of required form fields and email field 			
 * Multi language support ( Check  all available languages at this <a href="http://wordpress.org/extend/plugins/booking/other_notes/">page</a> )
-* Much more ... Check all other features <a href="http://wpbookingcalendar.com/features/" title="Booking Calendar Live Demo">here</a>.
-
+* Much more ... 
+* Check all other features <a href="http://wpbookingcalendar.com/features/" title="Booking Calendar Features list">here</a>.
 
 == Installation ==
 <strong style="color:#f50;">Because of update CSS and JS files, please clear browser cache, after you made this update!!!</strong>
@@ -65,6 +66,8 @@ If you have any further questions, please fill free to <a href="mailto:info@wpbo
 9. General Booking Settings page. 
 10. Booking Listing (Filters tab) admin panel. Apply filter, for looking of your required bookings.
 == Changelog ==
+= 4.1.5 =
+ * Support WordPress 3.6
 = 4.1.4 =
 * Fix several warning notices in the plugin, if the WP_DEBUG constant is set to  true at  the config.php file.
 * Showing one calendar and the warning message if at the same visible page is showing booking forms or calendars of the same booking resource more than one time.

@@ -35,8 +35,11 @@ class wpdev_booking {
         add_action('wp_head',array(&$this, 'client_side_print_booking_head'));
 
         // Add custom buttons
-        add_action( 'init', array(&$this,'add_custom_buttons') );
-        add_action( 'admin_head', array(&$this,'insert_wpdev_button'));
+//        add_action( 'init', array(&$this,'add_custom_buttons') );
+//        add_action( 'admin_head', array(&$this,'insert_wpdev_button'));
+        // Add custom buttons
+        add_action( 'init',        'wpdev_bk_add_custom_buttons') ;
+        add_action( 'admin_head',  'wpdev_bk_insert_wpdev_button');
 
         // Remove the scripts, which generated conflicts
         add_action('admin_init', array(&$this, 'wpdevbk_remove_conflict_scripts'), 999);

@@ -3,10 +3,10 @@
 Plugin Name: Booking Calendar
 Plugin URI: http://wpbookingcalendar.com/demo/
 Description: Online reservation and availability checking service for your site.
-Version: 4.1.4
+Version: 4.1.5
 Author: wpdevelop
 Author URI: http://wpbookingcalendar.com/
-Tested WordPress Versions: 2.8.3 - 3.5.2
+Tested WordPress Versions: 3.2 - 3.6
 */
 
 /*  Copyright 2009 - 2013  www.wpbookingcalendar.com  (email: info@wpbookingcalendar.com),
@@ -33,6 +33,9 @@ Tested WordPress Versions: 2.8.3 - 3.5.2
 -----------------------------------------------
 Change Log and Features for Future Releases :
 -----------------------------------------------
+= 4.1.5 =
+* Support WordPress 3.6
+
 = 4.1.4 =
 * Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
  *
@@ -170,6 +173,9 @@ Change Log and Features for Future Releases :
         require_once(WPDEV_BK_PLUGIN_DIR. '/inc/personal.php' ); }
     if (file_exists(WPDEV_BK_PLUGIN_DIR. '/lib/wpdev-bk-lib.php')) {                // S u p p o r t    l i b
         require_once(WPDEV_BK_PLUGIN_DIR. '/lib/wpdev-bk-lib.php' ); }
+
+	if (file_exists(WPDEV_BK_PLUGIN_DIR. '/lib/wpdev-bk-edit-toolbar-buttons.php')) { // B o o k i n g    B u t t o n s   in   E d i t   t o o l b a r
+        require_once(WPDEV_BK_PLUGIN_DIR. '/lib/wpdev-bk-edit-toolbar-buttons.php' ); }
 
     if (file_exists(WPDEV_BK_PLUGIN_DIR. '/lib/wpdev-booking-class.php'))           // C L A S S    B o o k i n g
         { require_once(WPDEV_BK_PLUGIN_DIR. '/lib/wpdev-booking-class.php' ); }
