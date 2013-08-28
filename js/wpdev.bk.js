@@ -374,7 +374,8 @@
                     is_send_emeils : is_send_emeils,
                     denyreason: denyreason,
                     user_id: user_id,
-                    wpdev_active_locale:wpdev_active_locale
+                    wpdev_active_locale:wpdev_active_locale,
+                    wpbc_nonce: document.getElementById('wpbc_admin_panel_nonce').value 
                 }
             });
             return false;  
@@ -422,7 +423,8 @@
                     is_send_emeils : is_send_emeils,
                     denyreason: denyreason,
                     user_id: user_id,
-                    wpdev_active_locale:wpdev_active_locale
+                    wpdev_active_locale:wpdev_active_locale,
+                    wpbc_nonce: document.getElementById('wpbc_admin_panel_nonce').value 
                 }
             });
             return false;
@@ -460,7 +462,8 @@
                     booking_id : booking_id,                  // ID of Booking  - separator |
                     is_read_or_unread : is_read_or_unread,           // Read: 1, Unread: 0
                     user_id: user_id,
-                    wpdev_active_locale:wpdev_active_locale
+                    wpdev_active_locale:wpdev_active_locale,
+                    wpbc_nonce: document.getElementById('wpbc_admin_panel_nonce').value 
                 }
             });
             return false;
@@ -513,7 +516,8 @@
                     ajax_action : ajax_type_action,
                     booking_hash : booking_hash,
                     bk_type : bk_type,
-                    wpdev_active_locale:wpdev_active_locale                    
+                    wpdev_active_locale:wpdev_active_locale,
+                    wpbc_nonce: document.getElementById('wpbc_nonce_delete'+bk_type).value 
                 }
             });
             return false;
@@ -843,7 +847,8 @@
                     is_send_emeils : is_send_emeils,
                     my_booking_hash:my_booking_hash,
                     booking_form_type:my_booking_form,
-                    wpdev_active_locale:wpdev_active_locale
+                    wpdev_active_locale:wpdev_active_locale,
+                    wpbc_nonce: document.getElementById('wpbc_nonce' + bk_type).value 
                 }
             });
     }
@@ -923,35 +928,6 @@ function wpdev_togle_box(boxid){
 }
 
 
-//<![CDATA[
-function setNumerOfCalendarsAtAdminSide(us_id, cal_count) {
-
-            var ajax_bk_message = 'Updating...';
-            
-            document.getElementById('ajax_working').innerHTML =
-            '<div class="info_message ajax_message" id="ajax_message">\n\
-                <div style="float:left;">'+ajax_bk_message+'</div> \n\
-                <div  style="float:left;width:80px;margin-top:-3px;">\n\
-                       <img src="'+wpdev_bk_plugin_url+'/img/ajax-loader.gif">\n\
-                </div>\n\
-            </div>';
-
-            jQuery.ajax({                                           // Start Ajax Sending
-                url: wpdev_bk_plugin_url+ '/' + wpdev_bk_plugin_filename,
-                type:'POST',
-                success: function (data, textStatus){if( textStatus == 'success')   jQuery('#ajax_respond').html( data );},
-                error:function (XMLHttpRequest, textStatus, errorThrown){window.status = 'Ajax sending Error status:'+ textStatus;alert(XMLHttpRequest.status + ' ' + XMLHttpRequest.statusText);if (XMLHttpRequest.status == 500) {alert('Please check at this page according this error:' + ' http://wpbookingcalendar.com/faq/#ajax-sending-error');}},
-                // beforeSend: someFunction,
-                data:{
-                    ajax_action : 'USER_SAVE_OPTION',
-                    user_id: us_id ,
-                    option: 'ADMIN_CALENDAR_COUNT',
-                    count: cal_count,
-                    is_reload:1
-                }
-            });
-}
-//]]>
 
 
 //<![CDATA[
@@ -977,7 +953,8 @@ function verify_window_opening(us_id,  window_id ){
                     ajax_action : 'USER_SAVE_WINDOW_STATE',
                     user_id: us_id ,
                     window: window_id,
-                    is_closed: is_closed
+                    is_closed: is_closed,
+                    wpbc_nonce: document.getElementById('wpbc_admin_panel_nonce').value 
                 }
         });
 
@@ -1082,7 +1059,8 @@ function save_bk_listing_filter(us_id,  filter_name, filter_value ){
                     ajax_action : ajax_type_action,
                     user_id: us_id ,
                     filter_name: filter_name ,
-                    filter_value: filter_value
+                    filter_value: filter_value,
+                    wpbc_nonce: document.getElementById('wpbc_admin_panel_nonce').value 
 
                 }
         });

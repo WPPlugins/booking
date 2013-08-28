@@ -463,3 +463,35 @@ td.timespartly.check_out_time div{
     border-right-color: #778899;
 }
 /* End Check In/Out Times styles */
+
+.wpdevbk .alert {
+    background-color: #FCF8E3;
+    border: 1px solid #FBEED5;
+    border-radius: 4px 4px 4px 4px;
+    margin-bottom: 18px;
+    padding: 8px 35px 8px 14px;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.wpdevbk .alert, .wpdevbk .alert-heading {
+    color: #C09853;
+}
+.wpdevbk .alert .close {
+    line-height: 18px;
+    position: relative;
+    right: -21px;
+    top: -2px;
+}
+.wpdevbk .alert-success {
+    background-color: #DFF0D8;
+    border-color: #D6E9C6;
+}
+.wpdevbk .alert-success, .wpdevbk .alert-success .alert-heading {
+    color: #468847;
+}
+.wpdevbk .alert-danger, .wpdevbk .alert-error {
+    background-color: #F2DEDE;
+    border-color: #EED3D7;
+}
+.wpdevbk .alert-danger, .wpdevbk .alert-error, .wpdevbk .alert-danger .alert-heading, .wpdevbk .alert-error .alert-heading {
+    color: #B94A48;
+}

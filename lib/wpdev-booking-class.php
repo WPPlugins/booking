@@ -183,7 +183,7 @@ class wpdev_booking {
 
     // Show Booking Dashboard Widget content
     function dashboard_bk_widget_show() {
-
+        wp_nonce_field('wpbc_ajax_admin_nonce',  "wpbc_admin_panel_nonce_dashboard" ,  true , true );
         global $wpdb;
         $bk_admin_url = 'admin.php?page='. WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME. 'wpdev-booking&wh_approved=' ;
 
@@ -491,7 +491,8 @@ class wpdev_booking {
                             },
                             // beforeSend: someFunction,
                             data:{
-                                ajax_action : 'CHECK_BK_NEWS' 
+                                ajax_action : 'CHECK_BK_NEWS',
+                                wpbc_nonce: document.getElementById('wpbc_admin_panel_nonce_dashboard').value  		
                             }
                         });
 
@@ -1457,6 +1458,9 @@ class wpdev_booking {
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     function content_of_booking_page() {
 
+        wp_nonce_field('wpbc_ajax_admin_nonce',  "wpbc_admin_panel_nonce" ,  true , true );
+        
+        
         // Check if this user ACTIVE and can be at this page in MultiUser version
         $is_can = apply_bk_filter('multiuser_is_user_can_be_here', true, 'check_for_active_users');
         if (! $is_can) return false;
@@ -1497,7 +1501,7 @@ class wpdev_booking {
 
     //Content of the Add reservation page
     function content_of_reservation_page() {
-
+        wp_nonce_field('wpbc_ajax_admin_nonce',  "wpbc_admin_panel_nonce" ,  true , true );
         $is_can = apply_bk_filter('multiuser_is_user_can_be_here', true, 'check_for_active_users');
 
         if (! $is_can) return false;
@@ -1556,7 +1560,7 @@ class wpdev_booking {
 
     //content of    S E T T I N G S     page  - actions runs
     function content_of_settings_page () {
-
+        wp_nonce_field('wpbc_ajax_admin_nonce',  "wpbc_admin_panel_nonce" ,  true , true );
         $is_can = apply_bk_filter('multiuser_is_user_can_be_here', true, 'check_for_active_users');
         if (! $is_can) return false;
 
@@ -1574,7 +1578,7 @@ class wpdev_booking {
 
     //content of resources management page
     function content_of_resource_page(){
-
+        wp_nonce_field('wpbc_ajax_admin_nonce',  "wpbc_admin_panel_nonce" ,  true , true );
         $is_can = apply_bk_filter('multiuser_is_user_can_be_here', true, 'check_for_active_users');
         if (! $is_can) return false;
 
@@ -3528,8 +3532,12 @@ if ( jQuery('#togle_settings_range_times').length > 0 )     { jQuery('#togle_set
         // Add booking type field
         $form      .= '<input id="bk_type'.$my_boook_type.'" name="bk_type'.$my_boook_type.'" class="" type="hidden" value="'.$my_boook_type.'" /></div>';
         $submitting = '<div id="submiting'.$my_boook_type.'"></div><div class="form_bk_messages" id="form_bk_messages'.$my_boook_type.'" ></div>';
-
-        $res = $form . $submitting;
+        
+        //Params: $action = -1, $name = "_wpnonce", $referer = true , $echo = true
+        $wpbc_nonce  = wp_nonce_field('INSERT_INTO_TABLE',  ("wpbc_nonce" . $my_boook_type) ,  true , false );
+        $wpbc_nonce .= wp_nonce_field('CALCULATE_THE_COST', ("wpbc_nonceCALCULATE_THE_COST" . $my_boook_type) ,  true , false );
+        
+        $res = $form . $submitting . $wpbc_nonce;
 
         $my_random_id = time() * rand(0,1000);
         $my_random_id = 'form_id'. $my_random_id;

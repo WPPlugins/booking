@@ -4,7 +4,7 @@ Donate link: http://wpbookingcalendar.com/buy/
 Tags:  booking calendar, booking, bookings, to book, calendar, reservation, calendar, hotel, rooms, rent, appointment, scheduling, availability, availability calendar, event, events, event calendar, resource scheduling, rental, meeting scheduling, reservation plugin, accommodations, bookable, bookable events
 Requires at least: 3.2
 Tested up to: 3.6
-Stable tag: 4.1.5
+Stable tag: 4.1.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -66,6 +66,8 @@ If you have any further questions, please fill free to <a href="mailto:info@wpbo
 9. General Booking Settings page. 
 10. Booking Listing (Filters tab) admin panel. Apply filter, for looking of your required bookings.
 == Changelog ==
+= 4.1.6 =
+ * Security and maintenance fix. Its important to update your version to this update.
 = 4.1.5 =
  * Support WordPress 3.6
 = 4.1.4 =
@@ -143,8 +145,8 @@ If you have any further questions, please fill free to <a href="mailto:info@wpbo
 <br /><br />See full change logs at this <a href="http://wpbookingcalendar.com/changelog/" title="changelog">page</a>.
 
 == Upgrade Notice ==
-= 4.1 =
-New stylish booking timeline admin interface. Check-in/out days, mark half of day in calendar. Booking Sort by dates. Show search results in a new seperate page. Form Fields,  define for the each CUSTOM FORM the CUSTOM CONTENT. Many other new features and fixes...
+= 4.1.6 =
+ * Security and maintenance fix.
 
 == Languages ==
 

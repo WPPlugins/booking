@@ -28,8 +28,21 @@ if ( ( isset( $_GET['payed_booking'] ) )  || (  isset( $_GET['merchant_return_li
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //    A J A X     R e s p o n d e r     Real Ajax with jQuery sender     ///////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+function wpdev_check_nonce_in_admin_panel(){
+    $nonce = ( isset($_REQUEST['wpbc_nonce']) ) ? $_REQUEST['wpbc_nonce'] : '';
+    if ( ! wp_verify_nonce( $nonce, 'wpbc_ajax_admin_nonce' ) ) {                       // Verify the nonce.    
+        // This nonce is not valid.                
+        echo "<div class='wpdevbk'><div class='alert alert-danger'>" .sprintf(__('%sError!%s Request do not pass security check! Please refresh the page and try one more time.'),'<strong>','</strong>') . "</div></div>";
+        die;                
+    } 
+}
+
 function wpdev_bk_ajax_responder() {
 
+
+    
+    
     global $wpdb;
     $action = $_POST['ajax_action'];
 
@@ -44,13 +57,21 @@ function wpdev_bk_ajax_responder() {
 
     switch ( $action ) :
 
-        case  'INSERT_INTO_TABLE':
+        case  'INSERT_INTO_TABLE':                     
+            $nonce = ( isset($_REQUEST['wpbc_nonce']) ) ? $_REQUEST['wpbc_nonce'] : '';
+            if ( ! wp_verify_nonce( $nonce, $action ) ) {                       // Verify the nonce.    
+                // This nonce is not valid.                
+                echo "<div class='wpdevbk'><div class='alert alert-danger'>" .sprintf(__('%sError!%s Request do not pass security check! Please refresh the page and try one more time.'),'<strong>','</strong>') . "</div></div>";
+                die;                
+            } 
+
             wpdev_bk_insert_new_booking();
             die();
             break;
 
         case 'UPDATE_READ_UNREAD':
-
+            wpdev_check_nonce_in_admin_panel(); 
+            
             make_bk_action('check_multiuser_params_for_client_side_by_user_id', $_POST['user_id'] );
 
             $is_read_or_unread = $_POST[ "is_read_or_unread" ];
@@ -85,6 +106,7 @@ function wpdev_bk_ajax_responder() {
             break;
 
         case 'UPDATE_APPROVE' :
+            wpdev_check_nonce_in_admin_panel(); 
 
             make_bk_action('check_multiuser_params_for_client_side_by_user_id', $_POST['user_id'] );
 
@@ -132,6 +154,8 @@ function wpdev_bk_ajax_responder() {
             break;
 
         case 'DELETE_APPROVE' :
+            wpdev_check_nonce_in_admin_panel(); 
+            
             make_bk_action('check_multiuser_params_for_client_side_by_user_id', $_POST['user_id'] );
 
             $booking_id       = $_POST[ "booking_id" ];         // Booking ID
@@ -171,81 +195,102 @@ function wpdev_bk_ajax_responder() {
             break;
 
         case 'DELETE_BY_VISITOR':
+            $nonce = ( isset($_REQUEST['wpbc_nonce']) ) ? $_REQUEST['wpbc_nonce'] : '';
+            if ( ! wp_verify_nonce( $nonce, 'DELETE_BY_VISITOR' ) ) {                       // Verify the nonce.    
+                // This nonce is not valid.                
+                echo "<div class='wpdevbk'><div class='alert alert-danger'>" .sprintf(__('%sError!%s Request do not pass security check! Please refresh the page and try one more time.'),'<strong>','</strong>') . "</div></div>";
+                die;                
+            } 
+            
             make_bk_action('wpdev_delete_booking_by_visitor');
             break;
 
         case 'SAVE_BK_COST':
+            wpdev_check_nonce_in_admin_panel();
+            
             make_bk_action('wpdev_save_bk_cost');
             break;
 
         case 'SEND_PAYMENT_REQUEST':
+            wpdev_check_nonce_in_admin_panel(); 
+
             make_bk_action('wpdev_send_payment_request');
             break;
 
 
         case 'CHANGE_PAYMENT_STATUS':
+            wpdev_check_nonce_in_admin_panel(); 
             make_bk_action('wpdev_change_payment_status');
             break;
 
         case 'UPDATE_BK_RESOURCE_4_BOOKING':
+            wpdev_check_nonce_in_admin_panel(); 
             make_bk_action('wpdev_updating_bk_resource_of_booking');
             break;
 
 
         case 'UPDATE_REMARK':
+            wpdev_check_nonce_in_admin_panel(); 
             make_bk_action('wpdev_updating_remark');
             break;
 
         case 'DELETE_BK_FORM':
+            wpdev_check_nonce_in_admin_panel(); 
             make_bk_action('wpdev_delete_booking_form');
             break;
 
-        case 'USER_SAVE_OPTION':
-
-            if ($_POST['option'] == 'ADMIN_CALENDAR_COUNT') {
-                update_user_option($_POST['user_id'],'booking_admin_calendar_count',$_POST['count']);
-            }
-            ?> <script type="text/javascript">
-                    document.getElementById('ajax_message').innerHTML = '<?php echo __('Done', 'wpdev-booking'); ?>';
-                    jQuery('#ajax_message').fadeOut(1000);
-                    <?php if ( $_POST['is_reload'] == 1 ) { ?> location.reload(true); <?php  } ?>
-                </script> <?php
-            die();
-            break;
 
         case 'USER_SAVE_WINDOW_STATE':
+            wpdev_check_nonce_in_admin_panel(); 
             update_user_option($_POST['user_id'],'booking_win_' . $_POST['window'] ,$_POST['is_closed']);
             die();
             break;
 
-        case 'CALCULATE_THE_COST':
+        case 'CALCULATE_THE_COST':            
+            $nonce = ( isset($_REQUEST['wpbc_nonce']) ) ? $_REQUEST['wpbc_nonce'] : '';
+            if ( ! wp_verify_nonce( $nonce, $action ) ) {                       // Verify the nonce.    
+                // This nonce is not valid.                
+                echo "<div class='wpdevbk'><div class='alert alert-danger'>" .sprintf(__('%sError!%s Request do not pass security check! Please refresh the page and try one more time.'),'<strong>','</strong>') . "</div></div>";
+                die;                
+            } 
             make_bk_action('wpdev_ajax_show_cost');
             die();
             break;
 
         case 'BOOKING_SEARCH':
+            $nonce = ( isset($_REQUEST['wpbc_nonce']) ) ? $_REQUEST['wpbc_nonce'] : '';
+            if ( ! wp_verify_nonce( $nonce, $action ) ) {                       // Verify the nonce.    
+                // This nonce is not valid.                
+                echo "<div class='wpdevbk'><div class='alert alert-danger'>" .sprintf(__('%sError!%s Request do not pass security check! Please refresh the page and try one more time.'),'<strong>','</strong>') . "</div></div>";
+                die;                
+            }             
             make_bk_action('wpdev_ajax_booking_search');
             die();
             break;
 
         case 'CHECK_BK_NEWS':
+            wpdev_check_nonce_in_admin_panel(); 
             wpdev_ajax_check_bk_news();
             die();
             break;
         case 'CHECK_BK_VERSION':
+            wpdev_check_nonce_in_admin_panel(); 
             wpdev_ajax_check_bk_version();
             die();
             break;
 
         case 'SAVE_BK_LISTING_FILTER':
+            wpdev_check_nonce_in_admin_panel(); 
             make_bk_action('wpdev_ajax_save_bk_listing_filter');
             die();
             break;
         case 'EXPORT_BOOKINGS_TO_CSV'    :
+            wpdev_check_nonce_in_admin_panel(); 
             make_bk_action('wpdev_ajax_export_bookings_to_csv');
             die();
 
         default:
+            wpdev_check_nonce_in_admin_panel(); 
             if (function_exists ('wpdev_pro_bk_ajax')) wpdev_pro_bk_ajax();
             die();
 
