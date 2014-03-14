@@ -106,7 +106,7 @@ function wpdev_bk_timeline_booking_row( $current_resource_id, $start_date, $book
             case '90':
                 $days_num = 7;
                 $cell_width = '13.8%';
-                $dwa = array(1=>__('Monday'),2=>__('Tuesday'),3=>__('Wednesday'),4=>__('Thursday'),5=>__('Friday'),6=>__('Saturday'),7=>__('Sunday'),);
+                $dwa = array(1=>__('Monday', 'wpdev-booking'),2=>__('Tuesday', 'wpdev-booking'),3=>__('Wednesday', 'wpdev-booking'),4=>__('Thursday', 'wpdev-booking'),5=>__('Friday', 'wpdev-booking'),6=>__('Saturday', 'wpdev-booking'),7=>__('Sunday', 'wpdev-booking'));
                 $time_selles_num  = 1;
                 break;
             case '365':
@@ -130,13 +130,13 @@ function wpdev_bk_timeline_booking_row( $current_resource_id, $start_date, $book
             case '1':
                 $days_num = 1;
                 $cell_width = '99%';//(7*4.75*31) . 'px';
-                $dwa = array(1=>__('Monday'),2=>__('Tuesday'),3=>__('Wednesday'),4=>__('Thursday'),5=>__('Friday'),6=>__('Saturday'),7=>__('Sunday'),);
-                $time_selles_num  = 24;
+                $dwa = array(1=>__('Monday', 'wpdev-booking'),2=>__('Tuesday', 'wpdev-booking'),3=>__('Wednesday', 'wpdev-booking'),4=>__('Thursday', 'wpdev-booking'),5=>__('Friday', 'wpdev-booking'),6=>__('Saturday', 'wpdev-booking'),7=>__('Sunday', 'wpdev-booking'));
+                $time_selles_num  = 24;$dwa = array(1=>__('Monday', 'wpdev-booking'),2=>__('Tuesday', 'wpdev-booking'),3=>__('Wednesday', 'wpdev-booking'),4=>__('Thursday', 'wpdev-booking'),5=>__('Friday', 'wpdev-booking'),6=>__('Saturday', 'wpdev-booking'),7=>__('Sunday', 'wpdev-booking'));
                 break;
             case '7':
                 $days_num = 7;
                 $cell_width = '13.8%';//(4.75*31) . 'px';
-                $dwa = array(1=>__('Monday'),2=>__('Tuesday'),3=>__('Wednesday'),4=>__('Thursday'),5=>__('Friday'),6=>__('Saturday'),7=>__('Sunday'),);
+                $dwa = array(1=>__('Monday', 'wpdev-booking'),2=>__('Tuesday', 'wpdev-booking'),3=>__('Wednesday', 'wpdev-booking'),4=>__('Thursday', 'wpdev-booking'),5=>__('Friday', 'wpdev-booking'),6=>__('Saturday', 'wpdev-booking'),7=>__('Sunday', 'wpdev-booking'));
                 $time_selles_num  = 4;
                 break;
             case '60':
@@ -266,6 +266,7 @@ function wpdev_bk_timeline_booking_row( $current_resource_id, $start_date, $book
 
                           if ($booked_dates_array !== false) {
 
+                              $link_id_parameter = array();
                                if ( isset($booked_dates_array[ $day_filter_id ]) ) {    // This date is    B O O K E D
 
                                    $is_bk = 1;
@@ -285,6 +286,8 @@ function wpdev_bk_timeline_booking_row( $current_resource_id, $start_date, $book
                                        if ($booking_num_in_day>1) {
                                            $previous_booking_id .= ',' . $bk_id;
                                        } else $previous_booking_id = $bk_id;
+                                       
+                                       $link_id_parameter[]=$bk_id;
                                    }
 
                                } else $previous_booking_id = false;
@@ -293,7 +296,7 @@ function wpdev_bk_timeline_booking_row( $current_resource_id, $start_date, $book
                                 // Just one day cell
 
                                 $title_hint = str_replace('"', "", $title_hint)   ;
-                                $link_id_parameter = str_replace(' / ', ',', $title);
+                                $link_id_parameter = implode(',', $link_id_parameter);
                                 if ( strpos($title_in_day, ',') !== false) {
                                     $title_in_day = explode(',', $title_in_day) ;
                                     $title_in_day = $title_in_day[0] . '..' . $title_in_day[ (count($title_in_day)-1) ];
@@ -301,10 +304,12 @@ function wpdev_bk_timeline_booking_row( $current_resource_id, $start_date, $book
                                 }
 
                                 // Show the circle with  bk ID(s) in a day
-                                echo '<a  href="'.$bk_url_listing.'&wh_booking_id='.$link_id_parameter.'&view_mode=vm_listing&tab=actions"
+                                //href="'.$bk_url_listing.'&wh_booking_id='.$link_id_parameter.'&view_mode=vm_listing&tab=actions"
+                                echo '<a  
+                                      href="javascript:void(0)"                                       
                                       data-content="<div class=\'\'>'.$title_hint.'</div>"
                                       data-original-title="'.'ID: '.$title.'"
-                                      rel="popover" class="'.write_bk_id_css_classes('a_bk_id_',$previous_booking_id).' popover_left  ' . ( ($title!='')?'first_day_in_bookin':'' ).' ">'.$title_in_day.'</a>';
+                                      rel="popover" class="'.write_bk_id_css_classes('a_bk_id_',$previous_booking_id).' popover_bottom  ' . ( ($title!='')?'first_day_in_bookin':'' ).' ">'.$title_in_day.'</a>';
 
                                 $tm = floor(24 / $time_selles_num);
                                 $tt = 0 ;
@@ -340,7 +345,8 @@ function wpdev_bk_timeline_booking_row( $current_resource_id, $start_date, $book
 
                                 } else {                        // Time cell is     B O O K E D
                                     $is_bk = 1;
-
+                                    $link_id_parameter = array();
+                                    
                                     if( ($previous_booking_id !== $my_bk_id_array) || ($previous_booking_id === false) ){
                                        $my_bkid_title = $title_in_day = $title = $title_hint ='';
                                        foreach ($my_bk_id_array as $bk_id) {
@@ -351,6 +357,7 @@ function wpdev_bk_timeline_booking_row( $current_resource_id, $start_date, $book
                                            $title        = $my_bk_info[1];
                                            $title_hint   = $my_bk_info[2];
                                            $is_approved  = $my_bk_info[3];
+                                           $link_id_parameter[] = $bk_id;
                                        }
 
                                     } else {
@@ -360,7 +367,7 @@ function wpdev_bk_timeline_booking_row( $current_resource_id, $start_date, $book
 
 
                                     $title_hint = str_replace('"', "", $title_hint)   ;
-                                    $link_id_parameter = str_replace(' / ', ',', $title);
+                                    $link_id_parameter = implode(',', $link_id_parameter);
                                     if ( strpos($title_in_day, ',') !== false) {
                                         $title_in_day = explode(',', $title_in_day) ;
                                         $title_in_day = $title_in_day[0] . '..' . $title_in_day[ (count($title_in_day)-1) ];
@@ -371,7 +378,7 @@ function wpdev_bk_timeline_booking_row( $current_resource_id, $start_date, $book
                                     $my_bkid_title = '<a  href="'.$bk_url_listing.'&wh_booking_id='.$link_id_parameter.'&view_mode=vm_listing&tab=actions"
                                      data-content="<div class=\'\'>'.$title_hint.'</div>"
                                      data-original-title="'.'ID: '.$title.'"
-                                     rel="popover" class="'.write_bk_id_css_classes('cell_bk_id_',$previous_booking_id).' popover_left  ' . ( ($title!='')?'first_day_in_bookin':'' ).' ">'.$title_in_day.'</a>';
+                                     rel="popover" class="'.write_bk_id_css_classes('cell_bk_id_',$previous_booking_id).' popover_bottom  ' . ( ($title!='')?'first_day_in_bookin':'' ).' ">'.$title_in_day.'</a>';
                                 }
 
 
@@ -429,13 +436,13 @@ function wpdev_bk_timeline_header_row( $start_date = false ) {
             case '1':
                 $days_num = 1;
                 $cell_width =  '99%';;
-                $dwa = array(1=>__('Monday'),2=>__('Tuesday'),3=>__('Wednesday'),4=>__('Thursday'),5=>__('Friday'),6=>__('Saturday'),7=>__('Sunday'),);
+                $dwa = array(1=>__('Monday', 'wpdev-booking'),2=>__('Tuesday', 'wpdev-booking'),3=>__('Wednesday', 'wpdev-booking'),4=>__('Thursday', 'wpdev-booking'),5=>__('Friday', 'wpdev-booking'),6=>__('Saturday', 'wpdev-booking'),7=>__('Sunday', 'wpdev-booking'));
                 $time_selles_num  = 24;
                 break;
             case '7':
                 $days_num = 7;
                 $cell_width = '13.8%';
-                $dwa = array(1=>__('Monday'),2=>__('Tuesday'),3=>__('Wednesday'),4=>__('Thursday'),5=>__('Friday'),6=>__('Saturday'),7=>__('Sunday'),);
+                $dwa = array(1=>__('Monday', 'wpdev-booking'),2=>__('Tuesday', 'wpdev-booking'),3=>__('Wednesday', 'wpdev-booking'),4=>__('Thursday', 'wpdev-booking'),5=>__('Friday', 'wpdev-booking'),6=>__('Saturday', 'wpdev-booking'),7=>__('Sunday', 'wpdev-booking'));
                 $dwa = array(1=>__('Mon'),2=>__('Tue'),3=>__('Wed'),4=>__('Thu'),5=>__('Fri'),6=>__('Sat'),7=>__('Sun'),);
                 $time_selles_num  = 1;
                 break;                
@@ -464,7 +471,7 @@ function wpdev_bk_timeline_header_row( $start_date = false ) {
             case '90':
                 $days_num = 7;
                 $cell_width = '13.8%';
-                $dwa = array(1=>__('Monday'),2=>__('Tuesday'),3=>__('Wednesday'),4=>__('Thursday'),5=>__('Friday'),6=>__('Saturday'),7=>__('Sunday'),);
+                $dwa = array(1=>__('Monday', 'wpdev-booking'),2=>__('Tuesday', 'wpdev-booking'),3=>__('Wednesday', 'wpdev-booking'),4=>__('Thursday', 'wpdev-booking'),5=>__('Friday', 'wpdev-booking'),6=>__('Saturday', 'wpdev-booking'),7=>__('Sunday', 'wpdev-booking'));
                 $time_selles_num  = 1;
                 break;
             case '365':
@@ -653,10 +660,10 @@ function wpdev_bk_timeline( $dates_array, $bookings, $booking_types, $time_array
         ////////////////////////////////////////////////////////////////////////////////////////////////
         if ($is_show_resources_matrix) {
             // MATRIX VIEW
-
+//debuge($_REQUEST['wh_booking_type']);
             $bk_resources_id = explode(',', $_REQUEST['wh_booking_type']);
             $max_rows_number = count($bk_resources_id);
-
+//debuge($bk_resources_id);
             switch ($view_days_num) {
                 case '1':
                     if (isset($_REQUEST['scroll_day'])) $scroll_day = $_REQUEST['scroll_day'];
@@ -847,7 +854,7 @@ function wpdev_bk_timeline( $dates_array, $bookings, $booking_types, $time_array
                         case '90':
                             $end_real_date = mktime(0, 0, 0, $start_month, ( $start_day + $d_inc*7 + $scroll_day )+6 , $start_year);
                             $date_format = ' j, Y';//get_bk_option( 'booking_date_format');
-                            echo __(date("M", $real_date)) . date( $date_format , $real_date) . ' - ' . __(date("M", $end_real_date)) .  date( $date_format , $end_real_date);
+                            echo __(date_i18n("M", $real_date)) . date( $date_format , $real_date) . ' - ' . __(date_i18n("M", $end_real_date)) .  date( $date_format , $end_real_date);
                             break;
 
                         case '365':
@@ -869,7 +876,9 @@ function wpdev_bk_timeline( $dates_array, $bookings, $booking_types, $time_array
                 else {
                     if ( isset($_REQUEST['wh_booking_type']) ) 
                          $resource_id = $_REQUEST['wh_booking_type'];
-                    else $resource_id = $_GET['booking_type'];
+                    elseif ( isset($_GET['booking_type']) )  
+                        $resource_id = $_GET['booking_type'];
+                    else $resource_id = '';
                 }
                 wpdev_bk_timeline_booking_row( $resource_id, $real_date, array( $dates_array, $bookings, $booking_types, $time_array_new ) );
 
@@ -887,7 +896,7 @@ function wpdev_bk_timeline( $dates_array, $bookings, $booking_types, $time_array
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function get_booking_info_4_tooltip( $bk_id, $bookings, $booking_types, $title_in_day='', $title='', $title_hint=''  ){
 
-
+    $user = wp_get_current_user(); $user_bk_id = $user->ID;
    //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
    // Gathering data  about the booking to  show in the calendar !!! ////////////////////////////////////////////////////
    //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -898,7 +907,7 @@ function get_booking_info_4_tooltip( $bk_id, $bookings, $booking_types, $title_i
 
    if ($title != '')            $title .= ' / ';                            // Other Booking in the same day
    $title        .=  $bk_id ;
-
+   
    if ($title_in_day != '')     $title_in_day .= ',';           // Other Booking in the same day
    //$title_in_day .=  $bk_id ;
    if (function_exists ('get_title_for_showing_in_day')) {
@@ -910,7 +919,6 @@ function get_booking_info_4_tooltip( $bk_id, $bookings, $booking_types, $title_i
    if ($title_hint != '') $title_hint .= ' <hr style="margin:10px 5px;" /> ';   // Other Booking in the same day
 
    $title_hint .= '<div class=\'booking-listing-collumn\' >';
-
 
    if (function_exists ('get_booking_title')) {
 
@@ -948,39 +956,61 @@ function get_booking_info_4_tooltip( $bk_id, $bookings, $booking_types, $title_i
    $short_dates_content = str_replace('"', "'", $short_dates_content);
    $title_hint .= '<div style=\'margin-top:5px;\'>' . $short_dates_content . '</div>';
     
-   $user = wp_get_current_user(); $user_bk_id = $user->ID;
-   
+      
    // $reload_time = 2000;
    // setTimeout(function ( ) {location.reload(true);} ,'.$reload_time.');
+   /**
    $title_hint .= '<div style=\'text-align:right;\'>';
    if ( class_exists('wpdev_bk_personal') ) {
         $bk_url_add         = 'admin.php?page=' . WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME . 'wpdev-booking-reservation' ;        
         $bk_hash            = (isset($bookings[$bk_id]->hash))?$bookings[$bk_id]->hash:'';         
         $bk_booking_type    = $bookings[$bk_id]->booking_type;
         $edit_booking_url = $bk_url_add . '&booking_type='.$bk_booking_type.'&booking_hash='.$bk_hash.'&parent_res=1' ; 
-        $title_hint .= '<a style=\'margin:-60px 0 0 2px;position:absolute;\' href=\''.$edit_booking_url .'\' onclick=\'\' ><img src=\'' . WPDEV_BK_PLUGIN_URL .'/img/edit_type.png\' style=\'width:12px; height:13px;\'></a>';
+        $title_hint .= '<a style=\'margin:-60px 20px 0 2px;position:absolute;right:0px;\' href=\''.$edit_booking_url .'\' onclick=\'\' ><i class=\'icon-edit\'></i><!--img src=\'' . WPDEV_BK_PLUGIN_URL .'/img/edit_type.png\' style=\'width:12px; height:13px;\'--></a>';
    }
-   $title_hint .= '<a style=\'margin:-40px 0 0 0;position:absolute;\' href=\'javascript:;\' onclick=\'javascript:approve_unapprove_booking('. $bk_id.',1, '. $user_bk_id .', &quot;'. getBookingLocale() .'&quot; , 1   );\' ><img src=\'' . WPDEV_BK_PLUGIN_URL .'/img/accept-24x24.gif\' style=\'width:14px; height:14px;\'></a>';   
-   $title_hint .= '<a style=\'margin:-22px 0 0 -6px;position:absolute;\' href=\'javascript:;\' onclick=\'javascript:approve_unapprove_booking('. $bk_id.',0, '. $user_bk_id .', &quot;'. getBookingLocale() .'&quot; , 1   );\' ><img src=\'' . WPDEV_BK_PLUGIN_URL .'/img/remove-16x16.png\' style=\'margin:0px 5px;width:15px; height:15px;\'></a>';
-   $title_hint .= '<a href=\'javascript:;\' onclick=\'javascript:delete_booking('. $bk_id.', '. $user_bk_id .', &quot;'. getBookingLocale() .'&quot; , 1   );\' ><img src=\'' . WPDEV_BK_PLUGIN_URL .'/img/delete_type.png\' style=\'width:13px; height:13px;\'></a>';
+   $title_hint .= '<a style=\'margin:-40px 20px 0 0;position:absolute;right:0px;\' href=\'javascript:;\' onclick=\'javascript:approve_unapprove_booking('. $bk_id.',1, '. $user_bk_id .', &quot;'. getBookingLocale() .'&quot; , 1   );\' ><i class=\'icon-ok-circle\'></i><!--img src=\'' . WPDEV_BK_PLUGIN_URL .'/img/accept-24x24.gif\' style=\'width:14px; height:14px;\'--></a>';   
+   $title_hint .= '<a style=\'margin:-22px 20px 0 0;position:absolute;right:0px;\' href=\'javascript:;\' onclick=\'javascript:approve_unapprove_booking('. $bk_id.',0, '. $user_bk_id .', &quot;'. getBookingLocale() .'&quot; , 1   );\' ><i class=\'icon-ban-circle\'></i><!--img src=\'' . WPDEV_BK_PLUGIN_URL .'/img/remove-16x16.png\' style=\'margin:0px 5px;width:15px; height:15px;\'--></a>';
+   $title_hint .= '<a href=\'javascript:;\' onclick=\'javascript:delete_booking('. $bk_id.', '. $user_bk_id .', &quot;'. getBookingLocale() .'&quot; , 1   );\' ><i class=\'icon-trash\'></i><!--img src=\'' . WPDEV_BK_PLUGIN_URL .'/img/delete_type.png\' style=\'width:13px; height:13px;\'--></a>';
    $title_hint .= '</div>';
+   /**/
+   $is_approved = 0;
+   if ( ! empty($bookings[$bk_id]->dates) )
+        $is_approved = $bookings[$bk_id]->dates[0]->approved;
    
-//   $title_hint .= '<div style=\'text-align:right;\'>';
-//   $title_hint .= '<a style=\'margin:-40px 0 0 0;position:absolute;\' href=\'javascript:;\' onclick=\'javascript:approve_unapprove_booking('. $bk_id.',1, '. $user_bk_id .', &quot;'. getBookingLocale() .'&quot; , 1   );setTimeout(function ( ) {location.reload(true);} ,'.$reload_time.');\' ><img src=\'' . WPDEV_BK_PLUGIN_URL .'/img/accept-24x24.gif\' style=\'width:14px; height:14px;\'></a>';   
-////   $title_hint .= ' <a href="javascript:;"  class="tooltip_bottom approve_bk_link  '. ( ($is_approved)?' hidden_items ':'') .' "
-////       onclick="javascript:approve_unapprove_booking('. $bk_id.',1, '. $user_bk_id. ', \''. getBookingLocale() .'\' , 1  );"
-////        ><img src="' . WPDEV_BK_PLUGIN_URL .'/img/accept-24x24.gif" style="width:14px; height:14px;"></a>';
-////
-//   $title_hint .= '<a style=\'margin:-22px 0 0 -6px;position:absolute;\' href=\'javascript:;\' onclick=\'javascript:approve_unapprove_booking('. $bk_id.',0, '. $user_bk_id .', &quot;'. getBookingLocale() .'&quot; , 1   );setTimeout(function ( ) {location.reload(true);} ,'.$reload_time.');\' ><img src=\'' . WPDEV_BK_PLUGIN_URL .'/img/remove-16x16.png\' style=\'margin:0px 5px;width:15px; height:15px;\'></a>';
-////   $title_hint .= '<a href="javascript:;"  class="tooltip_bottom pending_bk_link  '. ( (! $is_approved)?  ' hidden_items ':'' ) .' "
-////       onclick="javascript:approve_unapprove_booking('. $bk_id .',0, '. $user_bk_id .', \''. getBookingLocale() .'\' , 1  );"
-////        ><img src="' . WPDEV_BK_PLUGIN_URL .'/img/remove-16x16.png" style="width:15px; height:15px;"></a>';
-////    //if ( bk_are_you_sure(\''. esc_js(__('Are you really want to set booking as pending ?', 'wpdev-booking')) .'\') ) 
-//   
-//   $title_hint .= '<a href=\'javascript:;\' onclick=\'javascript:delete_booking('. $bk_id.', '. $user_bk_id .', &quot;'. getBookingLocale() .'&quot; , 1   );setTimeout(function ( ) {location.reload(true);} ,'.$reload_time.');\' ><img src=\'' . WPDEV_BK_PLUGIN_URL .'/img/delete_type.png\' style=\'width:13px; height:13px;\'></a>';
-//   //if ( bk_are_you_sure(\''. esc_js(__('Are you really want to delete this booking ?', 'wpdev-booking')) .'\') ) 
-//   $title_hint .= '</div>';
+   $title .= '<div class=\'timeline_info_bk_actionsbar_'.$bk_id.'\'  style=\'display: inline;
+    line-height: 1em;
+    padding: 10px;
+    vertical-align: text-top;\'>';
+   if ( class_exists('wpdev_bk_personal') ) {
+        $bk_url_add         = 'admin.php?page=' . WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME . 'wpdev-booking-reservation' ;        
+        $bk_hash            = (isset($bookings[$bk_id]->hash))?$bookings[$bk_id]->hash:'';         
+        $bk_booking_type    = $bookings[$bk_id]->booking_type;
+        $edit_booking_url = $bk_url_add . '&booking_type='.$bk_booking_type.'&booking_hash='.$bk_hash.'&parent_res=1' ; 
+        $title .= '<a class=\'button button-secondary\' style=\'margin-right:5px;\' href=\''.$edit_booking_url .'\' onclick=\'\' ><i class=\'icon-edit\'></i></a>';
+   } 
    
+   $title .= '<a class=\'button button-secondary approve_bk_link '.($is_approved?'hidden_items':'').'\' style=\'margin-right:5px;\' href=\'javascript:;\' onclick=\'javascript:approve_unapprove_booking('. $bk_id.',1, '. $user_bk_id .', &quot;'. getBookingLocale() .'&quot; , 1   );\' ><i class=\'icon-ok-circle\'></i></a>';   
+   $title .= '<a class=\'button button-secondary pending_bk_link '.($is_approved?'':'hidden_items').'\' style=\'margin-right:5px;\' href=\'javascript:;\' onclick=\'javascript:approve_unapprove_booking('. $bk_id.',0, '. $user_bk_id .', &quot;'. getBookingLocale() .'&quot; , 1   );\' ><i class=\'icon-ban-circle\'></i></a>';
+   $title .= '<a class=\'button button-secondary\' style=\'margin-right:5px;\' href=\'javascript:;\' onclick=\'javascript:delete_booking('. $bk_id.', '. $user_bk_id .', &quot;'. getBookingLocale() .'&quot; , 1   );\' ><i class=\'icon-trash\'></i></a>';
+   $title .= '</div>';
+//cell_bk_id_10  time_section_in_day timeslots_in_this_day1 time_hour0  time_in_days_num_30 time_booked_in_day   approved   
+   /**
+   $title_hint .= '<div style=\'text-align:right;\'>';
+   $title_hint .= '<a style=\'margin:-40px 0 0 0;position:absolute;\' href=\'javascript:;\' onclick=\'javascript:approve_unapprove_booking('. $bk_id.',1, '. $user_bk_id .', &quot;'. getBookingLocale() .'&quot; , 1   );setTimeout(function ( ) {location.reload(true);} ,'.$reload_time.');\' ><img src=\'' . WPDEV_BK_PLUGIN_URL .'/img/accept-24x24.gif\' style=\'width:14px; height:14px;\'></a>';   
+//   $title_hint .= ' <a href="javascript:void(0)"  class="tooltip_bottom approve_bk_link  '. ( ($is_approved)?' hidden_items ':'') .' "
+//       onclick="javascript:approve_unapprove_booking('. $bk_id.',1, '. $user_bk_id. ', \''. getBookingLocale() .'\' , 1  );"
+//        ><img src="' . WPDEV_BK_PLUGIN_URL .'/img/accept-24x24.gif" style="width:14px; height:14px;"></a>';
+//
+   $title_hint .= '<a style=\'margin:-22px 0 0 -6px;position:absolute;\' href=\'javascript:;\' onclick=\'javascript:approve_unapprove_booking('. $bk_id.',0, '. $user_bk_id .', &quot;'. getBookingLocale() .'&quot; , 1   );setTimeout(function ( ) {location.reload(true);} ,'.$reload_time.');\' ><img src=\'' . WPDEV_BK_PLUGIN_URL .'/img/remove-16x16.png\' style=\'margin:0px 5px;width:15px; height:15px;\'></a>';
+//   $title_hint .= '<a href="javascript:void(0)"  class="tooltip_bottom pending_bk_link  '. ( (! $is_approved)?  ' hidden_items ':'' ) .' "
+//       onclick="javascript:approve_unapprove_booking('. $bk_id .',0, '. $user_bk_id .', \''. getBookingLocale() .'\' , 1  );"
+//        ><img src="' . WPDEV_BK_PLUGIN_URL .'/img/remove-16x16.png" style="width:15px; height:15px;"></a>';
+//    //if ( bk_are_you_sure(\''. esc_js(__('Do you really want to set booking as pending ?', 'wpdev-booking')) .'\') ) 
+   
+   $title_hint .= '<a href=\'javascript:;\' onclick=\'javascript:delete_booking('. $bk_id.', '. $user_bk_id .', &quot;'. getBookingLocale() .'&quot; , 1   );setTimeout(function ( ) {location.reload(true);} ,'.$reload_time.');\' ><img src=\'' . WPDEV_BK_PLUGIN_URL .'/img/delete_type.png\' style=\'width:13px; height:13px;\'></a>';
+   //if ( bk_are_you_sure(\''. esc_js(__('Do you really want to delete this booking ?', 'wpdev-booking')) .'\') ) 
+   $title_hint .= '</div>';
+   /**/
    
    $title_hint .= '</div>';
    //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

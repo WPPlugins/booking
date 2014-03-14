@@ -22,7 +22,7 @@
                     // if $file isn't this directory or its parent,
                     // add it to the results array
                     if ($file != '.' && $file != '..' && ( strpos($file, '.css' ) !== false ) )
-                        $results[] = array($file, WPDEV_BK_PLUGIN_URL . $dir . $file,  ucfirst(strtolower( str_replace('.css', '', $file))) );
+                        $results[] = array($file, /* WPDEV_BK_PLUGIN_URL .*/ $dir . $file,  ucfirst(strtolower( str_replace('.css', '', $file))) );
                 }
 
                 // tidy up: close the handler
@@ -32,7 +32,61 @@
         // done!
         return $results;
     }
+    
+    
+    // Get Correct Relative URL 
+    function wpbc_make_link_relative( $link ){
 
+        if ( $link  == get_option('siteurl') ) 
+            $link = '/';
+        $link = '/' . trim( wp_make_link_relative( $link ), '/' ); 
+
+        return $link;        
+    }
+    
+    // Get Correct Absolute URL 
+    function wpbc_make_link_absolute( $link ){
+    
+        if ( ( $link  != get_option('siteurl') ) && ( strpos($link, 'http') !== 0 ) )
+            $link  = get_option('siteurl') . '/' . trim( wp_make_link_relative( $link ), '/' ); 
+        return esc_js( $link ) ;
+    }
+    
+    // Check according actual language
+    function wpdev_check_for_active_language($content_orig){
+
+        $content=$content_orig;
+
+        $languages = array();
+        $content_ex = explode('[lang',$content);
+
+        foreach ($content_ex as $value) {
+
+            if (substr($value,0,1) == '=') {
+
+                $pos_s = strpos($value,'=');
+                $pos_f = strpos($value,']');
+                $key = trim( substr($value, ($pos_s+1), ($pos_f-$pos_s-1) ) );
+                $value_l = trim( substr($value,  $pos_f+1  ) );
+                $languages[$key] = $value_l;
+
+            } else  $languages['default'] = $value;
+        }
+
+
+         $locale = getBookingLocale();
+
+        //// $locale = 'fr_FR';
+
+        if ( isset( $languages[$locale] ) ) $return_text = $languages[$locale];
+        else                                $return_text = $languages['default'];
+
+        $return_text = wpdev_bk_check_qtranslate($return_text, $locale);
+
+        return $return_text;
+    }
+
+    
     function wpdev_bk_check_qtranslate($text, $locale=''){
         if ($locale == '') {
             $locale = getBookingLocale();
@@ -52,6 +106,7 @@
         return $text;
     }
 
+    
     function wpdev_bk_arraytolower( $array ){
         return unserialize(strtolower(serialize($array)));
     }
@@ -102,18 +157,23 @@
         
         $booking_form_field_active1     = get_bk_option( 'booking_form_field_active1');
         $booking_form_field_label1      = get_bk_option( 'booking_form_field_label1');
+        $booking_form_field_label1      = apply_bk_filter('wpdev_check_for_active_language', $booking_form_field_label1 );
         
         $booking_form_field_active2     = get_bk_option( 'booking_form_field_active2');
         $booking_form_field_label2      = get_bk_option( 'booking_form_field_label2');
+        $booking_form_field_label2      = apply_bk_filter('wpdev_check_for_active_language', $booking_form_field_label2 );
         
         $booking_form_field_active3     = get_bk_option( 'booking_form_field_active3');
         $booking_form_field_label3      = get_bk_option( 'booking_form_field_label3');
+        $booking_form_field_label3      = apply_bk_filter('wpdev_check_for_active_language', $booking_form_field_label3 );
         
         $booking_form_field_active4     = get_bk_option( 'booking_form_field_active4');
         $booking_form_field_label4      = get_bk_option( 'booking_form_field_label4');
+        $booking_form_field_label4      = apply_bk_filter('wpdev_check_for_active_language', $booking_form_field_label4 );
         
         $booking_form_field_active5     = get_bk_option( 'booking_form_field_active5');
         $booking_form_field_label5      = get_bk_option( 'booking_form_field_label5');
+        $booking_form_field_label5      = apply_bk_filter('wpdev_check_for_active_language', $booking_form_field_label5 );
         
         
         $booking_form_show = '<div style="text-align:left;word-wrap: break-word;">';
@@ -211,8 +271,9 @@
 
             $type = $elemnts[0];
             $element_name = $elemnts[1];
-            $value = $elemnts[2];
-
+            $value = $elemnts[2];            
+            $value = nl2br($value);                                             // Add BR instead if /n elements
+            
             $count_pos = strlen( $bktype );
 
             $type_name = $elemnts[1];
@@ -591,7 +652,37 @@
         return array($start_time, $end_time, $my_dates );
     }
 
+        
+    // Return the number of days between the two dates:
+    function getbkDatesDiff ($d1, $d2) {
+        return round( (strtotime($d1)-strtotime($d2))/86400);
+    }
 
+    
+    function getbkSortedDates($booking_days) {
+
+        if (strpos($booking_days,' - ')!== FALSE) {
+            $booking_days =explode(' - ', $booking_days );
+            $booking_days = createDateRangeArray($booking_days[0],$booking_days[1]);
+        }
+
+        $days_array     = explode(',', $booking_days);
+        $only_days = array();
+
+        foreach ($days_array as $new_day) {
+            if (! empty($new_day)) {
+                $new_day=trim($new_day);
+                if (strpos($new_day, '.')!==false) $new_day = explode('.',$new_day);
+                else                               $new_day = explode('-',$new_day);
+                $only_days[] = $new_day[2] .'-' . $new_day[1] .'-' . $new_day[0] . ' 00:00:00';
+            }
+        }
+        if (! empty($only_days)) {
+            sort($only_days);
+        }
+        return $only_days;
+    }
+    
     // Check if dates in range format and fix it to the coma seperated dates
     function createDateRangeArray($strDateFrom,$strDateTo) {
 
@@ -804,14 +895,14 @@
                                                  );
 
             make_bk_action('booking_aproved', $res, $booking_form_show);
-
             $mail_body_to_send = str_replace('[content]', $booking_form_show['content'], $mail_body_to_send);
             $mail_body_to_send = apply_bk_filter('wpdev_booking_set_booking_edit_link_at_email', $mail_body_to_send, $res->booking_id );
 
             $mail_subject_to_send = replace_bk_shortcodes_in_form($mail_subject_to_send, $booking_form_show['_all_fields_'], true);
             $mail_body_to_send    = replace_bk_shortcodes_in_form($mail_body_to_send,    $booking_form_show['_all_fields_'], true);
-            $mail_body_to_send = str_replace('\n', '<br />', $mail_body_to_send);     // Fix issue of showing /n instead of the new line
-
+//$mail_body_to_send = str_replace(array("\r\n", "\r", "\n"), "<br />", $mail_body_to_send);     // Fix issue of showing /n instead of the new line
+//$mail_body_to_send = nl2br($mail_body_to_send);
+//debuge( htmlspecialchars ($mail_body_to_send) );
             $mail_recipients =  $booking_form_show['email'];
 
             $mail_headers = "From: $mail_sender\n";
@@ -1104,7 +1195,7 @@
 
             $mail_subject_to_send = replace_bk_shortcodes_in_form($mail_subject_to_send, $booking_form_show['_all_fields_'], true);
             $mail_body_to_send    = replace_bk_shortcodes_in_form($mail_body_to_send,    $booking_form_show['_all_fields_'], true);
-
+            $mail_body_to_send = str_replace('\n', '<br />', $mail_body_to_send);     // Fix issue of showing /n instead of the new line
 
 
 
@@ -1612,7 +1703,7 @@
     }
 
 
-    function renew_NumOfNewBookings($id_of_new_bookings, $is_new = '0' ){
+    function renew_NumOfNewBookings($id_of_new_bookings, $is_new = '0' , $user_id = 1 ){
 
         if (count($id_of_new_bookings) > 0 ) {
 
@@ -1621,8 +1712,13 @@
             $id_of_new_bookings = implode(',', $id_of_new_bookings);
             
             global $wpdb;
-            
-            $update_sql = "UPDATE ".$wpdb->prefix ."booking AS bk SET bk.is_new = ".$is_new." WHERE bk.booking_id IN  ( ".$id_of_new_bookings." ) ";
+//debuge($id_of_new_bookings);           
+            if ($id_of_new_bookings == 'all') {
+                $update_sql = "UPDATE ".$wpdb->prefix ."booking AS bk SET bk.is_new = ".$is_new." ";   
+//debuge($update_sql);                
+                $update_sql = apply_bk_filter('update_sql_for_checking_new_bookings', $update_sql, 0 , $user_id );
+            } else
+                $update_sql = "UPDATE ".$wpdb->prefix ."booking AS bk SET bk.is_new = ".$is_new." WHERE bk.booking_id IN  ( ".$id_of_new_bookings." ) ";
 
             if ( false === $wpdb->query( wpdevbk_db_prepare($update_sql) ) ) {
                 bk_error('Error during updating status of bookings at DB',__FILE__,__LINE__);
@@ -1633,8 +1729,7 @@
 
 
     function wpdev_bk_is_this_demo(){
-// TODO: Remove it        
-//return  false;
+        // return  true;
         if  (
                 ( strpos($_SERVER['SCRIPT_FILENAME'],'onlinebookingcalendar.com') !== FALSE ) ||
                 ( strpos($_SERVER['HTTP_HOST'],'onlinebookingcalendar.com') !== FALSE ) ||
@@ -1844,15 +1939,15 @@
          function wpdev_bk_show_ajax_message($mess, $show_time = 3000, $is_hide=false) {
         ?> <script type="text/javascript">
             document.getElementById('ajax_working').innerHTML =
-            '<div class="info_message ajax_message" id="ajax_message">\n\
+            '<div class="updated ajax_message" id="ajax_message">\n\
                 <div style="float:left;">'+'<?php echo $mess; ?>'+'</div> \n\
-                <div  style="float:left;width:80px;margin-top:-3px;">\n\
+                <div class="wpbc_spin_loader">\n\
                        <img src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/ajax-loader.gif">\n\
                 </div>\n\
             </div>';
 
-            jQuery('.info_message').animate({opacity: 1},<?php echo $show_time; ?>);
-            <?php if($is_hide) { ?> jQuery('.info_message').fadeOut(2000); <?php } ?>
+            jQuery('.updated.ajax_message').animate({opacity: 1},<?php echo $show_time; ?>);
+            <?php if($is_hide) { ?> jQuery('.updated.ajax_message').fadeOut(2000); <?php } ?>
 
         </script> <?php
     }

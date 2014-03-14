@@ -95,7 +95,7 @@ class WPBC_Dismiss {
         }
         wp_nonce_field('wpbc_ajax_admin_nonce',  "wpbc_admin_panel_dismiss_window_nonce" ,  true , true );
         // Show Hide link
-        ?><a class="<?php echo $this->html_class; ?>" href="javascript:;" 
+        ?><a class="<?php echo $this->html_class; ?>" href="javascript:void(0)" 
              onclick="javascript: wpbc_hide_window('<?php echo $this->element_id; ?>');
                                  wpbc_dismiss_window(<?php echo get_bk_current_user_id(); ?>, '<?php echo $this->element_id; ?>');"
           ><?php echo $this->title; ?></a><?php

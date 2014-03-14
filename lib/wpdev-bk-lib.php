@@ -112,7 +112,7 @@
             }
 
             // If we are do not Apply POST or custom GET, so  Saved params apply to REQUEST
-            if (! isset($_REQUEST['wh_approved'])) {                            // We are do not have approved or pending value, so its mean that user open the page as default, without clicking on Filter apply.
+            if ( (! isset($_REQUEST['wh_approved'])) && (! isset($_REQUEST['scroll_day'])) ) {                            // We are do not have approved or pending value, so its mean that user open the page as default, without clicking on Filter apply.
                 foreach ($wpdevbk_filter_params as $filter_key => $filter_value) {
                     $_REQUEST[$filter_key] = $filter_value ;                    // Set to REQUEST
                 }
@@ -131,7 +131,7 @@
                 if ($dt == '-') {       $short_dates_content .= '<span class="date_tire"> - </span>';
                 } elseif ($dt == ',') { $short_dates_content .= '<span class="date_tire">, </span>';
                 } else {
-                    $short_dates_content .= '<a href="javascript:;" class="field-booking-date ';
+                    $short_dates_content .= '<a href="javascript:void(0)" class="field-booking-date ';
                     if ($is_approved) $short_dates_content .= ' approved';
                     $short_dates_content .= '">';
 
@@ -175,13 +175,15 @@
           <div class="control-group" style="float:left;">
             <label for="<?php echo $wpdevbk_id; ?>" class="control-label"><?php echo $wpdevbk_control_label; ?></label>
             <div class="inline controls">
-                <div class="btn-group">
-                  <a href="#" data-toggle="dropdown" id="<?php echo $wpdevbk_id;?>_selector" class="btn dropdown-toggle"><?php echo $wpdevbk_selector_default; ?> &nbsp; <span class="caret"></span></a>
+                
+                <div class="btn-group">                    
+                  <a href="javascript:void(0)" data-toggle="dropdown" id="<?php echo $wpdevbk_id;?>_selector" class="button button-secondary dropdown-toggle"><label class="label_in_filters"
+                          ><?php echo $wpdevbk_help_block; ?>: </label> <span class="wpbc_selected_in_dropdown"><?php echo $wpdevbk_selector_default; ?></span> &nbsp; <span class="caret"></span></a>
                   <ul class="dropdown-menu">
                       <?php
                       foreach ($wpdevbk_selectors as $key=>$value) {
                         if ($value != 'divider') {
-                          ?><li><a href="#" onclick="javascript:jQuery('#<?php echo $wpdevbk_id;?>_selector').html(jQuery(this).html() + ' &nbsp; <span class=&quot;caret&quot;></span>');jQuery('#<?php echo $wpdevbk_id; ?>').val('<?php echo $value; ?>');" ><?php echo $key; ?></a></li><?php
+                          ?><li><a href="javascript:void(0)" onclick="javascript:showSelectedInDropdown('<?php echo $wpdevbk_id; ?>', jQuery(this).html(), '<?php echo $value; ?>');" ><?php echo $key; ?></a></li><?php
                         } else { ?><li class="divider"></li><?php }
                       } ?>
                   </ul>
@@ -205,7 +207,7 @@
            <!--label for="<?php echo $wpdevbk_id; ?>" class="control-label"><?php echo $wpdevbk_control_label; ?>:</label-->
            <div class="inline controls">
             
-            <a href="#" class="btn" data-toggle="button" name="checkboxbutton_<?php echo $wpdevbk_id; ?>" id="checkboxbutton_<?php echo $wpdevbk_id; ?>"
+            <a href="javascript:void(0)" class="btn" data-toggle="button" name="checkboxbutton_<?php echo $wpdevbk_id; ?>" id="checkboxbutton_<?php echo $wpdevbk_id; ?>"
                onclick="javascript:if (jQuery(this).attr('class').indexOf('active')>0) { jQuery('#<?php echo $wpdevbk_id; ?>').val('<?php echo $wpdevbk_selectors[0]; ?>'); } else { jQuery('#<?php echo $wpdevbk_id; ?>').val('<?php echo $wpdevbk_selectors[1]; ?>'); }; "
 
                ><?php echo $wpdevbk_control_label; ?></a>
@@ -234,15 +236,25 @@
           <div class="control-group" style="float:left;">
            <!--label for="<?php echo $wpdevbk_id; ?>" class="control-label"><?php echo $wpdevbk_control_label; ?>:</label-->
            <div class="inline controls">
-            <input type="text" class="span2"  placeholder="<?php echo $wpdevbk_control_label; ?>" value="<?php echo $wpdevbk_value; ?>" id="<?php echo $wpdevbk_id; ?>" name="<?php echo $wpdevbk_id; ?>" />
+               <div class="input-prepend">
+                   <span class="add-on">&nbsp;<?php echo $wpdevbk_help_block; ?>:&nbsp;</span>
+                   <input type="text" class="span2"  placeholder="<?php echo $wpdevbk_control_label; ?>" value="<?php echo $wpdevbk_value; ?>" id="<?php echo $wpdevbk_id; ?>" name="<?php echo $wpdevbk_id; ?>" />
+               </div>
             <p class="help-block"><?php echo $wpdevbk_help_block; ?></p>
            </div>
           </div>
         <?php
+        /*
+               <div class="input-prepend" style="padding:0;">
+                   <span class="add-on" style="" >&nbsp;<?php echo $wpdevbk_help_block; ?>:&nbsp;</span>
+                   <input type="text" style="display: block !important;float:left;" class="span2"  placeholder="<?php echo $wpdevbk_control_label; ?>" value="<?php echo $wpdevbk_value; ?>" id="<?php echo $wpdevbk_id; ?>" name="<?php echo $wpdevbk_id; ?>" />
+                   
+               </div>
+        */
     }
 
 
-    function wpdevbk_text_from_to_filter($wpdevbk_id, $wpdevbk_control_label, $wpdevbk_placeholder, $wpdevbk_help_block, $wpdevbk_id2, $wpdevbk_control_label2, $wpdevbk_placeholder2, $wpdevbk_help_block2, $wpdevbk_width, $input_append = '') {
+    function wpdevbk_text_from_to_filter($wpdevbk_id, $wpdevbk_control_label, $wpdevbk_placeholder, $wpdevbk_help_block, $wpdevbk_id2, $wpdevbk_control_label2, $wpdevbk_placeholder2, $wpdevbk_help_block2, $wpdevbk_width, $input_append = '', $input_append2 = '') {
 
             if (isset($_REQUEST[$wpdevbk_id]))    $wpdevbk_value = $_REQUEST[$wpdevbk_id];
             else                                  $wpdevbk_value = '';
@@ -252,18 +264,18 @@
           <div class="control-group" style="float:left;">
            <label for="<?php echo $wpdevbk_id; ?>" class="control-label"><?php echo $wpdevbk_control_label; ?></label>
            <div class="inline controls">
-            <?php if ( $input_append !== '' ) { ?><div class="input-append"><?php } ?>
+            <?php if ( $input_append !== '' ) { ?><div class="input-prepend"><span class="add-on"><?php echo $input_append ?></span><?php } ?>
             <input type="text" class="<?php echo $wpdevbk_width; ?>"  placeholder="<?php echo $wpdevbk_placeholder; ?>" value="<?php echo $wpdevbk_value; ?>" id="<?php echo $wpdevbk_id; ?>" name="<?php echo $wpdevbk_id; ?>" />
-            <?php if ( $input_append !== '' ) { ?><span class="add-on"><?php echo $input_append ?></span></div><?php } ?>
+            <?php if ( $input_append !== '' ) { ?></div><?php } ?>
             <p class="help-block"><?php echo $wpdevbk_help_block; ?></p>
            </div>
           </div>
            <div class="control-group" style="float:left;">
             <label for="<?php echo $wpdevbk_id2; ?>" class="control-label" style="margin-left: -5px; text-align: left; width: 10px;"><?php echo $wpdevbk_control_label2; ?></label>
             <div class="inline controls">
-            <?php if ( $input_append !== '' ) { ?><div class="input-append"><?php } ?>
+            <?php if ( $input_append2 !== '' ) { ?><div class="input-prepend"><span class="add-on"><?php echo $input_append2 ?></span><?php } ?>
                 <input type="text" class="<?php echo $wpdevbk_width; ?>"  placeholder="<?php echo $wpdevbk_placeholder2; ?>" value="<?php echo $wpdevbk_value2; ?>" id="<?php echo $wpdevbk_id2; ?>" name="<?php echo $wpdevbk_id2; ?>" />
-            <?php if ( $input_append !== '' ) { ?><span class="add-on"><?php echo $input_append ?></span></div><?php } ?>
+            <?php if ( $input_append2 !== '' ) { ?></div><?php } ?>
             <p class="help-block"><?php echo $wpdevbk_help_block2; ?></p>
            </div>
           </div>
@@ -300,56 +312,66 @@
                                 __('Today', 'wpdev-booking'),
                                 __('Previous dates', 'wpdev-booking'),
                                 __('All dates', 'wpdev-booking'),
-                                __('Some Next days', 'wpdev-booking'),
-                                __('Some Prior days', 'wpdev-booking'),
-                                __('Fixed dates interval', 'wpdev-booking'),
+                                __('Next', 'wpdev-booking'),
+                                __('Prior', 'wpdev-booking'),
+                                '',
                                );
-        ?>
+            ?>
             <script type="text/javascript">
-
                 function wpdevbk_days_selection_in_filter( primary_field, secondary_field, primary_value, secondary_value ) {
 
                     if (primary_value == '0') {         // Actual  = '', ''
                         jQuery('#' + primary_field   ).val('0');
                         jQuery('#' + secondary_field ).val('');
-                        jQuery('#'+primary_field+'_selector').html( '<?php echo esc_js($filter_labels[0]); ?>' + ' &nbsp; <span class="caret"></span>');
+                        jQuery('#'+primary_field+'_selector .wpbc_selected_in_dropdown').html( '<?php echo esc_js($filter_labels[0]); ?>' );
                     } else if (primary_value == '1') {  // Today
                         jQuery('#' + primary_field   ).val('1');
                         jQuery('#' + secondary_field ).val('');
-                        jQuery('#'+primary_field+'_selector').html( '<?php echo esc_js($filter_labels[1]); ?>' + ' &nbsp; <span class="caret"></span>');
+                        jQuery('#'+primary_field+'_selector .wpbc_selected_in_dropdown').html( '<?php echo esc_js($filter_labels[1]); ?>' );
                     } else if (primary_value == '2') {  // Previous
                         jQuery('#' + primary_field   ).val('2');
                         jQuery('#' + secondary_field ).val('');
-                        jQuery('#'+primary_field+'_selector').html( '<?php echo esc_js($filter_labels[2]); ?>' + ' &nbsp; <span class="caret"></span>');
+                        jQuery('#'+primary_field+'_selector .wpbc_selected_in_dropdown').html( '<?php echo esc_js($filter_labels[2]); ?>' );
                     } else if (primary_value == '3') { // All
                         jQuery('#' + primary_field   ).val('3');
                         jQuery('#' + secondary_field ).val('');
-                        jQuery('#'+primary_field+'_selector').html( '<?php echo esc_js($filter_labels[3]); ?>' + ' &nbsp; <span class="caret"></span>');
+                        jQuery('#'+primary_field+'_selector .wpbc_selected_in_dropdown').html( '<?php echo esc_js($filter_labels[3]); ?>' );
                     } else if (primary_value == '4') { // Next
                         jQuery('#' + primary_field   ).val('4');
                         jQuery('#' + secondary_field ).val(secondary_value);
-                        jQuery('#'+primary_field+'_selector').html( '<?php echo esc_js($filter_labels[4]) ; ?>' + ' &nbsp; <span class="caret"></span>');
+                        jQuery('#'+primary_field+'_selector .wpbc_selected_in_dropdown').html( '<?php echo esc_js($filter_labels[4]) ; ?> ' 
+                                + jQuery('#' + primary_field + 'next'  ).find(":selected").text() );
                     } else if (primary_value == '5') { // Prior
                         jQuery('#' + primary_field   ).val('5');
                         jQuery('#' + secondary_field ).val(secondary_value);
-                        jQuery('#'+primary_field+'_selector').html( '<?php echo esc_js($filter_labels[5]) ; ?>' + ' &nbsp; <span class="caret"></span>');
+                        jQuery('#'+primary_field+'_selector .wpbc_selected_in_dropdown').html( '<?php echo esc_js($filter_labels[5]) ; ?> ' 
+                                + jQuery('#' + primary_field + 'prior'  ).find(":selected").text()  );
                     } else if (primary_value == '6') { // Fixed
                         jQuery('#' + primary_field   ).val(secondary_value[0]);
                         jQuery('#' + secondary_field ).val(secondary_value[1]);
-                        jQuery('#'+primary_field+'_selector').html( '<?php echo esc_js($filter_labels[6]) ; ?>' + ' &nbsp; <span class="caret"></span>');
+                        jQuery('#'+primary_field+'_selector .wpbc_selected_in_dropdown').html( '<?php echo esc_js($filter_labels[6]) ; ?><strong>' 
+                                + jQuery('#' + primary_field   + 'fixeddates'  ).val() + ' - '
+                                + jQuery('#' + secondary_field + 'fixeddates'  ).val() + '</strong>'
+                               );
                     }
                     jQuery('#' + primary_field+ '_container').hide();
                 }
-
+                <?php if ( isset($_REQUEST[ $wpdevbk_id ]) ) { ?>
+                    jQuery(document).ready( function(){
+                        jQuery('#<?php echo $wpdevbk_id; ?>_container .button.button-primary').trigger( "click" );
+                    });
+                <?php } ?>
+            
             </script>
-
           <div class="control-group" style="float:left;">
             <label for="<?php echo $wpdevbk_id; ?>" class="control-label"><?php echo $wpdevbk_control_label; ?></label>
             <div class="inline controls">
                 <input type="hidden" value="<?php echo $wpdevbk_value; ?>"  id="<?php echo $wpdevbk_id; ?>"  name="<?php echo $wpdevbk_id; ?>" />
                 <input type="hidden" value="<?php echo $wpdevbk_value2; ?>" id="<?php echo $wpdevbk_id2; ?>" name="<?php echo $wpdevbk_id2; ?>" />
                 <div class="btn-group">
-                    <a onclick="javascript:jQuery('#<?php echo $wpdevbk_id; ?>_container').show();" id="<?php echo $wpdevbk_id; ?>_selector" data-toggle="dropdown"  class="btn dropdown-toggle" href="#"><?php
+                    <a onclick="javascript:jQuery('#<?php echo $wpdevbk_id; ?>_container').show();" id="<?php echo $wpdevbk_id; ?>_selector" data-toggle="dropdown"  
+                       class="button button-secondary dropdown-toggle" href="javascript:void(0)"><label class="label_in_filters"
+                          ><?php echo $wpdevbk_help_block; ?>: </label>  <span class="wpbc_selected_in_dropdown"><?php
                     if ( isset($_REQUEST[ $wpdevbk_id ]) ) {
                         if ( $_REQUEST[ $wpdevbk_id ] == '0' ) echo $filter_labels[0];
                         else if ( $_REQUEST[ $wpdevbk_id ] == '1' ) echo $filter_labels[1];
@@ -361,23 +383,26 @@
                     } else {
                         echo $filter_labels[ $default_item ];
                     }
-                    ?> &nbsp; <span class="caret"></span></a>
+                    ?></span> &nbsp; <span class="caret"></span></a>
                     <ul class="dropdown-menu" style="display:none;" id="<?php echo $wpdevbk_id; ?>_container" >
                         <?php   if ( ! in_array(0, $exclude_items ) ) { ?>
-                        <li><a onclick="javascript:wpdevbk_days_selection_in_filter( '<?php echo $wpdevbk_id; ?>', '<?php echo $wpdevbk_id2; ?>', '0' , '' );" href="#"><?php echo $filter_labels[0]; ?></a></li>
+                        <li><a onclick="javascript:wpdevbk_days_selection_in_filter( '<?php echo $wpdevbk_id; ?>', '<?php echo $wpdevbk_id2; ?>', '0' , '' );" href="javascript:void(0)"><?php echo $filter_labels[0]; ?></a></li>
                         <?php } if ( ! in_array(1, $exclude_items ) ) { ?>
-                        <li><a onclick="javascript:wpdevbk_days_selection_in_filter( '<?php echo $wpdevbk_id; ?>', '<?php echo $wpdevbk_id2; ?>', '1' , '' );" href="#"><?php echo $filter_labels[1]; ?></a></li>
+                        <li><a onclick="javascript:wpdevbk_days_selection_in_filter( '<?php echo $wpdevbk_id; ?>', '<?php echo $wpdevbk_id2; ?>', '1' , '' );" href="javascript:void(0)"><?php echo $filter_labels[1]; ?></a></li>
                         <?php } if ( ! in_array(2, $exclude_items ) ) { ?>
-                        <li><a onclick="javascript:wpdevbk_days_selection_in_filter( '<?php echo $wpdevbk_id; ?>', '<?php echo $wpdevbk_id2; ?>', '2' , '' );" href="#"><?php echo $filter_labels[2]; ?></a></li>
+                        <li><a onclick="javascript:wpdevbk_days_selection_in_filter( '<?php echo $wpdevbk_id; ?>', '<?php echo $wpdevbk_id2; ?>', '2' , '' );" href="javascript:void(0)"><?php echo $filter_labels[2]; ?></a></li>
                         <?php } if ( ! in_array(3, $exclude_items ) ) { ?>
-                        <li><a onclick="javascript:wpdevbk_days_selection_in_filter( '<?php echo $wpdevbk_id; ?>', '<?php echo $wpdevbk_id2; ?>', '3' , '' );" href="#"><?php echo $filter_labels[3]; ?></a></li>
+                        <li><a onclick="javascript:wpdevbk_days_selection_in_filter( '<?php echo $wpdevbk_id; ?>', '<?php echo $wpdevbk_id2; ?>', '3' , '' );" href="javascript:void(0)"><?php echo $filter_labels[3]; ?></a></li>
                         <?php } ?>
                         <li class="divider"></li>
                         <?php   if ( ! in_array(4, $exclude_items ) ) { ?>
-                        <li><div style="margin-left:15px;"> 
+                        <li><div style="line-height: 2em;margin-left: 10px;"> 
+                              <fieldset>
                                 <input <?php if ( isset($_REQUEST[ $wpdevbk_id . 'days_interval_Radios']) ) if ( $_REQUEST[ $wpdevbk_id . 'days_interval_Radios'] == 'next' ) echo ' checked="CHECKED" ';  ?>
-                                    type="radio" value="next" id="<?php echo $wpdevbk_id; ?>days_interval1" name="<?php echo $wpdevbk_id; ?>days_interval_Radios" style="margin:-2px 5px 0px -5px;">
-                                <span><?php _e('Next', 'wpdev-booking'); ?>: </span>
+                                    type="radio" value="next" id="<?php echo $wpdevbk_id; ?>days_interval1" name="<?php echo $wpdevbk_id; ?>days_interval_Radios" 
+                                    style="margin:0;vertical-align: baseline;" />
+                                <label style="padding-left: 0 !important;" for="<?php echo $wpdevbk_id; ?>days_interval1"><?php _e('Next', 'wpdev-booking'); ?>: </label>                                
+                              <div class="btn-group" style="float: right;margin-right: 10px;">  
                                 <select class="span1" style="width:85px;" id="<?php echo $wpdevbk_id; ?>next" name="<?php echo $wpdevbk_id; ?>next"
                                         onfocus="javascript:jQuery('#<?php echo $wpdevbk_id; ?>days_interval1').prop('checked', true);"
                                         >
@@ -390,12 +415,17 @@
                                   }
                                   ?>
                                 </select>
+                              </div>
+                              </fieldset>  
                             </div></li>
                         <?php } if ( ! in_array(5, $exclude_items ) ) { ?>
-                        <li><div style="margin-left:15px;">
+                        <li><div style="line-height: 2em;margin-left: 10px;"> 
+                            <fieldset>
                                <input  <?php if ( isset($_REQUEST[ $wpdevbk_id . 'days_interval_Radios']) ) if ( $_REQUEST[ $wpdevbk_id . 'days_interval_Radios'] == 'prior' ) echo ' checked="CHECKED" ';  ?>
-                                    type="radio" value="prior" id="<?php echo $wpdevbk_id; ?>days_interval2" name="<?php echo $wpdevbk_id; ?>days_interval_Radios" style="margin:-2px 5px 0px -5px;">
-                                <span><?php _e('Prior', 'wpdev-booking'); ?>: </span>
+                                    type="radio" value="prior" id="<?php echo $wpdevbk_id; ?>days_interval2" name="<?php echo $wpdevbk_id; ?>days_interval_Radios" 
+                                    style="margin:0;vertical-align: baseline;" />
+                                <label style="padding-left: 0 !important;" for="<?php echo $wpdevbk_id; ?>days_interval2"><?php _e('Prior', 'wpdev-booking'); ?>: </label>
+                            <div class="btn-group" style="float: right;margin-right: 10px;">  
                                 <select class="span1" style="width:85px;" id="<?php echo $wpdevbk_id; ?>prior" name="<?php echo $wpdevbk_id; ?>prior"
                                         onfocus="javascript:jQuery('#<?php echo $wpdevbk_id; ?>days_interval2').prop('checked', true);"
                                         >
@@ -408,44 +438,52 @@
                                   }
                                   ?>
                                 </select>
+                            </div>
+                            </fieldset>                                
                             </div></li>
                         <?php } if ( ! in_array(6, $exclude_items ) ) { ?>
-                        <li>    
+                        <li>  
+                            <fieldset>
                             <input  <?php if ( isset($_REQUEST[ $wpdevbk_id . 'days_interval_Radios']) ) if ( $_REQUEST[ $wpdevbk_id . 'days_interval_Radios'] == 'fixed' ) echo ' checked="CHECKED" ';  ?>
                                     type="radio"  value="fixed" 
                                     id="<?php echo $wpdevbk_id; ?>days_interval3" 
-                                    name="<?php echo $wpdevbk_id; ?>days_interval_Radios" style="margin:0 0 0 10px;">
-                            <div style="margin-left:30px;margin-top:-17px;">
-                                <div><?php _e('Check-in', 'wpdev-booking'); ?>:</div>
-                                <div class="input-append">
-                                    <input style="width:100px;" type="text" class="span2<?php echo $wpdevbk_width; ?> wpdevbk-filters-section-calendar"  placeholder="<?php echo '2012-02-25'; ?>"
-                                           onfocus="javascript:jQuery('#<?php echo $wpdevbk_id; ?>days_interval3').prop('checked', true);"
-                                           value="<?php if ( isset($_REQUEST[ $wpdevbk_id . 'fixeddates']) )  echo $_REQUEST[ $wpdevbk_id . 'fixeddates']; ?>"  id="<?php echo $wpdevbk_id; ?>fixeddates"  name="<?php echo $wpdevbk_id; ?>fixeddates" />
-                                    <span class="add-on"><?php echo $input_append ?></span>
-                                </div>
-                                <div style="margin-top: 10px;"><?php _e('Check-out', 'wpdev-booking'); ?>:</div>
-                                <div class="input-append">
-                                    <input style="width:100px;" type="text" class="span2<?php echo $wpdevbk_width; ?> wpdevbk-filters-section-calendar"  placeholder="<?php echo '2012-02-25'; ?>"
-                                           onfocus="javascript:jQuery('#<?php echo $wpdevbk_id; ?>days_interval3').prop('checked', true);"
-                                           value="<?php if ( isset($_REQUEST[ $wpdevbk_id2 . 'fixeddates']) )  echo $_REQUEST[ $wpdevbk_id2 . 'fixeddates']; ?>"  id="<?php echo $wpdevbk_id2; ?>fixeddates"  name="<?php echo $wpdevbk_id2; ?>fixeddates" />
-                                    <span class="add-on"><?php echo $input_append ?></span>
-                                </div>
-                            </div>
+                                    name="<?php echo $wpdevbk_id; ?>days_interval_Radios" 
+                                    style="margin:0 0 0 10px;vertical-align: middle;">                                                        
+                                <label class="check_in_out" for="<?php echo $wpdevbk_id; ?>fixeddates"><?php _e('Check-in', 'wpdev-booking'); ?>:</label>
+                                <div style="margin-left:30px;margin-bottom: 10px;">
+                                    <div class="input-append">
+                                        <input style="width:100px;" type="text" class="span2<?php echo $wpdevbk_width; ?> wpdevbk-filters-section-calendar"  placeholder="<?php echo '2012-02-25'; ?>"
+                                               onfocus="javascript:jQuery('#<?php echo $wpdevbk_id; ?>days_interval3').prop('checked', true);"
+                                               value="<?php if ( isset($_REQUEST[ $wpdevbk_id . 'fixeddates']) )  echo $_REQUEST[ $wpdevbk_id . 'fixeddates']; ?>" 
+                                               id="<?php echo $wpdevbk_id; ?>fixeddates"  name="<?php echo $wpdevbk_id; ?>fixeddates" />
+                                        <span class="add-on"><?php echo $input_append ?></span>
+                                    </div>
+                                    <div class="clear"></div>
+                                    <label class="check_in_out" style="margin-top: 10px;" for="<?php echo $wpdevbk_id2; ?>fixeddates"><?php _e('Check-out', 'wpdev-booking'); ?>:</label>
+                                    <div class="input-append">
+                                        <input style="width:100px;" type="text" class="span2<?php echo $wpdevbk_width; ?> wpdevbk-filters-section-calendar"  placeholder="<?php echo '2012-02-25'; ?>"
+                                               onfocus="javascript:jQuery('#<?php echo $wpdevbk_id; ?>days_interval3').prop('checked', true);"
+                                               value="<?php if ( isset($_REQUEST[ $wpdevbk_id2 . 'fixeddates']) )  echo $_REQUEST[ $wpdevbk_id2 . 'fixeddates']; ?>"  
+                                               id="<?php echo $wpdevbk_id2; ?>fixeddates"  name="<?php echo $wpdevbk_id2; ?>fixeddates" />
+                                        <span class="add-on"><?php echo $input_append ?></span>
+                                    </div>
+                                </span>
+                            </fieldset>
+                            <div class="clear"></div>
                         </li>
                         <?php }  ?>
                         <li class="divider"></li>
                         <li style="margin: 0;padding: 0 5px;text-align: right;">
-                            <div class="btn-toolbar" style="margin:0px;">
+                            <div class="btn-toolbar" style="margin:0px;width:170px;">
                             <div class="btn-group">
-                                <button type="button" class="btn btn-primary"
+                                <button type="button" class="button button-primary"
                                     onclick="javascript:
                                     var rad_val = jQuery('input:radio[name=<?php echo $wpdevbk_id; ?>days_interval_Radios]:checked').val();
                                     if (rad_val == 'next') wpdevbk_days_selection_in_filter( '<?php echo $wpdevbk_id; ?>', '<?php echo $wpdevbk_id2; ?>', '4' , jQuery('#<?php echo $wpdevbk_id; ?>next').val() );
                                     if (rad_val == 'prior') wpdevbk_days_selection_in_filter( '<?php echo $wpdevbk_id; ?>', '<?php echo $wpdevbk_id2; ?>', '5' , jQuery('#<?php echo $wpdevbk_id; ?>prior').val() );
                                     if (rad_val == 'fixed') wpdevbk_days_selection_in_filter( '<?php echo $wpdevbk_id; ?>', '<?php echo $wpdevbk_id2; ?>', '6' , [ jQuery('#<?php echo $wpdevbk_id; ?>fixeddates').val(), jQuery('#<?php echo $wpdevbk_id2; ?>fixeddates').val()  ]  );
-                                "    ><?php _e('Apply', 'wpdev-booking'); ?></button>
-                            </div><div class="btn-group">
-                                <button type="button" class="btn"
+                                "    ><?php _e('Apply', 'wpdev-booking'); ?></button>                            
+                                <button type="button" class="button button-secondary"
                                     onclick="javascript: jQuery('#<?php echo $wpdevbk_id; ?>_container').hide();"
                                 ><?php _e('Close', 'wpdev-booking'); ?></button>
                               </div>
@@ -475,45 +513,45 @@
             <label for="<?php echo $wpdevbk_id; ?>" class="control-label"><?php echo $wpdevbk_control_label; ?></label>
             <div class="inline controls">
                 <div class="btn-group">
-                  <a onclick="javascript:jQuery('#<?php echo $wpdevbk_id; ?>_container').show();" id="<?php echo $wpdevbk_id;?>_selector" class="btn dropdown-toggle"  href="#" data-toggle="dropdown"  ><?php echo $wpdevbk_selector_default; ?> &nbsp; <span class="caret"></span></a>
+                  <a onclick="javascript:jQuery('#<?php echo $wpdevbk_id; ?>_container').show();" id="<?php echo $wpdevbk_id;?>_selector" class="button button-secondary dropdown-toggle"  href="javascript:void(0)" data-toggle="dropdown"  ><label class="label_in_filters"
+                          ><?php echo $wpdevbk_help_block; ?>: </label> <span class="wpbc_selected_in_dropdown"><?php echo $wpdevbk_selector_default; ?></span>&nbsp; <span class="caret"></span></a>
                   <ul class="dropdown-menu"  id="<?php echo $wpdevbk_id; ?>_container"  style="display:none;"  >
                       <?php
                       foreach ($wpdevbk_selectors as $key=>$value) {
                         if ($value != 'divider') {
-                          ?><li><a href="#" onclick="javascript:jQuery('#<?php echo $wpdevbk_id;?>_selector').html(jQuery(this).html() + ' &nbsp; <span class=&quot;caret&quot;></span>');jQuery('#<?php echo $wpdevbk_id; ?>').val('<?php echo $value; ?>');jQuery('#<?php echo $wpdevbk_id; ?>_container').hide();" ><?php echo $key; ?></a></li><?php
+                          ?><li><a href="javascript:void(0)" onclick="javascript:showSelectedInDropdown('<?php echo $wpdevbk_id; ?>', jQuery(this).html(), '<?php echo $value; ?>');" ><?php echo $key; ?></a></li><?php
                         } else { ?><li class="divider"></li><?php }
                       } ?>
+                    <li class="divider"></li>
+                    <li style="margin: 0;padding: 0 5px 0 15px;">
+                        <div><?php _e('Custom', 'wpdev-booking'); ?>: </div>
+                        <input style="width:150px;margin:5px 0; border-radius: 5px; -moz-border-radius: 5px; -webkit-border-radius: 5px;" type="text"  placeholder=""
+                                   value="<?php $pos = strpos($wpdevbk_value, 'group_'); if (( $pos === false ) && ($wpdevbk_value !== 'all'))  echo $wpdevbk_value; ?>"
+                                   id="<?php echo $wpdevbk_id; ?>custom"  name="<?php echo $wpdevbk_id; ?>custom" />
+                    </li>
 
-
-                        <li class="divider"></li>
-                        <li style="margin: 0;padding: 0 5px 0 15px;">
-                            <div><?php _e('Custom', 'wpdev-booking'); ?>: </div>
-                            <input style="width:150px;" type="text"  placeholder=""
-                                       value="<?php $pos = strpos($wpdevbk_value, 'group_'); if (( $pos === false ) && ($wpdevbk_value !== 'all'))  echo $wpdevbk_value; ?>"
-                                       id="<?php echo $wpdevbk_id; ?>custom"  name="<?php echo $wpdevbk_id; ?>custom" />
-                        </li>
-
-                        <li class="divider"></li>
-                        <li style="margin: 0;padding: 0 5px;text-align: right;">
-                            <div class="btn-toolbar" style="margin:0px;">
-                            <div class="btn-group">
-                                <button type="button" class="btn btn-primary"
-                                    onclick="javascript:
-                                    var custom_val = jQuery('#<?php echo $wpdevbk_id; ?>custom').val();
-                                    if (custom_val != '') {
-                                        jQuery('#<?php echo $wpdevbk_id; ?>').val( custom_val );
-                                        jQuery('#<?php echo $wpdevbk_id;?>_selector').html( custom_val + ' &nbsp; <span class=&quot;caret&quot;></span>');
-                                    }
-                                    jQuery('#<?php echo $wpdevbk_id; ?>_container').hide();
-                                "    ><?php _e('Apply', 'wpdev-booking'); ?></button>
-                            </div><div class="btn-group">
-                                <button type="button" class="btn"
-                                    onclick="javascript: jQuery('#<?php echo $wpdevbk_id; ?>_container').hide();"
-                                ><?php _e('Close', 'wpdev-booking'); ?></button>
-                              </div>
-                            </div>
-                        </li>
-
+                    <li class="divider"></li>
+                    <li style="margin: 0;padding: 0 5px;text-align: right;">
+                        <div class="btn-toolbar" style="margin:0px;">
+                        <div class="btn-group">
+                            <button type="button" class="button button-primary"
+                                onclick="javascript:
+                                var custom_val = jQuery('#<?php echo $wpdevbk_id; ?>custom').val();
+                                if (custom_val != '') {
+                                    
+                                    showSelectedInDropdown('<?php echo $wpdevbk_id; ?>', custom_val, custom_val);
+                                    //jQuery('#<?php echo $wpdevbk_id; ?>').val( custom_val );
+                                    //jQuery('#<?php echo $wpdevbk_id;?>_selector').html( custom_val + ' &nbsp; <span class=&quot;caret&quot;></span>');
+                                }
+                                jQuery('#<?php echo $wpdevbk_id; ?>_container').hide();
+                            "    ><?php _e('Apply', 'wpdev-booking'); ?></button>
+                        
+                            <button type="button" class="button button-secondary"
+                                onclick="javascript: jQuery('#<?php echo $wpdevbk_id; ?>_container').hide();"
+                            ><?php _e('Close', 'wpdev-booking'); ?></button>
+                          </div>
+                        </div>
+                    </li>
                   </ul>
                   <input type="hidden" value="<?php echo $wpdevbk_selector_default_value; ?>" id="<?php echo $wpdevbk_id; ?>" name="<?php echo $wpdevbk_id; ?>" />
                 </div>
@@ -535,11 +573,11 @@
                onclick="javascript:jQuery('#<?php echo $wpdevbk_id; ?>_container').show();" 
                id="<?php echo $wpdevbk_id; ?>_selector" 
                data-toggle="dropdown"  
-               class="btn dropdown-toggle tooltip_top" href="#"
+               class="button button-secondary dropdown-toggle tooltip_top" href="javascript:void(0)"
                data-original-title="<?php echo _e('Custom','wpdev-booking') ?>"  rel="tooltip" 
             ><i class="icon-screenshot"></i> &nbsp; <span class="caret" style="border-top-color: #333;"></span></a>
 
-            <ul class="dropdown-menu" style="display:none; margin: 9px 0 0 70px;" id="<?php echo $wpdevbk_id; ?>_container" >
+            <ul class="dropdown-menu" style="display:none; margin:0 0 0 70px;" id="<?php echo $wpdevbk_id; ?>_container" >
                 <li><a onclick="javascript:jQuery('#<?php echo $wpdevbk_id; ?>_container').hide();" 
                        href="<?php echo $bk_admin_url .$scroll_params[2]; ?>"><?php echo $scroll_titles[2]; ?></a></li>
                 <li class="divider"></li>
@@ -557,14 +595,14 @@
                 <li class="divider"></li>
 
                 <li style="margin: 0;padding: 0 5px;text-align: right;">
-                    <div class="btn-toolbar" style="margin:0px;">
+                    <div class="btn-toolbar" style="margin:0px;width:170px;text-align: right;">
                     <div class="btn-group">
-                        <button type="button" class="btn btn-primary"
+                        <button type="button" class="button button-primary"
                             onclick="javascript:jQuery('#<?php echo $wpdevbk_id; ?>_container').hide();
                             window.location.href='<?php echo $bk_admin_url . '&scroll_start_date=' ; ?>'+ jQuery('#<?php echo $wpdevbk_id; ?>currentdate').val();"                                    
                             ><?php _e('Apply', 'wpdev-booking'); ?></button>
-                    </div><div class="btn-group">
-                        <button type="button" class="btn"
+                    
+                        <button type="button" class="button button-secondary"
                             onclick="javascript: jQuery('#<?php echo $wpdevbk_id; ?>_container').hide();"
                         ><?php _e('Close', 'wpdev-booking'); ?></button>
                       </div>
@@ -586,11 +624,11 @@
 
         ?><div id="booking-listing-view-mode-buttons" class="btn-group btn-group-vertical" data-toggle="buttons-radio">
                 <a id="btn_vm_listing" rel="tooltip" data-original-title="<?php  _e('Booking Listing', 'wpdev-booking'); ?>"  
-                   class="tooltip_top btn" <?php if ($selected_view_mode=='vm_listing') { echo ' data-toggle="button" ' ; } ?>               
+                   class="tooltip_top button button-secondary" <?php if ($selected_view_mode=='vm_listing') { echo ' data-toggle="button" ' ; } ?>               
                    href="<?php echo $bk_admin_url . '&view_mode=vm_listing'; ?>" onclick="javascript:;" 
                    ><i class="icon-align-justify"></i></a>
                 <a id="btn_vm_calendar" rel="tooltip" data-original-title="<?php  _e('Calendar Overview', 'wpdev-booking'); ?>"  
-                   class="tooltip_bottom btn" <?php if ($selected_view_mode=='vm_calendar') { echo ' data-toggle="button" ' ; } ?>                    
+                   class="tooltip_bottom  button button-secondary" <?php if ($selected_view_mode=='vm_calendar') { echo ' data-toggle="button" ' ; } ?>                    
                    href="<?php echo $bk_admin_url . '&view_mode=vm_calendar'; ?>" onclick="javascript:;"  
                    ><i class="icon-calendar"></i></a>
             </div>
@@ -621,9 +659,9 @@
         if ( ($version == 'biz_m') )     $upgrade_lnk = "http://wpbookingcalendar.com/upgrade-m" .$multiv;
         ?>
         <span class="dropdown pull-right">
-            <a href="#" data-toggle="dropdown" class="dropdown-toggle nav-tab ">
-                <img class="menuicons" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/<?php echo $my_icon; ?>">
-                <?php echo $title; ?> <b class="caret" style="border-top-color: #333333 !important;"></b></a>
+            <a href="javascript:void(0)" data-toggle="dropdown" class="dropdown-toggle nav-tab "
+               ><i class="icon-question-sign"></i> <?php /** ?><img class="menuicons" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/<?php echo $my_icon; ?>"><?php /**/ 
+                echo $title; ?> <b class="caret" style="border-top-color: #333333 !important;"></b></a>
           <ul class="dropdown-menu" id="menu1" style="right:0px; left:auto;">
             <li><a href="<?php echo esc_url( admin_url( add_query_arg( array( 'page' => 'wpbc-about' ), 'index.php' ) ) ); ?>"><?php _e('About Booking Calendar', 'wpdev-booking'); ?></a></li>
             <li class="divider"></li>
@@ -950,6 +988,7 @@
 
         // SQL - WHERE -  D a t e s  (BK)
         function set_dates_filter_for_sql($wh_booking_date, $wh_booking_date2, $pref = 'dt.') {
+            
                 $sql_where= '';
                 if ($pref == 'dt.')  { $and_pre = ' AND '; $and_suf = ''; }
                 else                 { $and_pre = ''; $and_suf = ' AND '; }
@@ -1166,8 +1205,23 @@
         }
 
         
+        if ( false ) {
+            // If we selected the Dates as "Today", then show only the bookings, where check in date is Today 
+            if ( (isset($args['wh_booking_date'])) && ($args['wh_booking_date'] == '1') ) {
+                $today_mysql_format=date('Y-m-d');
+                foreach ($bookings as $bc_id=>$bc_value) {
+                    $check_in_date = $bc_value->dates_short[0];
+                    $check_in_date = explode(' ',$check_in_date);
+                    $check_in_date = $check_in_date[0]; // 2014-02-25
+                    if ( $today_mysql_format != $check_in_date ) {
+                        unset($bookings[$bc_id]);
+                        $bookings_count--;
+                    }
+                }
+            } 
+        }
         
-//debuge(array($bookings , $booking_types, $bookings_count, $page_num,  $page_items_count));
+        //debuge(array($bookings , $booking_types, $bookings_count, $page_num,  $page_items_count));
         return array($bookings , $booking_types, $bookings_count, $page_num,  $page_items_count);
     }
 
@@ -1187,7 +1241,7 @@
         // Setting $_REQUEST['wh_booking_type']
         if (function_exists('wpdevbk_check_wh_booking_type_param_in_request'))
             wpdevbk_check_wh_booking_type_param_in_request() ;                  // DONE!
-        
+
         // If  "wh_booking_type" is not set, and current user  is not superadmin, then set to  - $_REQUEST['wh_booking_type'] - booking resource from regular user        
         make_bk_action('check_for_resources_of_notsuperadmin_in_booking_listing' ); // DONE!
                 
@@ -1270,10 +1324,24 @@
                 <div class="nav-tabs">
 
                     <?php $title = __('Filter', 'wpdev-booking'); $my_icon = 'Season-64x64.png'; $my_tab = 'filter';  $my_additinal_class= ''; ?>
-                    <?php if ($_REQUEST['tab'] == 'filter') {  $slct_a = 'selected'; $selected_title = $title; $selected_icon = $my_icon; } else {  $slct_a = ''; } ?><a class="nav-tab <?php if ($slct_a == 'selected') { echo ' nav-tab-active '; } echo $my_additinal_class; ?>" title="<?php //echo __('Customization of booking form fields','wpdev-booking');  ?>"  href="#" onclick="javascript:jQuery('.visibility_container').hide(); jQuery('#<?php echo $my_tab; ?>').show();jQuery('.nav-tab').removeClass('nav-tab-active');jQuery(this).addClass('nav-tab-active');"><img class="menuicons" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/<?php echo $my_icon; ?>"><?php  if ($is_only_icons) echo '&nbsp;'; else echo $title; ?></a>
+                    <?php if ($_REQUEST['tab'] == 'filter') {  $slct_a = 'selected'; $selected_title = $title; $selected_icon = $my_icon; } else {  $slct_a = ''; } ?><a class="nav-tab <?php if ($slct_a == 'selected') { echo ' nav-tab-active '; } echo $my_additinal_class; ?>" title="<?php //echo __('Customization of booking form fields','wpdev-booking');  ?>"  href="javascript:void(0)" onclick="javascript:
+                                jQuery('.visibility_container').hide(); 
+                                jQuery('#<?php echo $my_tab; ?>').show();
+                                jQuery('.nav-tab').removeClass('nav-tab-active');                                
+                                jQuery(this).addClass('nav-tab-active');
+                                jQuery('.nav-tab i.icon-white').removeClass('icon-white');
+                                jQuery('.nav-tab-active i').addClass('icon-white');"
+                       ><i class="<?php if ($slct_a == 'selected') echo 'icon-white '; ?>icon-cog"></i><span class="nav-tab-text"> <?php /** ?><img class="menuicons" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/<?php echo $my_icon; ?>"><?php /**/ ?><?php  if ($is_only_icons) echo '&nbsp;'; else echo $title; ?></span></a>
 
                     <?php $title = __('Actions', 'wpdev-booking'); $my_icon = 'actionservices24x24.png'; $my_tab = 'actions';  $my_additinal_class= ''; ?>
-                    <?php if ($_REQUEST['tab'] == 'actions') {  $slct_a = 'selected'; $selected_title = $title; $selected_icon = $my_icon; } else {  $slct_a = ''; } ?><a class="nav-tab <?php if ($slct_a == 'selected') { echo ' nav-tab-active '; } echo $my_additinal_class;  ?>" title="<?php //echo __('Customization of booking form fields','wpdev-booking');  ?>"  href="#" onclick="javascript:jQuery('.visibility_container').hide(); jQuery('#<?php echo $my_tab; ?>').show();jQuery('.nav-tab').removeClass('nav-tab-active');jQuery(this).addClass('nav-tab-active');"><img class="menuicons" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/<?php echo $my_icon; ?>"><?php  if ($is_only_icons) echo '&nbsp;'; else echo $title; ?></a>
+                    <?php if ($_REQUEST['tab'] == 'actions') {  $slct_a = 'selected'; $selected_title = $title; $selected_icon = $my_icon; } else {  $slct_a = ''; } ?><a class="nav-tab <?php if ($slct_a == 'selected') { echo ' nav-tab-active '; } echo $my_additinal_class;  ?>" title="<?php //echo __('Customization of booking form fields','wpdev-booking');  ?>"  href="javascript:void(0)" onclick="javascript:
+                                jQuery('.visibility_container').hide(); 
+                                jQuery('#<?php echo $my_tab; ?>').show();
+                                jQuery('.nav-tab').removeClass('nav-tab-active');                                
+                                jQuery(this).addClass('nav-tab-active');
+                                jQuery('.nav-tab i.icon-white').removeClass('icon-white');
+                                jQuery('.nav-tab-active i').addClass('icon-white');"
+                       ><i class="<?php if ($slct_a == 'selected') echo 'icon-white '; ?>icon-fire"></i><span class="nav-tab-text"> <?php /** ?><img class="menuicons" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/<?php echo $my_icon; ?>"><?php /**/ ?><?php  if ($is_only_icons) echo '&nbsp;'; else echo $title; ?></span></a>
 
                     <?php wpdevbk_show_help_dropdown_menu_in_top_menu_line(); ?>
 
@@ -1300,8 +1368,8 @@
                     <div class="visibility_container active" id="filter" style="<?php if ($selected_title == 'filter') { echo 'display:block;'; } else { echo 'display:none;'; }  ?>">
                         <?php wpdevbk_show_booking_filters(); ?>
 
-                        <span id="show_link_advanced_booking_filter" class="tab-bottom tooltip_right" data-original-title="<?php _e('Expand Advanced Filter','wpdev-booking'); ?>"  rel="tooltip"><a href="#" onclick="javascript:jQuery('.advanced_booking_filter').show();jQuery('#show_link_advanced_booking_filter').hide();jQuery('#hide_link_advanced_booking_filter').show();"><i class="icon-chevron-down"></i></a></span>
-                        <span id="hide_link_advanced_booking_filter" style="display:none;" class="tab-bottom tooltip_right" data-original-title="<?php _e('Collapse Advanced Filter','wpdev-booking'); ?>" rel="tooltip" ><a href="#"  onclick="javascript:jQuery('.advanced_booking_filter').hide(); jQuery('#hide_link_advanced_booking_filter').hide(); jQuery('#show_link_advanced_booking_filter').show();"><i class="icon-chevron-up"></i></a></span>
+                        <span id="show_link_advanced_booking_filter" class="tab-bottom tooltip_right" data-original-title="<?php _e('Expand Advanced Filter','wpdev-booking'); ?>"  rel="tooltip"><a href="javascript:void(0)" onclick="javascript:jQuery('.advanced_booking_filter').show();jQuery('#show_link_advanced_booking_filter').hide();jQuery('#hide_link_advanced_booking_filter').show();"><i class="icon-chevron-down"></i></a></span>
+                        <span id="hide_link_advanced_booking_filter" style="display:none;" class="tab-bottom tooltip_right" data-original-title="<?php _e('Collapse Advanced Filter','wpdev-booking'); ?>" rel="tooltip" ><a href="javascript:void(0)"  onclick="javascript:jQuery('.advanced_booking_filter').hide(); jQuery('#hide_link_advanced_booking_filter').hide(); jQuery('#show_link_advanced_booking_filter').show();"><i class="icon-chevron-up"></i></a></span>
                     </div>
 
                     <div class="visibility_container" id="actions"  style="<?php if ($selected_title == 'actions') { echo 'display:block;'; } else { echo 'display:none;'; }  ?>">
@@ -1315,10 +1383,13 @@
             </div>
 
             <div class="btn-group" style="position:absolute;right:20px;">
-                <input style="vertical-align:bottom;height: 27px;margin-bottom: 13px;" type="checkbox" checked="CHECKED" id="is_send_email_for_pending"
-                     data-original-title="<?php _e('Send email notification to customer after approval, cancelation or deletion of bookings'); ?>"  rel="tooltip" class="tooltip_top"
-                       />
-                <span style="color: #777777;line-height: 36px;text-shadow: 0 1px 0 #FFFFFF;vertical-align: top;" ><?php _e('Emails sending','wpdev-booking') ?></span>
+                <fieldset>
+                    <label for="is_send_email_for_pending" style="display: inline-block;vertical-align: middle;margin: 10px 5px;color: #777777;"    >
+                        <input type="checkbox" checked="CHECKED" id="is_send_email_for_pending" name="is_send_email_for_pending"  rel="tooltip" class="tooltip_top"  
+                            data-original-title="<?php _e('Send email notification to customer after approval, cancelation or deletion of bookings'); ?>"
+                        /><?php _e('Emails sending','wpdev-booking') ?>
+                    </label>
+                </fieldset>
             </div>
 
 
@@ -1335,21 +1406,29 @@
             ?>  <div style="clear:both;height:1px;"></div>
                 <div class="wpdevbk-filters-section ">
 
-                        <div style="position: absolute; right: 15px;top: 25px;" >
+                        <div class="wpbc-search-by-booking-id" >
                         <form  name="booking_filters_formID" action="" method="post" id="booking_filters_formID" class=" form-search">
                             <?php if (isset($_REQUEST['wh_booking_id']))  $wh_booking_id = $_REQUEST['wh_booking_id'];                  //  {'1', '2', .... }
                                   else                                    $wh_booking_id      = '';                    ?>
                             <input class="input-small" type="text" placeholder="<?php _e('Booking ID', 'wpdev-booking'); ?>" name="wh_booking_id" id="wh_booking_id" value="<?php echo $wh_booking_id; ?>" >
-                            <button class="btn small" type="submit"><?php _e('Go', 'wpdev-booking'); ?></button>
+                            <button class="button button-secondary" type="submit"><?php _e('Go', 'wpdev-booking'); ?></button>
                         </form>
                         </div>
 
                         <form  name="booking_filters_form" action="" method="post" id="booking_filters_form"  class="form-inline">
                             <input type="hidden" name="page_num" id ="page_num" value="1" />
-                            <a class="btn btn-primary" style="float: left; margin-right: 15px; margin-top: 1px;"
+                            <div class="btn-group" style="float: left; margin-right: 15px;">
+                            <a class="tooltip_top button button-primary" style="float: left; "
+                               data-original-title="<?php _e('Refresh booking listing'); ?>"  rel="tooltip" 
+                                href="javascript:void(0)"
                                 onclick="javascript:booking_filters_form.submit();"
-                                ><?php _e('Apply', 'wpdev-booking'); ?> <i class="icon-refresh icon-white"></i></a>
-
+                                ><?php _e('Apply', 'wpdev-booking'); ?> <i class="icon-refresh icon-white"></i></a><a 
+                                data-original-title="<?php _e('Reset filter to default values'); ?>"  rel="tooltip" 
+                                class="tooltip_top button button-secondary" 
+                                href="<?php echo 'admin.php?page=' . WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME. 'wpdev-booking&view_mode=vm_listing'; ?>"
+                                style="border: 1px solid #aaa;border-left: none;"
+                                ><i class="icon-remove"></i></a>
+                            </div>
 
     <?php /** ?>
               <?php
@@ -1366,8 +1445,8 @@
                 <div class="inline controls">
                     <!--div class="btn-group" data-toggle="buttons-radio" id="radiobutton_<?php echo $wpdevbk_id; ?>"-->
                     <div class="btn-group" data-toggle="buttons-checkbox" id="radiobutton_<?php echo $wpdevbk_id; ?>">
-                        <a  href="#" class="btn">Approved</a>
-                        <a  href="#" class="btn">Pending</a>
+                        <a  href="javascript:void(0)" class="btn">Approved</a>
+                        <a  href="javascript:void(0)" class="btn">Pending</a>
                     </div>
                     <input type="hidden" value="<?php echo $wpdevbk_selector_default_value; ?>" id="<?php echo $wpdevbk_id; ?>" name="<?php echo $wpdevbk_id; ?>" />
                   <p class="help-block"><?php echo $wpdevbk_help_block; ?></p>
@@ -1385,26 +1464,23 @@
                             $wpdevbk_selectors = array(__('Pending', 'wpdev-booking')   =>'0',
                                                        __('Approved', 'wpdev-booking')  =>'1',
                                                        'divider0'=>'divider',
-                                                       __('All', 'wpdev-booking')       =>'');
+                                                       __('Any', 'wpdev-booking')       =>'');
                             $wpdevbk_control_label =   '';
-                            $wpdevbk_help_block =      __('Booking Status', 'wpdev-booking');
+                            $wpdevbk_help_block =      __('Status', 'wpdev-booking');
                             // Pending, Active, Suspended, Terminated, Cancelled, Fraud
                             wpdevbk_selectbox_filter($wpdevbk_id, $wpdevbk_selectors, $wpdevbk_control_label, $wpdevbk_help_block);
                             ?>
-
 
                             <?php  // Booking Dates
                             $wpdevbk_id =              'wh_booking_date';
                             $wpdevbk_id2 =             'wh_booking_date2';
                             $wpdevbk_control_label =   '';
-                            $wpdevbk_help_block =      __('Booking dates', 'wpdev-booking');
+                            $wpdevbk_help_block =      __('Dates', 'wpdev-booking');
                             $wpdevbk_width =           'span2 wpdevbk-filters-section-calendar';
                             $wpdevbk_icon =            '<i class="icon-calendar"></i>' ;
                             wpdevbk_dates_selection_for_filter($wpdevbk_id, $wpdevbk_id2, $wpdevbk_control_label,  $wpdevbk_help_block,  $wpdevbk_width, $wpdevbk_icon );
                             ?>
-
                             <span style="display:none;" class="advanced_booking_filter">
-
                             <?php  // Read / Unread
 //                            $wpdevbk_id =              'wh_is_new';                           //  {'',  '1' }
 //                            $wpdevbk_selectors =        array('','1');
@@ -1415,11 +1491,11 @@
                             
                             
                             $wpdevbk_id =              'wh_is_new';                           //  {'', '0', '1' }
-                            $wpdevbk_selectors = array(__('Any', 'wpdev-booking')   =>'',
-                                                       __('New', 'wpdev-booking')  =>'1',
+                            $wpdevbk_selectors = array(__('All bookings', 'wpdev-booking')   =>'',
+                                                       __('New bookings', 'wpdev-booking')  =>'1',
                                                        );
                             $wpdevbk_control_label =   '';
-                            $wpdevbk_help_block =      __('New bookings', 'wpdev-booking');
+                            $wpdevbk_help_block =      __('Show', 'wpdev-booking');
                             
                             wpdevbk_selectbox_filter($wpdevbk_id, $wpdevbk_selectors, $wpdevbk_control_label, $wpdevbk_help_block);
                             
@@ -1431,7 +1507,7 @@
                             $wpdevbk_id =              'wh_modification_date';
                             $wpdevbk_id2 =             'wh_modification_date2';
                             $wpdevbk_control_label =   '';
-                            $wpdevbk_help_block =      __('Creation date(s)', 'wpdev-booking');
+                            $wpdevbk_help_block =      __('Creation', 'wpdev-booking');
                             $wpdevbk_width =           'span2 wpdevbk-filters-section-calendar';
                             $wpdevbk_icon =            '<i class="icon-calendar"></i>' ;
                             $exclude_items = array(0, 2, 4);
@@ -1465,7 +1541,7 @@
                             $wpdevbk_selectors = apply_bk_filter('bk_filter_sort_options', $wpdevbk_selectors);
 
                             $wpdevbk_control_label =   '';
-                            $wpdevbk_help_block =      __('Sort', 'wpdev-booking');
+                            $wpdevbk_help_block =      __('Order by', 'wpdev-booking');
 
                             $wpdevbk_default_value = get_bk_option( 'booking_sort_order');
                             wpdevbk_selectbox_filter($wpdevbk_id, $wpdevbk_selectors, $wpdevbk_control_label, $wpdevbk_help_block, $wpdevbk_default_value);
@@ -1480,15 +1556,15 @@
 
                                 
                                 <a data-original-title="<?php _e('Save filter settings as default template (Please, click Apply filter button, before saving!)','wpdev-booking'); ?>"  rel="tooltip"
-                                   class="tooltip_top btn" style="margin-bottom:10px;"
+                                   class="tooltip_top button button-secondary" 
                                     onclick="javascript:save_bk_listing_filter( '<?php echo get_bk_current_user_id(); ?>',  'default' , '<?php echo get_params_in_url( array('page_num','wh_booking_type') ); ?>' );"
-                                    ><?php _e('Save as Default', 'wpdev-booking'); ?> <i class="icon-upload"></i></a>
+                                    ><?php _e('Save as Default', 'wpdev-booking'); ?> <i class="icon-download"></i></a>
                                 <?php 
                                 $saved_tamplate_option = get_user_option( 'booking_listing_filter_' . 'default', get_bk_current_user_id());
                                 if (false != $saved_tamplate_option ) {
                                 ?>    
                                 <a data-original-title="<?php _e('Delete your previously saved default filer template!','wpdev-booking'); ?>"  rel="tooltip"
-                                   class="tooltip_top btn" style="margin-bottom:10px;"
+                                   class="tooltip_top button button-secondary" 
                                     onclick="javascript:delete_bk_listing_filter( '<?php echo get_bk_current_user_id(); ?>',  'default' );"
                                     ><?php _e('Delete template', 'wpdev-booking'); ?> <i class="icon-trash"></i></a>
                             <?php } ?>
@@ -1502,19 +1578,19 @@
 
                 <!--div id="tooltipsinit" class="tooltip-demo well">
                     <p style="margin-bottom: 0;" class="muted">Tight pants next level keffiyeh
-                        <a rel="tooltip" href="#" data-original-title="first tooltip">you probably</a>
+                        <a rel="tooltip" href="javascript:void(0)" data-original-title="first tooltip">you probably</a>
 
                         haven't heard of them. Photo booth beard raw denim letterpress vegan messenger bag stumptown. Farm-to-table seitan, mcsweeney's fixie sustainable quinoa 8-bit american apparel
 
-                        <a rel="tooltip" href="#" data-original-title="Another tooltip">have a</a>
+                        <a rel="tooltip" href="javascript:void(0)" data-original-title="Another tooltip">have a</a>
 
                         terry richardson vinyl chambray. Beard stumptown, cardigans banh mi lomo thundercats. Tofu biodiesel williamsburg marfa, four loko mcsweeney's cleanse vegan chambray. A
 
-                        <a title="Another one here too" rel="tooltip" href="#">really ironic</a>
+                        <a title="Another one here too" rel="tooltip" href="javascript:void(0)">really ironic</a>
 
                         artisan whatever keytar, scenester farm-to-table banksy Austin
 
-                        <a rel="tooltip" href="#" data-original-title="The last tip!">twitter handle</a>
+                        <a rel="tooltip" href="javascript:void(0)" data-original-title="The last tip!">twitter handle</a>
 
                         freegan cred raw denim single-origin coffee viral.
                     </p>
@@ -1534,7 +1610,7 @@
 
 
                 <div id="popover" class="well">
-                    <a data-content="And here's some amazing content. It's very engaging. right?" rel="popover" class="btn btn-danger" href="#" data-original-title="A Title">hover for popover</a>
+                    <a data-content="And here's some amazing content. It's very engaging. right?" rel="popover" class="btn btn-danger" href="javascript:void(0)" data-original-title="A Title">hover for popover</a>
                 </div>
 
 
@@ -1557,40 +1633,44 @@
         function wpdev_show_booking_actions(){
                 $user = wp_get_current_user(); $user_bk_id = $user->ID;
             ?>
-                <div class="btn-toolbar" style="margin:0px;">
-                    <div class="btn-group" style="margin-top: 2px; vertical-align: top;">
-                        <a     data-original-title="<?php _e('Approve selected bookings'); ?>"  rel="tooltip" class="tooltip_top btn btn-primary"
+                <div class="btn-toolbar">
+                    <div class="btn-group">
+                        <a     data-original-title="<?php _e('Approve selected bookings'); ?>"  rel="tooltip" class="tooltip_top button button-primary"
                                onclick="javascript: 
                                                     approve_unapprove_booking( get_selected_bookings_id_in_booking_listing() ,
                                                           1, <?php echo $user_bk_id; ?>, '<?php echo getBookingLocale(); ?>' , 1);
-                               " /><?php _e('Approve', 'wpdev-booking'); ?> <i class="icon-ok icon-white"></i></a>
-                        <a     data-original-title="<?php _e('Set selected bookings as pending'); ?>"  rel="tooltip" class="tooltip_top btn"
+                               " /><?php _e('Approve', 'wpdev-booking'); ?> <i class="icon-ok-circle icon-white"></i></a>
+                        <a     data-original-title="<?php _e('Set selected bookings as pending'); ?>"  rel="tooltip" class="tooltip_top button button-secondary"
                                onclick="javascript: 
-                                            if ( bk_are_you_sure('<?php echo esc_js(__('Are you really want to set booking as pending ?', 'wpdev-booking')); ?>') )
+                                            if ( bk_are_you_sure('<?php echo esc_js(__('Do you really want to set booking as pending ?', 'wpdev-booking')); ?>') )
                                                     approve_unapprove_booking( get_selected_bookings_id_in_booking_listing() ,
                                                           0, <?php echo $user_bk_id; ?>, '<?php echo getBookingLocale(); ?>' , 1);
                                " /><?php _e('Reject', 'wpdev-booking'); ?> <i class="icon-ban-circle"></i></a>
                     </div>
-                    <div class="btn-group" style="margin-top: 2px; vertical-align: top;width:340px">
-                        <a  data-original-title="<?php _e('Delete selected bookings'); ?>"  rel="tooltip" class="tooltip_top btn btn-danger"
+                    <div class="btn-group" style="width:340px">
+                        <a  data-original-title="<?php _e('Delete selected bookings'); ?>"  rel="tooltip" class="tooltip_top button button-secondary"
                             onclick="javascript: 
-                                    if ( bk_are_you_sure('<?php echo esc_js(__('Are you really want to delete selected booking(s) ?', 'wpdev-booking')); ?>') )
+                                    if ( bk_are_you_sure('<?php echo esc_js(__('Do you really want to delete selected booking(s) ?', 'wpdev-booking')); ?>') )
                                         delete_booking( get_selected_bookings_id_in_booking_listing() ,
                                                         <?php echo $user_bk_id; ?>, '<?php echo getBookingLocale(); ?>' , 1  );
                                     " >
-                            <?php _e('Delete', 'wpdev-booking'); ?> <i class="icon-trash icon-white"></i></a>
-                        <input  style="border-bottom-left-radius: 0; border-top-left-radius: 0; height: 28px; "
-                                type="text" placeholder="<?php echo __('Reason for cancellation here', 'wpdev-booking'); ?>"
+                            <?php _e('Delete', 'wpdev-booking'); ?> <i class="icon-trash"></i></a>
+                        <input  type="text" placeholder="<?php echo __('Reason for cancellation here', 'wpdev-booking'); ?>"
                                 class="span3" value="" id="denyreason" name="denyreason" />
                     </div>
 
-                    <div class="btn-group" style="margin-top: 2px; vertical-align: top;">
-                        <a     data-original-title="<?php _e('Mark as read selected bookings'); ?>"  rel="tooltip" class="tooltip_top btn btn"
+                    <div class="btn-group">
+                        <a     data-original-title="<?php _e('Mark as read all bookings'); ?>"  rel="tooltip" class="tooltip_top button button-secondary"
+                               onclick="javascript:
+                                                    mark_read_booking( 'all' ,
+                                                          0, <?php echo $user_bk_id; ?>, '<?php echo getBookingLocale(); ?>' );
+                               " /><?php _e('Read All', 'wpdev-booking'); ?> <i class="icon-eye-close"></i></a>
+                        <a     data-original-title="<?php _e('Mark as read selected bookings'); ?>"  rel="tooltip" class="tooltip_top button button-secondary"
                                onclick="javascript:
                                                     mark_read_booking( get_selected_bookings_id_in_booking_listing() ,
                                                           0, <?php echo $user_bk_id; ?>, '<?php echo getBookingLocale(); ?>' );
                                " /><?php _e('Read', 'wpdev-booking'); ?> <i class="icon-eye-close"></i></a>
-                        <a     data-original-title="<?php _e('Mark as Unread selected bookings'); ?>"  rel="tooltip" class="tooltip_top btn"
+                        <a     data-original-title="<?php _e('Mark as Unread selected bookings'); ?>"  rel="tooltip" class="tooltip_top button button-secondary"
                                onclick="javascript:                                       
                                                     mark_read_booking( get_selected_bookings_id_in_booking_listing() ,
                                                           1, <?php echo $user_bk_id; ?>, '<?php echo getBookingLocale(); ?>' );
@@ -1626,29 +1706,31 @@
         if ($booking_date_view_type == 'short') { $wide_days_class = ' hidden_items '; $short_days_class = ''; }
         else {                                    $wide_days_class = ''; $short_days_class = ' hidden_items '; }
 
+        $version = get_bk_version();
+        if ($version == 'free') $is_free = true;
+        else                    $is_free = false;                    
         ?>
          <div id="listing_visible_bookings">
           <?php if (count($bookings)>0) { ?>
           <div class="row-fluid booking-listing-header">
-              <div class="booking-listing-collumn span1">
-                  <input type="checkbox" onclick="javascript:setCheckBoxInTable(this.checked, 'booking_list_item_checkbox');">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                  <?php _e('ID', 'wpdev-booking'); ?>
-              </div>
-              <div class="booking-listing-collumn span2"><?php _e('Labels', 'wpdev-booking'); ?></div>
-              <div class="booking-listing-collumn span4"><?php _e('Booking Data', 'wpdev-booking'); ?></div>
-              <div class="booking-listing-collumn span3"><?php _e('Booking Dates', 'wpdev-booking'); ?>&nbsp;&nbsp;&nbsp;
-                  <a href="javascript:;" id="booking_dates_full" onclick="javascript:
+              <div class="booking-listing-collumn span1 wpbc_column_1" style="text-align: left;">&nbsp;&nbsp;&nbsp;&nbsp;<input type="checkbox" onclick="javascript:setCheckBoxInTable(this.checked, 'booking_list_item_checkbox');">&nbsp;&nbsp;&nbsp;<?php echo 'ID'; ?></div>
+              <div class="booking-listing-collumn span<?php echo ($is_free?'1':'2'); ?> wpbc_column_2"><?php _e('Labels', 'wpdev-booking');  if ( ! $is_free ) { echo ' / '; _e('Actions', 'wpdev-booking'); } ?></div>
+              <div class="booking-listing-collumn span<?php echo ($is_free?'5':'6'); ?> wpbc_column_4"><?php _e('Booking Data', 'wpdev-booking'); ?></div>
+              <div class="booking-listing-collumn span3 wpbc_column_5"><?php _e('Booking Dates', 'wpdev-booking'); ?>&nbsp;&nbsp;&nbsp;
+                  <a href="javascript:void(0)" id="booking_dates_full" onclick="javascript:
                             jQuery('#booking_dates_full').hide();
                             jQuery('#booking_dates_small').show();
                             jQuery('.booking_dates_small').hide();
-                            jQuery('.booking_dates_full').show();" data-original-title="<?php _e('Show ALL dates of booking','wpdev-booking'); ?>"  rel="tooltip" class="tooltip_top <?php echo $short_days_class; ?> "><i class="icon-resize-full"></i></a>
-                  <a href="javascript:;" id="booking_dates_small" onclick="javascript:
+                            jQuery('.booking_dates_full').show();" data-original-title="<?php _e('Show ALL dates of booking','wpdev-booking'); ?>"  rel="tooltip" class="tooltip_top <?php echo $short_days_class; ?> "><i class="icon-resize-full" style=" margin-top: 2px;"></i></a>
+                  <a href="javascript:void(0)" id="booking_dates_small" onclick="javascript:
                             jQuery('#booking_dates_small').hide();
                             jQuery('#booking_dates_full').show();
                             jQuery('.booking_dates_small').show();
-                            jQuery('.booking_dates_full').hide();" data-original-title="<?php _e('Show only check in/out dates','wpdev-booking'); ?>"  rel="tooltip" class="tooltip_top <?php echo $wide_days_class; ?> " ><i class="icon-resize-small"></i></a>
+                            jQuery('.booking_dates_full').hide();" data-original-title="<?php _e('Show only check in/out dates','wpdev-booking'); ?>"  rel="tooltip" class="tooltip_top <?php echo $wide_days_class; ?> " ><i class="icon-resize-small" style=" margin-top: 2px;"></i></a>
               </div>
-              <div class="booking-listing-collumn span2"><?php _e('Actions', 'wpdev-booking'); ?></div>
+              <?php if ($is_free) { ?>
+              <div class="booking-listing-collumn span2 wpbc_column_5"><?php _e('Actions', 'wpdev-booking'); ?></div>
+              <?php } ?>
           </div>
           <?php } else {
                         echo '<center><h3>'.__('Nothing found!', 'wpdev-booking') .'</h3></center>';
@@ -1723,7 +1805,7 @@
                 if ($dt == '-') {       $short_dates_content .= '<span class="date_tire"> - </span>';
                 } elseif ($dt == ',') { $short_dates_content .= '<span class="date_tire">, </span>';
                 } else {
-                    $short_dates_content .= '<a href="javascript:;" class="field-booking-date ';
+                    $short_dates_content .= '<a href="javascript:void(0)" class="field-booking-date ';
                     if ($is_approved) $short_dates_content .= ' approved';
                     $short_dates_content .= '">';
 
@@ -1750,7 +1832,7 @@
             $wide_dates_content = '';
             $dates_count = count($bk_dates); $dcnt = 0;
             foreach ($bk_dates as $dt) { $dcnt++;
-                $wide_dates_content .= '<a href="javascript:;" class="field-booking-date ';
+                $wide_dates_content .= '<a href="javascript:void(0)" class="field-booking-date ';
                 if ($is_approved) $wide_dates_content .= ' approved';
                 $wide_dates_content .= ' ">';
 
@@ -1798,7 +1880,7 @@
             //////////////////////////////////////////////////////////////////////////////////////////////
             ?>
           <div id="booking_mark_<?php echo $booking_id; ?>"  class="<?php if ( $is_new!= '1') echo ' hidden_items '; ?> new-label clearfix-height">
-              <a href="javascript:;"  class="tooltip_bottom approve_bk_link  <?php //if ($is_approved) echo ' hidden_items '; ?> "
+              <a href="javascript:void(0)"  class="tooltip_bottom approve_bk_link  <?php //if ($is_approved) echo ' hidden_items '; ?> "
                        onclick="javascript:mark_read_booking( '<?php echo $booking_id; ?>' ,
                                                       0, <?php echo $user_bk_id; ?>, '<?php echo getBookingLocale(); ?>' );"
                        data-original-title="<?php _e('Mark','wpdev-booking'); echo ' '; _e('Unread','wpdev-booking'); ?>"  rel="tooltip" >
@@ -1816,67 +1898,126 @@
             $cr_date = date_i18n($date_format  , mysql2date('U',$bk_modification_date));
             $cr_time = date_i18n($time_format  , mysql2date('U',$bk_modification_date));
           ?>" >
-
-              <div class="booking-listing-collumn span1 bktextcenter">
+<?php if(0) { ?>
+              <div class="wpbc_column_1 booking-listing-collumn span1 bktextcenter">
                   <input type="checkbox" class="booking_list_item_checkbox" 
                          onclick="javascript: if (jQuery(this).attr('checked') !== undefined ) { jQuery(this).parent().parent().addClass('row_selected_color'); } else {jQuery(this).parent().parent().removeClass('row_selected_color');}"
                          <?php if ($is_selected_color) echo ' checked="CHECKED" '; ?>
                          id="booking_id_selected_<?php  echo $booking_id;  ?>"  name="booking_appr_<?php  $booking_id;  ?>"
                          />&nbsp;&nbsp;&nbsp;
-                  <span class="field-id"><?php echo $booking_id; ?></span>
-                  <div class="field-date"> <?php echo $cr_date; ?></div>
-                  <span class="field-time"> <?php echo $cr_time; ?></span>
+                  <span class="wpbc_mobile_legend clear"><?php _e('ID', 'wpdev-booking'); ?>: </span><span class="field-id"><?php echo $booking_id; ?></span>                  
+                  <div class="field-date"><span class="wpbc_mobile_legend"><?php _e('Creation Date', 'wpdev-booking'); ?>:</span> <span><?php echo $cr_date; ?></span></div>
+                  <span class="field-time"> <?php echo $cr_time; ?> </span>
               </div>
 
-              <div class="booking-listing-collumn span2 bktextleft booking-labels">
+              <div class="wpbc_column_2 booking-listing-collumn span2 bktextleft booking-labels">
                   <?php make_bk_action('wpdev_bk_listing_show_resource_label', $bk_booking_type_name );  ?>
                   <?php make_bk_action('wpdev_bk_listing_show_payment_label', $is_paid,  $pay_print_status, $payment_status_titles_current);  ?>
                   <span class="label label-pending <?php if ($is_approved) echo ' hidden_items '; ?> "><?php _e('Pending', 'wpdev-booking'); ?></span>
                   <span class="label label-approved <?php if (! $is_approved) echo ' hidden_items '; ?>"><?php _e('Approved', 'wpdev-booking'); ?></span>
               </div>
 
-              <div class="booking-listing-collumn span4 bktextjustify">
+              <div class="wpbc_column_3 booking-listing-collumn span4 bktextjustify">
                     <div style="text-align:left"><?php echo $bk_form_show; ?></div>
               </div>
 
-              <div class="booking-listing-collumn span3 bktextleft booking-dates">
+              <div class="wpbc_column_4 booking-listing-collumn span3 bktextleft booking-dates">
 
                 <div class="booking_dates_small <?php echo $short_days_class; ?>"><?php echo $short_dates_content; ?></div>
                 <div class="booking_dates_full  <?php echo $wide_days_class; ?>" ><?php echo $wide_dates_content;  ?></div>
 
               </div>
 
-              <?php // P
-                    $edit_booking_url = $bk_url_add . '&booking_type='.$bk_booking_type.'&booking_hash='.$bk_hash.'&parent_res=1' ; ?>
+              <?php $edit_booking_url = $bk_url_add . '&booking_type='.$bk_booking_type.'&booking_hash='.$bk_hash.'&parent_res=1' ; ?>
 
-              <div class="booking-listing-collumn span2 bktextcenter  booking-actions">
+              <div class="wpbc_column_5 booking-listing-collumn span2 bktextcenter  booking-actions">
 
                   <?php make_bk_action('wpdev_bk_listing_show_cost_btn', $booking_id, $bk_cost );  ?>
                   
                   <div class="actions-fields-group">
 
-                    <?php make_bk_action('wpdev_bk_listing_show_edit_btn', $booking_id , $edit_booking_url, $bk_remark, $bk_booking_type );  ?>
+                    <?php make_bk_action('wpdev_bk_listing_show_edit_btn', $booking_id , $edit_booking_url, $bk_remark, $bk_booking_type );  
 
-                    <a href="javascript:;"  class="tooltip_bottom approve_bk_link  <?php if ($is_approved) echo ' hidden_items '; ?> "
-                       onclick="javascript:approve_unapprove_booking(<?php echo $booking_id; ?>,1, <?php echo $user_bk_id; ?>, '<?php echo getBookingLocale(); ?>' , 1  );"
-                       data-original-title="<?php _e('Approve','wpdev-booking'); ?>"  rel="tooltip" >
-                        <img src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/accept-24x24.gif" style="width:14px; height:14px;"></a>
-                    
-                    <a href="javascript:;"  class="tooltip_bottom pending_bk_link  <?php if (! $is_approved) echo ' hidden_items '; ?> "
-                       onclick="javascript:if ( bk_are_you_sure('<?php echo esc_js(__('Are you really want to set booking as pending ?', 'wpdev-booking')); ?>') ) approve_unapprove_booking(<?php echo $booking_id; ?>,0, <?php echo $user_bk_id; ?>, '<?php echo getBookingLocale(); ?>' , 1  );"
-                       data-original-title="<?php _e('Reject','wpdev-booking'); ?>"  rel="tooltip" >
-                        <img src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/remove-16x16.png" style="width:15px; height:15px;"></a>
-                    
-                    <a href="javascript:;" 
-                       onclick="javascript:if ( bk_are_you_sure('<?php echo esc_js(__('Are you really want to delete this booking ?', 'wpdev-booking')); ?>') ) delete_booking(<?php echo $booking_id; ?>, <?php echo $user_bk_id; ?>, '<?php echo getBookingLocale(); ?>' , 1   );"
-                       data-original-title="<?php _e('Delete','wpdev-booking'); ?>"  rel="tooltip" class="tooltip_bottom">
-                        <img src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/delete_type.png" style="width:13px; height:13px;"></a>
-
-                    <?php make_bk_action('wpdev_bk_listing_show_payment_status_btn', $booking_id );  ?>
-                      
+                   ?><a  href="javascript:void(0)"  class="tooltip_bottom approve_bk_link button-secondary button  <?php if ($is_approved) echo ' hidden_items '; ?> "
+                        onclick="javascript:approve_unapprove_booking(<?php echo $booking_id; ?>,1, <?php echo $user_bk_id; ?>, '<?php echo getBookingLocale(); ?>' , 1  );"
+                        data-original-title="<?php _e('Approve','wpdev-booking'); ?>"  rel="tooltip"
+                    ><i class="icon-ok-circle"></i><?php
+                        /** ?><img src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/accept-24x24.gif" style="width:14px; height:14px;"><?php /**/ ?></a><a 
+                        href="javascript:void(0)"  class="tooltip_bottom pending_bk_link button-secondary button  <?php if (! $is_approved) echo ' hidden_items '; ?> "
+                        onclick="javascript:if ( bk_are_you_sure('<?php echo esc_js(__('Do you really want to set booking as pending ?', 'wpdev-booking')); ?>') ) approve_unapprove_booking(<?php echo $booking_id; ?>,0, <?php echo $user_bk_id; ?>, '<?php echo getBookingLocale(); ?>' , 1  );"
+                        data-original-title="<?php _e('Reject','wpdev-booking'); ?>"  rel="tooltip" 
+                    ><i class="icon-ban-circle"></i><?php
+                        /** ?><img src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/remove-16x16.png" style="width:15px; height:15px;"><?php /**/ ?></a><a                     
+                        href="javascript:void(0)" 
+                        onclick="javascript:if ( bk_are_you_sure('<?php echo esc_js(__('Do you really want to delete this booking ?', 'wpdev-booking')); ?>') ) delete_booking(<?php echo $booking_id; ?>, <?php echo $user_bk_id; ?>, '<?php echo getBookingLocale(); ?>' , 1   );"
+                        data-original-title="<?php _e('Delete','wpdev-booking'); ?>"  rel="tooltip" 
+                        class="tooltip_bottom button-secondary button"
+                        ><i class="icon-trash"></i><?php
+                        /** ?><img src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/delete_type.png" style="width:13px; height:13px;"><?php /**/ ?></a><?php 
+                     make_bk_action('wpdev_bk_listing_show_payment_status_btn', $booking_id );  ?>                      
                   </div>
               </div>
+<?php } else { ?>
+              <div class="wpbc_column_1 booking-listing-collumn bktextcenter span1">
+                    <input type="checkbox" class="booking_list_item_checkbox" 
+                           onclick="javascript: if (jQuery(this).attr('checked') !== undefined ) { jQuery(this).parent().parent().addClass('row_selected_color'); } else {jQuery(this).parent().parent().removeClass('row_selected_color');}"
+                           <?php if ($is_selected_color) echo ' checked="CHECKED" '; ?>
+                           id="booking_id_selected_<?php  echo $booking_id;  ?>"  name="booking_appr_<?php  $booking_id;  ?>"
+                           /><span class="wpbc_mobile_legend clear" style="margin:0 -5px 0 25px"><?php _e('ID', 'wpdev-booking'); ?>: </span><span class="field-id"><?php echo $booking_id; ?></span>                  
+              </div>
 
+              <div class="wpbc_column_2 booking-listing-collumn bktextleft booking-labels span<?php echo ($is_free?'1':'2'); ?> ">
+                  <?php make_bk_action('wpdev_bk_listing_show_resource_label', $bk_booking_type_name );  ?>
+                  <?php make_bk_action('wpdev_bk_listing_show_payment_label', $is_paid,  $pay_print_status, $payment_status_titles_current);  ?>
+                  <span class="label label-pending <?php if ($is_approved) echo ' hidden_items '; ?> "><?php _e('Pending', 'wpdev-booking'); ?></span>
+                  <span class="label label-approved <?php if (! $is_approved) echo ' hidden_items '; ?>"><?php _e('Approved', 'wpdev-booking'); ?></span>
+              </div>
+
+              <div class="wpbc_column_3 booking-listing-collumn bktextjustify span<?php echo ($is_free?'5':'6'); ?> ">
+                    <div style="text-align:left"><?php echo $bk_form_show; ?></div>
+              </div>
+
+              <div class="wpbc_column_4 booking-listing-collumn bktextleft booking-dates span3">
+
+                <div class="booking_dates_small <?php echo $short_days_class; ?>"><?php echo $short_dates_content; ?></div>
+                <div class="booking_dates_full  <?php echo $wide_days_class; ?>" ><?php echo $wide_dates_content;  ?></div>
+
+              </div>
+
+              <?php $edit_booking_url = $bk_url_add . '&booking_type='.$bk_booking_type.'&booking_hash='.$bk_hash.'&parent_res=1' ; ?>
+
+              <div class="wpbc_column_5 booking-listing-collumn booking-actions<?php echo ($is_free?'0 span2 bktextcenter':' bktextleft '); ?> ">
+
+                  <?php make_bk_action('wpdev_bk_listing_show_cost_btn', $booking_id, $bk_cost );  ?>
+                  
+                  <div class="actions-fields-group">
+                    <?php
+                    
+                        make_bk_action('wpdev_bk_listing_show_edit_btn', $booking_id , $edit_booking_url, $bk_remark, $bk_booking_type );  
+                        
+                    ?><a    href="javascript:void(0)"  class="tooltip_top approve_bk_link button-secondary button  <?php if ($is_approved) echo ' hidden_items '; ?> "
+                            onclick="javascript:approve_unapprove_booking(<?php echo $booking_id; ?>,1, <?php echo $user_bk_id; ?>, '<?php echo getBookingLocale(); ?>' , 1  );"
+                            data-original-title="<?php _e('Approve','wpdev-booking'); ?>"  rel="tooltip" 
+                       ><i class="icon-ok-circle"></i><?php
+                        /** ?><img src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/accept-24x24.gif" style="width:14px; height:14px;"><?php /**/ ?></a><a                     
+                            href="javascript:void(0)"  class="tooltip_top pending_bk_link button-secondary button  <?php if (! $is_approved) echo ' hidden_items '; ?> "
+                            onclick="javascript:if ( bk_are_you_sure('<?php echo esc_js(__('Do you really want to set booking as pending ?', 'wpdev-booking')); ?>') ) approve_unapprove_booking(<?php echo $booking_id; ?>,0, <?php echo $user_bk_id; ?>, '<?php echo getBookingLocale(); ?>' , 1  );"
+                            data-original-title="<?php _e('Reject','wpdev-booking'); ?>"  rel="tooltip" 
+                        ><i class="icon-ban-circle"></i><?php
+                        /** ?><img src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/remove-16x16.png" style="width:15px; height:15px;"><?php /**/ ?></a><a                     
+                            href="javascript:void(0)" 
+                            onclick="javascript:if ( bk_are_you_sure('<?php echo esc_js(__('Do you really want to delete this booking ?', 'wpdev-booking')); ?>') ) delete_booking(<?php echo $booking_id; ?>, <?php echo $user_bk_id; ?>, '<?php echo getBookingLocale(); ?>' , 1   );"
+                            data-original-title="<?php _e('Delete','wpdev-booking'); ?>"  rel="tooltip" 
+                            class="tooltip_top button-secondary button"
+                        ><i class="icon-trash"></i><?php
+                        /** ?><img src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/delete_type.png" style="width:13px; height:13px;"><?php /**/ ?></a><?php 
+                        
+                         make_bk_action('wpdev_bk_listing_show_payment_status_btn', $booking_id );                           
+                        ?>                      
+                    <div class="field-date" style="<?php echo ($is_free?'margin-top:5px;float: none;white-space: normal;':''); ?>"><span ><?php _e('Created', 'wpdev-booking'); ?>:</span> <span><?php echo $cr_date, ' ', $cr_time; ?></span></div>
+                  </div>
+              </div>
+<?php } ?>              
               <?php make_bk_action('wpdev_bk_listing_show_edit_fields', $booking_id , $bk_remark );  ?>
 
               <?php make_bk_action('wpdev_bk_listing_show_payment_status_cost_fields', $booking_id  , $bk_pay_status);  ?>
@@ -1996,7 +2137,8 @@
                 <div class="nav-tabs">
 
                     <?php $title = __('Actions', 'wpdev-booking'); $my_icon = 'calendar-48x48.png'; $my_tab = 'actions_cvm';  $my_additinal_class= ''; ?>
-                    <?php if ($_REQUEST['tab_cvm'] == 'actions_cvm') {  $slct_a = 'selected'; $selected_title = $title; $selected_icon = $my_icon; } else {  $slct_a = ''; } ?><a class="nav-tab <?php if ($slct_a == 'selected') { echo ' nav-tab-active '; } echo $my_additinal_class;  ?>" title="<?php //echo __('Customization of booking form fields','wpdev-booking');  ?>"  href="#" onclick="javascript:jQuery('.visibility_container').hide(); jQuery('#<?php echo $my_tab; ?>').show();jQuery('.nav-tab').removeClass('nav-tab-active');jQuery(this).addClass('nav-tab-active');"><img class="menuicons" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/<?php echo $my_icon; ?>"><?php  if ($is_only_icons) echo '&nbsp;'; else echo $title; ?></a>
+                    <?php if ($_REQUEST['tab_cvm'] == 'actions_cvm') {  $slct_a = 'selected'; $selected_title = $title; $selected_icon = $my_icon; } else {  $slct_a = ''; } ?><a class="nav-tab <?php if ($slct_a == 'selected') { echo ' nav-tab-active '; } echo $my_additinal_class;  ?>" title="<?php //echo __('Customization of booking form fields','wpdev-booking');  ?>"  href="javascript:void(0)" onclick="javascript:jQuery('.visibility_container').hide(); jQuery('#<?php echo $my_tab; ?>').show();jQuery('.nav-tab').removeClass('nav-tab-active');jQuery(this).addClass('nav-tab-active');"
+                       ><i class="<?php if ($slct_a == 'selected') echo 'icon-white '; ?>icon-fire"></i><span class="nav-tab-text"> <?php /** ?><img class="menuicons" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/<?php echo $my_icon; ?>"><?php /**/ ?><?php  if ($is_only_icons) echo '&nbsp;'; else echo $title; ?></span></a>
 
                     <?php wpdevbk_show_help_dropdown_menu_in_top_menu_line(); ?>
 
@@ -2038,17 +2180,12 @@
             $bk_admin_url = get_params_in_url( array('view_days_num') );
           
             wpdev_calendar_overview_buttons_view_mode($bk_admin_url, $view_days_num);
-          ?>
-         <div class="btn-toolbar" style="margin:10px 0px 0px 20px ;float:left;">
-          <?php
-              wpdev_calendar_overview_buttons_navigations();
-          ?>
-             <p class="help-block" style="margin:27px 0 0;"><?php _e('Calendar Navigation', 'wpdev-booking'); ?></p>
-          </div>
-          <?php if (function_exists('wpdevbk_booking_resource_selection_for_calendar_overview')) {    // Booking resource selections
+            
+            wpdev_calendar_overview_buttons_navigations();
+          
+            if (function_exists('wpdevbk_booking_resource_selection_for_calendar_overview')) {    // Booking resource selections
                wpdevbk_booking_resource_selection_for_calendar_overview();
-          } ?>
-          <div class="clear" style="height:1px;"></div>
+            } ?><div class="clear" style="height:1px;"></div>
           <div id="admin_bk_messages" style="margin:0px;"> </div>
           <div class="clear" style="height:1px;"></div>
         <?php
@@ -2063,45 +2200,45 @@
         
           if (! $is_show_resources_matrix) {  
           ?>
-            <div class="btn-toolbar" style="margin:3px 0px 0px 20px;float:left;">
-                <div id="calendar_overview_number_of_days_to_show" class="btn-group" style="margin: 2px 0 0px;text-align: center;vertical-align: top;"  data-toggle="buttons-radio">
-                    <a     data-original-title="<?php _e('Show month', 'wpdev-booking'); ?>"  rel="tooltip" class="tooltip_top btn btn_dn_30"
+            <div class="btn-toolbar">
+                <div id="calendar_overview_number_of_days_to_show" class="btn-group" data-toggle="buttons-radio">
+                    <a     data-original-title="<?php _e('Show month', 'wpdev-booking'); ?>"  rel="tooltip" class="tooltip_top button button-secondary btn_dn_30"
                            onclick="javascript:;"
                            href="<?php echo $bk_admin_url . '&view_days_num=30'; ?>"
                            /><?php _e('Month', 'wpdev-booking'); ?> <i class="icon-align-justify"></i></a>
-                    <a     data-original-title="<?php _e('Show 3 months', 'wpdev-booking'); ?>"  rel="tooltip" class="tooltip_top btn btn_dn_90"
+                    <a     data-original-title="<?php _e('Show 3 months', 'wpdev-booking'); ?>"  rel="tooltip" class="tooltip_top button button-secondary btn_dn_90"
                            onclick="javascript:;"
                            href="<?php echo $bk_admin_url . '&view_days_num=90'; ?>"
                            /><?php _e('3 Months', 'wpdev-booking'); ?> <i class="icon-th-list"></i></a>
-                    <a     data-original-title="<?php _e('Show year', 'wpdev-booking'); ?>"  rel="tooltip" class="tooltip_top btn btn btn_dn_365"
+                    <a     data-original-title="<?php _e('Show year', 'wpdev-booking'); ?>"  rel="tooltip" class="tooltip_top button button-secondary btn_dn_365"
                            onclick="javascript:;"
                            href="<?php echo $bk_admin_url . '&view_days_num=365'; ?>"
                            /><?php _e('Year', 'wpdev-booking'); ?> <i class="icon-th"></i></a>
                 </div>
                 <script type="text/javascript">
-                    jQuery('#calendar_overview_number_of_days_to_show .btn').button();
-                    jQuery('#calendar_overview_number_of_days_to_show .btn.btn_dn_<?php echo $view_days_num; ?>').button('toggle');
+                    jQuery('#calendar_overview_number_of_days_to_show .button').button();
+                    jQuery('#calendar_overview_number_of_days_to_show .button.btn_dn_<?php echo $view_days_num; ?>').button('toggle');
                 </script>
                 <p class="help-block"><?php _e('Calendar view mode', 'wpdev-booking'); ?></p>
           </div>
           <?php
           } else {
           ?>
-            <div class="btn-toolbar" style="margin:4px 0px 0px 20px;float:left;">
-                <div id="calendar_overview_number_of_days_to_show" class="btn-group" style="float: left;margin: 2px 0 4px;text-align: center;vertical-align: top;"  data-toggle="buttons-radio">
-                    <a     data-original-title="<?php _e('Show day', 'wpdev-booking'); ?>"  rel="tooltip" class="tooltip_top btn btn_dn_1"
+            <div class="btn-toolbar">
+                <div id="calendar_overview_number_of_days_to_show" class="btn-group" data-toggle="buttons-radio">
+                    <a     data-original-title="<?php _e('Show day', 'wpdev-booking'); ?>"  rel="tooltip" class="tooltip_top button button-secondary btn_dn_1"
                            onclick="javascript:;"
                            href="<?php echo $bk_admin_url . '&view_days_num=1'; ?>"
                            /><?php _e('Day', 'wpdev-booking'); ?> <i class="icon-stop"></i></a>
-                    <a     data-original-title="<?php _e('Show week', 'wpdev-booking'); ?>"  rel="tooltip" class="tooltip_top btn btn_dn_7"
+                    <a     data-original-title="<?php _e('Show week', 'wpdev-booking'); ?>"  rel="tooltip" class="tooltip_top button button-secondary btn_dn_7"
                            onclick="javascript:;"
                            href="<?php echo $bk_admin_url . '&view_days_num=7'; ?>"
                            /><?php _e('Week', 'wpdev-booking'); ?> <i class="icon-th-large"></i></a>
-                    <a     data-original-title="<?php _e('Show month', 'wpdev-booking'); ?>"  rel="tooltip" class="tooltip_top btn btn_dn_30"
+                    <a     data-original-title="<?php _e('Show month', 'wpdev-booking'); ?>"  rel="tooltip" class="tooltip_top button button-secondary btn_dn_30"
                            onclick="javascript:;"
                            href="<?php echo $bk_admin_url . '&view_days_num=30'; ?>"
                            /><?php _e('Month', 'wpdev-booking'); ?> <i class="icon-th"></i></a>
-                    <a     data-original-title="<?php _e('Show 2 months', 'wpdev-booking'); ?>"  rel="tooltip" class="tooltip_top btn btn_dn_60"
+                    <a     data-original-title="<?php _e('Show 2 months', 'wpdev-booking'); ?>"  rel="tooltip" class="tooltip_top button button-secondary btn_dn_60"
                            onclick="javascript:;"
                            href="<?php echo $bk_admin_url . '&view_days_num=60'; ?>"
                            /><?php _e('2 Months', 'wpdev-booking'); ?> <i class="icon-th-list"></i></a>
@@ -2113,8 +2250,8 @@
                      */?>
                 </div>
                 <script type="text/javascript">
-                    jQuery('#calendar_overview_number_of_days_to_show .btn').button();
-                    jQuery('#calendar_overview_number_of_days_to_show .btn.btn_dn_<?php echo $view_days_num; ?>').button('toggle');
+                    jQuery('#calendar_overview_number_of_days_to_show .button').button();
+                    jQuery('#calendar_overview_number_of_days_to_show .button.btn_dn_<?php echo $view_days_num; ?>').button('toggle');
                 </script>
                 <p class="help-block"><?php _e('Calendar view mode', 'wpdev-booking'); ?></p>
           </div>
@@ -2244,11 +2381,11 @@
                 }                
             }
             $bk_admin_url = get_params_in_url( array('scroll_month', 'scroll_day') );
-          ?>
-                <div class="btn-group" style="height: 18px; margin: -5px -5px 0 0; vertical-align: top;float:right;">
-                    <a     data-original-title="<?php echo $scroll_titles[0]; ?>"  rel="tooltip" class="tooltip_top btn "
+          ?><div class="btn-toolbar">
+                <div class="btn-group">
+                    <a     data-original-title="<?php echo $scroll_titles[0]; ?>"  rel="tooltip" class="tooltip_top button button-secondary "
                            href="<?php echo $bk_admin_url .$scroll_params[0].''; ?>"       /><i class="icon-backward"></i></a>
-                    <a     data-original-title="<?php echo $scroll_titles[1]; ?>"  rel="tooltip" class="tooltip_top btn btn"
+                    <a     data-original-title="<?php echo $scroll_titles[1]; ?>"  rel="tooltip" class="tooltip_top button button-secondary"
                            href="<?php echo $bk_admin_url .$scroll_params[1].''; ?>"        /><i class="icon-chevron-left"></i></a>
 
                     <?php 
@@ -2258,11 +2395,14 @@
 <!--                    <a     data-original-title="<?php echo $scroll_titles[2]; ?>"  rel="tooltip" class="tooltip_top btn btn"
                            href="<?php echo $bk_admin_url .$scroll_params[2]; ?>"        /><i class="icon-screenshot"></i></a>-->
 
-                    <a     data-original-title="<?php echo $scroll_titles[3]; ?>"  rel="tooltip" class="tooltip_top btn btn"
+                    <a     data-original-title="<?php echo $scroll_titles[3]; ?>"  rel="tooltip" class="tooltip_top button button-secondary"
                            href="<?php echo $bk_admin_url .$scroll_params[3].''; ?>"       /><i class="icon-chevron-right"></i></a>
-                    <a     data-original-title="<?php echo $scroll_titles[4]; ?>"  rel="tooltip" class="tooltip_top btn btn"
+                    <a     data-original-title="<?php echo $scroll_titles[4]; ?>"  rel="tooltip" class="tooltip_top button button-secondary"
                            href="<?php echo $bk_admin_url .$scroll_params[4].''; ?>"       /><i class="icon-forward"></i></a>
                 </div>
+                <p class="help-block" style="margin:27px 0 0;"><?php _e('Calendar Navigation', 'wpdev-booking'); ?></p>
+          </div>
+
           <?php
         }
 
@@ -2521,9 +2661,39 @@
                 });
                 jQuery('.popover_bottom').popover( {
                     placement: 'bottom'
-                  , delay: { show: 100, hide: 200 }
+                  //, trigger:'click'  
+                  , delay: { show: 100, hide: 500 }
                   , content: ''
                   , template: '<div class="wpdevbk popover"><div class="arrow"></div><div class="popover-inner"><h3 class="popover-title"></h3><div class="popover-content"><p></p></div></div></div>'
+                });
+                
+                // Repositioning of PopOver, which out of Window
+                jQuery( ".popover_bottom" ).on( "mouseenter", function() {
+                    setTimeout(function(){
+                                                
+                        var right_pos = parseInt( jQuery( '.wpdevbk.popover.fade.bottom.in' ).css('right').replace('px', '') ); 
+                        var left_pos  = parseInt( jQuery( '.wpdevbk.popover.fade.bottom.in' ).css('left').replace('px', '') );
+
+                        if ( ( left_pos < 0 ) ) {
+                            jQuery('.wpdevbk.popover.fade.bottom.in').css( {left: "10px"} );
+                        }
+                        if ( ( right_pos < 0 ) ) {
+                            jQuery('.wpdevbk.popover.fade.bottom.in').css( {left: ( ( left_pos - Math.abs(right_pos) - 10) + "px" ) } );
+                        }
+                        
+                        setTimeout(function(){
+                            var right_pos = parseInt( jQuery( '.wpdevbk.popover.fade.bottom.in' ).css('right').replace('px', '') ); 
+                            var left_pos  = parseInt( jQuery( '.wpdevbk.popover.fade.bottom.in' ).css('left').replace('px', '') );
+
+                            if ( ( left_pos < 0 ) || ( right_pos<0 ) ) {
+                                jQuery('.wpdevbk.popover.fade.bottom.in').css({'left':'10px','width':'95%'}) ;
+                                jQuery('.wpdevbk.popover.fade.bottom.in .popover-inner').css({'width':'95%'}) ;
+                            } else {
+                                jQuery('.wpdevbk.popover.fade.bottom.in').css({'width':'auto'}) ;
+                                jQuery('.wpdevbk.popover.fade.bottom.in .popover-inner').css({'width':'350px'}) ;
+                            }
+                        },5);  
+                     },110);   
                 });
             <?php
             $is_use_hints = get_bk_option( 'booking_is_use_hints_at_admin_panel'  );

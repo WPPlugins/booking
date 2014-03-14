@@ -81,12 +81,15 @@ function wpdev_bk_ajax_responder() {
 
             $id_of_new_bookings       = $_POST[ "booking_id" ];
             $arrayof_bookings_id    = explode('|',$id_of_new_bookings);
-
-            renew_NumOfNewBookings(  $arrayof_bookings_id, $is_new  );
-
+            $user_id = $_POST[ "user_id" ];
+                    
+            renew_NumOfNewBookings(  $arrayof_bookings_id, $is_new , $user_id );
+//debuge($arrayof_bookings_id, 'all_array');
 
             ?>  <script type="text/javascript">
                     <?php foreach ($arrayof_bookings_id as $bk_id) {
+                            if ( $bk_id == 'all' ) 
+                                $bk_id = 0;
                             if ($is_new == '1') { ?>
                                 set_booking_row_unread(<?php echo $bk_id ?>);
                             <?php } else { ?>
@@ -388,12 +391,12 @@ function wpdev_bk_insert_new_booking(){  global $wpdb;
         if ( strpos($_SERVER['HTTP_REFERER'],'wp-admin/admin.php?') !==false ) {
             ?> <script type="text/javascript">
                 document.getElementById('ajax_working').innerHTML =
-                    '<div class="info_message ajax_message" id="ajax_message">\n\
-                                    <div style="float:left;"><?php echo __('Updating...', 'wpdev-booking'); ?></div> \n\
-                                    <div  style="float:left;width:80px;margin-top:-3px;">\n\
-                                           <img src="'+wpdev_bk_plugin_url+'/img/ajax-loader.gif">\n\
-                                    </div>\n\
-                                </div>';
+                    '<div class="updated ajax_message" id="ajax_message">\n\
+                        <div style="float:left;"><?php echo __('Updating...', 'wpdev-booking'); ?></div> \n\
+                        <div class="wpbc_spin_loader">\n\
+                               <img src="'+wpdev_bk_plugin_url+'/img/ajax-loader.gif">\n\
+                        </div>\n\
+                    </div>';
             </script> <?php
         }
         $update_sql = "UPDATE ".$wpdb->prefix ."booking AS bk SET bk.form='$formdata', bk.booking_type=$bktype , bk.modification_date=".$my_modification_date." WHERE bk.booking_id=$my_booking_id;";
@@ -562,7 +565,31 @@ function wpdev_bk_insert_new_booking(){  global $wpdb;
                 sendNewBookingEmails($booking_id, $bktype, $formdata) ;
 
         do_action('wpdev_new_booking',$booking_id, $bktype, str_replace('|',',',$dates), array($start_time, $end_time ) ,$formdata );
+        /*
+        // Start Mail Chimp Customization
+        $booking_form_show = get_form_content ($formdata , $bktype );
+        if ( ( isset ($booking_form_show['subscribe_me'] )) && ( $booking_form_show['subscribe_me'] == 'yes') ) {
 
+            if (file_exists(WPDEV_BK_PLUGIN_DIR. '/lib/MailChimp.class.php')) { // Include MailChimp class (You can download it from  here https://github.com/drewm/mailchimp-api/ )
+                require_once(WPDEV_BK_PLUGIN_DIR. '/lib/MailChimp.class.php' ); 
+
+                $MailChimp = new MailChimp('key-my');                          // You are need to specify here YOUR KEY !!!!
+
+                $result = $MailChimp->call('lists/subscribe', array(
+                                'id'                => 'id' . $booking_id ,          
+                                'email'             => array('email'=>$booking_form_show['email']),
+                                'merge_vars'        => array('FNAME'=>$booking_form_show['name'], 'LNAME'=>$booking_form_show['secondname']),
+                                'double_optin'      => false,
+                                'update_existing'   => true,
+                                'replace_interests' => false,
+                                'send_welcome'      => false,
+                            ));
+                // print_r($result);
+            }
+        } // End Mail Chimp Customization
+        /**/
+
+        
         $auto_approve_new_bookings_is_active       =  get_bk_option( 'booking_auto_approve_new_bookings_is_active' );
         if ( trim($auto_approve_new_bookings_is_active) == 'On') {
             sendApproveEmails($booking_id, 1);

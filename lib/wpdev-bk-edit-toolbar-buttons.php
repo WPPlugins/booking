@@ -197,7 +197,7 @@
 
                 } else if (cal_tag == 'bookingsearch') {                           // Select search  form or search  results
 
-                    var selected_bookingsearch_type = jQuery("#bookingsearch_type:checked");
+                    var selected_bookingsearch_type = jQuery('[name="bookingsearch_type"]:checked');
                     if (selected_bookingsearch_type.val() == 'bookingsearch')         cal_tag = 'bookingsearch';
                     if (selected_bookingsearch_type.val() == 'bookingsearchresults')  cal_tag = 'bookingsearchresults';
 
@@ -320,116 +320,129 @@
     // Output the <div> used to display the dialog box
     function wpdev_bk_custom_button_dalog_structure_DIV() { ?>
         <div class="hidden">
-            <div id="wpdev_bk-dialog">
+            <div id="wpdev_bk-dialog" style="width:90%;height:90%;">
                 <div class="wpdev_bk-dialog-content">
                     <div class="wpdev_bk-dialog-inputs">
-
                         <?php 
                             $is_can = apply_bk_filter('multiuser_is_user_can_be_here', true, 'only_super_admin');
-                            if ($is_can)    make_bk_action('show_tabs_inside_insertion_popup_window');
+                            if ( $is_can ) make_bk_action('show_tabs_inside_insertion_popup_window');
                         ?>
-                        
-
-                        <div id="popup_new_reservation"  style="display:block;width:auto;" class="booking_configuration_dialog">
-                          <div id="popup_new_reservation_main_content">
+                        <div id="popup_new_reservation" style="display:block;" class="booking_configuration_dialog">
                             
-                            <?php if( get_bk_version() !== 'free' ) {
-                                    $types_list  = get_bk_types(false, false);  ?>
-                                    <div class="field">
-                                        <div style="float:left;">
-                                        <label for="calendar_type"><?php _e('Booking resource:', 'wpdev-booking'); ?></label>
-                                        <select id="calendar_type" name="calendar_type">
-                                            <?php foreach ($types_list as $tl) { ?>
-                                            <option value="<?php echo $tl->id; ?>"
-                                                        style="<?php if  (isset($tl->parent)) if ($tl->parent == 0 ) { echo 'font-weight:bold;'; } else { echo 'font-size:11px;padding-left:20px;'; } ?>"
-                                                    ><?php echo $tl->title; ?></option>
-                                            <?php } ?>
-                                        </select>
-                                        </div>
-                                        <div class="description"><?php _e('For booking, select type of booking resource', 'wpdev-booking'); ?></div>
-                                    </div>
+                          <div id="popup_new_reservation_main_content"><?php
+                            
+                            if( get_bk_version() !== 'free' ) {
+                                    
+                                $types_list  = get_bk_types(false, false); 
+                                    
+                                ?><div class="field">
+                                      <fieldset>
+                                            <label for="calendar_type"><?php _e('Booking resource:', 'wpdev-booking'); ?></label>
+                                            <select id="calendar_type" name="calendar_type">
+                                                <?php foreach ($types_list as $tl) { ?>
+                                                <option value="<?php echo $tl->id; ?>"
+                                                            style="<?php if  (isset($tl->parent)) if ($tl->parent == 0 ) { echo 'font-weight:bold;'; } else { echo 'font-size:11px;padding-left:20px;'; } ?>"
+                                                        ><?php echo $tl->title; ?></option>
+                                                <?php } ?>
+                                            </select>
+                                          <span class="description"><?php _e('Select booking resource', 'wpdev-booking'); ?></span>
+                                      </fieldset>
+                                  </div>                              
                             <?php } ?>
 
-                            <?php 
-                                $is_can = apply_bk_filter('multiuser_is_user_can_be_here', true, 'only_super_admin');
-                                if ($is_can)    make_bk_action('wpdev_show_bk_form_selection') ;
+                            <?php                                 
+                                if ( ($is_can) || (WP_BK_CUSTOM_FORMS_FOR_REGULAR_USERS) )    
+                                    make_bk_action('wpdev_show_bk_form_selection') ;
                             ?>
 
                             <div class="field">
-                                <div style="float:left;">
-                                <label for="calendar_count"><?php _e('Visible months:', 'wpdev-booking'); ?></label>
-                                <!--input id="calendar_count"  name="calendar_count" class="input" type="text" value="<?php echo get_bk_option( 'booking_client_cal_count' ); ?>" -->
-                                <select  id="calendar_count"  name="calendar_count" >
-                                    <option value="1" <?php if (get_bk_option( 'booking_client_cal_count' )== '1') echo ' selected="SELECTED" ' ?> >1</option>
-                                    <option value="2" <?php if (get_bk_option( 'booking_client_cal_count' )== '2') echo ' selected="SELECTED" ' ?> >2</option>
-                                    <option value="3" <?php if (get_bk_option( 'booking_client_cal_count' )== '3') echo ' selected="SELECTED" ' ?> >3</option>
-                                    <option value="4" <?php if (get_bk_option( 'booking_client_cal_count' )== '4') echo ' selected="SELECTED" ' ?> >4</option>
-                                    <option value="5" <?php if (get_bk_option( 'booking_client_cal_count' )== '5') echo ' selected="SELECTED" ' ?> >5</option>
-                                    <option value="6" <?php if (get_bk_option( 'booking_client_cal_count' )== '6') echo ' selected="SELECTED" ' ?> >6</option>
-                                    <option value="7" <?php if (get_bk_option( 'booking_client_cal_count' )== '7') echo ' selected="SELECTED" ' ?> >7</option>
-                                    <option value="8" <?php if (get_bk_option( 'booking_client_cal_count' )== '8') echo ' selected="SELECTED" ' ?> >8</option>
-                                    <option value="9" <?php if (get_bk_option( 'booking_client_cal_count' )== '9') echo ' selected="SELECTED" ' ?> >9</option>
-                                    <option value="10" <?php if (get_bk_option( 'booking_client_cal_count' )== '10') echo ' selected="SELECTED" ' ?> >10</option>
-                                    <option value="11" <?php if (get_bk_option( 'booking_client_cal_count' )== '11') echo ' selected="SELECTED" ' ?> >11</option>
-                                    <option value="12" <?php if (get_bk_option( 'booking_client_cal_count' )== '12') echo ' selected="SELECTED" ' ?> >12</option>
-                                </select>
-                                </div>
-                                <div class="description"><?php _e('Select number of month to show for calendar.', 'wpdev-booking'); ?></div>
-                            </div>
-
-                            <div class="field">
-                                <div style="float:left;">
-                                    <label for="calendar_count"><?php _e('Start month:', 'wpdev-booking'); ?></label>
-                                    <input id="start_month_active"  name="start_month_active" onchange="javascript:if(! this.checked){ jQuery('select.start_month').attr('disabled', 'disabled'); } else {jQuery('select.start_month').removeAttr('disabled');}"  type="checkbox"  style="pading:0px;margin:0px;width:auto;"  />
-                                    <select class="start_month" id="year_start_month" disabled="DISABLED" name="year_start_month" style="width:65px;" > <?php for ($mi = 2011; $mi < 2030; $mi++) {   echo '<option value="'.$mi.'" >'.$mi.'</option>';   } ?> </select> /
-                                    <select class="start_month"  id="month_start_month" disabled="DISABLED"  name="month_start_month" style="width:50px;" > <?php for ($mi = 1; $mi < 13; $mi++) { if ($mi<10) {$mi ='0'.$mi;}  echo '<option value="'.$mi.'" >'.$mi.'</option>';   } ?> </select>
-                                </div>
-
-                                <div class="description" style="float:left;width:300px;"><?php _e('Select start month of calendar', 'wpdev-booking'); ?></div>
-                            </div>
-
-                            <div class="field">
-                                <div style="float:left;">
-                                <label for="calendar_count"><?php _e('Show:', 'wpdev-booking'); ?></label>
-                                <select id="calendar_or_form"  name="calendar_or_form" style="width:210px;" onchange="
-                                javascript: if(this.value=='onlyform') document.getElementById('dates_for_form').style.display='block'; else  document.getElementById('dates_for_form').style.display='none';
-                                ">
-                                    <option value="form"><?php _e('Booking form with calendar', 'wpdev-booking'); ?></option>
-                                    <option value="calendar"><?php _e('Only availability calendar', 'wpdev-booking'); ?></option>
-                                    <?php if (class_exists('wpdev_bk_biz_l')) { ?><option value="onlyform"><?php _e('Only booking form', 'wpdev-booking'); ?></option><?php } ?>
-                                </select>
-                                            <?php if (class_exists('wpdev_bk_biz_l')) { ?><div style="float:right;margin-left:5px;display:none;" id="dates_for_form"> <?php _e('for','wpdev-booking'); ?>
-                                                <select  id="year_popup"  name="year_popup" style="width:65px;" > <?php for ($mi = 2010; $mi < 2030; $mi++) {   echo '<option value="'.$mi.'" >'.$mi.'</option>';   } ?> </select> /
-                                                <select  id="month_popup"  name="month_popup" style="width:50px;" > <?php for ($mi = 1; $mi < 13; $mi++) { if ($mi<10) {$mi ='0'.$mi;}  echo '<option value="'.$mi.'" >'.$mi.'</option>';   } ?> </select> /
-                                                <select  id="day_popup"  name="day_popup" style="width:50px;" > <?php for ($mi = 1; $mi < 32; $mi++) { if ($mi<10) {$mi ='0'.$mi;}   echo '<option value="'.$mi.'" >'.$mi.'</option>';   } ?> </select> <?php _e('date','wpdev-booking'); ?>.
-                                            </div><?php } ?>
-                                </div>
-                                <div style="height:1px;clear:both;"></div>
-                                <div class="description"  style="float:left;margin-left:160px;width:auto;"><?php _e('Select what you want to show: the entire booking form, or the availability calendar only.', 'wpdev-booking'); ?></div>
+                                <fieldset>
+                                    <label for="calendar_count"><?php _e('Visible months:', 'wpdev-booking'); ?></label>
+                                    <select  id="calendar_count"  name="calendar_count" >
+                                        <option value="1" <?php if (get_bk_option( 'booking_client_cal_count' )== '1') echo ' selected="SELECTED" ' ?> >1</option>
+                                        <option value="2" <?php if (get_bk_option( 'booking_client_cal_count' )== '2') echo ' selected="SELECTED" ' ?> >2</option>
+                                        <option value="3" <?php if (get_bk_option( 'booking_client_cal_count' )== '3') echo ' selected="SELECTED" ' ?> >3</option>
+                                        <option value="4" <?php if (get_bk_option( 'booking_client_cal_count' )== '4') echo ' selected="SELECTED" ' ?> >4</option>
+                                        <option value="5" <?php if (get_bk_option( 'booking_client_cal_count' )== '5') echo ' selected="SELECTED" ' ?> >5</option>
+                                        <option value="6" <?php if (get_bk_option( 'booking_client_cal_count' )== '6') echo ' selected="SELECTED" ' ?> >6</option>
+                                        <option value="7" <?php if (get_bk_option( 'booking_client_cal_count' )== '7') echo ' selected="SELECTED" ' ?> >7</option>
+                                        <option value="8" <?php if (get_bk_option( 'booking_client_cal_count' )== '8') echo ' selected="SELECTED" ' ?> >8</option>
+                                        <option value="9" <?php if (get_bk_option( 'booking_client_cal_count' )== '9') echo ' selected="SELECTED" ' ?> >9</option>
+                                        <option value="10" <?php if (get_bk_option( 'booking_client_cal_count' )== '10') echo ' selected="SELECTED" ' ?> >10</option>
+                                        <option value="11" <?php if (get_bk_option( 'booking_client_cal_count' )== '11') echo ' selected="SELECTED" ' ?> >11</option>
+                                        <option value="12" <?php if (get_bk_option( 'booking_client_cal_count' )== '12') echo ' selected="SELECTED" ' ?> >12</option>
+                                    </select>
+                                    <span class="description"><?php _e('Select number of month to show for calendar.', 'wpdev-booking'); ?></span>
+                                </fieldset>
                             </div>
                               
-                            <?php make_bk_action('show_additional_arguments_for_shortcode'); ?>  
-                          </div>
-                                                        
-                           
-                            <div style="height:1px;clear:both;width:100%;"></div>
-                            <div style="width:100%;">
-                                <div style="color:#21759B;cursor: pointer;font-weight: bold;float:left;"
-                                   onclick="javascript: jQuery('.bk_show_options_parameter').toggle(1);
-                                                        jQuery('#togle_options_parameter').slideToggle('normal');
-                                                        jQuery('#popup_new_reservation_main_content').slideToggle('normal');"
-                                   style="text-decoration: none;font-weight: bold;font-size: 11px;">
-                                 <span class="bk_show_options_parameter">+ <span style="border-bottom:1px dashed #21759B;"><?php _e('Show advanced settings', 'wpdev-booking'); ?></span></span>
-                                 <span class="bk_show_options_parameter" style="display:none;">- <span style="border-bottom:1px dashed #21759B;"><?php _e('Hide advanced settings', 'wpdev-booking'); ?></span></span>
-                                </div>
-                                <div class="bk_show_options_parameter description" style="color:#777;width: 480px;"><?php 
-                                printf(__('Setting advanced parameters of the calendar. %sLike width, height and structure %s', 'wpdev-booking'),'<em>','</em>');
-                                if ( class_exists('wpdev_bk_biz_m')) 
-                                    printf(__('%s or minimum and fixed number of days selection for the specific day of week or season.%s', 'wpdev-booking'),'<em>','</em>'); ?></div>
-                                <div style="height:1px;clear:both;width:100%;"></div>
+                            <div class="field">
+                                <fieldset>
+                                    <label for="start_month_active"><?php _e('Start month:', 'wpdev-booking'); ?></label>
+                                    <input id="start_month_active"  name="start_month_active" type="checkbox" 
+                                           onchange="javascript:if(! this.checked){ jQuery('select.start_month').attr('disabled', 'disabled'); } else {jQuery('select.start_month').removeAttr('disabled');}" 
+                                            />
+                                    <?php 
+                                    $start_year = date('Y') ;  
+                                    $start_month = date('m') ;
+                                    ?>
+                                    <select class="start_month" id="year_start_month" disabled="DISABLED" name="year_start_month" style="width:65px;" > <?php for ($mi = ($start_year); $mi < ($start_year+11); $mi++) {   echo '<option value="'.$mi.'" >'.$mi.'</option>';   } ?> </select> /
+                                    <select class="start_month"  id="month_start_month" disabled="DISABLED"  name="month_start_month" style="width:50px;" > <?php for ($mi = 1; $mi < 13; $mi++) { if ($mi<10) {$mi ='0'.$mi;}  echo '<option value="'.$mi.'" '.(($start_month==$mi)?' selected="SELECTED" ':'').' >'.$mi.'</option>';   } ?> </select>
+                                    <span class="description"><?php _e('Select start month of calendar', 'wpdev-booking'); ?></span>
+                                </fieldset>
                             </div>
-                            <div style="height:1px;clear:both;width:100%;"></div>
-                            <div class="field0" id="togle_options_parameter" style="display:none;margin:10px;">
+
+                            <div class="field">
+                                <fieldset>
+                                    <div style="float:left;">
+                                    <label for="calendar_or_form"><?php _e('Show in the page:', 'wpdev-booking'); ?></label>
+                                    </div>
+                                    <div style="float:left;">
+                                    <select id="calendar_or_form"  name="calendar_or_form" onchange="
+                                    javascript: if(this.value=='onlyform') document.getElementById('dates_for_form').style.display='block'; else  document.getElementById('dates_for_form').style.display='none';
+                                    ">
+                                        <option value="form"><?php _e('Booking form with calendar', 'wpdev-booking'); ?></option>
+                                        <option value="calendar"><?php _e('Only availability calendar', 'wpdev-booking'); ?></option>
+                                        <?php if (class_exists('wpdev_bk_biz_l')) { ?><option value="onlyform"><?php _e('Only booking form', 'wpdev-booking'); ?></option><?php } ?>
+                                    </select>
+                                    </div>
+                                    <div style="float:left;">
+                                    <?php if (class_exists('wpdev_bk_biz_l')) {  
+                                      ?><span style="margin-left:5px;display:none;" id="dates_for_form"> <?php _e('for','wpdev-booking'); ?>
+                                            <select  id="year_popup"  name="year_popup" style="width:65px;" > <?php for ($mi = ($start_year); $mi < ($start_year+11); $mi++) {   echo '<option value="'.$mi.'" >'.$mi.'</option>';   } ?> </select> /
+                                            <select  id="month_popup"  name="month_popup" style="width:50px;" > <?php for ($mi = 1; $mi < 13; $mi++) { if ($mi<10) {$mi ='0'.$mi;}  echo '<option value="'.$mi.'" '.(($start_month==$mi)?' selected="SELECTED" ':'').'  >'.$mi.'</option>';   } ?> </select> /
+                                            <select  id="day_popup"  name="day_popup" style="width:50px;" > <?php for ($mi = 1; $mi < 32; $mi++) { if ($mi<10) {$mi ='0'.$mi;}   echo '<option value="'.$mi.'" >'.$mi.'</option>';   } ?> </select> <?php _e('date','wpdev-booking'); ?>.
+                                        </span><?php } ?>
+                                    </div>
+                                    <div class="clear"></div>
+                                    <p class="description"><?php _e('Select to show the entire booking form or the availability calendar only.', 'wpdev-booking'); ?></p>
+                                </fieldset>
+                            </div>                              
+                            <?php make_bk_action('show_additional_arguments_for_shortcode'); ?>  
+                              
+                          </div>
+                            
+                          <div style="height:1px;clear:both;width:100%;"></div>
+                          
+                          
+                            <div style="color:#21759B;cursor: pointer;font-weight: bold;float:left;"
+                               onclick="javascript: jQuery('.bk_show_options_parameter').toggle(1);
+                                                    jQuery('#togle_options_parameter').slideToggle('normal');
+                                                    jQuery('#popup_new_reservation_main_content').slideToggle('normal');"
+                               style="text-decoration: none;font-weight: bold;font-size: 11px;">
+                                <span class="bk_show_options_parameter">+ <span style="border-bottom:1px dashed #21759B;"><?php _e('Show advanced settings', 'wpdev-booking'); ?></span></span>
+                                <span class="bk_show_options_parameter" style="display:none;">- <span style="border-bottom:1px dashed #21759B;"><?php _e('Hide advanced settings', 'wpdev-booking'); ?></span></span>
+                            </div>
+
+                            <div class="bk_show_options_parameter description" style="color: #777777;float: right;width: 475px;"><?php 
+                            printf(__('Setting advanced parameters of the calendar. %sLike width, height and structure %s', 'wpdev-booking'),'<em>','</em>');
+                            if ( class_exists('wpdev_bk_biz_m')) 
+                                printf(__('%s or minimum and fixed number of days selection for the specific day of week or season.%s', 'wpdev-booking'),'<em>','</em>'); 
+                            ?></div>
+                          
+                          <div style="height:1px;clear:both;width:100%;"></div>
+                          
+                          <div class="field0" id="togle_options_parameter" style="display:none;margin:10px;">
                                 <div class="bk_help_message" style="margin:5px 0px;"><?php printf(__('Please read more about the possible customizations of these %soptions%s %shere%s', 'wpdev-booking'),'<strong>','</strong>','<a href="http://wpbookingcalendar.com/help/booking-calendar-shortcodes/" target="_blank">','</a>'); ?></div>                                     
                                 <strong><span for="bookingcalendar_options"><?php _e('Options:', 'wpdev-booking'); ?></span></strong><br/>
                                 <textarea id="bookingcalendar_options"  name="bookingcalendar_options" style="width:100%; height:50px;"></textarea>
@@ -451,23 +464,19 @@
                                         </div>
                                     <?php } ?>
                                 </span>                                
-                            </div>
-                                                       
-                                                      
+                          </div>
+                          
                         </div>
 
                         <?php make_bk_action('show_insertion_popup_shortcode_for_bookingedit'); ?>
 
-                        <input id="calendar_tag_name"  name="calendar_tag_name" class="input" type="hidden" >
-                        <input id="calendar_tag_close"  name="calendar_tag_close" class="input" type="hidden" >
+                        <input id="calendar_tag_name"   name="calendar_tag_name"    type="hidden" >
+                        <input id="calendar_tag_close"  name="calendar_tag_close"   type="hidden" >
                     </div>
                 </div>
             </div>
         </div>
-        <div id="wpdev_bk-precacher">
-            <img src="<?php echo WPDEV_BK_PLUGIN_URL.'/js/custom_buttons//img_dialog_ui/333333_7x7_arrow_right.gif'; ?>" alt="" />
-            <img src="<?php echo WPDEV_BK_PLUGIN_URL.'/js/custom_buttons/img_dialog_ui/333333_7x7_arrow_down.gif'; ?>" alt="" />
-        </div><?php
+        <?php
     }
 
     // Hide TinyMCE buttons the user doesn't want to see + some misc editor CSS
@@ -482,9 +491,6 @@
             $background = '#777';
         }?>
         <style type='text/css'>
-            #wpdev_bk-precacher { 
-                display: none; 
-            }
             .ui-dialog-titlebar {
                 color: <?php  echo $color; ?>;
                 background: <?php  echo $background; ?>;
@@ -505,20 +511,30 @@
                 height:16px;
             }
             #wpdev_bk-dialog .field {
-                height:30px;
-                line-height:25px;
-                margin:0px 0px 5px;}
-            #wpdev_bk-dialog .field label {float:left; padding-right:10px;width:155px;text-align:left; font-weight:bold;}
+                margin:10px 0px;
+                display:block;
+                clear:both;
+            }
+            #wpdev_bk-dialog .field label {
+                display: inline-block;
+                font-weight: bold;
+                padding-right: 10px;
+                text-align: left;
+                vertical-align: baseline;
+                width: 170px;                
+            }
             #wpdev_bk-dialog .wpdev_bk-dialog-inputs {float:left;}
-            #wpdev_bk-dialog input ,#wpdev_bk-dialog select {  width:120px;  }
+            #wpdev_bk-dialog input[type="text"], 
+            #wpdev_bk-dialog select {  
+/*                width:120px;  */
+            }
             #wpdev_bk-dialog .input_check {width:10px; margin:5px 10px;text-align:center;}
             #wpdev_bk-dialog .dialog-wraper {float:left;width:100%;}
+            #wpdev_bk-dialog p.description {
+                margin-left:180px;
+            }
             #wpdev_bk-dialog .description {
-                color:#666666;
-                float:right;
-                padding:0 5px;
-                text-align:left;
-                width:350px;
+                vertical-align: middle;
             }
             .ui-dialog-buttonset button { margin:0 5px !important}
             .bk_help_message{
@@ -530,8 +546,36 @@
                 width: 98%;
                 color:#777;
             }
+            #wpdev_bk-dialog .wpbc_sub_options {
+                background: none repeat scroll 0 0 #F3F3F3;
+                border: 1px solid #DDDDDD;
+                border-radius: 3px;
+                box-shadow: 0 0 1px #FFFFFF;
+                margin: 0;
+                padding: 5px 10px;
+                width: auto;
+            }
+            .booking_configuration_dialog {
+                width:650px;
+                height:110px;
+                display:none;
+            }
             <?php make_bk_action('show_insertion_popup_css_for_tabs'); ?>
         </style>
         <?php
     }
+    /*
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    
+    function wpbc_booking_insert_button($editor_id = 'content') {
+	$post = get_post();
+	if ( ! $post && ! empty( $GLOBALS['post_ID'] ) )
+		$post = $GLOBALS['post_ID'];
+    
+        $img = '<img src="'.WP_BK_ICON_URL.'" style="width:16px;height:16px; margin-top: -4px; padding: 0 4px 0 0;" />'; //'<span class="wp-media-buttons-icon"></span> ';
+
+	echo '<a href="javascript:void(0)" onclick="javascript:booking_click2(\'booking_insert\');" id="insert-wpbc-booking-calendar-button" class="button button-secondary" data-editor="' . esc_attr( $editor_id ) . '" title="' . esc_attr__( 'Add Booking' ) . '">' . $img . __( 'Add Booking' ) . '</a>';
+
+    }
+    add_action('media_buttons', 'wpbc_booking_insert_button'); /**/
 ?>

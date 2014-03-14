@@ -14,8 +14,6 @@
 /*dialog*/
 .ui-dialog {
 	/*resets*/margin: 0; padding: 0; border: 0; outline: 0; line-height: 1.3; text-decoration: none; font-size: 100%; list-style: none;
-	
-	font-size: px;
 	background: #ffffff;
 	color: #333333;
 	border: 1px solid #AAAAAA;
@@ -61,14 +59,6 @@ body .ui-resizable-autohide .ui-resizable-handle { display: none; } /* use 'body
 	top: 0px;
 	height: 100%;
 }
-.ui-resizable-se {
-	cursor: se-resize;
-	width: 13px;
-	height: 13px;
-	right: 0px;
-	bottom: 0px;
-	background: url(../img/333333_11x11_icon_resize_se.gif) no-repeat 0 0;
-}
 .ui-resizable-sw {
 	cursor: sw-resize;
 	width: 9px;
@@ -106,22 +96,19 @@ body .ui-resizable-autohide .ui-resizable-handle { display: none; } /* use 'body
 .ui-dialog-title {
 	padding-left: 25px;
 }
-.ui-dialog-titlebar-close {
+.wp-core-ui .ui-dialog-titlebar-close.button {
 	/*resets*/margin: 0; padding: 0; border: 0 !important; outline: 0; line-height: 1.3; text-decoration: none; font-size: 100%; list-style: none;
-	background: url(../img/my-close.png) 0 0 no-repeat !important;
-	position: absolute!important;
-	right: 0px!important;
-	top: 2px!important;
-        margin:0px!important;
-	width: 28px!important;
-	height: 28px!important;
-	z-index: 100!important;
-}
-.ui-dialog-titlebar-close-hover, .ui-dialog-titlebar-close:hover {
-	background: url(../img/my-close.png) 0 0 no-repeat;
-}
-.ui-dialog-titlebar-close:active {
-	background: url(../img/my-close.png) 0 0 no-repeat;
+        box-shadow: none  !important;
+        border: none  !important;
+        background:none !important;
+        background-position: -312px 0 !important;
+        background-image: url("../interface/bs/img/glyphicons-halflings-white.png") !important;
+        background-repeat: no-repeat!important;;
+        display: inline-block;
+        margin-top: -7px;
+        height: 14px;
+        vertical-align: text-top;
+        width: 14px;
 }
 .ui-dialog-titlebar-close span {
 	display: none;
@@ -187,7 +174,7 @@ body .ui-resizable-autohide .ui-resizable-handle { display: none; } /* use 'body
 #wpdev_bk-dialog {
 	padding: 0;
 	padding-bottom: 25px;
-        height:330px !important;
+        height:400px !important;
 }
 .wpdev_bk-dialog-content {
 	margin: 15px;
@@ -197,23 +184,6 @@ body .ui-resizable-autohide .ui-resizable-handle { display: none; } /* use 'body
 	position: absolute;
 	top: 5px;
 	left: 10px;
-}
-#wpdev_bk-dialog-slide-header {
-	border-top: 1px solid #DFDFDF;
-	padding-left: 35px;
-	background-image: url(../img/333333_7x7_arrow_right.gif);
-	background-position: 15px 50%;
-	background-repeat: no-repeat;
-	cursor: pointer;
-	-moz-user-select: none;
-	-webkit-user-select: none;
-}
-#wpdev_bk-dialog-slide-header.selected {
-	background-image: url(/img/333333_7x7_arrow_down.gif) !important;
-}
-#wpdev_bk-precacher {
-	width: 0;
-	height: 0;
 }
 
 .ui-widget-overlay{

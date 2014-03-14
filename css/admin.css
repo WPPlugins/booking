@@ -66,28 +66,34 @@
 .wpbc-settings-data-field div.description{
     display:block;
 }
-/* Alerts & Help messages */
+
+/* Alerts & Help messages *****************************************************/
 .wpbc-info-message,
 .wpbc-error-message, 
 .wpbc-success-message, 
 .wpbc-help-message{
     display: block;
-    margin: 10px;
+    margin: 10px 0;
     padding: 5px 10px;
     font-weight: normal;
     text-align: center;
     color:#777;
-    text-shadow: 0 1px 0 #FEFEFE;
     background-color: #FFFFE0;
     border: 1px solid #E6DB55;
     border-radius: 3px;
     -moz-border-radius: 3px;
     -webkit-border-radius: 3px;
+    line-height: 1.9em; 
+    font-size: 1em;
+    padding: 5px 10px !important;
+    width: auto !important;    
+    box-sizing: padding-box;
+    -moz-box-sizing: padding-box;
+    -webkit-box-sizing: padding-box;
 }
 .wpbc-help-message {
-  background-color: #FFFDFD;
-    line-height: 2em;
-    text-align: left;
+    background-color: #FFFDFD;    
+    text-align: left;    
 }
 .wpbc-error-message {
     background-color: #FFEEEE;
@@ -97,13 +103,14 @@
     background-color: #F5FFF0;
     border-color: #AAEEAA;
 }
-
 .wpbc-demo-alert-not-allow {
-    color: #B94A48;
-    font-weight: bold;
+    color: #AA4400;
+    font-size: 1.1em;
+    font-weight: normal;
     text-shadow: 0 -1px 0 #FFEEEE;
 }
 
+/* Help Tooltip */
 .wpbc-help-tooltip,
 a.wpbc-help-tooltip,
 a.wpbc-help-tooltip:hover{
@@ -122,8 +129,330 @@ a.wpbc-help-tooltip:hover{
 }
 /*form-table settings-table*/
 
+/* UI Elements ****************************************************************/
+/* Fix for the previous (older 3.8) versions of WP */
+.branch-3-3 .bookingpage .button, 
+.branch-3-3 .bookingpage .button-secondary,
+.branch-3-3 .bookingpage input[type="text"],
+.branch-3-3 .bookingpage select, 
+.branch-3-4 .bookingpage .button, 
+.branch-3-4 .bookingpage .button-secondary,
+.branch-3-4 .bookingpage input[type="text"],
+.branch-3-4 .bookingpage select, 
+.branch-3-5 .bookingpage .button, 
+.branch-3-5 .bookingpage .button-secondary,
+.branch-3-5 .bookingpage input[type="text"],
+.branch-3-5 .bookingpage select, 
+.branch-3-6 .bookingpage .button, 
+.branch-3-6 .bookingpage .button-secondary,
+.branch-3-6 .bookingpage input[type="text"],
+.branch-3-6 .bookingpage select, 
+.branch-3-7 .bookingpage .button, 
+.branch-3-7 .bookingpage .button-secondary,
+.branch-3-7 .bookingpage input[type="text"],
+.branch-3-7 .bookingpage select {
+    height:28px;
+    line-height:26px;
+}
 
+.branch-3-3 .wpdevbk .button [class^="icon-"], 
+.branch-3-3 .wpdevbk .button-primary [class^="icon-"], 
+.branch-3-3 .wpdevbk .button-secondary [class^="icon-"],
+.branch-3-4 .wpdevbk .button [class^="icon-"], 
+.branch-3-4 .wpdevbk .button-primary [class^="icon-"], 
+.branch-3-4 .wpdevbk .button-secondary [class^="icon-"],
+.branch-3-5 .wpdevbk .button [class^="icon-"], 
+.branch-3-5 .wpdevbk .button-primary [class^="icon-"], 
+.branch-3-5 .wpdevbk .button-secondary [class^="icon-"],
+.branch-3-6 .wpdevbk .button [class^="icon-"], 
+.branch-3-6 .wpdevbk .button-primary [class^="icon-"], 
+.branch-3-6 .wpdevbk .button-secondary [class^="icon-"],
+.branch-3-7 .wpdevbk .button [class^="icon-"], 
+.branch-3-7 .wpdevbk .button-primary [class^="icon-"], 
+.branch-3-7 .wpdevbk .button-secondary [class^="icon-"] {
+    margin-top: 0px;
+}
+.branch-3-3 .bookingpage input[type="checkbox"], 
+.branch-3-3 .bookingpage input[type="radio"],
+.branch-3-4 .bookingpage input[type="checkbox"], 
+.branch-3-4 .bookingpage input[type="radio"],
+.branch-3-5 .bookingpage input[type="checkbox"], 
+.branch-3-5 .bookingpage input[type="radio"],
+.branch-3-6 .bookingpage input[type="checkbox"], 
+.branch-3-6 .bookingpage input[type="radio"],
+.branch-3-7 .bookingpage input[type="checkbox"], 
+.branch-3-7 .bookingpage input[type="radio"] {
+    margin: 1px 5px 0;
+}
 
+/* Cehckbox Fix. Overwrite checbox settings of BS ********************************************/
+.wpdevbk input[type="checkbox"]{
+    -moz-box-sizing: border-box;
+}
+.wpdevbk input[type="checkbox"], 
+.wpdevbk input[type="radio"] {
+    border-style: solid;
+    border-width: 1px;
+    clear: none;
+    cursor: pointer;
+    display: inline-block;
+    height: 16px !important;
+    line-height: 0;
+    margin: -4px 4px 0 0;
+    min-width: 16px !important;
+    outline: 0 none;
+    padding: 0 !important;
+    text-align: center;
+    vertical-align: middle;
+    width: 16px !important;
+}
+td > input[type="checkbox"], 
+.wp-admin .wpdevbk p input[type="checkbox"], 
+.wp-admin .wpdevbk p input[type="radio"] {
+    margin-top: 0;
+}
+.wp-admin .wpdevbk p label input[type="checkbox"] {
+    margin-top: -4px;
+}
+.wp-admin .wpdevbk p label input[type="radio"] {
+    margin-top: -2px;
+}
+input[type="radio"] {
+    border-radius: 50%;
+    line-height: 10px;
+    margin-right: 4px;
+}
+.wpdevbk input[type="checkbox"]:disabled, 
+.wpdevbk input[type="radio"]:disabled, 
+.wpdevbk input[type="checkbox"]:disabled:checked:before, 
+.wpdevbk input[type="radio"]:disabled:checked:before {
+    opacity: 0.7;
+}
+.wpdevbk input[type="checkbox"]:checked:before, 
+.wpdevbk input[type="radio"]:checked:before {
+    display: inline-block;
+    float: left;
+    font: 400 21px/1 dashicons;
+    vertical-align: middle;
+    width: 16px;
+}
+.wpdevbk input[type="checkbox"]:checked:before {
+    
+    margin: -3px 0 0 -4px;
+}
+.wpdevbk input[type="radio"]:checked:before {
+    border-radius: 50px;
+    font-size: 24px;
+    height: 6px;
+    line-height: 16px;
+    margin: 4px;
+    text-indent: -9999px;
+    width: 6px;
+}
+@-moz-document url-prefix("") {
+    .wpdevbk input[type="checkbox"], 
+    .wpdevbk input[type="radio"]{
+        margin-bottom: -1px;
+    }
+}
+/*******************************************************************************/
+
+/* Spin Loader */
+.wpbc_spin_loader {
+    float:left;
+    width:auto;
+    margin:-3px 10px -7px;
+}
+/* Buttons Group */
+.wpdevbk .btn-group .button, 
+.wpdevbk .btn-group input[type=text], 
+.wpdevbk .btn-group select {
+    border-radius: 0;
+    float: left;
+    margin-left: -1px;
+    margin-bottom: 0;
+    position: relative;
+}
+.wpdevbk .btn-group .button:first-child,
+.wpdevbk .btn-group input[type=text]:first-child, 
+.wpdevbk .btn-group select:first-child {
+    border-bottom-left-radius: 4px;
+    -moz-border-radius-bottomleft: 4px;
+    -webkit-border-bottom-left-radius: 4px;    
+    border-top-left-radius: 4px;
+    -moz-border-radius-topleft: 4px;
+    -webkit-border-top-left-radius: 4px;    
+    margin-left: 0;
+}
+.wpdevbk .btn-group .button:last-child, 
+.wpdevbk .btn-group input[type=text]:last-child, 
+.wpdevbk .btn-group select:last-child, 
+.wpdevbk .btn-group .dropdown-toggle {
+    border-bottom-right-radius: 4px;
+    -moz-border-radius-bottomright: 4px;
+    -webkit-border-bottom-right-radius: 4px;
+    border-top-right-radius: 4px;
+    -moz-border-radius-topright: 4px;
+    -webkit-border-top-right-radius: 4px;    
+}
+.wpdevbk .button.dropdown-toggle .caret{
+    margin-top: 0;
+    vertical-align: middle;
+}
+.wpdevbk .button.dropdown-toggle .label_in_filters {
+    color: #999999;
+    font-size: 0.9em;
+    font-style: italic;
+    line-height: 1em;
+    margin: 0;
+    padding: 0;
+    text-shadow: 0 -1px 0 #FFFFFF;
+    vertical-align: baseline;
+}
+.wpdevbk .btn-group.open .button.dropdown-toggle .label_in_filters {
+    color: #F1F1F1;
+    text-shadow: 0 -1px 0 #777777;
+}
+.wpdevbk .input-prepend,
+.wpdevbk .input-append {
+    margin:0;
+}
+.wpdevbk .btn-group .button.active {
+    background-color: #E6E6E6;
+    background-image: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15) inset, 0 1px 2px rgba(0, 0, 0, 0.05);
+    color: rgba(0, 0, 0, 0.5);
+    outline: 0 none;
+    border-color: #CCCCCC;
+}
+/* Sticks */
+.wpbc_stick_left {
+    border-bottom-left-radius: 0px !important;
+    border-top-left-radius: 0px !important;
+    -moz-border-radius-bottomleft: 0px !important;
+    -moz-border-radius-topleft: 0px !important;
+    -webkit-border-bottom-left-radius: 0px !important;
+    -webkit-border-top-left-radius: 0px !important;
+}
+.wpbc_stick_right {
+    border-bottom-right-radius: 0px !important;
+    border-top-right-radius: 0px !important;
+    -moz-border-radius-bottomright: 0px !important;
+    -moz-border-radius-topright: 0px !important;
+    -webkit-border-bottom-right-radius: 0px !important;
+    -webkit-border-top-right-radius: 0px !important;
+}
+.wpbc_stick_left.button-secondary {
+    border-color: #bbb;
+    box-shadow: 0 0 0;        
+}
+.wpbc_stick_left.button {
+    margin-left:-1px;
+}
+.wpbc_stick_right.button {
+    margin-right:-1px;
+}
+
+/* Labels */
+.wpbc_label {
+    border-radius:5px;
+    -moz-border-radius:5px;
+    -webkit-border-radius:5px;
+    
+    line-height: 1em;
+    padding: 3px 10px 4px;
+    text-decoration: none;
+    white-space: nowrap;    
+    
+    background: none repeat scroll 0 0 #FFBB45;
+    border: 1px solid #EEE;
+    box-shadow: 0 0 1px #CCC;
+    color: #F9F9F9;    
+    text-shadow: 0 -1px 0 #BBB;
+}
+.wpbc_label_orange {
+    background: none repeat scroll 0 0 #FFBB45;
+    border: 1px solid #EEE;
+    box-shadow: 0 0 1px #CCC;
+    color: #F9F9F9;    
+    text-shadow: 0 -1px 0 #BBB;        
+}
+.wpbc_label_blue {
+    background: none repeat scroll 0 0 #4ab;
+    border: 1px solid #EEE;
+    box-shadow: 0 0 1px #CCC;
+    color: #F9F9F9;    
+    text-shadow: 0 -1px 0 #99e;
+}
+.wpbc_label_green {
+    background: none repeat scroll 0 0 #33aa55;
+    border: 1px solid #EEE;
+    box-shadow: 0 0 1px #CCC;
+    color: #F9F9F9;    
+    text-shadow: 0 -1px 0 #5c5;
+}
+.wpbc_label_red {
+    background: none repeat scroll 0 0 #D54E21;
+    border: 1px solid #EEE;
+    box-shadow: 0 0 1px #CCC;
+    color: #F9F9F9;    
+    text-shadow: 0 -1px 0 #a55;
+}
+
+/* Fix position of BS Icons on WP Buttons*/ 
+.wpdevbk .button [class^="icon-"],
+.wpdevbk .button-primary [class^="icon-"], 
+.wpdevbk .button-secondary [class^="icon-"] {
+    margin-top:2px;
+}
+/* UI Elements */
+.wpbc_mobile_legend {
+    display:none;
+}
+.wpdevbk .btn [class^="icon-"] {
+    margin-top:2px;
+}
+.wpbc-single-checkbox {
+   padding-right: 15px;
+   white-space: nowrap; 
+}
+label.wpbc_inline_legend {
+    float: left;
+    font-weight: 600;
+    line-height: 2.2em;
+    padding: 0 5px;
+    margin:0;
+}
+.wpdevbk a.button-primary:hover,
+.wpdevbk a.button:hover,
+a.button-primary:hover,
+a.button:hover {
+    text-decoration: none;
+} 
+.wpbc-settings-internal-ui-tabs-section-header {
+    border: 1px solid #ccc; 
+    border-radius: 5px 5px 0px 0px; 
+    margin: 0px 0px -1px; 
+    padding:8px; 
+    font-weight: bold; 
+    width: auto; 
+    background: none repeat scroll 0% 0% #eee;
+}
+.wpbc-settings-internal-ui-tabs-section-body {
+    border: 1px solid #ccc; 
+    float: left; 
+    width: 99%; 
+    padding: 0 5px; 
+    border-radius: 0px 5px 5px 5px;
+    margin:0 0 10px;
+}
+.wpbc-settings-internal-ui-tabs-section-header label,
+.wpbc-settings-internal-ui-tabs-section-body div.description {
+    padding:10px;
+}
+.wpbc-secondary-suboptions {
+    margin-left:240px;
+}
 
 /* Unsorted yet */
 .reserved_mark,
@@ -172,32 +501,31 @@ a.wpbc-help-tooltip:hover{
 
 /* Settings CSS */
 .form-table th {
-  font-size: 11px;
-  font-style: italic;
-  line-height: 15px;
-  padding: 10px;
+  line-height: 1.4;
+  padding: 13px 10px 0 10px;
   text-align: left;
-  vertical-align: middle;
+  vertical-align: top;
+}
+.form-table td {
+    vertical-align: top;
+    padding:10px;
 }
 .form-table th label {
     color: #444444;
     font-size: 14px;
     font-style: normal;
     font-weight: 600;
-    line-height: 25px;
+    line-height: 1.4;
 }
-.form-table input.regular-text,
-.form-table select {
-    width: 140px;
-}
-span.description,
-div.description {
-    color: #888;
-    font-style: italic;
-    text-shadow: 0 1px 1px #FFFFFF;
-}
+/*.form-table td input[type="text"], 
+.form-table td input[type="password"], 
+.form-table td textarea {
+    width:24em;
+}*/
 .form-table span.description {
-    font-size: 12px;
+    font-size: 1em;
+    line-height: 1.8em;
+    padding: 0 17px;
 }
 .booking_table .raw_after_editing td {
     background: #FCF8E0;
@@ -222,6 +550,9 @@ div.description {
 }
 .form-table.wpdevbk label {
     margin-bottom: 0;
+}
+.email-table0.form-table th {
+    width: 125px;
 }
 .email-table th {
     width: 50px;
@@ -262,6 +593,7 @@ table.email-table {
 .settings-table select {
     width: 250px;
 }
+
 
 .bk_types {
     float: left;
@@ -351,22 +683,26 @@ input.wpdev-validates-as-time {
 
 /* Filters page */
 .filter_div {
+    border-radius: 5px;
+    -moz-border-radius: 5px;
+    -webkit-border-radius: 5px;
     border: 1px solid #CCC;
     padding-bottom: 10px;
     float: left;
-    margin: 0 10px;
-    height: 160px;
-    -moz-border-radius: 3px;
-    -webkit-border-radius: 3px;
+    height: auto;
+    width:auto;
+    margin: 10px;    
 }
 .filter_div_title {
     background: #F3F3F3;
     border: none;
     border-bottom: 1px solid #CCC;
-    font-weight: bold;
-    font-size: 12px;
-    margin: 0px 0px 10px;
     padding: 10px;
+    font-weight: bold;
+}
+.filter_div_title input[type=checkbox]{    
+    margin: -1px 1px 0 0;
+    vertical-align: middle;
 }
 .filter_inner {
     padding: 0px 10px;
@@ -377,6 +713,9 @@ input.wpdev-validates-as-time {
     margin: 0px;
     padding: 1px;
 }
+.filter_inner fieldset {
+    margin:5px 0 0;
+}
 .edited_row_now {
     background: #FFA !important;
 }
@@ -386,7 +725,8 @@ table.hided_settings_table {
     width: auto;
     background: none repeat scroll 0 0 #F3F3F3;
     border: 1px solid #DDDDDD;
-    padding: 0;
+    padding: 0 10px;
+    margin: 8px 0;
     border-radius: 3px;
     -moz-border-radius: 3px;
     -webkit-border-radius: 3px;
@@ -422,11 +762,10 @@ input.has-inside-hint {
 }
 .bookingpage h2 {
     color: #595959;
-    font-family: Georgia, Sans-serif;
-    font-size: 2.1em;
-    line-height: 1.5em;
-    padding: 13px 5px 7px 45px;
-    text-shadow: 0px 1px 2px #AAA;
+    font-size: 2em;
+    line-height: 2em;
+    padding: 10px 10px 0;
+    text-shadow: 0 0 1px #AAAAAA;
 }
 a.buttonlinktext {
 
@@ -484,12 +823,12 @@ a.bktypetitlenew:hover {
     border: 1px solid #ABB;
     float: left;
     font-size: 11px;
-    font-weight: bold;
+/*    font-weight: bold;*/
     height: auto;
     line-height: 14px;
     margin: 5px;
     padding: 3px 6px;
-    text-shadow: 0 1px 0 #FFF !important;
+/*    text-shadow: 0 1px 0 #FFF !important;*/
     width: auto;
 }
 .topmenuitemseparator {
@@ -648,13 +987,12 @@ span.bktypecount a {
     width: 15px;
 }
 .shortcode_help_section {
-
     margin-bottom: 10px;
     padding: 5px 15px;
     background: none repeat scroll 0 0 #FFFDFD;
     border: 1px solid #FFF141;
     text-shadow: 0 1px 0 #FFF;
-
+    line-height: 1.5em;
     -moz-border-radius: 5px;
     -moz-box-shadow: 0px 0px 2px #FEF691;
     -webkit-border-radius: 5px;
@@ -783,9 +1121,10 @@ html[xmlns] .clearfix-height.hidden_items {
     border: 1px solid #FEDAB9;
     background: #FFFAE5 url('../img/warning-32x32.png') no-repeat 10px 50%;
 }
+.bookingpage .updated {
+    padding:10px;
+}
 .ajax_message {
-    height: 16px;
-    line-height: 16px;
     margin: 3px auto;
     margin-left: -50px;
     position: fixed;
@@ -825,15 +1164,9 @@ html[xmlns] .clearfix-height.hidden_items {
     -webkit-box-shadow: 0 1px 3px #777777;    
 }
 
-/* POPUP config dialog *********************************************************************************************************************/
-#calendar_type {
-    font-size: 12px !important;
-    height: 2em !important;
-    padding: 3px !important
-}
 
 /* Bookings listing   M E N U  *************************************************************************************************************/
-/* table list *****************************************************************/
+/*  Booking Table *************************************************************/
 .booking_table {
     -moz-border-radius: 4px;
     -moz-box-shadow: 0 0 3px #999;
@@ -846,12 +1179,12 @@ html[xmlns] .clearfix-height.hidden_items {
     box-sizing: content-box;
     border: 1px solid #CDCACA;
     width: 100%;
+    background:#F8F8F8;
 }
 .booking_table td {
     padding: 5px 10px;
     border: none;
     font-family: "Lucida Grande", Verdana, Arial, "Bitstream Vera Sans", sans-serif;
-    /*border-bottom:1px solid #CCCCCC;*/
 }
 .booking_table th {
     padding: 5px 10px;
@@ -860,20 +1193,16 @@ html[xmlns] .clearfix-height.hidden_items {
     background: #888;
     color: #FFF;
     text-shadow: 0 1px 2px #555;
-
     border-bottom: 1px solid #E4D7D7;
-
     background: none repeat scroll 0 0 #E4E4E4;
     background: -moz-linear-gradient(center bottom, #D7D7D7, #E4E4E4) repeat scroll 0 0 transparent;
     background: -webkit-gradient(linear, center top, center bottom, from(#D7D7D7), to(#E4E4E4)) repeat scroll 0 0 transparent;;
     border-bottom: 1px solid #C6C6C6;
-
     color: #2F2D2D;
     font-size: 12px;
     font-weight: bold;
-    padding: 5px 10px;
+    padding: 0px 5px;
     text-shadow: 0 0 1px #DAD8D8;
-
 }
 .booking_table td.alternative_color,
 .booking_table div.alternative_color {
@@ -901,310 +1230,277 @@ html[xmlns] .clearfix-height.hidden_items {
     color: #343434;
     text-shadow: 0 -1px 1px #FFF;
 }
+/* Resources Table ************************************************************/
 .resource_table {
     width: 100%;
     border: 1px solid #DDD;
+    background:#F8F8F8;
 }
 .resource_table0 td {
-    /*padding:2px 5px;
-    border:none;/**/
     text-align: left;
 }
+.booking_table td, 
+.resource_table td {
+    border-top: 1px solid #DDDDDD;    
+}
+.booking_table td.alternative_color 
 .resource_table td.alternative_color {
-    background: #F5F5F5;
+    background-color: #F9F9F9;
 }
 .resource_table0 th {
-    /*padding:10px 5px;
-    border:none;
-    font-size:12px;
-    border-bottom: 1px solid #bbb;
-    color:#777;/**/
     text-align: left;
 }
+.resource_table .wpbc_table_footer td {
+    border-top: 1px solid #ccc;
+}
+.resource_table input {
+    font-size: 1em;
+}
+.resource_table input[type=text] {
+    height: 28px;
+}
+.resource_table select {
+    line-height: 1.64em;
+    font-size: 13px;
+}
+/*  Rates Table ***************************************************************/
+.wpbc_rates_table .rates_collumn input[type=text]{
+/*    height: 28px;*/
+    text-align: right;
+    vertical-align: middle;
+    width: 50%;
+    float:left;
+}
+.wpbc_rates_table .rates_collumn select {
+    width: 49%;
+    margin-left:1%;
+    float:left;
+}
+/*  Deposit Table *************************************************************/
+.wpbc_deposit_table.form-table th {
+    width:150px;
+}
+.wpbc_deposit_table .rates_collumn input[type=text] {
+    height: 28px;
+    text-align: right;
+    vertical-align: middle;
+    width: 100px;
+    float:left;
+}
+/*  Season Filters Table ******************************************************/
+.wpbc_seasonfilters_table th.wpbc_column_1{
+    width:30px;  
+    height:30px;
+}
+.wpbc_seasonfilters_table th.wpbc_column_2{
+    width: 200px;    
+}
+.wpbc_seasonfilters_table td{
+    line-height: 2em;
+}
+.wpbc_season_filter_hedear_section {
+    font-size: 1.2em;
+    line-height: 2.3em;
+}
+.wpbc_season_filter_hedear_section .wpbc_selected_resources {
+    font-weight: bold;
+    color:#f00;
+}
+.wpbc_season_filter_hedear_section .wpbc_label_available,
+.wpbc_season_filter_hedear_section .wpbc_label_unavailable,
+#selectword {
+    -moz-border-radius:5px;
+    -webkit-border-radius:5px;
+    border-radius:5px;
+    padding:1px 5px 2px;
+    color:#FFF;
+    background:#e33;
+}
+.wpbc_season_filter_hedear_section .wpbc_label_available {
+    background:#5b1;
+    margin:0 10px 0 0;
+}
+.wpbc_season_filter_hedear_section .wpbc-help-message {
+     font-size: 0.9em;
+     line-height: 2.7em;
+}
+#selectword {
+    background:#f90;
+    font-weight:bold;
+}
+.wpbc_season_filter_hedear_section .wpbc-help-message .button{
+    margin:5px;
+}
+/*  Valuation days Table ******************************************************/
+.wpbc_deposit_table .rates_collumn select {
+    width: auto;
+    margin-left:10px;
+    float:left;    
+}
+.wpbc_valuationdays_table th.wpbc_column_1{
+    width:30px;  
+    height:30px;
+}
+.wpbc_valuationdays_table th.wpbc_column_2{
+    width:330px;    
+}
+.wpbc_valuationdays_table th.wpbc_column_3{
+    width:auto;    
+}
+.wpbc_valuationdays_table th.wpbc_column_4{
+    width:180px; 
+    text-align: left;
+}
+.wpbc_valuationdays_table td.wpbc_column_5{
+    width:90px;    
+    padding:0 5px;
+}
+.wpbc_valuationdays_table th.wpbc_column_1{    
+    padding:0 0 0 5px;
+}
+.wpbc_valuationdays_table td {
+    padding:5px 0;
+} 
+.wpbc_valuationdays_table td.wpbc_column_1{
+    padding:5px 0 5px 10px;
+}
+.wpbc_valuationdays_table td input[type=text]{
+    height: 28px;
+    vertical-align: middle;
+}
+.wpbc_valuationdays_table td input[type=text],
+.wpbc_valuationdays_table td select,
+.wpbc_valuationdays_table td .wpbc_text-label{
+    float:left;
+}
+.wpbc_valuationdays_table td .wpbc_text-label{
+    line-height: 28px;
+    font-weight:bold;
+    padding: 0 5px;
+}
+.wpbc_valuationdays_table td.wpbc_column_2 select {
+    width:100px;
+}
+.wpbc_valuationdays_table td.wpbc_column_2 input[type=text] {
+    width: 75px;
+    text-align:right;
+}
+.wpbc_valuationdays_table td.wpbc_column_3 select{
+    width:220px;
+    padding:3px 1px 1px 1px !important;
+}
+.wpbc_valuationdays_table td.wpbc_column_3 input[type=text]{
+    width: 75px;
+    text-align: right;
+}
+.wpbc_valuationdays_table td.wpbc_column_4 select{
+    width:150px;
+    padding:3px 1px 1px 1px !important;
+}
+/*  Coupons Table ****************************************************************/
+.wpbc_coupons_table {
+    width:100%;
+}
+.wpbc_coupons_table th{
+    cursor: default;
+}
+.wpbc_coupons_table th.wpbc_column_1{
+    width:30px;  
+    height:30px;
+}
+.wpbc_coupons_table th.wpbc_column_2{
+    width:150px;  
+}
+.wpbc_coupons_table th.wpbc_column_3{
+    width:100px;  
+}
+.wpbc_coupons_table th.wpbc_column_4{
+    width:125px;  
+}
+.wpbc_coupons_table th.wpbc_column_5{
+    width:110px;  
+}
+.wpbc_coupons_table th.wpbc_column_6{
+    width:auto;  
+}
+.wpbc_coupons_table th.wpbc_column_7{
+    width:75px;  
+}
+.wpbc_coupons_table td.wpbc_column_1, 
+.wpbc_coupons_table td.wpbc_column_2, 
+.wpbc_coupons_table td.wpbc_column_3, 
+.wpbc_coupons_table td.wpbc_column_4 {
+    text-align: center;
+}
+/*  Coupons Table ****************************************************************/
+.wpbc_seasonfilters_table {
+    width:100%;
+}
+.wpbc_seasonfilters_table th{
+    cursor: default;
+}
+.wpbc_seasonfilters_table th.wpbc_column_1{
+    width:30px;  
+    height:30px;
+}
+.wpbc_seasonfilters_table th.wpbc_column_2{
+    width:250px;  
+}
+.wpbc_seasonfilters_table th.wpbc_column_3{
+    width:auto;  
+}
+.wpbc_seasonfilters_table th.wpbc_column_4{
+    width:135px;  
+}
+
+
+/*  Users Table ****************************************************************/
+.users_table .user-table-field-user_id{
+    width:1%; 
+}
+.users_table .user-table-field-user_name{
+    width:10%; 
+}
+.users_table .user-table-field-user_labels{
+    width:25%; 
+}
+.users_table .user-table-field-resource_num{
+    width:10%; 
+}
+.users_table .user-table-field-actions{
+     
+}
+.users_table .user-table-field-user_type{
+    width: 15%;
+    padding-right: 40px;
+    text-align: right;
+}
+.users_table .wpbc-set-as-user {
+    float:right;
+    margin:0 10px 0 0;
+}
+.users_table td input[type=text] {
+    width:100%;
+}
+.users_table td {
+       border-bottom:1px solid #ccc;
+}
+.users_table .user-table-field-user_labels .label {
+    font-size: 9px;
+    font-weight: normal;    
+    text-shadow: 0 -1px 0 #AAAA33;
+    margin:0;
+    white-space: nowrap;
+    text-transform: capitalize;
+}
+/*******************************************************************************/
 .subtypesfilter {
     width: 100px;
     margin: 20px 10px 0px 0px;
 }
 
 /* Listing Table **************************************************************/
-.booking-listing-header {
-
-    background: #D7D7D7; /* for non-css3 browsers */
-    /*filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#D7D7D7', endColorstr='#E4E4E4'); /* IE6-9 */
-    background: -webkit-linear-gradient(center, bottom, #D7D7D7, #000); /* webkit-браузеров */
-    background: -moz-linear-gradient(center bottom, #D7D7D7, #E4E4E4) repeat scroll 0 0 transparent; /* firefox 3.6+ */
-    background: -o-linear-gradient(top, #D7D7D7, #E4E4E4); /* Opera 11.10+ */
-    background: -ms-linear-gradient(top, #D7D7D7, #E4E4E4); /* IE10+ */
-
-    border: 1px solid #C6C6C6;
-    border-bottom-color: #CCC;
-    border-radius: 5px 5px 0 0;
-    -moz-border-radius: 5px 5px 0 0;
-    -webkit-border-radius: 5px 5px 0 0;
-    -ms-border-radius: 5px 5px 0 0;
-    color: #333;
-    font-size: 12px;
-    font-weight: bold;
-    margin: 0;
-    padding: 5px 0px;
-    text-shadow: 0 1px 1px #F5F5F5;
-
-}
-.booking-listing-header .booking-listing-collumn {
-    text-align: center;
-
-}
-.booking-listing-row {
-    border: 1px solid #C6C6C6;
-    border-top: none;
-    margin: 0px;
-    padding: 0px;
-}
-.wpdevbk .new-label {
-    margin: 0 0 0 -23px;
-    padding: 3px;
-    position: absolute;
-}
-.booking-listing-row .booking-listing-collumn {
-    margin: 5px 0px;
-}
-.wpdevbk .row-fluid.booking-listing-row.row_alternative_color,
-.row.booking-listing-row.row_alternative_color,
-.booking-listing-row.row_alternative_color {
-    background: #F7F7F7;
-}
-.wpdevbk .row-fluid.booking-listing-row.row_unread_color {
-    background: none repeat scroll 0 0 #FEA;
-}
-.wpdevbk .row-fluid.booking-listing-row.row_selected_color {
-    background: none repeat scroll 0 0 #9F5; /*GREEN*/
-    /*background: none repeat scroll 0 0 #FFEEAA; */
-    /*Orange*/
-    /* background: none repeat scroll 0 0 #FFDC6D; */
-    /* border: 2px dashed #EE9900;
-    border-bottom: none;
-    border-top: none;/**/
-}
-.booking-listing-collumn .field-id {
-    background-color: #777;
-    border: 1px solid #FFF;
-    border-radius: 10px 10px 10px 10px;
-    box-shadow: 0 0 2px #888;
-    color: #EEE;
-    font-family: sans-serif;
-    font-size: 9px;
-    font-weight: bold;
-    padding: 2px 4px;
-    text-shadow: 0 0 3px #333;
-}
-.booking-listing-collumn .field-date {
-    font-size: 9px;
-    font-style: italic;
-    line-height: 12px;
-    margin: 0px 2px 0px;
-    padding: 0;
-    text-align: center;
-    text-shadow: 0 -1px 0 #EEE;
-    white-space: nowrap;
-}
-.booking-listing-collumn .field-time {
-    font-size: 9px;
-    white-space: nowrap;
-}
-.booking-listing-collumn .field-booking-date,
-.booking-listing-collumn .field-booking-date:hover {
-    background: none repeat scroll 0 0 #FFBB45;
-    border: 1px solid #EEE;
-    border-radius: 5px 5px 5px 5px;
-    box-shadow: 0 0 1px #CCC;
-    color: #FFF;
-    font-weight: bold;
-    line-height: 22px;
-    padding: 4px 10px 3px;
-    text-decoration: none;
-    text-shadow: 0 -1px 0 #CCC;
-    white-space: nowrap;
-}
-.booking-listing-collumn .field-booking-date.approved,
-.booking-listing-collumn .field-booking-date.approved:hover {
-    background: none repeat scroll 0 0 #9BE;
-}
-.booking-listing-collumn .field-booking-time {
-    color: #555;
-    text-decoration: none;
-    text-shadow: 0 0 1px #AAA;
-}
-.wpdevbk .booking-listing-collumn .label {
-    border: 1px solid #EEEEEE;
-    box-shadow: 0 0 1px #CCCCCC;
-    padding: 2px 5px;
-    white-space: nowrap;
-}
-.wpdevbk .booking-listing-collumn .label-pending {
-    background: none repeat scroll 0 0 #FFBB45;
-}
-.wpdevbk .booking-listing-collumn .label-approved {
-    background: none repeat scroll 0 0 #9BE;
-}
-.booking-listing-collumn .cost-fields-group {
-    color: #444;
-    font-size: 15px;
-    font-weight: bold;
-    white-space: nowrap;
-}
-.booking-listing-collumn .field-booking-cost {
-    width: 60px;
-
-}
-.booking-listing-collumn .field-currency {
-    color: #444;
-    display: inline;
-    font-size: 15px;
-    font-weight: bold;
-    line-height: 28px;
-    vertical-align: top;
-}
-.booking_row_modification_element .btn-save-cost {
-    float: right;
-    margin-right: 8px;
-}
-.payment-label-success {
-    background-color: #468847 !important;
-}
-.payment-label-pending {
-    background-color: #992 !important;
-}
-.payment-label-unknown {
-    background-color: #999 !important;
-}
-.payment-label-error {
-    background-color: #FA773D !important;
-}
-
-/* Listing Elements **********************************************************/
-.fieldvalue {
-    background: none repeat scroll 0 0 #FE9;
-    border-radius: 3px 3px 3px 3px;
-    color: #333;
-    font-size: 11px;
-    font-weight: bold;
-    margin: 0 3px 0 0;
-    padding: 2px 3px;
-    text-shadow: 0 1px 1px #EEE;
-}
-.label_resource_not_exist {
-    color: #000;
-    font-weight: bold;
-    text-shadow: 0 1px 0 #59D;
-    text-transform: none;
-}
-.booking_row_modification_element {
-    display: none;
-    clear: both;
-    width: 100%;
-}
-.booking_row_modification_element_changing_resource {
-    height: 38px;
-}
-#hided_boking_modifications_elements {
-    display: none;
-}
-
-/* Dates *********************************************************/
-.wpdevbk .visible_items,
-.visible_items {
-    display: block;
-}
-.wpdevbk .hidden_items,
-.hidden_items {
-    display: none;
-}
-.date_tire {
-    font-size: 17px;
-    font-weight: bold;
-}
-.booking_dates_small,
-.booking_dates_full {
-    line-height: 24px;
-}
-.booking-listing-collumn .date_from_dif_type {
-    color: #FFF;
-    text-shadow: 0 -1px 0 #BBB;
-}
-
-/* Filter Top Section *********************************************************/
-.wpdevbk-filters-section input,
-.wpdevbk-filters-section textarea,
-.wpdevbk-filters-section select,
-.wpdevbk-filters-section .uneditable-input {
-    margin-bottom: 0px;
-}
-.wpdevbk .wpdevbk-filters-section .add-on,
-.wpdevbk .wpdevbk-filters-section .input-append {
-    margin-bottom: 0px;
-    height: 23px;
-    padding: 3px 3px 0;
-}
-.wpdevbk-filters-section .control-group {
-    margin-right: 15px;
-}
-.wpdevbk-filters-section .control-label {
-    float: left;
-    padding-top: 5px;
-    text-align: right;
-    margin-right: 5px;
-}
-.wpdevbk-filters-section .controls {
-    float: left;
-}
-.wpdevbk .wpdevbk-filters-section form {
-    margin-bottom: 0px;
-}
-.wpdevbk a.chzn-single:hover {
-    text-decoration: none;
-}
-.wpdevbk .booking-submenu-tab-container .tab-bottom {
-    -moz-border-bottom-colors: none;
-    -moz-border-image: none;
-    -moz-border-left-colors: none;
-    -moz-border-right-colors: none;
-    -moz-border-top-colors: none;
-    background: none repeat scroll 0 0 #EEE;
-    border-color: #BBC;
-    border-width: 1px;
-    border-style: dashed solid solid;
-    border-radius: 0 0 5px 5px;
-    -moz-border-radius: 0 0 5px 5px;
-    -webkit-border-radius: 0 0 5px 5px;
-    -ms-border-radius: 0 0 5px 5px;
-    box-shadow: 0 0 1px #DDD;
-    padding: 0px 7px;
-    position: absolute;
-}
-
-/* Corrections of some CSS in Interface elements from Filter section **********/
-#wh_booking_date,
-#wh_booking_date2,
-#wh_modification_date,
-#wh_modification_date2 {
-    width: 75px;
-}
-#wh_approved_selector {
-    width: 75px;
-}
-#wh_keyword {
-    width: 95px;
-}
-#wh_pay_status {
-    width: 95px;
-}
-#wh_booking_type {
-    width: 180px;
-    
-}
-#bk_booking_filters_form .form-actions {
-    margin-top: 0px;
-}
+/******************************************************************************/
 
 /* Resources   M E N U  ************************************************************************************************************************/
 .settings-resource-title {
@@ -1339,30 +1635,29 @@ html[xmlns] .clearfix-height.hidden_items {
     border-bottom: none !important;
 }
 #menu-wpdevplugin .nav-tab {
+    border-radius: 5px 5px 0 0;
     -moz-border-radius: 5px 5px 0 0;
     -webkit-border-top-left-radius: 5px;
     -webkit-border-top-right-radius: 5px;
     border-color: #D5D5D5 #D5D5D5 #BBC #D5D5D5;
     border-style: solid;
     border-width: 1px 1px 0;
-    color: #C1C1C1;
+    border-bottom: none;
     display: inline-block;
-    font-size: 12px;
-    line-height: 16px;
-    margin: 0 0px -1px 0;
-    padding: 4px 14px 6px 32px;
-    text-decoration: none;
-    text-shadow: 0 1px 0 #F1F1F1;
     background: none repeat scroll 0 0 #F4F4F4;
     background: url("../../../../wp-admin/images/gray-grad.png") repeat-x scroll left top #DFDFDF;
     color: #464646;
     font-weight: bold;
-    margin-bottom: 0;
     font-family: Arial;
     font-size: 13px;
-    line-height: 18px;
-    padding: 4px 14px 4px 32px;
-    border-bottom: none;
+    text-decoration: none;
+    text-shadow: 0 1px 0 #F1F1F1;
+    line-height: 18px;    
+    padding: 4px 14px 6px 34px;
+    margin: 0;
+}
+#booking_listings_interface_header #menu-wpdevplugin .nav-tab {
+   padding: 4px 14px 6px; 
 }
 * html #menu-wpdevplugin .nav-tab {
     padding: 4px 14px 5px 32px;
@@ -1378,7 +1673,7 @@ html[xmlns] .clearfix-height.hidden_items {
     border-color: #CCC;
     border-bottom-color: #AAB;
     background: none repeat scroll 0 0 #7A7A88;
-    text-shadow: 0 -1px 0 #111;
+    text-shadow: 0 0px 0 #111;
     border-width: 1px;
     color: #FFF;
 }
@@ -1404,7 +1699,7 @@ html[xmlns] .clearfix-height.hidden_items {
     font-weight: bold;
     font-size: 13px;
     padding: 6px 10px 4px;
-    margin-right: 2px;
+    margin: 5px 2px;
     line-height: 16px;
     height: 18px;
 }
@@ -1503,12 +1798,28 @@ html[xmlns] .clearfix-height.hidden_items {
 }
 .booking-submenu-tab-insidecontainer,
 .wpdevbk .booking-submenu-tab-insidecontainer {
-    margin-left: 15px;
-    margin-top: 4px;
-    padding: 2px;
-    line-height: 18px;
     height: auto;
-    margin-bottom: -2px;
+    line-height: 20px;
+    margin: 0 0 -11px;
+    padding: 0; 
+}
+#booking_listings_interface_header .booking-submenu-tab-insidecontainer {
+    margin: 0;
+    padding: 10px 10px 0;
+}
+.booking-submenu-tab-container #actions .btn-toolbar{
+    float:left;
+    margin:0 0 5px 0;    
+}
+.booking-submenu-tab-container #actions .btn-toolbar .btn-group {
+    width: auto !important;
+    height: auto !important;
+    margin: 2px 20px 4px 0;
+    text-align: left;
+    vertical-align: top;
+}
+.booking-submenu-tab-container #actions .btn-toolbar .help-block {
+    display:none;
 }
 .wpdevbk .booking-submenu-tab-container .nav-tabs {
     border: none;
@@ -1525,7 +1836,7 @@ html[xmlns] .clearfix-height.hidden_items {
     border-bottom-right-radius: 3px;
 
     border-top-color: #CFCFCF;
-    margin-top: -7px;
+    margin-top: -1px;
 }
 .booking-submenu-tab.bottom-submenu-tab {
     border-radius: 0 0 5px 5px;
@@ -1546,17 +1857,16 @@ html[xmlns] .clearfix-height.hidden_items {
 .wpdevbk h3.bk-section-header {
     line-height: 16px;
 }
-.bookingpage .wpdevbk input[type=submit],
-.bookingpage .wpdevbk input[type=button]{
-    height: 24px;
-    padding-top: 1px;
-}
 .wpdevbk .radio, .wpdevbk .checkbox {
     background: none repeat scroll 0 0 transparent;
 }
 .bookingpage .wpdevbk input[type=text],
 .bookingpage .wpdevbk select {
     height: 28px;
+    vertical-align: baseline;    
+}
+.bookingpage .wpdevbk select {
+    line-height: 22px;
 }
 .wpdevbk .radio input[type="radio"], 
 .wpdevbk .checkbox input[type="checkbox"] {
@@ -1578,36 +1888,42 @@ html[xmlns] .clearfix-height.hidden_items {
 .range_season_filter td {
     border-bottom: 1px solid #CCC;
     font-size: 11px;
-    height: 18px;
+    height: auto;
     line-height: 18px;
     margin: 0;
     padding: 2px 0;
     text-align: center;
-    width: 25px;
+    width: auto;
 }
 .range_season_filter td .day_num {
-    font-size: 13px;
-    float: left;
-    font-weight: bold;
-    margin: 1px 0 0 5px;
+    font-size: 0.9em;    
+    margin: 0px;
 }
 .range_season_filter td .day_week {
     float: left;
     font-size: 10px;
     margin: 1px 0 0 5px;
 }
-.range_season_filter td.weekday6,
-.range_season_filter td.weekday7 {
+.range_season_filter div.weekday_cell{
+    float:left;
+    padding:0px;
+    text-align: center;
+}
+.range_season_filter div.weekday6,
+.range_season_filter div.weekday7 {
     color: #F52;
 }
-.range_season_filter td.checked {
+.range_season_filter div.checked {
     background: none repeat scroll 0 0 #DDD;
 }
 .range_season_filter td.month_title {
-    width: 75px;
+    width: 100px;
     text-align: left;
     font-weight: bold;
+    white-space: nowrap;
+    padding: 5px;
 }
+/******************************************************************************/
 .wpdevbk #menu-wpdevplugin .nav-tab input {
     height: 14px;
     line-height: 14px;
@@ -1636,13 +1952,12 @@ html[xmlns] .clearfix-height.hidden_items {
     vertical-align: middle !important;
     padding: 4px 8px;
 }
-#seasonfilter_all,
+/*#seasonfilter_all,
 input.filter_avalaibility {
     height: 14px !important;
-}
-.wpdevbk .not_checked {
-    color: #777;
-    font-size: 11px;
+}*/
+.booking_table.resource_table .not_checked {
+    color: #999;    
 }
 .wpdevbk td.checked {
     color: #000;
@@ -1653,46 +1968,58 @@ input.filter_avalaibility {
 .btn-group-vertical {
     display: inline-block;
 }
-.btn-group-vertical .btn {
+.btn-group-vertical .btn, 
+.btn-group-vertical .button {
     border-radius: 0px 0px 0px 0px;
     display: block;
     float: none;
     width: 100%;
 }
-.btn-group-vertical .btn + .btn {
+.btn-group-vertical .btn + .btn, 
+.btn-group-vertical .button + .button{
     margin-left: 0px;
     margin-top: -1px;
 }
-.btn-group-vertical .btn:first-child {
+.btn-group-vertical .btn:first-child,
+.btn-group-vertical .button:first-child{
     -moz-border-radius: 4px 4px 0px 0px !important;
     -webkit-border-top-left-radius: 4px !important;
     -webkit-border-top-right-radius: 4px !important;
     border-radius: 4px 4px 0px 0px !important;
 }
-.btn-group-vertical .btn:last-child {
+.btn-group-vertical .btn:last-child, 
+.btn-group-vertical .button:last-child{
     -moz-border-radius: 0px 0px 4px 4px !important;
     -webkit-border-bottom-left-radius: 4px !important;
     -webkit-border-bottom-right-radius: 4px !important;
     border-radius: 0px 0px 4px 4px !important;
 }
-.btn-group-vertical .btn-large:first-child {
+.btn-group-vertical .btn-large:first-child, 
+.btn-group-vertical .button-large:first-child{
     -moz-border-radius: 6px 6px 0px 0px !important;
     -webkit-border-top-left-radius: 6px !important;
     -webkit-border-top-right-radius: 6px !important;
     border-radius: 6px 6px 0px 0px !important;
 }
-.btn-group-vertical .btn-large:last-child {
+.btn-group-vertical .btn-large:last-child, 
+.btn-group-vertical .button-large:last-child{
     -moz-border-radius: 0px 0px 6px 6px !important;
     -webkit-border-bottom-left-radius: 6px !important;
     -webkit-border-bottom-right-radius: 6px !important;
     border-radius: 0px 0px 6px 6px !important;
 }
+.btn-group-vertical .button{ 
+    box-sizing: content-box;
+    -moz-box-sizing: content-box;
+    -webkit-box-sizing: content-box;
+ }
 .wpdevbk #menu-wpdevplugin,
 .booking-submenu-tab-container {
     margin-left: 50px;
 }
 #wpdev-booking-option-general .booking-submenu-tab-container {
-    margin-left: 0px;
+    margin: -2px 0 0;
+    padding: 5px;
 }
 #booking-listing-view-mode-buttons {
     margin-top: 28px;
@@ -1845,7 +2172,6 @@ input.filter_avalaibility {
 }
 
 /* IE6 */
-
 #menu-wpdevplugin-overview a.nav-tab:hover {
     color: #D54E21 !important;
     background-color: #E7E7E7 !important;
@@ -2160,7 +2486,12 @@ td.bk_resource_selector {
     height: 34px;
     width: 36px;
 }
-
+.branch-3-8 #wpdev-booking-general .icon32,
+.branch-3-8 #wpdev-booking-option-general .icon32,
+.branch-3-8 #wpdev-booking-reservation-general .icon32,
+.branch-3-8 #wpdev-booking-resources-general .icon32{
+    display: none;
+}
 /******************************************************************************/
 /* MATRIX VIEW ****************************************************************/
 /******************************************************************************/
@@ -2173,7 +2504,6 @@ td.bk_resource_selector {
 .matrix_resources .time_section_in_day.time_section_in_day_header.time_hour0.time_in_days_num_60{
     display:none;
 }
-
 
 .matrix_resources .calendar_timeline_frame .calendar_overview_cell.weekday6,
 .matrix_resources .calendar_timeline_frame .calendar_overview_cell.weekday7 {
@@ -2207,12 +2537,10 @@ td.bk_resource_selector {
     margin: 11px -95% 0 0;
     width:100%; 
 }
-
 .matrix_resources .time_section_in_day.time_in_days_num_1{
     width: 4.069%;
     margin: 11px 0 0 0;
 }
-
 .matrix_resources a.first_day_in_bookin {
     margin: 16px 2px 4px 0px;
 }

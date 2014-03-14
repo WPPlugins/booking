@@ -354,8 +354,13 @@
 
     // Set Booking listing row as   R e a d
     function set_booking_row_read(booking_id){
-        jQuery('#booking_mark_'+booking_id + '').addClass('hidden_items');
-        decrese_new_counter();
+        if (booking_id == 0) {
+            jQuery('.new-label').addClass('hidden_items');
+            jQuery('.bk-update-count').html( '0' );
+        } else {
+            jQuery('#booking_mark_'+booking_id + '').addClass('hidden_items');
+            decrese_new_counter();
+        }
     }
 
     // Set Booking listing row as   U n R e a d
@@ -387,10 +392,14 @@
     function set_booking_row_approved_in_timeline(booking_id){  
         ////Approve   Add    to   [cell_bk_id_9] class [approved]    -- TODO: Also  in the [a_bk_id_9] - chnaged "data-content" attribute
         jQuery('.cell_bk_id_'+booking_id).addClass('approved');
+        jQuery('.timeline_info_bk_actionsbar_' + booking_id + ' .approve_bk_link').addClass('hidden_items');
+        jQuery('.timeline_info_bk_actionsbar_' + booking_id + ' .pending_bk_link').removeClass('hidden_items');
     }
     function set_booking_row_pending_in_timeline(booking_id){
         //Remove    Remove from [cell_bk_id_9] class [approved]      -- TODO: Also  in the [a_bk_id_9] - chnaged "data-content" attribute
         jQuery('.cell_bk_id_'+booking_id).removeClass('approved');
+        jQuery('.timeline_info_bk_actionsbar_' + booking_id + ' .pending_bk_link').addClass('hidden_items');
+        jQuery('.timeline_info_bk_actionsbar_' + booking_id + ' .approve_bk_link').removeClass('hidden_items');
     }
     function set_booking_row_deleted_in_timeline(booking_id){
         //          Remove in [cell_bk_id_9]   classes [time_booked_in_day]
@@ -495,9 +504,9 @@
 
 
             document.getElementById('ajax_working').innerHTML =
-            '<div class="info_message ajax_message" id="ajax_message">\n\
+            '<div class="updated ajax_message" id="ajax_message">\n\
                 <div style="float:left;">'+ajax_bk_message+'</div> \n\
-                <div  style="float:left;width:80px;margin-top:-3px;">\n\
+                <div class="wpbc_spin_loader">\n\
                        <img src="'+wpdev_bk_plugin_url+'/img/ajax-loader.gif">\n\
                 </div>\n\
             </div>';
@@ -545,9 +554,9 @@
             }
 
             document.getElementById('ajax_working').innerHTML =
-            '<div class="info_message ajax_message" id="ajax_message">\n\
+            '<div class="updated ajax_message" id="ajax_message">\n\
                 <div style="float:left;">'+ajax_bk_message+'</div> \n\
-                <div  style="float:left;width:80px;margin-top:-3px;">\n\
+                <div class="wpbc_spin_loader">\n\
                        <img src="'+wpdev_bk_plugin_url+'/img/ajax-loader.gif">\n\
                 </div>\n\
             </div>';
@@ -585,9 +594,9 @@
             var ajax_bk_message     = 'Updating...';
 
             document.getElementById('ajax_working').innerHTML =
-            '<div class="info_message ajax_message" id="ajax_message">\n\
+            '<div class="updated ajax_message" id="ajax_message">\n\
                 <div style="float:left;">'+ajax_bk_message+'</div> \n\
-                <div  style="float:left;width:80px;margin-top:-3px;">\n\
+                <div class="wpbc_spin_loader">\n\
                        <img src="'+wpdev_bk_plugin_url+'/img/ajax-loader.gif">\n\
                 </div>\n\
             </div>';
@@ -666,6 +675,12 @@
         return true;
     }
 
+
+    function showSelectedInDropdown(selector_id, title, value){
+        jQuery('#' + selector_id + '_selector .wpbc_selected_in_dropdown').html( title );
+        jQuery('#' + selector_id ).val( value );
+        jQuery('#' + selector_id + '_container').hide();
+    }
  
     // Scroll to script
     function makeScroll(object_name) {
@@ -709,13 +724,17 @@
             document.getElementById('submiting' + bk_type).innerHTML = '';
             document.getElementById("booking_form_div"+bk_type).style.display="none";
             makeScroll('#ajax_respond_insert'+bk_type);
-            if (type_of_thank_you_message == 'page') {      // Page
-                            //location.href= thank_you_page_URL;
-                            timeoutID_of_thank_you_page = setTimeout(function ( ) {location.href= thank_you_page_URL;} ,1000);
-            } else {                                        // Message
-                            document.getElementById('submiting'+bk_type).innerHTML = '<div class=\"submiting_content wpdev-help-message alert alert-success\" >'+new_booking_title+'</div>';
-                            jQuery('.submiting_content').fadeOut( new_booking_title_time );
-            }
+            var is_pay_now = false;
+            if ( document.getElementById('paypalbooking_form'+bk_type) != null )
+                if ( document.getElementById('paypalbooking_form'+bk_type).innerHTML != '' ) is_pay_now = true;
+            if ( (! is_pay_now) || ( is_booking_without_payment == true ) )             
+                if (type_of_thank_you_message == 'page') {      // Page
+                                //location.href= thank_you_page_URL;
+                                timeoutID_of_thank_you_page = setTimeout(function ( ) {location.href= thank_you_page_URL;} ,1000);
+                } else {                                        // Message
+                                document.getElementById('submiting'+bk_type).innerHTML = '<div class=\"submiting_content wpdev-help-message alert alert-success\" >'+new_booking_title+'</div>';
+                                jQuery('.submiting_content').fadeOut( new_booking_title_time );
+                }
         } else {
 
                 setUnavailableSelectedDays(bk_type);                            // Set days as unavailable
@@ -1243,9 +1262,9 @@ function save_bk_listing_filter(us_id,  filter_name, filter_value ){
         var ajax_bk_message     = 'Saving...';
 
         document.getElementById('ajax_working').innerHTML =
-        '<div class="info_message ajax_message" id="ajax_message">\n\
+        '<div class="updated ajax_message" id="ajax_message">\n\
             <div style="float:left;">'+ajax_bk_message+'</div> \n\
-            <div  style="float:left;width:80px;margin-top:-3px;">\n\
+            <div class="wpbc_spin_loader">\n\
                    <img src="'+wpdev_bk_plugin_url+'/img/ajax-loader.gif">\n\
             </div>\n\
         </div>';
@@ -1277,9 +1296,9 @@ function delete_bk_listing_filter(us_id,  filter_name ){
         var ajax_bk_message     = 'Deleting...';
 
         document.getElementById('ajax_working').innerHTML =
-        '<div class="info_message ajax_message" id="ajax_message">\n\
+        '<div class="updated ajax_message" id="ajax_message">\n\
             <div style="float:left;">'+ajax_bk_message+'</div> \n\
-            <div  style="float:left;width:80px;margin-top:-3px;">\n\
+            <div class="wpbc_spin_loader">\n\
                    <img src="'+wpdev_bk_plugin_url+'/img/ajax-loader.gif">\n\
             </div>\n\
         </div>';
