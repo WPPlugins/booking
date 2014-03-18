@@ -2,12 +2,7 @@
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     //  S u p p o r t    f u n c t i o n s       ///////////////////////////////////////////////////////////////////////////////////////////////////
-    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    function wpdevbk_db_prepare($sql_req){                                      // Compatibility with WordPress 3.5 function
-         global $wpdb;
-         return $wpdb->prepare( $sql_req, array() );
-    }
-    
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////    
     // Change date format
     function wpdevbk_get_date_in_correct_format( $dt, $date_format = false, $time_format = false ) {
 
@@ -315,27 +310,35 @@
                                 __('Next', 'wpdev-booking'),
                                 __('Prior', 'wpdev-booking'),
                                 '',
+                                __('Check In - Tomorrow', 'wpdev-booking'),
+                                __('Check Out - Tomorrow', 'wpdev-booking'),
                                );
             ?>
             <script type="text/javascript">
                 function wpdevbk_days_selection_in_filter( primary_field, secondary_field, primary_value, secondary_value ) {
 
+                    
+
                     if (primary_value == '0') {         // Actual  = '', ''
                         jQuery('#' + primary_field   ).val('0');
                         jQuery('#' + secondary_field ).val('');
                         jQuery('#'+primary_field+'_selector .wpbc_selected_in_dropdown').html( '<?php echo esc_js($filter_labels[0]); ?>' );
+                        jQuery("input:radio[name='" + primary_field + "days_interval_Radios']").each(function(i) { this.checked = false; });
                     } else if (primary_value == '1') {  // Today
                         jQuery('#' + primary_field   ).val('1');
                         jQuery('#' + secondary_field ).val('');
                         jQuery('#'+primary_field+'_selector .wpbc_selected_in_dropdown').html( '<?php echo esc_js($filter_labels[1]); ?>' );
+                        jQuery("input:radio[name='" + primary_field + "days_interval_Radios']").each(function(i) { this.checked = false; });
                     } else if (primary_value == '2') {  // Previous
                         jQuery('#' + primary_field   ).val('2');
                         jQuery('#' + secondary_field ).val('');
                         jQuery('#'+primary_field+'_selector .wpbc_selected_in_dropdown').html( '<?php echo esc_js($filter_labels[2]); ?>' );
+                        jQuery("input:radio[name='" + primary_field + "days_interval_Radios']").each(function(i) { this.checked = false; });
                     } else if (primary_value == '3') { // All
                         jQuery('#' + primary_field   ).val('3');
                         jQuery('#' + secondary_field ).val('');
                         jQuery('#'+primary_field+'_selector .wpbc_selected_in_dropdown').html( '<?php echo esc_js($filter_labels[3]); ?>' );
+                        jQuery("input:radio[name='" + primary_field + "days_interval_Radios']").each(function(i) { this.checked = false; });
                     } else if (primary_value == '4') { // Next
                         jQuery('#' + primary_field   ).val('4');
                         jQuery('#' + secondary_field ).val(secondary_value);
@@ -353,7 +356,15 @@
                                 + jQuery('#' + primary_field   + 'fixeddates'  ).val() + ' - '
                                 + jQuery('#' + secondary_field + 'fixeddates'  ).val() + '</strong>'
                                );
-                    }
+                    } else if (primary_value == '7') {  // Check In - Today
+                        jQuery('#' + primary_field   ).val('7');
+                        jQuery('#' + secondary_field ).val('');
+                        jQuery('#'+primary_field+'_selector .wpbc_selected_in_dropdown').html( '<?php echo esc_js($filter_labels[7]); ?>' );
+                    } else if (primary_value == '8') {  // Check Out - Tomorrow
+                        jQuery('#' + primary_field   ).val('8');
+                        jQuery('#' + secondary_field ).val('');
+                        jQuery('#'+primary_field+'_selector .wpbc_selected_in_dropdown').html( '<?php echo esc_js($filter_labels[8]); ?>' );
+                    }  
                     jQuery('#' + primary_field+ '_container').hide();
                 }
                 <?php if ( isset($_REQUEST[ $wpdevbk_id ]) ) { ?>
@@ -379,6 +390,8 @@
                         else if ( $_REQUEST[ $wpdevbk_id ] == '3' ) echo $filter_labels[3];
                         else if ( $_REQUEST[ $wpdevbk_id ] == '4' ) echo $filter_labels[4];
                         else if ( $_REQUEST[ $wpdevbk_id ] == '5' ) echo $filter_labels[5];
+                        else if ( $_REQUEST[ $wpdevbk_id ] == '7' ) echo $filter_labels[7];
+                        else if ( $_REQUEST[ $wpdevbk_id ] == '8' ) echo $filter_labels[8];
                         else echo $filter_labels[6];
                     } else {
                         echo $filter_labels[ $default_item ];
@@ -394,6 +407,12 @@
                         <?php } if ( ! in_array(3, $exclude_items ) ) { ?>
                         <li><a onclick="javascript:wpdevbk_days_selection_in_filter( '<?php echo $wpdevbk_id; ?>', '<?php echo $wpdevbk_id2; ?>', '3' , '' );" href="javascript:void(0)"><?php echo $filter_labels[3]; ?></a></li>
                         <?php } ?>
+                        <li class="divider"></li>
+                        <?php if ( ! in_array(7, $exclude_items ) ) { ?>
+                        <li><a onclick="javascript:wpdevbk_days_selection_in_filter( '<?php echo $wpdevbk_id; ?>', '<?php echo $wpdevbk_id2; ?>', '7' , '' );" href="javascript:void(0)"><?php echo $filter_labels[7]; ?></a></li>
+                        <?php } if ( ! in_array(8, $exclude_items ) ) { ?>
+                        <li><a onclick="javascript:wpdevbk_days_selection_in_filter( '<?php echo $wpdevbk_id; ?>', '<?php echo $wpdevbk_id2; ?>', '8' , '' );" href="javascript:void(0)"><?php echo $filter_labels[8]; ?></a></li>
+                        <?php } ?>                        
                         <li class="divider"></li>
                         <?php   if ( ! in_array(4, $exclude_items ) ) { ?>
                         <li><div style="line-height: 2em;margin-left: 10px;"> 
@@ -693,23 +712,22 @@
             $num_per_page_check = '10';
             update_bk_option( 'bookings_num_per_page', $num_per_page_check );
         }
-
         $args = array(
-		'wh_booking_type' =>    (isset($_REQUEST['wh_booking_type']))?$_REQUEST['wh_booking_type']:'',
-                'wh_approved' =>        (isset($_REQUEST['wh_approved']))?$_REQUEST['wh_approved']:'',
-		'wh_booking_id' =>      (isset($_REQUEST['wh_booking_id']))?$_REQUEST['wh_booking_id']:'',
-                'wh_is_new' =>          (isset($_REQUEST['wh_is_new']))?$_REQUEST['wh_is_new']:'',
-		'wh_pay_status' =>      (isset($_REQUEST['wh_pay_status']))?$_REQUEST['wh_pay_status']:'',
-                'wh_keyword' =>         (isset($_REQUEST['wh_keyword']))?$_REQUEST['wh_keyword']:'',
-		'wh_booking_date' =>    (isset($_REQUEST['wh_booking_date']))?$_REQUEST['wh_booking_date']:'',
-                'wh_booking_date2' =>   (isset($_REQUEST['wh_booking_date2']))?$_REQUEST['wh_booking_date2']:'',
-		'wh_modification_date' =>  (isset($_REQUEST['wh_modification_date']))?$_REQUEST['wh_modification_date']:'',
-                'wh_modification_date2' => (isset($_REQUEST['wh_modification_date2']))?$_REQUEST['wh_modification_date2']:'',
-		'wh_cost' =>            (isset($_REQUEST['wh_cost']))?$_REQUEST['wh_cost']:'',
-                'wh_cost2' =>           (isset($_REQUEST['wh_cost2']))?$_REQUEST['wh_cost2']:'',
-		'or_sort' =>            (isset($_REQUEST['or_sort']))?$_REQUEST['or_sort']:get_bk_option( 'booking_sort_order'),
-		'page_num' =>           (isset($_REQUEST['page_num']))?$_REQUEST['page_num']:'1',
-                'page_items_count' =>   (isset($_REQUEST['page_items_count']))?$_REQUEST['page_items_count']:$num_per_page_check,
+		'wh_booking_type' =>    (isset($_REQUEST['wh_booking_type'])) ? wpbc_clean_parameter( $_REQUEST['wh_booking_type'] ):'',
+                'wh_approved' =>        (isset($_REQUEST['wh_approved'])) ? wpbc_clean_parameter( $_REQUEST['wh_approved'] ):'',
+		'wh_booking_id' =>      (isset($_REQUEST['wh_booking_id'])) ? wpbc_clean_parameter( $_REQUEST['wh_booking_id'] ):'',
+                'wh_is_new' =>          (isset($_REQUEST['wh_is_new'])) ? wpbc_clean_parameter( $_REQUEST['wh_is_new'] ):'',
+		'wh_pay_status' =>      (isset($_REQUEST['wh_pay_status'])) ? wpbc_clean_parameter( $_REQUEST['wh_pay_status'] ):'',
+                'wh_keyword' =>         (isset($_REQUEST['wh_keyword'])) ? wpbc_clean_parameter( $_REQUEST['wh_keyword'] ):'',
+		'wh_booking_date' =>    (isset($_REQUEST['wh_booking_date'])) ? wpbc_clean_parameter( $_REQUEST['wh_booking_date'] ):'',
+                'wh_booking_date2' =>   (isset($_REQUEST['wh_booking_date2'])) ? wpbc_clean_parameter( $_REQUEST['wh_booking_date2'] ):'',
+		'wh_modification_date' =>  (isset($_REQUEST['wh_modification_date'])) ? wpbc_clean_parameter( $_REQUEST['wh_modification_date'] ):'',
+                'wh_modification_date2' => (isset($_REQUEST['wh_modification_date2'])) ? wpbc_clean_parameter( $_REQUEST['wh_modification_date2'] ):'',
+		'wh_cost' =>            (isset($_REQUEST['wh_cost'])) ? wpbc_clean_parameter( $_REQUEST['wh_cost'] ):'',
+                'wh_cost2' =>           (isset($_REQUEST['wh_cost2'])) ? wpbc_clean_parameter( $_REQUEST['wh_cost2'] ):'',
+		'or_sort' =>            (isset($_REQUEST['or_sort'])) ? wpbc_clean_parameter( $_REQUEST['or_sort'] ):get_bk_option( 'booking_sort_order'),
+		'page_num' =>           (isset($_REQUEST['page_num'])) ? wpbc_clean_parameter( $_REQUEST['page_num'] ):'1',
+                'page_items_count' =>   (isset($_REQUEST['page_items_count'])) ? wpbc_clean_parameter( $_REQUEST['page_items_count'] ):$num_per_page_check,
 	);
         return $args;
     }
@@ -938,11 +956,11 @@
         // GET ONLY ROWS OF THE     B o o k i n g s    - So we can limit the requests
         $sql_start_select = " SELECT * " ;
         $sql_start_count  = " SELECT COUNT(*) as count" ;
-        $sql = " FROM ".$wpdb->prefix ."booking as bk" ;
+        $sql = " FROM {$wpdb->prefix}booking as bk" ;
         $sql_where = " WHERE " .                                                      // Date (single) connection (Its required for the correct Pages in SQL: LIMIT Keyword)
                "       EXISTS (
                                 SELECT *
-                                FROM ".$wpdb->prefix ."bookingdates as dt
+                                FROM {$wpdb->prefix}bookingdates as dt
                                 WHERE  bk.booking_id = dt.booking_id " ;
                 if ($wh_approved !== '')
                     $sql_where.=           " AND approved = $wh_approved  " ;            // Approved or Pending
@@ -977,7 +995,8 @@
                $sql_order = " ORDER BY " .$or_sort ." ASC ";                                          
         } else $sql_order = " ORDER BY " .$or_sort ." DESC ";                                          // Order
 
-        $sql_limit = " LIMIT $page_start, $page_items_count ";                        // Page s
+        
+        $sql_limit = $wpdb->prepare( " LIMIT %d, %d ", $page_start, $page_items_count ) ;
         
         return array( $sql_start_count, $sql_start_select , $sql , $sql_where , $sql_order , $sql_limit );        
     }
@@ -1017,6 +1036,16 @@
                     $sql_where  =               $and_pre."( ".$pref."booking_date >= ( CURDATE() - INTERVAL ". $wh_booking_date2 . " DAY ) ) ".$and_suf ;
                     $sql_where .=               $and_pre."( ".$pref."booking_date <= ( CURDATE() + INTERVAL 1 DAY ) ) ".$and_suf ;
 
+                } else  if ($wh_booking_date  === '7') {                            // Check In date - Today/Tomorrow
+//                    $sql_where  =               $and_pre."( ".$pref."booking_date <= ( CURDATE() + INTERVAL '23:59:59' HOUR_SECOND ) ) ".$and_suf ;
+//                    $sql_where .=               $and_pre."( ".$pref."booking_date >= ( CURDATE() ) ) ".$and_suf ;
+                      $sql_where  =               $and_pre."( ".$pref."booking_date <= ( CURDATE() + INTERVAL '1 23:59:59' DAY_SECOND ) ) ".$and_suf ;
+                      $sql_where .=               $and_pre."( ".$pref."booking_date >= ( CURDATE() + INTERVAL 1 DAY ) ) ".$and_suf ;
+                            
+                } else  if ($wh_booking_date  === '8') {                            // Check Out date - Tomorrow
+                    $sql_where  =               $and_pre."( ".$pref."booking_date <= ( CURDATE() + INTERVAL '1 23:59:59' DAY_SECOND ) ) ".$and_suf ;
+                    $sql_where .=               $and_pre."( ".$pref."booking_date >= ( CURDATE() + INTERVAL 1 DAY ) ) ".$and_suf ;
+                    
                 } else {                                                            // Fixed
 
                     if ( $wh_booking_date  !== '' )
@@ -1100,10 +1129,10 @@
 //debuge($sql_start_select . $sql . $sql_where . $sql_order . $sql_limit);
 //debuge($sql_start_select . $sql . $sql_where . $sql_order . $sql_limit);
         // Get Bookings Array
-        $bookings_res = $wpdb->get_results(wpdevbk_db_prepare( $sql_start_select . $sql . $sql_where . $sql_order . $sql_limit ));
+        $bookings_res = $wpdb->get_results( $sql_start_select . $sql . $sql_where . $sql_order . $sql_limit );
 
         // Get Number of booking for the pages
-        $bookings_count = $wpdb->get_results(wpdevbk_db_prepare( $sql_start_count . $sql . $sql_where   ));
+        $bookings_count = $wpdb->get_results( $sql_start_count . $sql . $sql_where   );
 
         // Get NUMBER of Bookings
         if (count($bookings_count)>0)   $bookings_count = $bookings_count[0]->count ;
@@ -1140,19 +1169,20 @@
             $bookings[$booking->booking_id]->form_data = $cont;
         }
         $booking_id_list = implode(",",$booking_id_list);
-
+        $booking_id_list = wpbc_clean_string_for_db( $booking_id_list );
+        
         if (! empty($booking_id_list)) {
             // Get Dates  for all our Bookings
             $sql = " SELECT *
-            FROM ".$wpdb->prefix ."bookingdates as dt
-            WHERE dt.booking_id in ( " .$booking_id_list . ") ";
+            FROM {$wpdb->prefix}bookingdates as dt
+            WHERE dt.booking_id in ( {$booking_id_list} ) ";
 
             if (class_exists('wpdev_bk_biz_l'))
                 $sql .= " ORDER BY booking_id, type_id, booking_date   ";
             else
                 $sql .= " ORDER BY booking_id, booking_date   ";
 
-            $booking_dates = $wpdb->get_results(wpdevbk_db_prepare( $sql ));
+            $booking_dates = $wpdb->get_results( $sql );
         } else
             $booking_dates = array();
 
@@ -1205,21 +1235,36 @@
         }
 
         
-        if ( false ) {
-            // If we selected the Dates as "Today", then show only the bookings, where check in date is Today 
-            if ( (isset($args['wh_booking_date'])) && ($args['wh_booking_date'] == '1') ) {
-                $today_mysql_format=date('Y-m-d');
-                foreach ($bookings as $bc_id=>$bc_value) {
-                    $check_in_date = $bc_value->dates_short[0];
-                    $check_in_date = explode(' ',$check_in_date);
-                    $check_in_date = $check_in_date[0]; // 2014-02-25
-                    if ( $today_mysql_format != $check_in_date ) {
-                        unset($bookings[$bc_id]);
-                        $bookings_count--;
-                    }
+        // If we selected the Dates as "Check In - Today/Tommorow", then show only the bookings, where check in date is Today 
+        if ( (isset($args['wh_booking_date'])) && ($args['wh_booking_date'] == '7') ) {
+            //$today_mysql_format = date('Y-m-d');
+            $today_mysql_format = date('Y-m-d', time() +86400 );               //1 Day = 24*60*60 = 86400
+            foreach ($bookings as $bc_id=>$bc_value) {              
+                $check_in_date = $bc_value->dates_short[0];
+                $check_in_date = explode(' ',$check_in_date);
+                $check_in_date = $check_in_date[0]; // 2014-02-25
+                if ( $today_mysql_format != $check_in_date ) {
+                    unset($bookings[$bc_id]);
+                    $bookings_count--;
                 }
-            } 
-        }
+            }
+        }         
+        // If we selected the Dates as "Check Out - Tomorow", then show only the bookings, where check out date is Tomorrow 
+        if ( (isset($args['wh_booking_date'])) && ($args['wh_booking_date'] == '8') ) {            
+            $tomorrow_mysql_format = date('Y-m-d', time() +86400 );               //1 Day = 24*60*60 = 86400
+            foreach ($bookings as $bc_id=>$bc_value) {                
+                if ( count($bc_value->dates_short) == 1 )
+                    $check_out_date = $bc_value->dates_short[0];
+                else 
+                    $check_out_date = $bc_value->dates_short[2];
+                $check_out_date = explode(' ',$check_out_date);
+                $check_out_date = $check_out_date[0]; // 2014-02-25
+                if ( $tomorrow_mysql_format != $check_out_date ) {
+                    unset($bookings[$bc_id]);
+                    $bookings_count--;
+                }
+            }
+        }         
         
         //debuge(array($bookings , $booking_types, $bookings_count, $page_num,  $page_items_count));
         return array($bookings , $booking_types, $bookings_count, $page_num,  $page_items_count);
@@ -1299,7 +1344,7 @@
             $page_num       = $bk_listing[3];
             $page_items_count= $bk_listing[4];
             //debuge($args, count($bookings),$bookings, $booking_types[$args['wh_booking_type']], $_REQUEST);
-
+//debuge($booking_types);
             booking_calendar_overview_table($bookings , $booking_types);
         }
         
@@ -1510,7 +1555,7 @@
                             $wpdevbk_help_block =      __('Creation', 'wpdev-booking');
                             $wpdevbk_width =           'span2 wpdevbk-filters-section-calendar';
                             $wpdevbk_icon =            '<i class="icon-calendar"></i>' ;
-                            $exclude_items = array(0, 2, 4);
+                            $exclude_items = array(0, 2, 4, 7, 8);
                             $default_item = 3 ;
                             wpdevbk_dates_selection_for_filter($wpdevbk_id, $wpdevbk_id2, $wpdevbk_control_label,  $wpdevbk_help_block,  $wpdevbk_width, $wpdevbk_icon, $exclude_items, $default_item );
                             ?>
@@ -1898,66 +1943,7 @@
             $cr_date = date_i18n($date_format  , mysql2date('U',$bk_modification_date));
             $cr_time = date_i18n($time_format  , mysql2date('U',$bk_modification_date));
           ?>" >
-<?php if(0) { ?>
-              <div class="wpbc_column_1 booking-listing-collumn span1 bktextcenter">
-                  <input type="checkbox" class="booking_list_item_checkbox" 
-                         onclick="javascript: if (jQuery(this).attr('checked') !== undefined ) { jQuery(this).parent().parent().addClass('row_selected_color'); } else {jQuery(this).parent().parent().removeClass('row_selected_color');}"
-                         <?php if ($is_selected_color) echo ' checked="CHECKED" '; ?>
-                         id="booking_id_selected_<?php  echo $booking_id;  ?>"  name="booking_appr_<?php  $booking_id;  ?>"
-                         />&nbsp;&nbsp;&nbsp;
-                  <span class="wpbc_mobile_legend clear"><?php _e('ID', 'wpdev-booking'); ?>: </span><span class="field-id"><?php echo $booking_id; ?></span>                  
-                  <div class="field-date"><span class="wpbc_mobile_legend"><?php _e('Creation Date', 'wpdev-booking'); ?>:</span> <span><?php echo $cr_date; ?></span></div>
-                  <span class="field-time"> <?php echo $cr_time; ?> </span>
-              </div>
 
-              <div class="wpbc_column_2 booking-listing-collumn span2 bktextleft booking-labels">
-                  <?php make_bk_action('wpdev_bk_listing_show_resource_label', $bk_booking_type_name );  ?>
-                  <?php make_bk_action('wpdev_bk_listing_show_payment_label', $is_paid,  $pay_print_status, $payment_status_titles_current);  ?>
-                  <span class="label label-pending <?php if ($is_approved) echo ' hidden_items '; ?> "><?php _e('Pending', 'wpdev-booking'); ?></span>
-                  <span class="label label-approved <?php if (! $is_approved) echo ' hidden_items '; ?>"><?php _e('Approved', 'wpdev-booking'); ?></span>
-              </div>
-
-              <div class="wpbc_column_3 booking-listing-collumn span4 bktextjustify">
-                    <div style="text-align:left"><?php echo $bk_form_show; ?></div>
-              </div>
-
-              <div class="wpbc_column_4 booking-listing-collumn span3 bktextleft booking-dates">
-
-                <div class="booking_dates_small <?php echo $short_days_class; ?>"><?php echo $short_dates_content; ?></div>
-                <div class="booking_dates_full  <?php echo $wide_days_class; ?>" ><?php echo $wide_dates_content;  ?></div>
-
-              </div>
-
-              <?php $edit_booking_url = $bk_url_add . '&booking_type='.$bk_booking_type.'&booking_hash='.$bk_hash.'&parent_res=1' ; ?>
-
-              <div class="wpbc_column_5 booking-listing-collumn span2 bktextcenter  booking-actions">
-
-                  <?php make_bk_action('wpdev_bk_listing_show_cost_btn', $booking_id, $bk_cost );  ?>
-                  
-                  <div class="actions-fields-group">
-
-                    <?php make_bk_action('wpdev_bk_listing_show_edit_btn', $booking_id , $edit_booking_url, $bk_remark, $bk_booking_type );  
-
-                   ?><a  href="javascript:void(0)"  class="tooltip_bottom approve_bk_link button-secondary button  <?php if ($is_approved) echo ' hidden_items '; ?> "
-                        onclick="javascript:approve_unapprove_booking(<?php echo $booking_id; ?>,1, <?php echo $user_bk_id; ?>, '<?php echo getBookingLocale(); ?>' , 1  );"
-                        data-original-title="<?php _e('Approve','wpdev-booking'); ?>"  rel="tooltip"
-                    ><i class="icon-ok-circle"></i><?php
-                        /** ?><img src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/accept-24x24.gif" style="width:14px; height:14px;"><?php /**/ ?></a><a 
-                        href="javascript:void(0)"  class="tooltip_bottom pending_bk_link button-secondary button  <?php if (! $is_approved) echo ' hidden_items '; ?> "
-                        onclick="javascript:if ( bk_are_you_sure('<?php echo esc_js(__('Do you really want to set booking as pending ?', 'wpdev-booking')); ?>') ) approve_unapprove_booking(<?php echo $booking_id; ?>,0, <?php echo $user_bk_id; ?>, '<?php echo getBookingLocale(); ?>' , 1  );"
-                        data-original-title="<?php _e('Reject','wpdev-booking'); ?>"  rel="tooltip" 
-                    ><i class="icon-ban-circle"></i><?php
-                        /** ?><img src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/remove-16x16.png" style="width:15px; height:15px;"><?php /**/ ?></a><a                     
-                        href="javascript:void(0)" 
-                        onclick="javascript:if ( bk_are_you_sure('<?php echo esc_js(__('Do you really want to delete this booking ?', 'wpdev-booking')); ?>') ) delete_booking(<?php echo $booking_id; ?>, <?php echo $user_bk_id; ?>, '<?php echo getBookingLocale(); ?>' , 1   );"
-                        data-original-title="<?php _e('Delete','wpdev-booking'); ?>"  rel="tooltip" 
-                        class="tooltip_bottom button-secondary button"
-                        ><i class="icon-trash"></i><?php
-                        /** ?><img src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/delete_type.png" style="width:13px; height:13px;"><?php /**/ ?></a><?php 
-                     make_bk_action('wpdev_bk_listing_show_payment_status_btn', $booking_id );  ?>                      
-                  </div>
-              </div>
-<?php } else { ?>
               <div class="wpbc_column_1 booking-listing-collumn bktextcenter span1">
                     <input type="checkbox" class="booking_list_item_checkbox" 
                            onclick="javascript: if (jQuery(this).attr('checked') !== undefined ) { jQuery(this).parent().parent().addClass('row_selected_color'); } else {jQuery(this).parent().parent().removeClass('row_selected_color');}"
@@ -2017,7 +2003,7 @@
                     <div class="field-date" style="<?php echo ($is_free?'margin-top:5px;float: none;white-space: normal;':''); ?>"><span ><?php _e('Created', 'wpdev-booking'); ?>:</span> <span><?php echo $cr_date, ' ', $cr_time; ?></span></div>
                   </div>
               </div>
-<?php } ?>              
+       
               <?php make_bk_action('wpdev_bk_listing_show_edit_fields', $booking_id , $bk_remark );  ?>
 
               <?php make_bk_action('wpdev_bk_listing_show_payment_status_cost_fields', $booking_id  , $bk_pay_status);  ?>

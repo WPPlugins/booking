@@ -121,26 +121,28 @@
 
     function is_field_in_table_exists($tablename , $fieldname) {
         global $wpdb;
-        if (strpos($tablename, $wpdb->prefix) ===false) $tablename = $wpdb->prefix . $tablename ;
-        $sql_check_table = "SHOW COLUMNS FROM " . $tablename ;
+        if (strpos($tablename, $wpdb->prefix) ===false) 
+                $tablename = $wpdb->prefix . $tablename ;
+        
+        $sql_check_table = "SHOW COLUMNS FROM {$tablename}";
 
-        $res = $wpdb->get_results(wpdevbk_db_prepare($sql_check_table));
+        $res = $wpdb->get_results( $sql_check_table );
 
         foreach ($res as $fld) {
-            if ($fld->Field == $fieldname) return 1;
+            if ($fld->Field == $fieldname) 
+                return 1;
         }
-
         return 0;
-
     }
 
 
     // Check if index exist
     function is_index_in_table_exists( $tablename , $fieldindex) {
         global $wpdb;
-        if (strpos($tablename, $wpdb->prefix) ===false) $tablename = $wpdb->prefix . $tablename ;
-        $sql_check_table = "SHOW INDEX FROM ". $tablename ." WHERE Key_name = '".$fieldindex."'; ";
-        $res = $wpdb->get_results(wpdevbk_db_prepare($sql_check_table));
+        if (strpos($tablename, $wpdb->prefix) ===false) 
+                $tablename = $wpdb->prefix . $tablename ;
+        $sql_check_table = $wpdb->prepare( "SHOW INDEX FROM {$tablename} WHERE Key_name = %s ", $fieldindex );
+        $res = $wpdb->get_results( $sql_check_table );
         if (count($res)>0) return 1;
         else               return 0;
     }
@@ -507,8 +509,8 @@
     // Get dates 4 emeil
     function get_dates_str ($approved_id_str) {
         global $wpdb;
-        $dates_approve = $wpdb->get_results( wpdevbk_db_prepare(
-                "SELECT DISTINCT booking_date FROM ".$wpdb->prefix ."bookingdates WHERE  booking_id IN ($approved_id_str) ORDER BY booking_date" ));
+        $dates_approve = $wpdb->get_results( 
+                "SELECT DISTINCT booking_date FROM {$wpdb->prefix}bookingdates WHERE  booking_id IN ({$approved_id_str}) ORDER BY booking_date" );
         $dates_str = '';
         // loop with all dates which is selected by someone
         foreach ($dates_approve as $my_date) {
@@ -850,8 +852,8 @@
     function sendApproveEmails($approved_id_str, $is_send_emeils, $denyreason = ''){
 
         global $wpdb;
-        $sql = "SELECT * FROM ".$wpdb->prefix ."booking as bk WHERE bk.booking_id IN ($approved_id_str)";
-        $result = $wpdb->get_results( wpdevbk_db_prepare($sql ) );
+        $sql = "SELECT * FROM {$wpdb->prefix}booking as bk WHERE bk.booking_id IN ({$approved_id_str})";
+        $result = $wpdb->get_results( $sql  );
 
         $mail_sender    =  htmlspecialchars_decode( get_bk_option( 'booking_email_approval_adress') ) ; //'"'. 'Booking sender' . '" <' . $booking_form_show['email'].'>';
         $mail_subject   =  htmlspecialchars_decode( get_bk_option( 'booking_email_approval_subject') );
@@ -939,10 +941,10 @@
     function sendDeclineEmails($approved_id_str, $is_send_emeils, $denyreason = '') {
 
         global $wpdb;
-        $sql = "SELECT *    FROM ".$wpdb->prefix ."booking as bk
-                            WHERE bk.booking_id IN ($approved_id_str)";
+        $sql = "SELECT *    FROM {$wpdb->prefix}booking as bk
+                            WHERE bk.booking_id IN ({$approved_id_str})";
 
-        $result = $wpdb->get_results( wpdevbk_db_prepare($sql) );
+        $result = $wpdb->get_results( $sql );
 
         $mail_sender    =  htmlspecialchars_decode( get_bk_option( 'booking_email_deny_adress') ) ;
         $mail_subject   =  htmlspecialchars_decode( get_bk_option( 'booking_email_deny_subject') );
@@ -1643,10 +1645,8 @@
     }
 
 
-    // Security
-    
+    // Security  
     function escape_any_xss($formdata){
-
 
         $formdata_array = explode('~',$formdata);
         $formdata_array_count = count($formdata_array);
@@ -1660,30 +1660,34 @@
             $element_name = $elemnts[1];
             $value = $elemnts[2];
 
-            // check $value for injection here
-            $value = preg_replace('/<[^>]*>/', '', $value ); // clean any tags
-            $value = str_replace('<', ' ', $value ); // clean any tags
-            $value = str_replace('>', ' ', $value ); // clean any tags
-            $value = strip_tags($value);
-            $value = mysql_real_escape_string($value); // Clean SQL injection
-
+            $value = wpbc_clean_parameter( $value );
 
             // convert to new value
             $clean_formdata .= $type . '^' . $element_name . '^' . $value . '~';
-
         }
 
         $clean_formdata = substr($clean_formdata, 0, -1);
         $clean_formdata = str_replace('%', '&#37;', $clean_formdata ); // clean any % from the form, because otherwise, there is problems with SQL prepare function
-      
-//debuge($clean_formdata);
-//die;
         
         return $clean_formdata;
     }
 
+    // check $value for injection here
+    function wpbc_clean_parameter( $value ) {
+        $value = preg_replace( '/<[^>]*>/', '', $value ); // clean any tags
+        $value = str_replace( '<', ' ', $value ); // clean any tags
+        $value = str_replace( '>', ' ', $value ); // clean any tags
+        $value = strip_tags( $value );
+        global $wpdb;
+        $value = $wpdb->_real_escape( $value ); // Clean SQL injection    
+        return $value; 
+    }
 
-
+    function wpbc_clean_string_for_db( $value ) {
+        global $wpdb;
+        $value = trim( $wpdb->prepare("%s", $value) , "'" );
+        return $value;
+    }
     
     function getNumOfNewBookings(){
 
@@ -1691,12 +1695,12 @@
 
           if  (is_field_in_table_exists('booking','is_new') == 0)  return 0;  // do not created this field, so return 0
 
-          $sql_req = "SELECT bk.booking_id FROM ".$wpdb->prefix ."booking as bk WHERE  bk.is_new = 1" ;
+          $sql_req = "SELECT bk.booking_id FROM {$wpdb->prefix}booking as bk WHERE  bk.is_new = 1" ;
 
           $sql_req = apply_bk_filter('get_sql_for_checking_new_bookings', $sql_req );
           $sql_req = apply_bk_filter('get_sql_for_checking_new_bookings_multiuser', $sql_req );
 
-          $bookings = $wpdb->get_results( wpdevbk_db_prepare($sql_req) );
+          $bookings = $wpdb->get_results( $sql_req );
 
           return count($bookings) ;
         
@@ -1704,23 +1708,25 @@
 
 
     function renew_NumOfNewBookings($id_of_new_bookings, $is_new = '0' , $user_id = 1 ){
+        global $wpdb;
 
         if (count($id_of_new_bookings) > 0 ) {
 
             if  (is_field_in_table_exists('booking','is_new') == 0)  return 0;  // do not created this field, so return 0
             
             $id_of_new_bookings = implode(',', $id_of_new_bookings);
+            $id_of_new_bookings = wpbc_clean_string_for_db( $id_of_new_bookings );
             
-            global $wpdb;
+            
 //debuge($id_of_new_bookings);           
             if ($id_of_new_bookings == 'all') {
-                $update_sql = "UPDATE ".$wpdb->prefix ."booking AS bk SET bk.is_new = ".$is_new." ";   
+                $update_sql = "UPDATE {$wpdb->prefix}booking AS bk SET bk.is_new = {$is_new} ";   
 //debuge($update_sql);                
                 $update_sql = apply_bk_filter('update_sql_for_checking_new_bookings', $update_sql, 0 , $user_id );
             } else
-                $update_sql = "UPDATE ".$wpdb->prefix ."booking AS bk SET bk.is_new = ".$is_new." WHERE bk.booking_id IN  ( ".$id_of_new_bookings." ) ";
+                $update_sql = "UPDATE {$wpdb->prefix}booking AS bk SET bk.is_new = {$is_new} WHERE bk.booking_id IN  ( {$id_of_new_bookings} ) ";
 
-            if ( false === $wpdb->query( wpdevbk_db_prepare($update_sql) ) ) {
+            if ( false === $wpdb->query( $update_sql  ) ) {
                 bk_error('Error during updating status of bookings at DB',__FILE__,__LINE__);
                 die();
             }

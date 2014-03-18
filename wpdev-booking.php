@@ -3,10 +3,10 @@
 Plugin Name: Booking Calendar
 Plugin URI: http://wpbookingcalendar.com/demo/
 Description: Online reservation and availability checking service for your site.
-Version: 5.1
+Version: 5.1.1
 Author: wpdevelop
 Author URI: http://wpbookingcalendar.com/
-Tested WordPress Versions: 3.3 - 3.8.1
+Tested WordPress Versions: 3.3 - 3.9
 */
 
 /*  Copyright 2009 - 2013  www.wpbookingcalendar.com  (email: info@wpbookingcalendar.com),
@@ -34,6 +34,17 @@ Change Log and Features for Future Releases :
  * =====================================
  * lib\
  * ====================================
+
+= 5.1.1 =
+- Features and issue fixings in All versions:
+ * Support WordPress 3.9
+ * New. Added 2 new options **"Check In - Tomorrow"** and  **"Check Out - Tomorrow"** for the filter "Dates" on the Booking Listing page. "Check In - Today" - show bookings, where check in date is "Today".  "Check Out - Tomorrow" - show bookings, where check out date is "Tomorrow".  
+ * Translation to **Czech** language by Michal Nedvídek
+ * Source code refactoring.
+- Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
+ * Improve speed of page loading for booking resources with  hight capacity and many season filters (Business Large, MultiUser)
+ * Improve mnagemnt of Check In/Out dates for the booking resources with  capacity higher then 1. Show vertival line for change-over days in calendar (Business Large, MultiUser)
+ * Fix. Loading correct "default custom booking form" for specific booking resource in widget at sidebar (Business Medium/Large, MultiUser)
 
 = 5.1 =
 - Features and issue fixings in All versions:
@@ -99,7 +110,7 @@ Change Log and Features for Future Releases :
 // </editor-fold>
 
 
-    // Die if direct access to file
+    // Die if direct access to file ////////////////////////////////////////////
     if (   (! isset( $_GET['wpdev_bkpaypal_ipn'] ) ) && 
            (! isset( $_GET['merchant_return_link'] ) ) && 
            (! isset( $_GET['payed_booking'] ) ) && 
@@ -108,7 +119,7 @@ Change Log and Features for Future Releases :
            (! isset( $_POST['ajax_action'] ) ) 
        ) { die('You do not have permission to direct access to this file !!!'); }
 
-    // A J A X /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // A J A X /////////////////////////////////////////////////////////////////
     function wpbc_find_wp_base_path() {
         $dir = dirname(__FILE__);
         do {
@@ -118,13 +129,15 @@ Change Log and Features for Future Releases :
             }
         } while( $dir = realpath("$dir/..") );
         return null;
-    }        
+    }   
+    
     if ( 
          ( isset( $_GET['wpdev_bkpaypal_ipn'] ) )  || 
          ( isset( $_GET['payed_booking'] ) )  || 
-         (  isset( $_GET['merchant_return_link']))  || 
-         ( (isset($_GET['pay_sys']) ) && ($_GET['pay_sys'] == 'authorizenet') ) ||    
-         ( isset( $_POST['ajax_action'] ) ) ) {
+         ( isset( $_GET['merchant_return_link'] ) )  || 
+         ( (isset($_GET['pay_sys']) ) && ($_GET['pay_sys'] == 'authorizenet' ) ) ||    
+         ( isset( $_POST['ajax_action'] ) ) 
+       ) {
             
         if ( file_exists( dirname(__FILE__) . '/../../../wp-load.php' ) ) {
             require_once( dirname(__FILE__) . '/../../../wp-load.php' );
@@ -134,44 +147,34 @@ Change Log and Features for Future Releases :
             die('Booking Calendar Error! Can not load WP functions!');
         }        
         @header('Content-Type: text/html; charset=' . get_option('blog_charset'));
-    } ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-    // CONFIGURABLE CONSTANTS ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-//  if (!defined('WP_BK_SSL'))                                  define('WP_BK_SSL',  false );    
-    if (!defined('WP_BK_CUSTOM_FORMS_FOR_REGULAR_USERS'))       define('WP_BK_CUSTOM_FORMS_FOR_REGULAR_USERS',   false );
-    if (!defined('WP_BK_SHOW_INFO_IN_FORM'))                    define('WP_BK_SHOW_INFO_IN_FORM',   false );      // This feature can impact to the performace
-    if (!defined('WP_BK_SHOW_BOOKING_NOTES'))                   define('WP_BK_SHOW_BOOKING_NOTES',  false );      // Set notes of the specific booking visible by default.
+        
+    } //  End Ajax  ////////////////////////////////////////////////////////////
+    
     
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    //   D e f i n e     S T A T I C              //////////////////////////////////////////////////////////////////////////////////////////////////
+    //   USERS  CONFIGURABLE  CONSTANTS           //////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    if (!defined('WP_BK_VERSION_NUM'))      define('WP_BK_VERSION_NUM',  '5.1' );
-    if (!defined('WP_BK_MINOR_UPDATE'))     define('WP_BK_MINOR_UPDATE',  false );    
-    if (!defined('IS_USE_WPDEV_BK_CACHE'))  define('IS_USE_WPDEV_BK_CACHE',  true );    
-    if (!defined('WP_BK_DEBUG_MODE'))       define('WP_BK_DEBUG_MODE',  false );
-
-    if (!defined('WPDEV_BK_FILE'))       define('WPDEV_BK_FILE',  __FILE__ );
+    if (!defined('WP_BK_CUSTOM_FORMS_FOR_REGULAR_USERS'))   define('WP_BK_CUSTOM_FORMS_FOR_REGULAR_USERS',   false );
+    if (!defined('WP_BK_SHOW_INFO_IN_FORM'))                define('WP_BK_SHOW_INFO_IN_FORM',   false );      // This feature can impact to the performace
+    if (!defined('WP_BK_SHOW_BOOKING_NOTES'))               define('WP_BK_SHOW_BOOKING_NOTES',  false );      // Set notes of the specific booking visible by default.
     
-//    if (WP_BK_SSL)   $wpdev_bk_my_site_url = site_url('','https');
-//    else             $wpdev_bk_my_site_url = site_url();
-//    if (!defined('WP_CONTENT_DIR'))      define('WP_CONTENT_DIR', ABSPATH . 'wp-content');                   // Z:\home\test.wpdevelop.com\www/wp-content
-//    if (!defined('WP_CONTENT_URL'))      define('WP_CONTENT_URL', $wpdev_bk_my_site_url . '/wp-content');    // http://test.wpdevelop.com/wp-content
-//    if (!defined('WP_PLUGIN_DIR'))       define('WP_PLUGIN_DIR', WP_CONTENT_DIR . '/plugins');               // Z:\home\test.wpdevelop.com\www/wp-content/plugins
-//    if (!defined('WP_PLUGIN_URL'))       define('WP_PLUGIN_URL', WP_CONTENT_URL . '/plugins');               // http://test.wpdevelop.com/wp-content/plugins
-//    if (!defined('WPDEV_BK_PLUGIN_FILENAME'))  define('WPDEV_BK_PLUGIN_FILENAME',  basename( __FILE__ ) );              // menu-compouser.php
-//    if (!defined('WPDEV_BK_PLUGIN_DIRNAME'))   define('WPDEV_BK_PLUGIN_DIRNAME',  plugin_basename(dirname(__FILE__)) ); // menu-compouser
-//    if (!defined('WPDEV_BK_PLUGIN_DIR')) define('WPDEV_BK_PLUGIN_DIR', WP_PLUGIN_DIR.'/'.WPDEV_BK_PLUGIN_DIRNAME ); // Z:\home\test.wpdevelop.com\www/wp-content/plugins/menu-compouser
-//    if (!defined('WPDEV_BK_PLUGIN_URL')) define('WPDEV_BK_PLUGIN_URL', $wpdev_bk_my_site_url.'/wp-content/plugins/'.WPDEV_BK_PLUGIN_DIRNAME ); // http://test.wpdevelop.com/wp-content/plugins/menu-compouser
     
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    //   SYSTEM  CONSTANTS                        //////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    if (!defined('WP_BK_VERSION_NUM'))      define('WP_BK_VERSION_NUM',         '5.1.1' );
+    if (!defined('WP_BK_MINOR_UPDATE'))     define('WP_BK_MINOR_UPDATE',        true );    
+    if (!defined('IS_USE_WPDEV_BK_CACHE'))  define('IS_USE_WPDEV_BK_CACHE',     true );    
+    if (!defined('WP_BK_DEBUG_MODE'))       define('WP_BK_DEBUG_MODE',          false );
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    if (!defined('WPDEV_BK_FILE'))             define('WPDEV_BK_FILE',  __FILE__ );       
     if (!defined('WP_CONTENT_DIR'))            define('WP_CONTENT_DIR', ABSPATH . 'wp-content');                        // Z:\home\server.com\www/wp-content
     if (!defined('WP_PLUGIN_DIR'))             define('WP_PLUGIN_DIR', WP_CONTENT_DIR . '/plugins');                    // Z:\home\server.com\www/wp-content/plugins
-    if (!defined('WPDEV_BK_PLUGIN_FILENAME'))  define('WPDEV_BK_PLUGIN_FILENAME',  basename( __FILE__ ) );              // menu-compouser.php
-    if (!defined('WPDEV_BK_PLUGIN_DIRNAME'))   define('WPDEV_BK_PLUGIN_DIRNAME',  plugin_basename(dirname(__FILE__)) ); // menu-compouser
-    if (!defined('WPDEV_BK_PLUGIN_DIR'))       define('WPDEV_BK_PLUGIN_DIR', WP_PLUGIN_DIR.'/'.WPDEV_BK_PLUGIN_DIRNAME ); // Z:\home\server.com\www/wp-content/plugins/menu-compouser
-    //if (!defined('WP_CONTENT_URL'))      define('WP_CONTENT_URL', content_url() );                          // http://server.com/wp-content
-    //if (!defined('WP_PLUGIN_URL'))       define('WP_PLUGIN_URL',  plugins_url() );                          // http://server.com/wp-content/plugins
-    if (!defined('WPDEV_BK_PLUGIN_URL')) define('WPDEV_BK_PLUGIN_URL', plugins_url( '', WPDEV_BK_FILE ) );  // http://server.com/wp-content/plugins/menu-compouser
-        
+    if (!defined('WPDEV_BK_PLUGIN_FILENAME'))  define('WPDEV_BK_PLUGIN_FILENAME',  basename( __FILE__ ) );              // wpdev-booking.php
+    if (!defined('WPDEV_BK_PLUGIN_DIRNAME'))   define('WPDEV_BK_PLUGIN_DIRNAME',  plugin_basename(dirname(__FILE__)) ); // wpdev-booking
+    if (!defined('WPDEV_BK_PLUGIN_DIR')) define('WPDEV_BK_PLUGIN_DIR', WP_PLUGIN_DIR.'/'.WPDEV_BK_PLUGIN_DIRNAME );     // Z:\home\server.com\www/wp-content/plugins/booking
+    if (!defined('WPDEV_BK_PLUGIN_URL')) define('WPDEV_BK_PLUGIN_URL', plugins_url( '', WPDEV_BK_FILE ) );              // http://server.com/wp-content/plugins/booking
+          
     
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     //   L O A D   F I L E S                      //////////////////////////////////////////////////////////////////////////////////////////////////
@@ -185,9 +188,8 @@ Change Log and Features for Future Releases :
         $wpbc_Dismiss = new WPBC_Dismiss();
     }
 
-    if (file_exists(WPDEV_BK_PLUGIN_DIR. '/lib/wpdev-settings-general.php')) {     // S e t t i n g s
-        require_once(WPDEV_BK_PLUGIN_DIR. '/lib/wpdev-settings-general.php' ); }
-        
+    if (file_exists(WPDEV_BK_PLUGIN_DIR. '/lib/wpdev-settings-general.php')) {      // S e t t i n g s
+        require_once(WPDEV_BK_PLUGIN_DIR. '/lib/wpdev-settings-general.php' ); }        
         
     if (file_exists(WPDEV_BK_PLUGIN_DIR. '/lib/wpdev-booking-widget.php')) {        // W i d g e t s
         require_once(WPDEV_BK_PLUGIN_DIR. '/lib/wpdev-booking-widget.php' ); }
@@ -210,20 +212,20 @@ Change Log and Features for Future Releases :
     if (file_exists(WPDEV_BK_PLUGIN_DIR. '/lib/wpdev-booking-class.php'))           // C L A S S    B o o k i n g
         { require_once(WPDEV_BK_PLUGIN_DIR. '/lib/wpdev-booking-class.php' ); }
 
-
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     // GET VERSION NUMBER
     $plugin_data = get_file_data_wpdev(  __FILE__ , array( 'Name' => 'Plugin Name', 'PluginURI' => 'Plugin URI', 'Version' => 'Version', 'Description' => 'Description', 'Author' => 'Author', 'AuthorURI' => 'Author URI', 'TextDomain' => 'Text Domain', 'DomainPath' => 'Domain Path' ) , 'plugin' );
     if (!defined('WPDEV_BK_VERSION'))    define('WPDEV_BK_VERSION',   $plugin_data['Version'] );                             // 0.1
             
-
-    //    A J A X     R e s p o n d e r     // RUN if Ajax //
-    if (file_exists(WPDEV_BK_PLUGIN_DIR. '/lib/wpdev-booking-ajax.php'))  { require_once(WPDEV_BK_PLUGIN_DIR. '/lib/wpdev-booking-ajax.php' ); }
+    //    A J A X     R e s p o n d e r
+    if (file_exists(WPDEV_BK_PLUGIN_DIR. '/lib/wpdev-booking-ajax.php'))  { 
+        require_once(WPDEV_BK_PLUGIN_DIR. '/lib/wpdev-booking-ajax.php' ); }
 
     // Wellcome page
     if (file_exists(WPDEV_BK_PLUGIN_DIR. '/lib/wpbc-welcome.php'))                 // W E L C O M E
         { require_once(WPDEV_BK_PLUGIN_DIR. '/lib/wpbc-welcome.php' ); }
     
-    // RUN //
+    // ** GO **
     $wpdev_bk = new wpdev_booking();
+    
 ?>

@@ -29,7 +29,10 @@ class BookingWidget extends WP_Widget {
 
         echo "<div class='widget_wpdev_booking months_num_in_row_1'>";
         if ($booking_widget_show == 'booking_form') {
-            do_action('wpdev_bk_add_form', $booking_widget_type , $booking_widget_calendar_count);
+            // do_action('wpdev_bk_add_form', $booking_widget_type , $booking_widget_calendar_count);
+            $my_booking_form_name = apply_bk_filter('wpdev_get_default_booking_form_for_resource', 'standard', $booking_widget_type);
+            make_bk_action('wpdevbk_add_form', $booking_widget_type , $booking_widget_calendar_count, true, $my_booking_form_name );
+            
         } else {
             do_action('wpdev_bk_add_calendar', $booking_widget_type , $booking_widget_calendar_count);
         }

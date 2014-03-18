@@ -2489,7 +2489,19 @@ td.bk_resource_selector {
 .branch-3-8 #wpdev-booking-general .icon32,
 .branch-3-8 #wpdev-booking-option-general .icon32,
 .branch-3-8 #wpdev-booking-reservation-general .icon32,
-.branch-3-8 #wpdev-booking-resources-general .icon32{
+.branch-3-8 #wpdev-booking-resources-general .icon32,
+.branch-3-9 #wpdev-booking-general .icon32,
+.branch-3-9 #wpdev-booking-option-general .icon32,
+.branch-3-9 #wpdev-booking-reservation-general .icon32,
+.branch-3-9 #wpdev-booking-resources-general .icon32,  
+.branch-3-10 #wpdev-booking-general .icon32,
+.branch-3-10 #wpdev-booking-option-general .icon32,
+.branch-3-10 #wpdev-booking-reservation-general .icon32,
+.branch-3-10 #wpdev-booking-resources-general .icon32,  
+.branch-4 #wpdev-booking-general .icon32,
+.branch-4 #wpdev-booking-option-general .icon32,
+.branch-4 #wpdev-booking-reservation-general .icon32,
+.branch-4 #wpdev-booking-resources-general .icon32 {
     display: none;
 }
 /******************************************************************************/

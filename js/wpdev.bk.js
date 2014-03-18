@@ -81,7 +81,6 @@
                         if(typeof(  wpdev_bk_season_filter[class_day] ) !== 'undefined') {
                             additional_class += ' '+wpdev_bk_season_filter[class_day].join(' ');
                         }
-
                         
                 if (is_this_admin == false) {
                     var my_test_date = new Date( wpdev_bk_today[0],(wpdev_bk_today[1]-1), wpdev_bk_today[2] ,0,0,0 );  //Get today           
@@ -103,12 +102,31 @@
                         blank_admin_class_day = ' date_admin_blank ';
                     }
 
-                // Check availability per day for H.E.
+                // Check availability per day for BL
                 var reserved_days_count = 1;
                 if(typeof(availability_per_day) !== 'undefined')
                 if(typeof(availability_per_day[ bk_type ]) !== 'undefined')
                    if(typeof(availability_per_day[ bk_type ][ class_day ]) !== 'undefined') {
                       reserved_days_count = parseInt( availability_per_day[ bk_type ][ class_day ] );}
+
+                // Number of Check In Dates for BL      
+                var checkin_days_count = [0 ,0];
+                if(typeof(wpbc_check_in_dates) !== 'undefined')
+                if(typeof(wpbc_check_in_dates[ bk_type ]) !== 'undefined')
+                   if(typeof(wpbc_check_in_dates[ bk_type ][ class_day ]) !== 'undefined') {
+                       // [ Number of check in bookings, Pending or Approved status ]
+                      checkin_days_count = [ parseInt( wpbc_check_in_dates[ bk_type ][ class_day ][ 0 ] ), parseInt( wpbc_check_in_dates[ bk_type ][ class_day ][ 1 ] ) ];
+                  }
+
+                // Number of Check Out Dates for BL 
+                var checkout_days_count = [0 ,0];
+                if(typeof(wpbc_check_out_dates) !== 'undefined')
+                if(typeof(wpbc_check_out_dates[ bk_type ]) !== 'undefined')
+                   if(typeof(wpbc_check_out_dates[ bk_type ][ class_day ]) !== 'undefined') {
+                       // [ Number of check Out bookings, Pending or Approved status ]
+                      checkout_days_count = [ parseInt( wpbc_check_out_dates[ bk_type ][ class_day ][ 0 ] ), parseInt( wpbc_check_out_dates[ bk_type ][ class_day ][ 1 ] ) ];
+                  }
+
 
                 // we have 0 available at this day - Only for resources, which have childs
                 if (  wpdev_in_array( parent_booking_resources, bk_type ) )
@@ -119,7 +137,6 @@
                                  return [false, 'cal4date-' + class_day +' date_approved date_unavailable_for_all_childs ' + blank_admin_class_day];
                         }
 
-                //var class_day_previos = (date.getMonth()+1) + '-' + (date.getDate()-1) + '-' + date.getFullYear();
                 var th=0;
                 var tm=0;
                 var ts=0;
@@ -129,7 +146,6 @@
                    if(typeof(date2approve[ bk_type ][ class_day ]) !== 'undefined') {
 
                       for (var ia=0;ia<date2approve[ bk_type ][ class_day ].length;ia++) {
-
 
                           th = date2approve[ bk_type ][ class_day ][ia][3];
                           tm = date2approve[ bk_type ][ class_day ][ia][4];
@@ -187,7 +203,12 @@
                     is_datepick_unselectable = 'datepick-unselectable'; //  //datepick-unselectable
                 }
 
-                if ( time_return_value !== false )  {
+
+
+                var both_check_in_out_num = Math.min( checkin_days_count[0], checkout_days_count[0] );
+                var is_exist_check_in_out_for_parent_resource = Math.max( checkin_days_count[0], checkout_days_count[0] );                        
+
+                if ( ( time_return_value !== false ) && ( is_exist_check_in_out_for_parent_resource == 0 ) ) { // Check  this only for single booking resources - is_exist_check_in_out_for_parent_resource == 0
                     if ( is_booking_used_check_in_out_time === true ) {
                         // If the date is cehck in/out and the check in/out time is activated so  then  this date is unavailbale
                         if ( ( additional_class.indexOf('check_in_time') != -1 ) && ( additional_class.indexOf('check_out_time') != -1 ) ){ 
@@ -201,7 +222,49 @@
                         }
                     }
                     return time_return_value;
-                } else                                return [true, 'date_available cal4date-' + class_day +' reserved_days_count' + reserved_days_count + ' '  + is_datepick_unselectable + additional_class+ ' '];
+                    
+                } else { 
+                    
+                    if ( is_booking_used_check_in_out_time === true ) {
+                        
+                        // Check  Check  In / Out dates for the parent resources.
+                        if ( is_exist_check_in_out_for_parent_resource > 0 ) {
+                            
+                            if ( (reserved_days_count - both_check_in_out_num ) <= 0 ) {
+                                // Unavailable 
+                                if ( checkin_days_count[1] == 1 )   additional_class = ' date_approved';    // Check  Pending or Approved by the Check In date
+                                else                                additional_class = ' date2approve';                                                       
+                                return [false, 'cal4date-' + class_day + additional_class + blank_admin_class_day]; 
+
+                            } 
+
+                            // Recheck  if this date check in/out
+                            if ( (reserved_days_count - checkin_days_count[0]) <= 0 ) {
+                                if ( checkin_days_count[1] == 1 )   additional_class += ' date_approved';
+                                else                                additional_class += ' date2approve';                           
+                                additional_class += ' timespartly check_in_time';
+                            }
+                            if ( (reserved_days_count - checkout_days_count[0]) <= 0 ) {
+                                if ( checkout_days_count[1] == 1 )  additional_class += ' date_approved';
+                                else                                additional_class += ' date2approve';
+                                additional_class += ' timespartly check_out_time';
+                            } 
+
+                            // Reduce availability
+                            if ( both_check_in_out_num > 0 ) {
+                                reserved_days_count = reserved_days_count - both_check_in_out_num;
+                                if(typeof(availability_per_day) !== 'undefined')
+                                if(typeof(availability_per_day[ bk_type ]) !== 'undefined')
+                                   if(typeof(availability_per_day[ bk_type ][ class_day ]) !== 'undefined') {
+                                      availability_per_day[ bk_type ][ class_day ] = reserved_days_count; }                                
+                            }
+                            
+                        }
+                                              
+                    }
+                    
+                    return [true, 'date_available cal4date-' + class_day +' reserved_days_count' + reserved_days_count + ' '  + is_datepick_unselectable + additional_class+ ' '];
+                }
             }
 
             function changeMonthYear(year, month){ 

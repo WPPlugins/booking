@@ -105,11 +105,20 @@ body .ui-resizable-autohide .ui-resizable-handle { display: none; } /* use 'body
         background-image: url("../interface/bs/img/glyphicons-halflings-white.png") !important;
         background-repeat: no-repeat!important;;
         display: inline-block;
-        margin-top: -7px;
         height: 14px;
         vertical-align: text-top;
         width: 14px;
+        float:right;
+        margin: 0 -10px 0 0;
 }
+.branch-3-3.wp-core-ui .ui-dialog-titlebar-close.button,
+.branch-3-4.wp-core-ui .ui-dialog-titlebar-close.button,
+.branch-3-5.wp-core-ui .ui-dialog-titlebar-close.button,
+.branch-3-6.wp-core-ui .ui-dialog-titlebar-close.button,
+.branch-3-7.wp-core-ui .ui-dialog-titlebar-close.button,
+.branch-3-8.wp-core-ui .ui-dialog-titlebar-close.button {
+     margin: -7px 0 0;
+} 
 .ui-dialog-titlebar-close span {
 	display: none;
 }
