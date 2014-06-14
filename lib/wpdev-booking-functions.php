@@ -312,7 +312,7 @@
                 $value = $value .' ' . '['. $type_name .']';
             }
 
-            if ($type == 'select-one') { // add all select box selected items to return array
+            if ( ( $type == 'select-one') || ( $type == 'select-multiple' ) ) { // add all select box selected items to return array
                 $select_box_selected_items[$type_name] = $value;
             }
 
@@ -878,7 +878,6 @@
             $my_check_in_date  = change_date_format($my_dates4emeil_check_in_out[0] );
             $my_check_out_date = change_date_format($my_dates4emeil_check_in_out[ count($my_dates4emeil_check_in_out)-1 ] );
             
-
             $booking_form_show = get_form_content( $res->form,
                                                    $res->booking_type,
                                                    '',
@@ -890,8 +889,8 @@
                                                          'dates_count' => count($my_dates4emeil_check_in_out),
                                                          'cost' => (isset($res->cost))?$res->cost:'',
                                                          'siteurl' => htmlspecialchars_decode( '<a href="'.home_url().'">' . home_url() . '</a>'),
-                                                         'resource_title'=> $bk_title,
-                                                         'bookingtype' => $bk_title,
+                                                         'resource_title'=> apply_bk_filter('wpdev_check_for_active_language', $bk_title ),
+                                                         'bookingtype' => apply_bk_filter('wpdev_check_for_active_language', $bk_title ),
                                                          'denyreason' => $denyreason                                                       
                                                        )
                                                  );
@@ -920,6 +919,7 @@
                 if ( (get_bk_option( 'booking_is_email_approval_adress'  ) != 'Off')  && ($is_send_emeils != 0 ) ){
                     if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
                         @wp_mail($mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers);
+//debuge($mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers);                    
 
                 }
 
@@ -982,8 +982,8 @@
                                                          'dates_count' => count($my_dates4emeil_check_in_out),
                                                          'cost' => (isset($res->cost))?$res->cost:'',
                                                          'siteurl' => htmlspecialchars_decode( '<a href="'.home_url().'">' . home_url() . '</a>'),
-                                                         'resource_title'=> $bk_title,
-                                                         'bookingtype' => $bk_title,
+                                                         'resource_title'=> apply_bk_filter('wpdev_check_for_active_language', $bk_title ),
+                                                         'bookingtype' => apply_bk_filter('wpdev_check_for_active_language', $bk_title ),
                                                          'denyreason' => $denyreason
                                                        )
                                                  );
@@ -1065,8 +1065,8 @@
                                                      'dates_count' => count($my_dates4emeil_check_in_out),
                                                      'cost' => $my_cost,
                                                      'siteurl' => htmlspecialchars_decode( '<a href="'.home_url().'">' . home_url() . '</a>'),
-                                                     'resource_title'=> $bk_title,
-                                                     'bookingtype' => $bk_title
+                                                     'resource_title'=> apply_bk_filter('wpdev_check_for_active_language', $bk_title ),
+                                                     'bookingtype' => apply_bk_filter('wpdev_check_for_active_language', $bk_title ),
                                                    )
                                              );
         $mail_body_to_send = str_replace('[content]', $booking_form_show['content'], $mail_body_to_send);
@@ -1141,8 +1141,8 @@
                                                      'dates_count' => count($my_dates4emeil_check_in_out),
                                                      'cost' => $my_cost,
                                                      'siteurl' => htmlspecialchars_decode( '<a href="'.home_url().'">' . home_url() . '</a>'),
-                                                     'resource_title'=> $bk_title,
-                                                     'bookingtype' => $bk_title
+                                                     'resource_title'=> apply_bk_filter('wpdev_check_for_active_language', $bk_title ),
+                                                     'bookingtype' => apply_bk_filter('wpdev_check_for_active_language', $bk_title ),
                                                    )
                                              );
         
@@ -1159,9 +1159,12 @@
         if ( strpos($mail_recipients,'[visitoremail]') !== false ) {
             $mail_recipients = str_replace('[visitoremail]',$booking_form_show['email'],$mail_recipients);
         }
+        $mail_recipients = replace_bk_shortcodes_in_form($mail_recipients, $booking_form_show['_all_fields_'], true);
         if ( strpos($mail_sender,'[visitoremail]') !== false ) {
             $mail_sender = str_replace('[visitoremail]',$booking_form_show['email'],$mail_sender);
         }
+        $mail_sender = replace_bk_shortcodes_in_form($mail_sender, $booking_form_show['_all_fields_'], true);
+        
         $mail_headers = "From: $mail_sender\nContent-Type: text/html\n";
 
 
@@ -1205,9 +1208,12 @@
             if ( strpos($mail_recipients,'[visitoremail]') !== false ) {
                 $mail_recipients = str_replace('[visitoremail]',$booking_form_show['email'],$mail_recipients);
             }
+            $mail_recipients = replace_bk_shortcodes_in_form($mail_recipients, $booking_form_show['_all_fields_'], true);
             if ( strpos($mail_sender,'[visitoremail]') !== false ) {
                 $mail_sender = str_replace('[visitoremail]',$booking_form_show['email'],$mail_sender);
             }
+            $mail_sender = replace_bk_shortcodes_in_form($mail_sender, $booking_form_show['_all_fields_'], true);
+            
             $mail_headers = "From: $mail_sender\nContent-Type: text/html\n";
 
 
@@ -1264,8 +1270,8 @@
                                                      'dates_count' => count($my_dates4emeil_check_in_out),
                                                      'cost' => $my_cost,
                                                      'siteurl' => htmlspecialchars_decode( '<a href="'.home_url().'">' . home_url() . '</a>'),
-                                                     'resource_title'=> $bk_title,
-                                                     'bookingtype' => $bk_title,
+                                                     'resource_title'=> apply_bk_filter('wpdev_check_for_active_language', $bk_title ),
+                                                     'bookingtype' => apply_bk_filter('wpdev_check_for_active_language', $bk_title ),
                                                      'paymentreason' => $reason
                                                    )
                                              );

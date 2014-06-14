@@ -22,7 +22,7 @@ class wpdev_booking {
         $this->settings = array(  'custom_buttons' =>array(),
                 'custom_buttons_func_name_from_js_file' => 'set_bk_buttons', //Edit this name at the JS file of custom buttons
                 'custom_editor_button_row'=>1 );
-        $this->icon_button_url = WPDEV_BK_PLUGIN_URL . '/img/calendar-16x16.png';
+        $this->icon_button_url = WPDEV_BK_PLUGIN_URL . '/img/bc-16x16.png';
 
         if ( class_exists('wpdev_bk_personal'))  $this->wpdev_bk_personal = new wpdev_bk_personal();
         else                                     $this->wpdev_bk_personal = false;
@@ -691,16 +691,17 @@ class wpdev_booking {
         // M A I N     B O O K I N G
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         $pagehook1 = add_menu_page( __('Booking calendar', 'wpdev-booking'),  $update_title , $users_roles[0],
-                WPDEV_BK_FILE . 'wpdev-booking', array(&$this, 'on_show_booking_page_main'),  WPDEV_BK_PLUGIN_URL . '/img/calendar-16x16.png'  );
+                WPDEV_BK_FILE . 'wpdev-booking', array(&$this, 'on_show_booking_page_main'),  WPDEV_BK_PLUGIN_URL . '/img/bc-16x16.png'  );
         add_action("admin_print_scripts-" . $pagehook1 , array( &$this, 'on_add_admin_js_files'));
-
+        do_action('iwpdev_bc_load_admin_scripts_on_page', $pagehook1);
+        
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         // A D D     R E S E R V A T I O N
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         $pagehook2 = add_submenu_page(WPDEV_BK_FILE . 'wpdev-booking',__('Add booking', 'wpdev-booking'), __('Add booking', 'wpdev-booking'), $users_roles[1],
                 WPDEV_BK_FILE .'wpdev-booking-reservation', array(&$this, 'on_show_booking_page_addbooking')  );
         add_action("admin_print_scripts-" . $pagehook2 , array( &$this, 'client_side_print_booking_head'));
-
+        do_action('iwpdev_bc_load_admin_scripts_on_page', $pagehook2);
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         // A D D     R E S O U R C E S     Management
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -711,6 +712,7 @@ class wpdev_booking {
             $pagehook4 = add_submenu_page(WPDEV_BK_FILE . 'wpdev-booking',__('Resources', 'wpdev-booking'), __('Resources', 'wpdev-booking'), $users_roles[3],
                     WPDEV_BK_FILE .'wpdev-booking-resources', array(&$this, 'on_show_booking_page_resources')  );
             add_action("admin_print_scripts-" . $pagehook4 , array( &$this, 'on_add_admin_js_files'));
+            do_action('iwpdev_bc_load_admin_scripts_on_page', $pagehook4);
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -719,7 +721,8 @@ class wpdev_booking {
         $pagehook3 = add_submenu_page(WPDEV_BK_FILE . 'wpdev-booking',__('Booking settings customization', 'wpdev-booking'), __('Settings', 'wpdev-booking'), $users_roles[2],
                 WPDEV_BK_FILE .'wpdev-booking-option', array(&$this, 'on_show_booking_page_settings')  );
         add_action("admin_print_scripts-" . $pagehook3 , array( &$this, 'on_add_admin_js_files'));
-
+        do_action('iwpdev_bc_load_admin_scripts_on_page', $pagehook3);
+        
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
          global $submenu, $menu;               // Change Title of the Main menu inside of submenu
@@ -730,7 +733,7 @@ class wpdev_booking {
     //Booking page
     function on_show_booking_page_main() {
 
-        $this->on_show_page_adminmenu('wpdev-booking','/img/calendar-48x48.png', __('Bookings listing', 'wpdev-booking'),1);
+        $this->on_show_page_adminmenu('wpdev-booking','/img/bc-16x16.png', __('Bookings listing', 'wpdev-booking'),1);
     }
 
     //Add resrvation page
@@ -756,10 +759,10 @@ class wpdev_booking {
         ?>
         <div id="<?php echo $html_id; ?>-general" class="wrap bookingpage">
             <?php
-            if ($content_type > 2 )
-                echo '<div class="icon32" style="margin:5px 40px 10px 10px;"><img src="'. WPDEV_BK_PLUGIN_URL . $icon .'"><br /></div>' ;
-            else
-                echo '<div class="icon32" style="margin:10px 25px 10px 10px;"><img src="'. WPDEV_BK_PLUGIN_URL . $icon .'"><br /></div>' ; ?>
+//            if ($content_type > 2 )
+//                echo '<div class="icon32" style="margin:5px 40px 10px 10px;"><img src="'. WPDEV_BK_PLUGIN_URL . $icon .'"><br /></div>' ;
+//            else
+//                echo '<div class="icon32" style="margin:10px 25px 10px 10px;"><img src="'. WPDEV_BK_PLUGIN_URL . $icon .'"><br /></div>' ; ?>
 
             <h2><?php echo $title; ?></h2>
             <?php
@@ -1397,62 +1400,63 @@ class wpdev_booking {
         }
         // wp_print_scripts('jquery-ui-core');
         //   J a v a S c r i pt
-        ?>
-        <!-- Booking Calendar Scripts -->
-        <script  type="text/javascript">
-            var wpdev_bk_plugin_url     = '<?php echo   plugins_url( '' , WPDEV_BK_FILE ); ?>';
-            var wpdev_bk_today          = new Array( parseInt(<?php echo  intval(date_i18n('Y')) .'),  parseInt('. intval(date_i18n('m')).'),  parseInt('. intval(date_i18n('d')).'),  parseInt('. intval(date_i18n('H')).'),  parseInt('. intval(date_i18n('i')) ; ?>)  );
-            var visible_booking_id_on_page      = [];
-            var booking_max_monthes_in_calendar = '<?php echo get_bk_option( 'booking_max_monthes_in_calendar'); ?>';
-            var user_unavilable_days    = [];
-<?php       if ( get_bk_option( 'booking_unavailable_day0') == 'On' ) echo ' user_unavilable_days[user_unavilable_days.length] = 0; ';
+        ?><!-- Booking Calendar Scripts -->
+<script  type="text/javascript">
+var wpdev_bk_plugin_url = '<?php echo   plugins_url( '' , WPDEV_BK_FILE ); ?>';
+var wpdev_bk_today = new Array( parseInt(<?php echo  intval(date_i18n('Y')) .'), parseInt('. intval(date_i18n('m')).'), parseInt('. intval(date_i18n('d')).'), parseInt('. intval(date_i18n('H')).'), parseInt('. intval(date_i18n('i')) ; ?>) );
+var visible_booking_id_on_page = [];
+var booking_max_monthes_in_calendar = '<?php echo get_bk_option( 'booking_max_monthes_in_calendar'); ?>';
+var user_unavilable_days = []; <?php       
+            if ( get_bk_option( 'booking_unavailable_day0') == 'On' ) echo ' user_unavilable_days[user_unavilable_days.length] = 0; ';
             if ( get_bk_option( 'booking_unavailable_day1') == 'On' ) echo ' user_unavilable_days[user_unavilable_days.length] = 1; ';
             if ( get_bk_option( 'booking_unavailable_day2') == 'On' ) echo ' user_unavilable_days[user_unavilable_days.length] = 2; ';
             if ( get_bk_option( 'booking_unavailable_day3') == 'On' ) echo ' user_unavilable_days[user_unavilable_days.length] = 3; ';
             if ( get_bk_option( 'booking_unavailable_day4') == 'On' ) echo ' user_unavilable_days[user_unavilable_days.length] = 4; ';
             if ( get_bk_option( 'booking_unavailable_day5') == 'On' ) echo ' user_unavilable_days[user_unavilable_days.length] = 5; ';
-            if ( get_bk_option( 'booking_unavailable_day6') == 'On' ) echo ' user_unavilable_days[user_unavilable_days.length] = 6; '; ?>
-            var wpdev_bk_edit_id_hash   = '<?php if ( isset( $_GET['booking_hash']  ) ) { echo $_GET['booking_hash']; } ?>';
-            var wpdev_bk_plugin_filename= '<?php echo WPDEV_BK_PLUGIN_FILENAME; ?>';
-            var bk_days_selection_mode     = '<?php
+            if ( get_bk_option( 'booking_unavailable_day6') == 'On' ) echo ' user_unavilable_days[user_unavilable_days.length] = 6; '; ?> 
+var wpdev_bk_edit_id_hash = '<?php if ( isset( $_GET['booking_hash']  ) ) { echo $_GET['booking_hash']; } ?>';
+var wpdev_bk_plugin_filename = '<?php echo WPDEV_BK_PLUGIN_FILENAME; ?>';
+var bk_days_selection_mode = '<?php
                 $booking_type_of_day_selections = get_bk_option( 'booking_type_of_day_selections');
                 if ($booking_type_of_day_selections == 'range') {
                     $booking_type_of_day_selections = get_bk_option('booking_range_selection_type');
                 }
                 echo $booking_type_of_day_selections;
-            ?>';  // {'single', 'multiple', 'fixed', 'dynamic'}
-            var wpdev_bk_personal       = <?php if(  $this->wpdev_bk_personal !== false  ) { echo '1'; } else { echo '0'; } ?>;
-            var block_some_dates_from_today = <?php
+            ?>';    /* {'single', 'multiple', 'fixed', 'dynamic'} */
+var wpdev_bk_personal = <?php if(  $this->wpdev_bk_personal !== false  ) { echo '1'; } else { echo '0'; } ?>;
+var block_some_dates_from_today = <?php
             $booking_unavailable_days_num_from_today = get_bk_option( 'booking_unavailable_days_num_from_today' );
             if (! empty($booking_unavailable_days_num_from_today))  echo $booking_unavailable_days_num_from_today;
             else                                                    echo '0';
             ?>;
-            var message_verif_requred = '<?php echo esc_js(__('This field is required', 'wpdev-booking')); ?>';
-            var message_verif_requred_for_check_box = '<?php echo esc_js(__('This checkbox must be checked', 'wpdev-booking')); ?>';
-            var message_verif_emeil = '<?php echo esc_js(__('Incorrect email field', 'wpdev-booking')); ?>';
-            var message_verif_selectdts = '<?php echo esc_js(__('Please, select booking date(s) at Calendar.', 'wpdev-booking')); ?>';
-            var parent_booking_resources = [];
-            var new_booking_title= '<?php
+var message_verif_requred = '<?php echo esc_js(__('This field is required', 'wpdev-booking')); ?>';
+var message_verif_requred_for_check_box = '<?php echo esc_js(__('This checkbox must be checked', 'wpdev-booking')); ?>';
+var message_verif_emeil = '<?php echo esc_js(__('Incorrect email field', 'wpdev-booking')); ?>';
+var message_verif_same_emeil = '<?php echo esc_js(__('Your emails do not the same', 'wpdev-booking')); ?>';
+var message_verif_selectdts = '<?php echo esc_js(__('Please, select booking date(s) at Calendar.', 'wpdev-booking')); ?>';
+var parent_booking_resources = [];
+var new_booking_title= '<?php
                     $thank_you_mess =  get_bk_option( 'booking_title_after_reservation' ) ;
                     $thank_you_mess =  apply_bk_filter('wpdev_check_for_active_language', $thank_you_mess );
                     echo esc_js(   $thank_you_mess   ); ?>';
-            var new_booking_title_time= <?php echo esc_js(__(get_bk_option( 'booking_title_after_reservation_time' ))); ?>;
-            var type_of_thank_you_message = '<?php echo esc_js(__(get_bk_option( 'booking_type_of_thank_you_message' ))); ?>';
-            var thank_you_page_URL = '<?php
+var new_booking_title_time = <?php echo esc_js(__(get_bk_option( 'booking_title_after_reservation_time' ))); ?>;
+var type_of_thank_you_message = '<?php echo esc_js(__(get_bk_option( 'booking_type_of_thank_you_message' ))); ?>';
+var thank_you_page_URL = '<?php
                     $thank_you_URL =  get_bk_option( 'booking_thank_you_page_URL' ) ;
                     $thank_you_URL =  apply_bk_filter('wpdev_check_for_active_language', $thank_you_URL );
                     echo wpbc_make_link_absolute( $thank_you_URL ); ?>';
-            var is_am_pm_inside_time = <?php
+var is_am_pm_inside_time = <?php
                 $my_booking_time_format = get_bk_option( 'booking_time_format'   );
                 if (  (strpos($my_booking_time_format, 'a')!== false) || (strpos($my_booking_time_format, 'A')!== false) )
                      echo 'true';
                 else
                     echo 'false'
                 ?>;
-            var is_booking_used_check_in_out_time = false;
-            var wpbc_active_locale = '<?php echo getBookingLocale(); ?>'; 
-            <?php do_action('wpdev_bk_js_define_variables'); ?>
-        </script><script type="text/javascript" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/js/datepick/jquery.datepick.js"></script>  <?php
+var is_booking_used_check_in_out_time = false;
+var wpbc_active_locale = '<?php echo getBookingLocale(); ?>'; 
+<?php do_action('wpdev_bk_js_define_variables'); ?>
+</script>
+<script type="text/javascript" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/js/datepick/jquery.datepick.js"></script> <?php
         $locale = getBookingLocale();  //$locale = 'fr_FR'; // Load translation for calendar
         if ( ( !empty( $locale ) ) && ( substr($locale,0,2) !== 'en')  )
             if (file_exists(WPDEV_BK_PLUGIN_DIR. '/js/datepick/jquery.datepick-'. substr($locale,0,2) .'.js')) {
@@ -1495,6 +1499,7 @@ class wpdev_booking {
         }
         ?> <link href="<?php echo WPDEV_BK_PLUGIN_URL; ?>/css/calendar.css" rel="stylesheet" type="text/css" /> <?php /**/
         ?> <link href="<?php echo WPDEV_BK_PLUGIN_URL . str_replace(WPDEV_BK_PLUGIN_URL, '', get_bk_option( 'booking_skin')); ?>" rel="stylesheet" type="text/css" /> <?php
+        do_action('wpbc_print_css_files');
     }
     // </editor-fold>
 
@@ -1630,14 +1635,14 @@ class wpdev_booking {
             $booking_legend_text_for_item_pending   = apply_bk_filter('wpdev_check_for_active_language',  $booking_legend_text_for_item_pending );
             $booking_legend_text_for_item_approved  =  apply_bk_filter('wpdev_check_for_active_language', $booking_legend_text_for_item_approved );
 
-
+            $text_for_day_cell = ( (0)?'&nbsp;':date('d') );
             $my_result .= '<div class="block_hints datepick">';
             if ($booking_legend_is_show_item_available  == 'On') // __('Available','wpdev-booking')
-                $my_result .= '<div class="wpdev_hint_with_text"><div class="block_free datepick-days-cell"><a>'.date('d').'</a></div><div class="block_text">- '. $booking_legend_text_for_item_available.'</div></div>';
+                $my_result .= '<div class="wpdev_hint_with_text"><div class="block_free datepick-days-cell"><a>'.$text_for_day_cell.'</a></div><div class="block_text">- '. $booking_legend_text_for_item_available.'</div></div>';
             if ($booking_legend_is_show_item_approved  == 'On') // __('Booked','wpdev-booking') 
-                $my_result .= '<div class="wpdev_hint_with_text"><div class="block_booked date_approved">'.date('d').'</div><div class="block_text">- '.$booking_legend_text_for_item_approved.'</div></div>';
+                $my_result .= '<div class="wpdev_hint_with_text"><div class="block_booked date_approved">'.$text_for_day_cell.'</div><div class="block_text">- '.$booking_legend_text_for_item_approved.'</div></div>';
             if ($booking_legend_is_show_item_pending  == 'On') // __('Pending','wpdev-booking') 
-                $my_result .= '<div class="wpdev_hint_with_text"><div class="block_pending date2approve">'.date('d').'</div><div class="block_text">- '.$booking_legend_text_for_item_pending.'</div></div>';
+                $my_result .= '<div class="wpdev_hint_with_text"><div class="block_pending date2approve">'.$text_for_day_cell.'</div><div class="block_text">- '.$booking_legend_text_for_item_pending.'</div></div>';
 
             if ( class_exists('wpdev_bk_biz_s') ) {
 
@@ -1651,12 +1656,12 @@ class wpdev_booking {
                                                 '<div class="block_check_in_out date_available date_approved check_in_time"  >
                                                     <div class="check-in-div"><div></div></div>
                                                     <div class="check-out-div"><div></div></div>
-                                                    '.date('d').'
+                                                    '.$text_for_day_cell.'
                                                 </div>'.
                                                 '<div class="block_text">- '. $booking_legend_text_for_item_partially .'</div>'.
                                         '</div>';                        
                     } else {
-                        $my_result .= '<div class="wpdev_hint_with_text"><div class="block_time timespartly">'.date('d').'</div><div class="block_text">- '. $booking_legend_text_for_item_partially .'</div></div>';
+                        $my_result .= '<div class="wpdev_hint_with_text"><div class="block_time timespartly">'.$text_for_day_cell.'</div><div class="block_text">- '. $booking_legend_text_for_item_partially .'</div></div>';
                     }                        
                 }
                 

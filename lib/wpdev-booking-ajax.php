@@ -304,7 +304,7 @@ function wpdev_bk_ajax_responder() {
 
 
 
-function wpdev_bk_insert_new_booking(){  global $wpdb;
+function OLD__wpdev_bk_insert_new_booking(){  global $wpdb;
 
     make_bk_action('check_multiuser_params_for_client_side', $_POST[  "bktype" ] );
 

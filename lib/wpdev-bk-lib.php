@@ -1431,7 +1431,7 @@
                 <fieldset>
                     <label for="is_send_email_for_pending" style="display: inline-block;vertical-align: middle;margin: 10px 5px;color: #777777;"    >
                         <input type="checkbox" checked="CHECKED" id="is_send_email_for_pending" name="is_send_email_for_pending"  rel="tooltip" class="tooltip_top"  
-                            data-original-title="<?php _e('Send email notification to customer after approval, cancelation or deletion of bookings'); ?>"
+                            data-original-title="<?php _e('Send email notification to customer after approval, cancellation or deletion of bookings'); ?>"
                         /><?php _e('Emails sending','wpdev-booking') ?>
                     </label>
                 </fieldset>
@@ -2111,7 +2111,7 @@
 
         $is_only_icons = ! true;
         if ($is_only_icons) echo '<style type="text/css"> #menu-wpdevplugin .nav-tab { padding:4px 2px 6px 32px !important; } </style>';
-        $selected_icon = 'calendar-48x48.png';
+        $selected_icon = 'bc-16x16.png';
 
         if (! isset($_REQUEST['tab_cvm'])) $_REQUEST['tab_cvm'] = 'actions_cvm';
         $selected_title = $_REQUEST['tab_cvm'];
@@ -2122,7 +2122,7 @@
             <div class="nav-tabs-wrapper">
                 <div class="nav-tabs">
 
-                    <?php $title = __('Actions', 'wpdev-booking'); $my_icon = 'calendar-48x48.png'; $my_tab = 'actions_cvm';  $my_additinal_class= ''; ?>
+                    <?php $title = __('Actions', 'wpdev-booking'); $my_icon = 'bc-16x16.png'; $my_tab = 'actions_cvm';  $my_additinal_class= ''; ?>
                     <?php if ($_REQUEST['tab_cvm'] == 'actions_cvm') {  $slct_a = 'selected'; $selected_title = $title; $selected_icon = $my_icon; } else {  $slct_a = ''; } ?><a class="nav-tab <?php if ($slct_a == 'selected') { echo ' nav-tab-active '; } echo $my_additinal_class;  ?>" title="<?php //echo __('Customization of booking form fields','wpdev-booking');  ?>"  href="javascript:void(0)" onclick="javascript:jQuery('.visibility_container').hide(); jQuery('#<?php echo $my_tab; ?>').show();jQuery('.nav-tab').removeClass('nav-tab-active');jQuery(this).addClass('nav-tab-active');"
                        ><i class="<?php if ($slct_a == 'selected') echo 'icon-white '; ?>icon-fire"></i><span class="nav-tab-text"> <?php /** ?><img class="menuicons" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/<?php echo $my_icon; ?>"><?php /**/ ?><?php  if ($is_only_icons) echo '&nbsp;'; else echo $title; ?></span></a>
 

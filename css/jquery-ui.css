@@ -90,7 +90,7 @@ body .ui-resizable-autohide .ui-resizable-handle { display: none; } /* use 'body
     position: relative;
     -moz-border-radius:3px 3px 0 0;
     -webkit-border-radius:3px 3px 0 0;
-    background: url("../img/calendar-16x16.png") no-repeat scroll 10px 50% #777777 !important; /*#777;*/
+    background: url("../img/bc-16x16.png") no-repeat scroll 10px 50% #777777 !important; /*#777;*/
 }
 
 .ui-dialog-title {

@@ -1645,7 +1645,7 @@ html[xmlns] .clearfix-height.hidden_items {
     border-bottom: none;
     display: inline-block;
     background: none repeat scroll 0 0 #F4F4F4;
-    background: url("../../../../wp-admin/images/gray-grad.png") repeat-x scroll left top #DFDFDF;
+    background: #DFDFDF;
     color: #464646;
     font-weight: bold;
     font-family: Arial;
@@ -2157,7 +2157,7 @@ input.filter_avalaibility {
     padding: 4px 14px 6px 32px;
     text-decoration: none;
     text-shadow: 0 1px 0 #F1F1F1;
-    background: url("../../../../wp-admin/images/gray-grad.png") repeat-x scroll left top #DFDFDF;
+    background: #DFDFDF;
     color: #464646;
     font-weight: bold;
     margin-bottom: 0;

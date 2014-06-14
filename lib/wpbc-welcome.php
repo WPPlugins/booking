@@ -1046,7 +1046,7 @@ function wpbc_welcome_panel_content() {
                     <li><?php printf( '<div class="welcome-icon">' . 
                         __( 'Check %sBooking Listing%s page for new bookings.' , 'wpdev-booking-overview'   ) .
                         '</div>',                            
-                        '<a href="'. esc_url( admin_url( add_query_arg( array( 'page' =>  WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME . 'wpdev-booking-overview' ), 'admin.php' ) ) ) .'">', 
+                        '<a href="'. esc_url( admin_url( add_query_arg( array( 'page' =>  WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME . 'wpdev-booking', 'view_mode' => 'vm_listing' ), 'admin.php' ) ) ) .'">', 
                         '</a>' ); ?></li>                                                    
                     <li><?php printf( '<div class="welcome-icon">' . 
                         __( 'Configure booking %sSettings%s.' , 'wpdev-booking-overview'   ) .
@@ -1056,7 +1056,7 @@ function wpbc_welcome_panel_content() {
                     <li><?php printf( '<div class="welcome-icon">' . 
                         __( 'Configure predefined set of your %sForm Fields%s.' , 'wpdev-booking-overview'   ) .
                         '</div>',                            
-                        '<a href="'. esc_url( admin_url( add_query_arg( array( 'page' =>  WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME . 'wpdev-booking-option&tab=form' ), 'admin.php' ) ) ) .'">', 
+                        '<a href="'. esc_url( admin_url( add_query_arg( array( 'page' =>  WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME . 'wpdev-booking-option', 'tab'=>'form' ), 'admin.php' ) ) ) .'">', 
                         '</a>' ); ?></li>                            
                 </ul>
         </div>

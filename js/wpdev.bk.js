@@ -51,7 +51,6 @@
                 jQuery('#date_booking' + bk_type).val(date);              
                 if(typeof( selectDayPro ) == 'function') {selectDayPro( date, bk_type);}
                 
-                
             }
 
             function hoverDay(value, date){ 
@@ -242,12 +241,12 @@
                         }
 
                         // Recheck  if this date check in/out
-                        if ( (reserved_days_count - checkin_days_count[0]) <= 0 ) {
+                        if ( (reserved_days_count - both_check_in_out_num - checkin_days_count[0]) <= 0 ) {
                             if ( checkin_days_count[1] == 1 )   additional_class += ' date_approved';
                             else                                additional_class += ' date2approve';                           
                             additional_class += ' timespartly check_in_time';
                         }
-                        if ( (reserved_days_count - checkout_days_count[0]) <= 0 ) {
+                        if ( (reserved_days_count - both_check_in_out_num  - checkout_days_count[0]) <= 0 ) {
                             if ( checkout_days_count[1] == 1 )  additional_class += ' date_approved';
                             else                                additional_class += ' date2approve';
                             additional_class += ' timespartly check_out_time';
@@ -930,6 +929,26 @@
                         if(reg.test(inp_value) == false) {showErrorMessage( element , message_verif_emeil);return;}
                 }
 
+                // Validation Check --- Same Email Field
+                if ( ( element.className.indexOf('wpdev-validates-as-email') !== -1 ) && ( element.className.indexOf('same_as_') !== -1 ) ) { 
+                    
+                    // Get  the name of Primary Email field from the "same_as_NAME" class                    
+                    var primary_email_name = element.className.match(/same_as_([^\s])+/gi); 
+                    if (primary_email_name != null) { // We found
+                        primary_email_name = primary_email_name[0].substr(8);
+                        
+                        // Recehck if such primary email field exist in the booking form
+                        if (jQuery('[name="' + primary_email_name + bk_type + '"]').length > 0) {
+                            
+                            // Recheck the values of the both emails, if they do  not equla show warning                    
+                            if ( jQuery('[name="' + primary_email_name + bk_type + '"]').val() !== inp_value ) {
+                                showErrorMessage( element , message_verif_same_emeil );return;
+                            }
+                        }
+                    }
+                    // Skip one loop for the email veryfication field
+                    continue;
+                }
 
                 // Get Form Data
                 if ( element.name !== ('captcha_input' + bk_type) ) {
@@ -958,12 +977,20 @@
                 return;
 
         if (document.getElementById('calendar_booking'+bk_type) != null ) {
-        var inst = jQuery.datepick._getInst(document.getElementById('calendar_booking'+bk_type));
-        if (bk_days_selection_mode == 'dynamic')
-            if (bk_2clicks_mode_days_min != undefined)
-                if (inst.dates.length < bk_2clicks_mode_days_min ) {
-                    alert(message_verif_selectdts);
-                    return;
+            var inst = jQuery.datepick._getInst(document.getElementById('calendar_booking'+bk_type));
+            if (bk_days_selection_mode == 'dynamic') 
+                if (bk_2clicks_mode_days_min != undefined) {
+                    if(typeof( check_conditions_for_range_days_selection_for_check_in ) == 'function') { 
+                        var first_date  = get_first_day_of_selection(document.getElementById('date_booking' + bk_type).value);                  
+                        var date_sections = first_date.split("."); 
+                        var selceted_first_day = new Date;       
+                        selceted_first_day.setFullYear( parseInt(date_sections[2]-0) ,parseInt(date_sections[1]-1), parseInt(date_sections[0]-0) );
+                        check_conditions_for_range_days_selection_for_check_in(selceted_first_day, bk_type); 
+                    } 
+                    if (inst.dates.length < bk_2clicks_mode_days_min ) {
+                        alert(message_verif_selectdts);
+                        return;
+                    }
                 }
         }
         //Show message if no selected days
@@ -1187,7 +1214,7 @@ function openModalWindow(content_ID){
             hide: 'slide',
             resizable: false,
             modal: true,
-            title: '<img src="'+wpdev_bk_plugin_url+ '/img/calendar-16x16.png" align="middle" style="margin-top:1px;"> Booking Calendar'
+            title: '<img src="'+wpdev_bk_plugin_url+ '/img/bc-16x16.png" align="middle" style="margin-top:1px;"> Booking Calendar'
     });
     jQuery("#wpdev-bk-dialog").dialog("open");
 }

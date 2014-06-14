@@ -3,8 +3,8 @@ Contributors: wpdevelop
 Donate link: http://wpbookingcalendar.com/buy/
 Tags:  booking, booking calendar, accommodations, appointment, availability, availability calendar, bed and breakfast, booking form, booking system, bookings, calendar, contact form, event, event calendar, events, hotel, meeting, online booking calendar, online reservation, reservation, reservation plugin, rooms, schedule, scheduling
 Requires at least: 3.3
-Tested up to: 3.9
-Stable tag: 5.1.2
+Tested up to: 3.9.1
+Stable tag: 5.1.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -148,6 +148,31 @@ If you have any further questions, please fill free to <a href="mailto:support@w
 10. **Calendar Skins**. Select calendar skin for better fitting to your site design.
 
 == Changelog ==
+= 5.1.3 =
+- Features and issue fixings in All versions:
+ * Booking Calendar icon was changing to fit  WordPress styles.
+ * Updated Croatian transaltion by Sanjin Barac. Renameed wpdev-booking-hr_HR.po (mo) files to wpdev-booking-hr.po (mo). Default Croatian WordPress version have locale as "hr".
+ * Added 2 "blank" files to the captcha folder.
+ * Fix "Booking Listing" link on "Welcome" panel at top of Booking Listing and Calendar Overview and "Whats New" pages.
+ * Fix CSS of Booking Calendar insert button on Edit post page for "Text mode".
+ * Fix. Removed gray-grad.png images for the headers background. In the new WP versions, its can be reason of "File does not exist error" in apache logs.
+- Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
+ * New. Adding EMAIL VERIFICATION field to booking form. Description  of usage: The rule for assigning verifications email in CSS parameter: "class:same_as_email". Its must start with this reserved words: "same_as_" and then have to go the name of your Primary email field. Example: Confirm  Email:[email* other_verify_email class:same_as_email]
+ * Added several default templates for the Search Availability form on the Booking Settings Search page. (Business Large, MultiUser)
+ * Impoved styles of the Search Availability form. Now exist separate CSS file (search-form.css) for the style customization of search  form. (Business Large, MultiUser)
+ * Impoved styles of the Search results form. (Business Large, MultiUser)
+ * Add ability  to define the search results link for the "search widget" in several  languages,  in a way like this: http://myserver.com/en/search-results/[lang=it_IT]http://myserver.com/it/search-results/ (Business Large, MultiUser)
+ * Ability to define in URL selected by default booking form (booking resource), when are using in the page the booking select shortcode: [bookingselect ...] Its possible to define the selected booking resource in URL in a way like this http://www.example.com/booking/?resource_id=2  (Personal, Business Small/Medium/Large, MultiUser)
+ * Set specific week days as unavailbale in the check in/out fields in search  form, if these week days was set  as unavailbale on the General Booking Settings page in Calendar  section  (Business Large, MultiUser)
+ * Fix of incorrect dates selections,  which depend from the conditions (in the shortcode) and specific start dates in General Booking Settings page (Business Medium/Large, MultiUser).
+ * Fix of artefact during selection of 1 day (second click),  if "range days selection using 2 mouse clicks" is activating (Business Small/Medium/Large, MultiUser)
+ * Fix. Add not ability to select as check  out date already  booked check out (not check  in) date. This issue exist  only  for the bookings for 2 days. (Business Large, MultiUser)
+ * Fix of incorrect "Advanced cost" calculation for the time selections (if time selection was setting to show as "Long selection view") (Business Medium/Large, MultiUser)
+ * Fix issue od sometime are not showing check in/out dates for the booking resources with  capacity higher than 1. (Business Large, MultiUser)
+ * Fix of incorect link URL on "Book now" buttons in search results, when is using WPML plugin for the different languages and booking forms was inserting into the pages do not the posts.  (Business Large, MultiUser)
+ * Fix issue, of incorect showing search  results, depending from the season filters availability, when we are having the "Range days season filter" at the top of the list and booking resources do not belong to this season filter.  (Business Large, MultiUser)
+ * Fix issue of not chnaging the cost (per day/night/fixed) by  the administrator for the regular users. If you was having this issue, in addition you need to open the Booking Settings Users page and for the each regular users make these actions: (a) click on the "Deactivate" button  then click on the "Set as inactive" button.  Wait for the page is reloading and stop load. (b) Now click  on the "Activate" button near that  user. Repeat this actions for the all regular users. (MultiUser)
+
 = 5.1.2 =
 - Features and issue fixings in All versions:
  * Fix issue of have no ability to click on the booking link on the "Calendar Overview" admin page for redirection to the "Booking Listing" page with  this selected booking.
@@ -359,7 +384,7 @@ Plugin supports following languages:
 - Belorussian[14% Completed]
 - Russian[26% Completed]
 - Polish[20% Completed]
-- Croatian[40% Completed]
+- Croatian[99% Completed]
 - Slovak [45% Completed]
 - Hebrew[21% Completed]
 - Swedish[28% Completed]

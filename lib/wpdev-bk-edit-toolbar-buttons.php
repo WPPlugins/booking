@@ -5,7 +5,7 @@
     //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     if (!defined('WP_BK_PREFIX'))       define('WP_BK_PREFIX',  'wpdev_bk' );
-    if (!defined('WP_BK_ICON_URL'))     define('WP_BK_ICON_URL',  WPDEV_BK_PLUGIN_URL . '/img/calendar-16x16.png' );                               
+    if (!defined('WP_BK_ICON_URL'))     define('WP_BK_ICON_URL',  WPDEV_BK_PLUGIN_URL . '/img/bc_black-16x16.png' );
     if (!defined('WP_BK_SETTINGS_CUSTOM_BUTTONS_FUNC_NAME_FROM_JS_FILE')) define('WP_BK_SETTINGS_CUSTOM_BUTTONS_FUNC_NAME_FROM_JS_FILE', 'set_bk_buttons'); //Edit this name at the JS file of custom buttons
     if (!defined('WP_BK_SETTINGS_CUSTOM_EDITOR_BUTTON_ROW'))              define('WP_BK_SETTINGS_CUSTOM_EDITOR_BUTTON_ROW',  1 );
     
@@ -99,7 +99,7 @@
         $custom_buttons_settings = wpdev_bk_get_custom_buttons_settings();
         foreach ( $custom_buttons_settings as $type => $props ) {
 
-            $buttonshtml .= '<input type="button" class="ed_button" onclick="'.$props['js_func_name_click'].'(\'' . $type . '\')" title="' . $props['hint'] . '" value="' . $props['title'] . '" />';
+            $buttonshtml .= '<input type="button" class="ed_button button button-small" onclick="'.$props['js_func_name_click'].'(\'' . $type . '\')" title="' . $props['hint'] . '" value="' . $props['title'] . '" />';
 
             $datajs.= " wpdev_bk_Data['$type'] = {\n";
             $datajs.= '		title: "' . esc_js( $props['title'] ) . '",' . "\n";
