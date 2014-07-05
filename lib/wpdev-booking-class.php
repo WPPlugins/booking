@@ -1,5 +1,5 @@
 <?php
-if ( (! isset( $_GET['merchant_return_link'] ) ) && (! isset( $_GET['payed_booking'] ) ) && ( (! isset($_GET['pay_sys']) ) || ($_GET['pay_sys'] != 'authorizenet') ) && (!function_exists ('get_option'))   ) { die('You do not have permission to direct access to this file !!!'); }
+if ( ! defined( 'ABSPATH' ) ) exit;                                             // Exit if accessed directly
 
 class wpdev_booking {
 
@@ -30,46 +30,26 @@ class wpdev_booking {
         // Create admin menu
         add_action('admin_menu', array(&$this, 'add_new_admin_menu'));
 
-        // Client side print JSS
-        add_action('wp_head',array(&$this, 'client_side_print_booking_head'));
-
-        // Add custom buttons
-        add_action( 'init',        'wpdev_bk_add_custom_buttons') ;
-        add_action( 'admin_head',  'wpdev_bk_insert_wpdev_button');
-                                    
-        // Remove the scripts, which generated conflicts
-        add_action('admin_init', array(&$this, 'wpdevbk_remove_conflict_scripts'), 999);
-
         // Set loading translation
-        add_action('init', 'load_bk_Translation',1000);
+        add_action('plugins_loaded', 'load_bk_Translation',1000);
+        // Check content according language shortcodes
+        add_bk_filter('wpdev_check_for_active_language', 'wpdev_check_for_active_language');   
 
-        // Load footer data
-        add_action( 'wp_footer', array(&$this,'wp_footer') );
-
-        // User defined - hooks
-        add_action( 'wpdev_bk_add_calendar', array(&$this,'add_calendar_action') ,10 , 2);
-        add_action( 'wpdev_bk_add_form',     array(&$this,'add_booking_form_action') ,10 , 2);
-        add_bk_action( 'wpdevbk_add_form',   array(&$this, 'add_booking_form_action'));
-
-
-        add_filter( 'wpdev_bk_get_form',     array(&$this,'get_booking_form_action') ,10 , 2);
-        add_bk_filter( 'wpdevbk_get_booking_form', array(&$this, 'get_booking_form_action'));
-
-        add_filter( 'wpdev_bk_get_showing_date_format',     array(&$this,'get_showing_date_format') ,10 , 1);
-
-        add_filter( 'wpdev_bk_is_next_day',     array(&$this,'is_next_day') ,10 , 2);
-
-
-        add_bk_filter( 'wpdev_booking_table', array(&$this, 'booking_table'));
-        
         // Show dashboard widget for the settings
-        add_bk_action( 'dashboard_bk_widget_show',    array(&$this, 'dashboard_bk_widget_show'));
+        add_bk_action('dashboard_bk_widget_show',    array(&$this, 'dashboard_bk_widget_show'));
         
+        // User defined - hooks
+        add_action('wpdev_bk_add_calendar', array(&$this, 'add_calendar_action') ,10 , 2);
+        add_action('wpdev_bk_add_form',     array(&$this, 'add_booking_form_action') ,10 , 2);
+        add_bk_action('wpdevbk_add_form',   array(&$this, 'add_booking_form_action'));
+        add_filter('wpdev_bk_get_form',            array(&$this, 'get_booking_form_action') ,10 , 2);
+        add_bk_filter('wpdevbk_get_booking_form',  array(&$this, 'get_booking_form_action'));
+        add_filter('wpdev_bk_get_showing_date_format', array(&$this,'get_showing_date_format') ,10 , 1);
+        add_filter('wpdev_bk_is_next_day',             array(&$this,'is_next_day') ,10 , 2);
+                        
         // Get script for calendar activation
-        add_bk_filter( 'get_script_for_calendar', array(&$this, 'get_script_for_calendar'));  
-        add_bk_filter( 'pre_get_calendar_html',   array(&$this, 'pre_get_calendar_html'));  
-
-        add_bk_filter(  'wpdev_check_for_active_language', 'wpdev_check_for_active_language');   // Check content according language shortcodes
+        add_bk_filter('get_script_for_calendar', array(&$this, 'get_script_for_calendar'));  
+        add_bk_filter('pre_get_calendar_html',   array(&$this, 'pre_get_calendar_html'));  
 
         // S H O R T C O D E s - Booking
         add_shortcode('booking', array(&$this, 'booking_shortcode'));
@@ -85,27 +65,19 @@ class wpdev_booking {
         add_filter('plugin_action_links', array(&$this, 'plugin_links'), 10, 2 );
         add_filter('plugin_row_meta', array(&$this, 'plugin_row_meta_bk'), 10, 4 );
 
-
         add_action('wp_dashboard_setup', array($this, 'dashboard_bk_widget_setup'));
-        add_bk_action( 'wpdev_booking_technical_booking_section', array(&$this, 'wpdev_booking_technical_booking_section'));
+        add_bk_action('wpdev_booking_technical_booking_section', array(&$this, 'wpdev_booking_technical_booking_section'));
 
         // register widget - New, since WordPress - 2.8
         add_action('widgets_init', create_function('', 'return register_widget("BookingWidget");'));
         
-
         // Install / Uninstall
         register_activation_hook( WPDEV_BK_FILE, array(&$this,'wpdev_booking_activate_initial' ));
         register_deactivation_hook( WPDEV_BK_FILE, array(&$this,'wpdev_booking_deactivate' ));
         add_filter('upgrader_post_install', array(&$this, 'install_in_bulk_upgrade'), 10, 2); //Todo: fix Upgrade during bulk upgrade of plugins
 
-
         add_bk_action('wpdev_booking_activate_user', array(&$this, 'wpdev_booking_activate'));
-
         //////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-
-        add_action( 'admin_head', array(&$this,'wpdevbk_scripts_enqueue'));
-        add_action('wp_enqueue_scripts', array(&$this, 'wpdevbk_scripts_enqueue'));
 
         /*
          // Force for checking plugins updates //////////
@@ -119,13 +91,11 @@ class wpdev_booking {
          set_site_transient( 'update_plugins', $current );
         /**/
 
-         add_filter( 'site_transient_update_plugins', array(&$this, 'plugin_non_update'), 10, 1 ); // donot show update for Personal active plugin
+         add_filter('site_transient_update_plugins', array(&$this, 'plugin_non_update'), 10, 1 ); // donot show update for Personal active plugin
         // pre_set_site_transient_update_plugins
-        // add_action( 'after_plugin_row', array(&$this,'after_plugin_row'),10,3 );
-        // add_filter( 'plugin_row_meta', array(&$this, 'plugin_row_meta'), 10, 4 ); // donot show update for Personal active plugin
+        // add_action('after_plugin_row', array(&$this,'after_plugin_row'),10,3 );
+        // add_filter('plugin_row_meta', array(&$this, 'plugin_row_meta'), 10, 4 ); // donot show update for Personal active plugin
 
-        // Load the jQuery in the client side
-        if( !is_admin() ) add_action('wp_enqueue_scripts', array(&$this, 'bc_enqueue_scripts'),100000); 
         
         if(defined('WP_ADMIN')){
             $booking_version_num = get_option( 'booking_version_num');        
@@ -135,18 +105,6 @@ class wpdev_booking {
             }
         }
         
-    }
-    
-    
-         
-    function wpdevbk_scripts_enqueue() {
-        wp_enqueue_script('jquery');
-        if ( ( strpos($_SERVER['REQUEST_URI'],'wpdev-booking.phpwpdev-booking')!==false) &&
-                ( strpos($_SERVER['REQUEST_URI'],'wpdev-booking.phpwpdev-booking-reservation')===false )
-        ) {
-            if (defined('WP_ADMIN')) if (WP_ADMIN === true) { wp_enqueue_script( 'jquery-ui-dialog' ); }
-            wp_enqueue_style(  'wpdev-bk-jquery-ui', WPDEV_BK_PLUGIN_URL. '/css/jquery-ui.css', array(), 'wpdev-bk', 'screen' );
-        }
     }
     // </editor-fold>
 
@@ -495,11 +453,12 @@ class wpdev_booking {
                 <div style="width: 96%; margin-right: 0px;; " >
                     <span class="bk_header">Booking Calendar News:</span><br/>
                     <div id="bk_news" class="rssSummary"> <span style="font-size:13px;text-align:center;">Loading...</span></div>
-                    <div id="ajax_bk_respond" class="rssSummary"></div>
+                    <div id="ajax_bk_respond" class="rssSummary"  style="display:none;"></div>
                     <script type="text/javascript">
 
                         jQuery.ajax({                                           // Start Ajax Sending
-                            url: '<?php echo WPDEV_BK_PLUGIN_URL , '/' ,  WPDEV_BK_PLUGIN_FILENAME ; ?>' ,
+                            // url: '<?php echo WPDEV_BK_PLUGIN_URL , '/' ,  WPDEV_BK_PLUGIN_FILENAME ; ?>' ,
+                            url: '<?php echo admin_url( 'admin-ajax.php' ); ?>',
                             type:'POST',
                             success: function (data, textStatus){if( textStatus == 'success')   jQuery('#ajax_bk_respond').html( data );},
                             error:function (XMLHttpRequest, textStatus, errorThrown){window.status = 'Ajax sending Error status:'+ textStatus;
@@ -508,7 +467,8 @@ class wpdev_booking {
                             },
                             // beforeSend: someFunction,
                             data:{
-                                ajax_action : 'CHECK_BK_NEWS',
+                                // ajax_action : 'CHECK_BK_NEWS',
+                                action : 'CHECK_BK_NEWS',
                                 wpbc_nonce: document.getElementById('wpbc_admin_panel_nonce_dashboard').value
                             }
                         });
@@ -692,16 +652,15 @@ class wpdev_booking {
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         $pagehook1 = add_menu_page( __('Booking calendar', 'wpdev-booking'),  $update_title , $users_roles[0],
                 WPDEV_BK_FILE . 'wpdev-booking', array(&$this, 'on_show_booking_page_main'),  WPDEV_BK_PLUGIN_URL . '/img/bc-16x16.png'  );
-        add_action("admin_print_scripts-" . $pagehook1 , array( &$this, 'on_add_admin_js_files'));
-        do_action('iwpdev_bc_load_admin_scripts_on_page', $pagehook1);
-        
+        add_action("admin_print_scripts-" . $pagehook1 , array( &$this, 'load_admin_scripts_on_page'));        
+        add_action("admin_print_styles-".   $pagehook1 , array( &$this, 'load_admin_styles_on_page') );     // This hook for loading the styles at  the header of page   
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         // A D D     R E S E R V A T I O N
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         $pagehook2 = add_submenu_page(WPDEV_BK_FILE . 'wpdev-booking',__('Add booking', 'wpdev-booking'), __('Add booking', 'wpdev-booking'), $users_roles[1],
                 WPDEV_BK_FILE .'wpdev-booking-reservation', array(&$this, 'on_show_booking_page_addbooking')  );
-        add_action("admin_print_scripts-" . $pagehook2 , array( &$this, 'client_side_print_booking_head'));
-        do_action('iwpdev_bc_load_admin_scripts_on_page', $pagehook2);
+        add_action("admin_print_scripts-" . $pagehook2 , array( &$this, 'load_admin_client_scripts_on_page'));
+        add_action("admin_print_styles-".   $pagehook2 , array( &$this, 'load_admin_client_styles_on_page') );     // This hook for loading the styles at  the header of page   
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         // A D D     R E S O U R C E S     Management
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -711,8 +670,8 @@ class wpdev_booking {
 
             $pagehook4 = add_submenu_page(WPDEV_BK_FILE . 'wpdev-booking',__('Resources', 'wpdev-booking'), __('Resources', 'wpdev-booking'), $users_roles[3],
                     WPDEV_BK_FILE .'wpdev-booking-resources', array(&$this, 'on_show_booking_page_resources')  );
-            add_action("admin_print_scripts-" . $pagehook4 , array( &$this, 'on_add_admin_js_files'));
-            do_action('iwpdev_bc_load_admin_scripts_on_page', $pagehook4);
+            add_action("admin_print_scripts-" . $pagehook4 , array( &$this, 'load_admin_scripts_on_page'));
+            add_action("admin_print_styles-".   $pagehook4 , array( &$this, 'load_admin_styles_on_page') );     // This hook for loading the styles at  the header of page               
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -720,8 +679,9 @@ class wpdev_booking {
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         $pagehook3 = add_submenu_page(WPDEV_BK_FILE . 'wpdev-booking',__('Booking settings customization', 'wpdev-booking'), __('Settings', 'wpdev-booking'), $users_roles[2],
                 WPDEV_BK_FILE .'wpdev-booking-option', array(&$this, 'on_show_booking_page_settings')  );
-        add_action("admin_print_scripts-" . $pagehook3 , array( &$this, 'on_add_admin_js_files'));
-        do_action('iwpdev_bc_load_admin_scripts_on_page', $pagehook3);
+        add_action("admin_print_scripts-" . $pagehook3 , array( &$this, 'load_admin_scripts_on_page'));
+        add_action("admin_print_styles-".   $pagehook3 , array( &$this, 'load_admin_styles_on_page') );     // This hook for loading the styles at  the header of page               
+        
         
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -730,19 +690,40 @@ class wpdev_booking {
             $submenu[plugin_basename( WPDEV_BK_FILE ) . 'wpdev-booking'][0][0] = __('Bookings', 'wpdev-booking');
     }
 
-    //Booking page
+    ////////////////////////////////////////////////////////////////////////////
+    // Hooks to load Scripts and Styles on Client and Admin sides  /////////////
+    ////////////////////////////////////////////////////////////////////////////
+    // JS - Admin
+    function load_admin_scripts_on_page() {        
+      do_action('wpbc_load_admin_scripts_on_page');        
+    }
+    // CSS - Admin
+    function load_admin_styles_on_page() {
+      do_action('wpbc_load_admin_styles_on_page');          
+    }
+    // JS - Client & Admin
+    function load_admin_client_scripts_on_page() {        
+        do_action('wpbc_load_admin_client_scripts_on_page','both');
+    }
+    // CSS - Client & Admin
+    function load_admin_client_styles_on_page() {
+        do_action('wpbc_load_admin_client_styles_on_page','both');
+    }
+    ////////////////////////////////////////////////////////////////////////////
+    
+    // Booking page
     function on_show_booking_page_main() {
 
         $this->on_show_page_adminmenu('wpdev-booking','/img/bc-16x16.png', __('Bookings listing', 'wpdev-booking'),1);
     }
 
-    //Add resrvation page
+    // Add resrvation page
     function on_show_booking_page_addbooking() {
 
         $this->on_show_page_adminmenu('wpdev-booking-reservation','/img/add-1-48x48.png', __('Add booking', 'wpdev-booking'),2);
     }
 
-    //Settings page
+    // Settings page
     function on_show_booking_page_settings() {
 
         $this->on_show_page_adminmenu('wpdev-booking-option','/img/General-setting-64x64.png', __('Booking settings customization', 'wpdev-booking'),3);
@@ -754,16 +735,15 @@ class wpdev_booking {
         $this->on_show_page_adminmenu('wpdev-booking-resources','/img/Resources-64x64.png', __('Booking resources management', 'wpdev-booking'),4);
     }
 
-    //Show content
+    // Show content
     function on_show_page_adminmenu($html_id, $icon, $title, $content_type) {
         ?>
         <div id="<?php echo $html_id; ?>-general" class="wrap bookingpage">
-            <?php
-//            if ($content_type > 2 )
-//                echo '<div class="icon32" style="margin:5px 40px 10px 10px;"><img src="'. WPDEV_BK_PLUGIN_URL . $icon .'"><br /></div>' ;
-//            else
-//                echo '<div class="icon32" style="margin:10px 25px 10px 10px;"><img src="'. WPDEV_BK_PLUGIN_URL . $icon .'"><br /></div>' ; ?>
-
+            <?php /*
+            if ($content_type > 2 )
+                echo '<div class="icon32" style="margin:5px 40px 10px 10px;"><img src="'. WPDEV_BK_PLUGIN_URL . $icon .'"><br /></div>' ;
+            else
+                echo '<div class="icon32" style="margin:10px 25px 10px 10px;"><img src="'. WPDEV_BK_PLUGIN_URL . $icon .'"><br /></div>' ; /**/ ?>
             <h2><?php echo $title; ?></h2>
             <?php
             switch ($content_type) {
@@ -876,7 +856,8 @@ class wpdev_booking {
 
     // Get dates
     function get_dates ($approved = 'all', $bk_type = 1, $additional_bk_types= array(),  $skip_booking_id = ''  ) {
-/*        $bk_type_1 = explode(',', $bk_type); $bk_type = '';
+        /*
+        $bk_type_1 = explode(',', $bk_type); $bk_type = '';
         foreach ($bk_type_1 as $bkt) {
             if (!empty($bkt)) { $bk_type .= $bkt . ','; }
         }
@@ -897,7 +878,9 @@ class wpdev_booking {
 
         global $wpdb;
         $dates_array = $time_array = array();
+        
         if ($approved == 'admin_blank') {
+
             $sql_req = "SELECT DISTINCT dt.booking_date
 
                      FROM {$wpdb->prefix}bookingdates as dt
@@ -910,7 +893,9 @@ class wpdev_booking {
 
                      ORDER BY dt.booking_date" ;
             $dates_approve = $wpdb->get_results(  $sql_req  );
-        }else {
+            
+        } else {
+            
             if ($approved == 'all')
                 $sql_req = apply_bk_filter('get_bk_dates_sql', "SELECT DISTINCT dt.booking_date
 
@@ -956,8 +941,8 @@ class wpdev_booking {
                 array_push( $dates_array , $my_dt );
                 array_push( $time_array , $my_tm );
             }
-//debuge(array($dates_array,$time_array));            
-        return    array($dates_array,$time_array);  // $dates_array;
+       
+        return    array($dates_array,$time_array); 
     }
 
     // Generate booking CAPTCHA fields  for booking form
@@ -993,6 +978,7 @@ class wpdev_booking {
     // </editor-fold>
 
 
+    
     // <editor-fold defaultstate="collapsed" desc="   A D M I N    M E N U    P A G E S    ">
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     //  A D M I N    M E N U    P A G E S
@@ -1029,7 +1015,7 @@ class wpdev_booking {
         ?> <div class="wpdevbk">
             <div id="ajax_working"></div>
             <div class="clear" style="height:1px;"></div>
-            <div id="ajax_respond"></div>
+            <div id="ajax_respond" class="ajax_respond" style="display:none;"></div>
             <?php
                 make_bk_action('write_content_for_popups' );
                 //debugq();
@@ -1037,7 +1023,7 @@ class wpdev_booking {
                 wpdevbk_show_booking_footer();
                 //debugq(); ?>
            </div><?php
-//debugq();
+        //debugq();
     }
 
     //Content of the Add reservation page
@@ -1119,7 +1105,7 @@ class wpdev_booking {
         if (! $is_can) return false;
 
         make_bk_action('wpdev_booking_settings_top_menu');            
-        ?> <div id="ajax_respond"></div>
+        ?> <div id="ajax_respond" class="ajax_respond" style="display:none;"></div>
         <div class="clear" ></div>
         <div id="ajax_working"></div>
         <div id="poststuff0" class="metabox-holder" style="margin-top:0px;">
@@ -1140,7 +1126,7 @@ class wpdev_booking {
 
         /* ?> <div style="margin-top:10px;height:1px;clear:both;border-top:1px solid #bbc;"></div>  <?php /**/
         make_bk_action('wpdev_booking_resources_top_menu');
-        ?> <div id="ajax_respond"></div>
+        ?> <div id="ajax_respond" class="ajax_respond" style="display:none;"></div>
         <div class="clear" ></div>
         <div id="ajax_working"></div>
         <div id="poststuff0" class="metabox-holder" style="margin-top:0px;">
@@ -1179,8 +1165,8 @@ class wpdev_booking {
                     <?php $title = __('General', 'wpdev-booking');
                     $my_icon = 'General-setting-64x64.png'; $my_tab = 'main';  ?>
                     <?php if ( ($_GET['tab'] == 'main') ||($_GET['tab'] == '') || (! isset($_GET['tab'])) ) {  $slct_a = 'selected'; } else {  $slct_a = ''; } ?>
-                    <?php if ($slct_a == 'selected') {  $selected_title = $title; $selected_icon = $my_icon;  ?><span class="nav-tab nav-tab-active"><?php } else { ?><a 
-                            title="<?php echo __('Customization of','wpdev-booking') .' '.strtolower($title). ' '.__('settings','wpdev-booking'); ?>" rel="tooltip" class="nav-tab tooltip_bottom"  href="admin.php?page=<?php echo WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME ; ?>wpdev-booking-option&tab=<?php echo $my_tab; ?>"><?php } ?><img class="menuicons" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/<?php echo $my_icon; ?>"><span class="nav-tab-text"><?php  if ($is_only_icons) echo '&nbsp;'; else echo $title; ?><?php if ($slct_a == 'selected') { ?></span></span><?php } else { ?></span></a><?php } ?>
+                    <?php if ($slct_a == 'selected') {  $selected_title = __('General Settings', 'wpdev-booking'); $selected_icon = $my_icon;  ?><span class="nav-tab nav-tab-active"><?php } else { ?><a 
+                            title="<?php echo __('Customization of General Settings','wpdev-booking'); ?>" rel="tooltip" class="nav-tab tooltip_bottom"  href="admin.php?page=<?php echo WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME ; ?>wpdev-booking-option&tab=<?php echo $my_tab; ?>"><?php } ?><img class="menuicons" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/<?php echo $my_icon; ?>"><span class="nav-tab-text"><?php  if ($is_only_icons) echo '&nbsp;'; else echo $title; ?><?php if ($slct_a == 'selected') { ?></span></span><?php } else { ?></span></a><?php } ?>
                 <?php } else {
                          if ( (! isset($_GET['tab'])) || ($_GET['tab']=='') ) $_GET['tab'] = 'form'; // For multiuser - common user set firt selected tab -> Form
                 } ?>
@@ -1189,7 +1175,7 @@ class wpdev_booking {
                     <?php $title = __('Fields', 'wpdev-booking');
                     $my_icon = 'Form-fields-64x64.png'; $my_tab = 'form';  ?>
                     <?php if ($_GET['tab'] == 'form') {  $slct_a = 'selected'; } else {  $slct_a = ''; } ?>
-                    <?php if ($slct_a == 'selected') {  $selected_title = $title; $selected_icon = $my_icon;  ?><span class="nav-tab nav-tab-active"><?php } else { ?><a rel="tooltip" class="nav-tab tooltip_bottom" title="<?php echo __('Customization of booking form fields','wpdev-booking');  ?>" href="admin.php?page=<?php echo WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME ; ?>wpdev-booking-option&tab=<?php echo $my_tab; ?>"><?php } ?><img class="menuicons" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/<?php echo $my_icon; ?>"><span class="nav-tab-text"><?php  if ($is_only_icons) echo '&nbsp;'; else echo $title; ?><?php if ($slct_a == 'selected') { ?></span></span><?php } else { ?></span></a><?php } ?>
+                    <?php if ($slct_a == 'selected') {  $selected_title = __('Fields Settings', 'wpdev-booking'); $selected_icon = $my_icon;  ?><span class="nav-tab nav-tab-active"><?php } else { ?><a rel="tooltip" class="nav-tab tooltip_bottom" title="<?php echo __('Customization of booking form fields','wpdev-booking');  ?>" href="admin.php?page=<?php echo WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME ; ?>wpdev-booking-option&tab=<?php echo $my_tab; ?>"><?php } ?><img class="menuicons" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/<?php echo $my_icon; ?>"><span class="nav-tab-text"><?php  if ($is_only_icons) echo '&nbsp;'; else echo $title; ?><?php if ($slct_a == 'selected') { ?></span></span><?php } else { ?></span></a><?php } ?>
 
                 <?php $is_can_be_here = true; //Reduction version 3.0
                 if ($version == 'free') $is_can_be_here = false;
@@ -1198,7 +1184,7 @@ class wpdev_booking {
                     <?php $title = __('Emails', 'wpdev-booking');
                     $my_icon = 'E-mail-64x64.png'; $my_tab = 'email';  ?>
                     <?php if ($_GET['tab'] == 'email') {  $slct_a = 'selected'; } else {  $slct_a = ''; } ?>
-                    <?php if ($slct_a == 'selected') {  $selected_title = $title; $selected_icon = $my_icon;  ?><span class="nav-tab nav-tab-active"><?php } else { ?><a rel="tooltip" class="nav-tab tooltip_bottom" title="<?php echo __('Customization of email templates','wpdev-booking');  ?>" href="admin.php?page=<?php echo WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME ; ?>wpdev-booking-option&tab=<?php echo $my_tab; ?>"><?php } ?><img class="menuicons" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/<?php echo $my_icon; ?>"><span class="nav-tab-text"><?php  if ($is_only_icons) echo '&nbsp;'; else echo $title; ?><?php if ($slct_a == 'selected') { ?></span></span><?php } else { ?></span></a><?php } ?>
+                    <?php if ($slct_a == 'selected') {  $selected_title = __('Emails Settings', 'wpdev-booking'); $selected_icon = $my_icon;  ?><span class="nav-tab nav-tab-active"><?php } else { ?><a rel="tooltip" class="nav-tab tooltip_bottom" title="<?php echo __('Customization of email templates','wpdev-booking');  ?>" href="admin.php?page=<?php echo WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME ; ?>wpdev-booking-option&tab=<?php echo $my_tab; ?>"><?php } ?><img class="menuicons" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/<?php echo $my_icon; ?>"><span class="nav-tab-text"><?php  if ($is_only_icons) echo '&nbsp;'; else echo $title; ?><?php if ($slct_a == 'selected') { ?></span></span><?php } else { ?></span></a><?php } ?>
 
                     <?php $is_can = true;
                             //$is_can = apply_bk_filter('multiuser_is_user_can_be_here', true, 'only_super_admin'); ?>    
@@ -1207,7 +1193,7 @@ class wpdev_booking {
                         <?php $title = __('Payments', 'wpdev-booking');
                         $my_icon = 'Paypal-cost-64x64.png'; $my_tab = 'payment';  ?>
                         <?php if ($_GET['tab'] == 'payment') {  $slct_a = 'selected'; } else {  $slct_a = ''; } ?>
-                        <?php if ($slct_a == 'selected') {  $selected_title = $title; $selected_icon = $my_icon;  ?><span class="nav-tab nav-tab-active"><?php } else { ?><a rel="tooltip" class="nav-tab tooltip_bottom" title="<?php echo __('Integration of payment systems','wpdev-booking') ; ?>" href="admin.php?page=<?php echo WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME ; ?>wpdev-booking-option&tab=<?php echo $my_tab; ?>"><?php } ?><img class="menuicons" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/<?php echo $my_icon; ?>"><span class="nav-tab-text"><?php  if ($is_only_icons) echo '&nbsp;'; else echo $title; ?><?php if ($slct_a == 'selected') { ?></span></span><?php } else { ?></span></a><?php } ?>
+                        <?php if ($slct_a == 'selected') {  $selected_title = __('Payments Settings', 'wpdev-booking'); $selected_icon = $my_icon;  ?><span class="nav-tab nav-tab-active"><?php } else { ?><a rel="tooltip" class="nav-tab tooltip_bottom" title="<?php echo __('Integration of payment systems','wpdev-booking') ; ?>" href="admin.php?page=<?php echo WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME ; ?>wpdev-booking-option&tab=<?php echo $my_tab; ?>"><?php } ?><img class="menuicons" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/<?php echo $my_icon; ?>"><span class="nav-tab-text"><?php  if ($is_only_icons) echo '&nbsp;'; else echo $title; ?><?php if ($slct_a == 'selected') { ?></span></span><?php } else { ?></span></a><?php } ?>
                     <?php } ?>
 
                     <?php if ( ($version == 'free') || ($version == 'biz_l') || ($version == 'biz_m') ) { ?>
@@ -1220,16 +1206,16 @@ class wpdev_booking {
                                 <?php $title = __('Search', 'wpdev-booking');
                                 $my_icon = 'Booking-search-64x64.png'; $my_tab = 'search';  ?>
                                 <?php if ($_GET['tab'] == 'search') {  $slct_a = 'selected'; } else { $slct_a = ''; } ?>
-                                <?php if ($slct_a == 'selected') {  $selected_title = $title; $selected_icon = $my_icon;  ?><span class="nav-tab nav-tab-active"><?php } else { ?><a rel="tooltip" class="nav-tab tooltip_bottom" title="<?php echo __('Customization of search form','wpdev-booking') ; ?>" href="admin.php?page=<?php echo WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME ; ?>wpdev-booking-option&tab=<?php echo $my_tab; ?>"><?php } ?><img class="menuicons" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/<?php echo $my_icon; ?>"><span class="nav-tab-text"><?php  if ($is_only_icons) echo '&nbsp;'; else echo $title; ?><?php if ($slct_a == 'selected') { ?></span></span><?php } else { ?></span></a><?php } ?>
+                                <?php if ($slct_a == 'selected') {  $selected_title = __('Search Settings', 'wpdev-booking'); $selected_icon = $my_icon;  ?><span class="nav-tab nav-tab-active"><?php } else { ?><a rel="tooltip" class="nav-tab tooltip_bottom" title="<?php echo __('Customization of search form','wpdev-booking') ; ?>" href="admin.php?page=<?php echo WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME ; ?>wpdev-booking-option&tab=<?php echo $my_tab; ?>"><?php } ?><img class="menuicons" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/<?php echo $my_icon; ?>"><span class="nav-tab-text"><?php  if ($is_only_icons) echo '&nbsp;'; else echo $title; ?><?php if ($slct_a == 'selected') { ?></span></span><?php } else { ?></span></a><?php } ?>
                             <?php } ?>
                         <?php } ?>
                     
 
                     <?php if ( ($version == 'free')   ) { ?>
-                        <?php $title = __('Users', 'wpdev-booking');
+                            <?php $title = __('Users', 'wpdev-booking');
                         $my_icon = 'users-48x48.png'; $my_tab = 'users';  ?>
                         <?php if ($_GET['tab'] == 'users') {  $slct_a = 'selected'; } else { $slct_a = ''; } ?>
-                        <?php if ($slct_a == 'selected') {  $selected_title = $title; $selected_icon = $my_icon;  ?><span class="nav-tab nav-tab-active"><?php } else { ?><a rel="tooltip" class="nav-tab tooltip_bottom" title="<?php echo __('Manage users','wpdev-booking') . ' '.__('settings','wpdev-booking'); ?>" href="admin.php?page=<?php echo WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME ; ?>wpdev-booking-option&tab=<?php echo $my_tab; ?>"><?php } ?><img class="menuicons" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/<?php echo $my_icon; ?>"><span class="nav-tab-text"><?php  if ($is_only_icons) echo '&nbsp;'; else echo $title; ?><?php if ($slct_a == 'selected') { ?></span></span><?php } else { ?></span></a><?php } ?>
+                        <?php if ($slct_a == 'selected') {  $selected_title = __('Users Settings', 'wpdev-booking'); $selected_icon = $my_icon;  ?><span class="nav-tab nav-tab-active"><?php } else { ?><a rel="tooltip" class="nav-tab tooltip_bottom" title="<?php _e('Manage users settings','wpdev-booking'); ?>" href="admin.php?page=<?php echo WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME ; ?>wpdev-booking-option&tab=<?php echo $my_tab; ?>"><?php } ?><img class="menuicons" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/<?php echo $my_icon; ?>"><span class="nav-tab-text"><?php  if ($is_only_icons) echo '&nbsp;'; else echo $title; ?><?php if ($slct_a == 'selected') { ?></span></span><?php } else { ?></span></a><?php } ?>
                     <?php } ?>
                     <?php } ?>
 
@@ -1262,8 +1248,7 @@ class wpdev_booking {
             </div>
         </div>
 
-        <?php if (($_GET['tab'] == 'upgrade') || ($_GET['tab'] == 'buy')) { $settings_text = '' ;
-        } else {                                                            $settings_text = ' ' . __('settings'); }
+        <?php 
 
         if ($version == 'free') {
             $support_links = '<div id="support_links">\n\
@@ -1283,7 +1268,7 @@ class wpdev_booking {
                 var val1 = '<img src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/<?php echo $selected_icon; ?>"><br />';
                 jQuery('div.wrap div.icon32').html(val1);
                 jQuery('div.bookingpage h2').after('<?php echo $support_links; ?>');
-                jQuery('div.bookingpage h2').html( '<?php echo $selected_title . $settings_text ?>');
+                jQuery('div.bookingpage h2').html( '<?php echo $selected_title; ?>');
         </script><?php
         ?> <div style="height:1px;clear:both;border-top:1px solid #bbc;"></div>  <?php
 
@@ -1306,204 +1291,28 @@ class wpdev_booking {
                 $_GET['tab'] = 'form';
              }
         }
-
+        
         switch ($_GET['tab']) {
-        case 'main':                
-            wpdev_bk_settings_general();
-            break;
-        case '':
-            wpdev_bk_settings_general();
-            break;
-        case 'form':
-            if (! class_exists('wpdev_bk_personal')) 
-                wpdev_bk_settings_form_labels();
-            break;
-        case 'upgrade':
-            if ( ( ($version !== 'free') && ($version !== 'biz_l') ) || (($version === 'biz_l') && (class_exists('wpdev_bk_biz_l') === false) ) )
-                 wpdev_bk_upgrade_window($version);
-            break;
+            case 'main':                
+                wpdev_bk_settings_general();
+                break;
+            case '':
+                wpdev_bk_settings_general();
+                break;
+            case 'form':
+                if (! class_exists('wpdev_bk_personal')) 
+                    wpdev_bk_settings_form_labels();
+                break;
+            case 'upgrade':
+                if ( ( ($version !== 'free') && ($version !== 'biz_l') ) || (($version === 'biz_l') && (class_exists('wpdev_bk_biz_l') === false) ) )
+                     wpdev_bk_upgrade_window($version);
+                break;
         }
     }
 
     // </editor-fold>
 
-
-
-    // <editor-fold defaultstate="collapsed" desc="    J S    &   C S S     F I L E S     &     V a r i a b l e s ">
-    //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    //    J S    &   C S S     F I L E S     &     V a r i a b l e s
-    //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-    // Deregister scripts, which  is generate conflicts - only at the Booking Admin  menu pages
-    function wpdevbk_remove_conflict_scripts(){
-        if (strpos($_SERVER['REQUEST_URI'], 'wpdev-booking.phpwpdev-booking') !== false) {
-            if (function_exists('wp_dequeue_script'))
-               wp_dequeue_script( 'cgmp-jquery-tools-tooltip' );                               // Remove this script jquery.tools.tooltip.min.js, which is load by the "Comprehensive Google Map Plugin"
-        }
-    }
-
-
-    // add hook for printing scripts only at this plugin page
-    function on_add_admin_js_files() {
-        // Write inline scripts and CSS at HEAD
-        add_action('admin_head', array(&$this, 'head_print_js_css_admin' ), 1);
-    }
-
-    // HEAD for ADMIN page
-    function head_print_js_css_admin() {
-
-        $this->print_js_css(1);
-    }
-
-    // Head of Client side - including JS Ajax function
-    function client_side_print_booking_head() {
-
-        // Write calendars script
-        load_bk_Translation();
-        $this->print_js_css(0);
-    }
-
-    // Write copyright notice if its saved
-    function wp_footer() {
-    }
-
-    // Print     J a v a S cr i p t   &    C S S    scripts for admin and client side.
-    function bc_enqueue_scripts() {
-        wp_enqueue_script('jquery');                                    
-        // enqueue the jQuery by Default
-        // if (class_exists('wpdev_bk_biz_s')) {
-            // Load the jQuery 1.7.1 if the them load the older jQuery and version of booking Calendar is BS or higher
-            global $wp_scripts;
-            if (  is_a( $wp_scripts, 'WP_Scripts' ) ) {
-                if (isset( $wp_scripts->registered['jquery'] )) {
-                    $version = $wp_scripts->registered['jquery']->ver;
-                    if ( version_compare( $version, '1.7.1', '<' ) ) {
-                        wp_deregister_script('jquery');
-                        wp_register_script('jquery', ("http://code.jquery.com/jquery-1.7.1.min.js"), false, '1.7.1');
-                        //wp_register_script('jquery', ("http://code.jquery.com/jquery-latest.min.js"), false, false);
-                        wp_enqueue_script('jquery');
-                    }
-                    if ( version_compare( $version, '1.9', '>=' ) ) {
-                        wp_register_script('jquery-migrate', ("http://code.jquery.com/jquery-migrate-1.0.0.js"), false, '1.0.0');
-                        wp_enqueue_script('jquery-migrate');
-                    }
-                }
-            }
-        // }
-    }
-
-    function print_js_css($is_admin =1 ) {
-
-        if (! ( $is_admin))  {
-            wp_print_scripts('jquery');               
-            // if(!is_admin()) add_action('wp_enqueue_scripts', array(&$this, 'bc_enqueue_scripts'),100000);
-        }
-        // wp_print_scripts('jquery-ui-core');
-        //   J a v a S c r i pt
-        ?><!-- Booking Calendar Scripts -->
-<script  type="text/javascript">
-var wpdev_bk_plugin_url = '<?php echo   plugins_url( '' , WPDEV_BK_FILE ); ?>';
-var wpdev_bk_today = new Array( parseInt(<?php echo  intval(date_i18n('Y')) .'), parseInt('. intval(date_i18n('m')).'), parseInt('. intval(date_i18n('d')).'), parseInt('. intval(date_i18n('H')).'), parseInt('. intval(date_i18n('i')) ; ?>) );
-var visible_booking_id_on_page = [];
-var booking_max_monthes_in_calendar = '<?php echo get_bk_option( 'booking_max_monthes_in_calendar'); ?>';
-var user_unavilable_days = []; <?php       
-            if ( get_bk_option( 'booking_unavailable_day0') == 'On' ) echo ' user_unavilable_days[user_unavilable_days.length] = 0; ';
-            if ( get_bk_option( 'booking_unavailable_day1') == 'On' ) echo ' user_unavilable_days[user_unavilable_days.length] = 1; ';
-            if ( get_bk_option( 'booking_unavailable_day2') == 'On' ) echo ' user_unavilable_days[user_unavilable_days.length] = 2; ';
-            if ( get_bk_option( 'booking_unavailable_day3') == 'On' ) echo ' user_unavilable_days[user_unavilable_days.length] = 3; ';
-            if ( get_bk_option( 'booking_unavailable_day4') == 'On' ) echo ' user_unavilable_days[user_unavilable_days.length] = 4; ';
-            if ( get_bk_option( 'booking_unavailable_day5') == 'On' ) echo ' user_unavilable_days[user_unavilable_days.length] = 5; ';
-            if ( get_bk_option( 'booking_unavailable_day6') == 'On' ) echo ' user_unavilable_days[user_unavilable_days.length] = 6; '; ?> 
-var wpdev_bk_edit_id_hash = '<?php if ( isset( $_GET['booking_hash']  ) ) { echo $_GET['booking_hash']; } ?>';
-var wpdev_bk_plugin_filename = '<?php echo WPDEV_BK_PLUGIN_FILENAME; ?>';
-var bk_days_selection_mode = '<?php
-                $booking_type_of_day_selections = get_bk_option( 'booking_type_of_day_selections');
-                if ($booking_type_of_day_selections == 'range') {
-                    $booking_type_of_day_selections = get_bk_option('booking_range_selection_type');
-                }
-                echo $booking_type_of_day_selections;
-            ?>';    /* {'single', 'multiple', 'fixed', 'dynamic'} */
-var wpdev_bk_personal = <?php if(  $this->wpdev_bk_personal !== false  ) { echo '1'; } else { echo '0'; } ?>;
-var block_some_dates_from_today = <?php
-            $booking_unavailable_days_num_from_today = get_bk_option( 'booking_unavailable_days_num_from_today' );
-            if (! empty($booking_unavailable_days_num_from_today))  echo $booking_unavailable_days_num_from_today;
-            else                                                    echo '0';
-            ?>;
-var message_verif_requred = '<?php echo esc_js(__('This field is required', 'wpdev-booking')); ?>';
-var message_verif_requred_for_check_box = '<?php echo esc_js(__('This checkbox must be checked', 'wpdev-booking')); ?>';
-var message_verif_emeil = '<?php echo esc_js(__('Incorrect email field', 'wpdev-booking')); ?>';
-var message_verif_same_emeil = '<?php echo esc_js(__('Your emails do not the same', 'wpdev-booking')); ?>';
-var message_verif_selectdts = '<?php echo esc_js(__('Please, select booking date(s) at Calendar.', 'wpdev-booking')); ?>';
-var parent_booking_resources = [];
-var new_booking_title= '<?php
-                    $thank_you_mess =  get_bk_option( 'booking_title_after_reservation' ) ;
-                    $thank_you_mess =  apply_bk_filter('wpdev_check_for_active_language', $thank_you_mess );
-                    echo esc_js(   $thank_you_mess   ); ?>';
-var new_booking_title_time = <?php echo esc_js(__(get_bk_option( 'booking_title_after_reservation_time' ))); ?>;
-var type_of_thank_you_message = '<?php echo esc_js(__(get_bk_option( 'booking_type_of_thank_you_message' ))); ?>';
-var thank_you_page_URL = '<?php
-                    $thank_you_URL =  get_bk_option( 'booking_thank_you_page_URL' ) ;
-                    $thank_you_URL =  apply_bk_filter('wpdev_check_for_active_language', $thank_you_URL );
-                    echo wpbc_make_link_absolute( $thank_you_URL ); ?>';
-var is_am_pm_inside_time = <?php
-                $my_booking_time_format = get_bk_option( 'booking_time_format'   );
-                if (  (strpos($my_booking_time_format, 'a')!== false) || (strpos($my_booking_time_format, 'A')!== false) )
-                     echo 'true';
-                else
-                    echo 'false'
-                ?>;
-var is_booking_used_check_in_out_time = false;
-var wpbc_active_locale = '<?php echo getBookingLocale(); ?>'; 
-<?php do_action('wpdev_bk_js_define_variables'); ?>
-</script>
-<script type="text/javascript" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/js/datepick/jquery.datepick.js"></script> <?php
-        $locale = getBookingLocale();  //$locale = 'fr_FR'; // Load translation for calendar
-        if ( ( !empty( $locale ) ) && ( substr($locale,0,2) !== 'en')  )
-            if (file_exists(WPDEV_BK_PLUGIN_DIR. '/js/datepick/jquery.datepick-'. substr($locale,0,2) .'.js')) {
-                ?> <script type="text/javascript" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/js/datepick/jquery.datepick-<?php echo substr($locale,0,2); ?>.js"></script>  <?php
-            }
-        ?> <script type="text/javascript" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/js/wpdev.bk.js"></script>  <?php
-
-        do_action('wpdev_bk_js_write_files')
-                ?> <!-- End Booking Calendar Scripts --> <?php
-
-        //    C S S
-        //   Admin and Client
-        if($is_admin) {
-                $is_not_load_bs_script_in_admin = get_bk_option( 'booking_is_not_load_bs_script_in_admin'  );
-                ?> <link href="<?php echo WPDEV_BK_PLUGIN_URL; ?>/interface/bs/css/bs.min.css" rel="stylesheet" type="text/css" /> <?php
-                ?> <link href="<?php echo WPDEV_BK_PLUGIN_URL; ?>/interface/chosen/chosen.css" rel="stylesheet" type="text/css" /> <?php
-                ?> <link href="<?php echo WPDEV_BK_PLUGIN_URL; ?>/css/admin.css" rel="stylesheet" type="text/css" />  <?php
-                ?> <link href="<?php echo WPDEV_BK_PLUGIN_URL; ?>/css/admin-booking-listing.css" rel="stylesheet" type="text/css" />  <?php
-                ?> <link href="<?php echo WPDEV_BK_PLUGIN_URL; ?>/css/admin-mobile.css" rel="stylesheet" type="text/css" />  <?php
-                if ($is_not_load_bs_script_in_admin !== 'On') {
-                    ?> <script type="text/javascript" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/interface/bs/js/bs.min.js"></script>  <?php /**/
-                }
-                ?> <script type="text/javascript" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/interface/chosen/chosen.jquery.min.js"></script>  <?php /**/
-
-        } else {
-            $is_not_load_bs_script_in_client = get_bk_option( 'booking_is_not_load_bs_script_in_client'  );
-            ?> <link href="<?php echo WPDEV_BK_PLUGIN_URL; ?>/interface/bs/css/bs.min.css" rel="stylesheet" type="text/css" />  <?php
-            ?> <link href="<?php echo WPDEV_BK_PLUGIN_URL; ?>/css/client.css" rel="stylesheet" type="text/css" /> <?php
-            if ( strpos($_SERVER['REQUEST_URI'],'wp-admin/admin.php?') !==false ) {
-                ?> <link href="<?php echo WPDEV_BK_PLUGIN_URL; ?>/css/admin.css" rel="stylesheet" type="text/css" />  <?php
-                ?> <link href="<?php echo WPDEV_BK_PLUGIN_URL; ?>/css/admin-booking-listing.css" rel="stylesheet" type="text/css" />  <?php
-                ?> <link href="<?php echo WPDEV_BK_PLUGIN_URL; ?>/css/admin-mobile.css" rel="stylesheet" type="text/css" />  <?php                
-            }                        
-            /*?> <link href="<?php echo WPDEV_BK_PLUGIN_URL; ?>/js/datepick/jquery.datepick.css" rel="stylesheet" type="text/css" /> <?php /**/
-            if ($is_not_load_bs_script_in_client !== 'On') 
-            if (class_exists('wpdev_bk_biz_s'))
-            {
-                ?> <script type="text/javascript" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/interface/bs/js/bs.min.js"></script>  <?php
-            }
-        }
-        ?> <link href="<?php echo WPDEV_BK_PLUGIN_URL; ?>/css/calendar.css" rel="stylesheet" type="text/css" /> <?php /**/
-        ?> <link href="<?php echo WPDEV_BK_PLUGIN_URL . str_replace(WPDEV_BK_PLUGIN_URL, '', get_bk_option( 'booking_skin')); ?>" rel="stylesheet" type="text/css" /> <?php
-        do_action('wpbc_print_css_files');
-    }
-    // </editor-fold>
-
-
+    
 
     // <editor-fold defaultstate="collapsed" desc="   C L I E N T   S I D E     &    H O O K S ">
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -1974,7 +1783,7 @@ var wpbc_active_locale = '<?php echo getBookingLocale(); ?>';
         
         $return_form = '<div id="'.$my_random_id.'" '.(($booking_form_is_using_bs_css=='On')?'class="wpdevbk"':'').'>'.
                          '<form  id="booking_form'.$my_boook_type.'"   class="booking_form '.$booking_form_format_type.'" method="post" action="">'.
-                           '<div id="ajax_respond_insert'.$my_boook_type.'"></div>'.
+                           '<div id="ajax_respond_insert'.$my_boook_type.'" class="ajax_respond_insert" style="display:none;"></div>'.
                            $res.
                          '</form></div>';
         
@@ -2466,7 +2275,7 @@ var wpbc_active_locale = '<?php echo getBookingLocale(); ?>';
         // Examples in demos
         if ( $is_demo ) {  $this->createExamples4Demo(); }
         
-        /*
+        /**
         // Fill Development server by initial bookings
         if (  $_SERVER['HTTP_HOST'] === 'dev'  ) {  
             for ($i = 0; $i < 5; $i++) {

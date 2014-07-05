@@ -1106,20 +1106,20 @@ html[xmlns] .clearfix-height.hidden_items {
     text-decoration: underline;
 }
 .error_message {
-    border: 1px solid red;
-    background: #FEE url('../img/remove-32x32.png') no-repeat 10px 50%;
+    border: 1px solid #d00;
+    border-left-color: #d00 !important;
 }
 .info_message {
     border: 1px solid #EAEFFF;
-    background: #FDFFFD url('../img/info-32x32.png') no-repeat 10px 50%;
+    border-left-color: #EAEFFF !important;
 }
 .accept_message {
     border: 1px solid #B0EF55;
-    background: #F7FFF7 url('../img/accept-32x32.png') no-repeat 10px 50%;
+    border-left-color: #B0EF55 !important;
 }
 .warning_message {
     border: 1px solid #FEDAB9;
-    background: #FFFAE5 url('../img/warning-32x32.png') no-repeat 10px 50%;
+    border-left-color: #FEDAB9 !important;
 }
 .bookingpage .updated {
     padding:10px;

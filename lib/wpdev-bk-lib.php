@@ -1,4 +1,5 @@
-<?php if ( (! isset( $_GET['merchant_return_link'] ) ) && (! isset( $_GET['payed_booking'] ) ) && ( (! isset($_GET['pay_sys']) ) || ($_GET['pay_sys'] != 'authorizenet') ) && (!function_exists ('get_option'))   ) { die('You do not have permission to direct access to this file !!!'); }
+<?php 
+if ( ! defined( 'ABSPATH' ) ) exit;                                             // Exit if accessed directly
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     //  S u p p o r t    f u n c t i o n s       ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -1464,11 +1465,11 @@
                             <input type="hidden" name="page_num" id ="page_num" value="1" />
                             <div class="btn-group" style="float: left; margin-right: 15px;">
                             <a class="tooltip_top button button-primary" style="float: left; "
-                               data-original-title="<?php _e('Refresh booking listing'); ?>"  rel="tooltip" 
+                               data-original-title="<?php _e('Refresh booking listing', 'wpdev-booking'); ?>"  rel="tooltip" 
                                 href="javascript:void(0)"
                                 onclick="javascript:booking_filters_form.submit();"
                                 ><?php _e('Apply', 'wpdev-booking'); ?> <i class="icon-refresh icon-white"></i></a><a 
-                                data-original-title="<?php _e('Reset filter to default values'); ?>"  rel="tooltip" 
+                                data-original-title="<?php _e('Reset filter to default values', 'wpdev-booking'); ?>"  rel="tooltip" 
                                 class="tooltip_top button button-secondary" 
                                 href="<?php echo 'admin.php?page=' . WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME. 'wpdev-booking&view_mode=vm_listing'; ?>"
                                 style="border: 1px solid #aaa;border-left: none;"
@@ -1677,15 +1678,17 @@
         //  Actions interface      ///////////////////////////////////////////////////////////////////////////////
         function wpdev_show_booking_actions(){
                 $user = wp_get_current_user(); $user_bk_id = $user->ID;
-            ?>
+                $is_can = true; // current_user_can( 'edit_posts' );
+                if ($is_can) { ?>
+
                 <div class="btn-toolbar">
                     <div class="btn-group">
-                        <a     data-original-title="<?php _e('Approve selected bookings'); ?>"  rel="tooltip" class="tooltip_top button button-primary"
+                        <a     data-original-title="<?php _e('Approve selected bookings', 'wpdev-booking'); ?>"  rel="tooltip" class="tooltip_top button button-primary"
                                onclick="javascript: 
                                                     approve_unapprove_booking( get_selected_bookings_id_in_booking_listing() ,
                                                           1, <?php echo $user_bk_id; ?>, '<?php echo getBookingLocale(); ?>' , 1);
                                " /><?php _e('Approve', 'wpdev-booking'); ?> <i class="icon-ok-circle icon-white"></i></a>
-                        <a     data-original-title="<?php _e('Set selected bookings as pending'); ?>"  rel="tooltip" class="tooltip_top button button-secondary"
+                        <a     data-original-title="<?php _e('Set selected bookings as pending', 'wpdev-booking'); ?>"  rel="tooltip" class="tooltip_top button button-secondary"
                                onclick="javascript: 
                                             if ( bk_are_you_sure('<?php echo esc_js(__('Do you really want to set booking as pending ?', 'wpdev-booking')); ?>') )
                                                     approve_unapprove_booking( get_selected_bookings_id_in_booking_listing() ,
@@ -1693,7 +1696,7 @@
                                " /><?php _e('Reject', 'wpdev-booking'); ?> <i class="icon-ban-circle"></i></a>
                     </div>
                     <div class="btn-group" style="width:340px">
-                        <a  data-original-title="<?php _e('Delete selected bookings'); ?>"  rel="tooltip" class="tooltip_top button button-secondary"
+                        <a  data-original-title="<?php _e('Delete selected bookings', 'wpdev-booking'); ?>"  rel="tooltip" class="tooltip_top button button-secondary"
                             onclick="javascript: 
                                     if ( bk_are_you_sure('<?php echo esc_js(__('Do you really want to delete selected booking(s) ?', 'wpdev-booking')); ?>') )
                                         delete_booking( get_selected_bookings_id_in_booking_listing() ,
@@ -1705,17 +1708,17 @@
                     </div>
 
                     <div class="btn-group">
-                        <a     data-original-title="<?php _e('Mark as read all bookings'); ?>"  rel="tooltip" class="tooltip_top button button-secondary"
+                        <a     data-original-title="<?php _e('Mark as read all bookings', 'wpdev-booking'); ?>"  rel="tooltip" class="tooltip_top button button-secondary"
                                onclick="javascript:
                                                     mark_read_booking( 'all' ,
                                                           0, <?php echo $user_bk_id; ?>, '<?php echo getBookingLocale(); ?>' );
                                " /><?php _e('Read All', 'wpdev-booking'); ?> <i class="icon-eye-close"></i></a>
-                        <a     data-original-title="<?php _e('Mark as read selected bookings'); ?>"  rel="tooltip" class="tooltip_top button button-secondary"
+                        <a     data-original-title="<?php _e('Mark as read selected bookings', 'wpdev-booking'); ?>"  rel="tooltip" class="tooltip_top button button-secondary"
                                onclick="javascript:
                                                     mark_read_booking( get_selected_bookings_id_in_booking_listing() ,
                                                           0, <?php echo $user_bk_id; ?>, '<?php echo getBookingLocale(); ?>' );
                                " /><?php _e('Read', 'wpdev-booking'); ?> <i class="icon-eye-close"></i></a>
-                        <a     data-original-title="<?php _e('Mark as Unread selected bookings'); ?>"  rel="tooltip" class="tooltip_top button button-secondary"
+                        <a     data-original-title="<?php _e('Mark as Unread selected bookings', 'wpdev-booking'); ?>"  rel="tooltip" class="tooltip_top button button-secondary"
                                onclick="javascript:                                       
                                                     mark_read_booking( get_selected_bookings_id_in_booking_listing() ,
                                                           1, <?php echo $user_bk_id; ?>, '<?php echo getBookingLocale(); ?>' );
@@ -1727,7 +1730,8 @@
                               wpdebk_action_field_export_print();
                     } ?>
 
-              </div>
+                </div>
+                <?php } ?>
               <div class="clear" style="height:1px;"></div>
               <div id="admin_bk_messages" style="margin:0px;"> </div>
               <div class="clear" style="height:1px;"></div>
@@ -1974,6 +1978,9 @@
 
               <div class="wpbc_column_5 booking-listing-collumn booking-actions<?php echo ($is_free?'0 span2 bktextcenter':' bktextleft '); ?> ">
 
+                <?php $is_can = true;//current_user_can( 'edit_posts' );
+                if ($is_can) { ?>                  
+                  
                   <?php make_bk_action('wpdev_bk_listing_show_cost_btn', $booking_id, $bk_cost );  ?>
                   
                   <div class="actions-fields-group">
@@ -2002,6 +2009,7 @@
                         ?>                      
                     <div class="field-date" style="<?php echo ($is_free?'margin-top:5px;float: none;white-space: normal;':''); ?>"><span ><?php _e('Created', 'wpdev-booking'); ?>:</span> <span><?php echo $cr_date, ' ', $cr_time; ?></span></div>
                   </div>
+              <?php } ?>
               </div>
        
               <?php make_bk_action('wpdev_bk_listing_show_edit_fields', $booking_id , $bk_remark );  ?>
@@ -2029,6 +2037,11 @@
 
         $pages_number = ceil ( $summ_number_of_items / $num_items_per_page );
         if ( $pages_number < 2 ) return;
+        
+        //Fix: 5.1.4 - Just in case we are having tooo much  resources, then we need to show all resources - and its empty string
+        if ( ( isset($_REQUEST['wh_booking_type'] ) ) && ( strlen($_REQUEST['wh_booking_type']) > 1000 ) ) {                   
+            $_REQUEST['wh_booking_type'] = '';            
+        }  
         
         $bk_admin_url = get_params_in_url( array('page_num') , $only_these_parameters );
         
@@ -2122,7 +2135,7 @@
             <div class="nav-tabs-wrapper">
                 <div class="nav-tabs">
 
-                    <?php $title = __('Actions', 'wpdev-booking'); $my_icon = 'bc-16x16.png'; $my_tab = 'actions_cvm';  $my_additinal_class= ''; ?>
+                    <?php $title = __('Actions', 'wpdev-booking'); $my_icon = 'bc-16x16.png'; $my_tab = 'actions';  $my_additinal_class= ''; ?>
                     <?php if ($_REQUEST['tab_cvm'] == 'actions_cvm') {  $slct_a = 'selected'; $selected_title = $title; $selected_icon = $my_icon; } else {  $slct_a = ''; } ?><a class="nav-tab <?php if ($slct_a == 'selected') { echo ' nav-tab-active '; } echo $my_additinal_class;  ?>" title="<?php //echo __('Customization of booking form fields','wpdev-booking');  ?>"  href="javascript:void(0)" onclick="javascript:jQuery('.visibility_container').hide(); jQuery('#<?php echo $my_tab; ?>').show();jQuery('.nav-tab').removeClass('nav-tab-active');jQuery(this).addClass('nav-tab-active');"
                        ><i class="<?php if ($slct_a == 'selected') echo 'icon-white '; ?>icon-fire"></i><span class="nav-tab-text"> <?php /** ?><img class="menuicons" src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/<?php echo $my_icon; ?>"><?php /**/ ?><?php  if ($is_only_icons) echo '&nbsp;'; else echo $title; ?></span></a>
 
@@ -2648,7 +2661,7 @@
                 jQuery('.popover_bottom').popover( {
                     placement: 'bottom'
                   //, trigger:'click'  
-                  , delay: { show: 100, hide: 500 }
+                  , delay: { show: 100, hide: 800 }
                   , content: ''
                   , template: '<div class="wpdevbk popover"><div class="arrow"></div><div class="popover-inner"><h3 class="popover-title"></h3><div class="popover-content"><p></p></div></div></div>'
                 });
@@ -2780,7 +2793,5 @@
                 }
             </style>
         <?php
-    }
-        
-    
+    }            
 ?>

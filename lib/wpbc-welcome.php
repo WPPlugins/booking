@@ -47,8 +47,8 @@ class WPBC_Welcome {
 	public function admin_menus() {
 		// About Page
 		add_dashboard_page(
-			__( 'Welcome to WP Booking Calendar', 'wpdev-booking-overview' ),
-			__( 'Welcome to WP Booking Calendar', 'wpdev-booking-overview' ),
+			sprintf( 'Welcome to WP Booking Calendar' ),
+			sprintf( 'Welcome to WP Booking Calendar' ),
 			$this->minimum_capability,
 			'wpbc-about',
 			array( $this, 'about_screen' )
@@ -56,8 +56,8 @@ class WPBC_Welcome {
 
 		// Credits Page
 		add_dashboard_page(
-			__( 'Welcome to WP Booking Calendar', 'wpdev-booking-overview' ),
-			__( 'Welcome to WP Booking Calendar', 'wpdev-booking-overview' ),
+			sprintf( 'Welcome to WP Booking Calendar' ),
+			sprintf( 'Welcome to WP Booking Calendar' ),
 			$this->minimum_capability,
 			'wpbc-about-premium',
 			array( $this, 'about_premium_screen' )
@@ -137,11 +137,11 @@ class WPBC_Welcome {
         public function title_section() {
                 list( $display_version ) = explode( '-', WPDEV_BK_VERSION );
                 ?>
-                <h1><?php printf( __( 'Welcome to WP Booking Calendar %s', 'wpdev-booking-overview' ), $display_version ); ?></h1>
+                <h1><?php printf(  'Welcome to WP Booking Calendar %s' , $display_version ); ?></h1>
                 <div class="about-text"><?php 
-                    _e('Thank you for updating to the latest version!', 'wpdev-booking-overview'); 
-                    printf( __( '%s is more polished, powerful and easy to use than ever before.', 'wpdev-booking-overview' ), ' WP Booking Calendar ' . $display_version ); ?></div>
-                <!--div class="wpbc-badge"><?php printf( __( 'Version %s', 'wpdev-booking-overview' ), $display_version ); ?></div-->
+                    echo('Thank you for updating to the latest version!'); 
+                    printf(  '%s is more polished, powerful and easy to use than ever before.' , ' WP Booking Calendar ' . $display_version ); ?></div>
+                <!--div class="wpbc-badge"><?php printf(  'Version %s' , $display_version ); ?></div-->
 
                 <h2 class="nav-tab-wrapper">
                     <?php 
@@ -150,9 +150,9 @@ class WPBC_Welcome {
                         if ( ( isset($_GET['page']) ) && ( $_GET['page'] == 'wpbc-about-premium' ) )    $is_about_premium_tab_active = ' nav-tab-active ';
                     ?>
                         <a class="nav-tab<?php echo $is_about_tab_active; ?>" href="<?php echo esc_url( admin_url( add_query_arg( array( 'page' => 'wpbc-about' ), 'index.php' ) ) ); ?>">
-                                <?php _e( "What's New", 'wpdev-booking-overview' ); ?>
+                                <?php echo( "What's New" ); ?>
                         </a><a class="nav-tab<?php echo $is_about_premium_tab_active; ?>" href="<?php echo esc_url( admin_url( add_query_arg( array( 'page' => 'wpbc-about-premium' ), 'index.php' ) ) ); ?>">
-                                <?php _e( "Even more Premium Features", 'wpdev-booking-overview' ); ?>
+                                <?php echo( "Even more Premium Features" ); ?>
                         </a>
                 </h2>                
                 <?php
@@ -169,9 +169,9 @@ class WPBC_Welcome {
                 list( $display_version ) = explode( '-', WPDEV_BK_VERSION );    
                 ?>
                 <div class="changelog point-releases">
-                        <h3><?php _e( "Maintenance and Security Release", 'wpdev-booking-overview' ); ?></h3>
-                        <p><strong><?php printf( __( 'Version %s', 'wpdev-booking-overview' ), $display_version ); ?></strong> <?php printf( __( 'addressed some security issues and fixed %s bugs', 'wpdev-booking-overview' ), '' ); ?>. 
-                            <?php printf( __( 'For more information, see %sthe release notes%s', 'wpdev-booking-overview' ),'<a href="http://wpbookingcalendar.com/changelog/" target="_blank">','</a>') ?>.
+                        <h3><?php echo( "Maintenance and Security Release" ); ?></h3>
+                        <p><strong><?php printf(  'Version %s' , $display_version ); ?></strong> <?php printf(  'addressed some security issues and fixed %s bugs' , '' ); ?>. 
+                            <?php printf(  'For more information, see %sthe release notes%s' ,'<a href="http://wpbookingcalendar.com/changelog/" target="_blank">','</a>') ?>.
                         </p>
                 </div>                        
                 <?php              
@@ -193,7 +193,7 @@ class WPBC_Welcome {
                 <?php $this->maintence_section(); ?>
               
                 <div class="changelog">  
-                    <h2 class="about-headline-callout"><?php _e( "Responsive, modern and easy to use Booking Admin Panel", 'wpdev-booking-overview' );?></h2>
+                    <h2 class="about-headline-callout"><?php echo( "Responsive, modern and easy to use Booking Admin Panel" );?></h2>
                     <div style="margin:0 1% auto;width:100%">
                         <img src="<?php echo $this->asset_path; ?>5.1/booking-listing.png" style="width: 70%;float:left;border:none;box-shadow: 0 1px 3px #777777;">
                         <img src="<?php echo $this->asset_path; ?>5.1/booking-listing-m.png" style="width: 20.85%;float:left;margin-left: 3%;border:none;box-shadow: 0 1px 3px #777777;">
@@ -213,8 +213,8 @@ class WPBC_Welcome {
                             <img src="<?php echo $this->asset_path; ?>5.1/form-fields.png" style="width: 75%;margin:10px 12%;float:right;border:none;box-shadow: 0 1px 3px #777777;">
                         </div>
                         <div class="col-2 last-feature">                            
-                            <h3><?php _e( 'Multilingual Form Fields', 'wpdev-booking-overview' ); ?></h3>
-                            <p><?php _e( 'Ability to define booking form fields in several languages, while using multilingual plugins like WPML or qTranslate.', 'wpdev-booking-overview' ); ?></p>
+                            <h3><?php echo( 'Multilingual Form Fields' ); ?></h3>
+                            <p><?php echo( 'Ability to define booking form fields in several languages, while using multilingual plugins like WPML or qTranslate.' ); ?></p>
                         </div>
                     </div>
                 </div>
@@ -223,12 +223,12 @@ class WPBC_Welcome {
                 
                 <div class="changelog"> 
 
-                    <h3><?php _e('Under the Hood','wpdev-booking-overview');?></h3>
+                    <h3><?php echo('Under the Hood');?></h3>
                     <div class="feature-section col three-col">
 
                         <div class="col-1">
-                            <h4><?php _e( "New translations", 'wpdev-booking-overview' ); ?></h4>
-                            <p><?php printf(__( "Support translations of several new languages (%sNorwegian%s, %sBrazilian Portuguese%s) and update of some exist lanagues (%sDanish%s, %sDutch%s).", 'wpdev-booking-overview' )
+                            <h4><?php echo( "New translations" ); ?></h4>
+                            <p><?php printf( "Support translations of several new languages (%sNorwegian%s, %sBrazilian Portuguese%s) and update of some exist lanagues (%sDanish%s, %sDutch%s)." 
                                     ,'<strong>','</strong>'
                                     ,'<strong>','</strong>'
                                     ,'<strong>','</strong>'
@@ -237,22 +237,22 @@ class WPBC_Welcome {
                         </div>
                         
                         <div class="col-2">
-                            <h4><?php _e( "New 'Set Read All' button ", 'wpdev-booking-overview' ); ?></h4>
-                            <p><?php  _e( "New button to set all bookings as 'read' in the Filters tab on Booking Listing page", 'wpdev-booking-overview' ); ?></p>
+                            <h4><?php echo( "New 'Set Read All' button " ); ?></h4>
+                            <p><?php  echo( "New button to set all bookings as 'read' in the Filters tab on Booking Listing page" ); ?></p>
                         </div>     
 
                         <div class="col-3 last-feature">
-                            <h4><?php _e( "Many other improvements and fixes", 'wpdev-booking-overview' ); ?></h4>
-                            <p><?php  _e( "This update contain many other small fixes, code refactoring and improvements.", 'wpdev-booking-overview' ); ?></p>
+                            <h4><?php echo( "Many other improvements and fixes" ); ?></h4>
+                            <p><?php  echo( "This update contain many other small fixes, code refactoring and improvements." ); ?></p>
                         </div>
 
                     </div>
                     <div class="clear" style="height:30px;border-top:1px solid #DFDFDF;"></div>
                     <div>
                         <p class='description'>                        
-                        <?php printf( __( 'For more information about current update, see %srelease notes%s or check', 'wpdev-booking-overview' )
+                        <?php printf(  'For more information about current update, see %srelease notes%s or check' 
                                 ,'<a class="button button-secondary" href="http://wpbookingcalendar.com/changelog/" target="_blank">','</a>'); 
-                        ?> <a class='button button-primary'  href="http://wpbookingcalendar.com/updates/whats-new-5-0/" target="_blank"><?php _e( "What's New in previous Update", 'wpdev-booking-overview' );?> 5.0 ...</a>                    
+                        ?> <a class='button button-primary'  href="http://wpbookingcalendar.com/updates/whats-new-5-0/" target="_blank"><?php echo( "What's New in previous Update" );?> 5.0 ...</a>                    
                         </p>
                     </div>
                 </div>
@@ -276,25 +276,25 @@ class WPBC_Welcome {
                     //$this->maintence_section();                                 // Template for the Minor updates
                     ?>
                         <div class="changelog">                            
-                            <h3><?php _e('Responsive, stylish and easy to customize design','wpdev-booking-overview');?></h3>
+                            <h3><?php echo('Responsive, stylish and easy to customize design');?></h3>
                             <div class="feature-section col three-col">
                                 <div>                                    
                                     <img src="<?php echo $this->asset_path; ?>5.0/responsive-design.png" style="border: medium none;box-shadow: 0 0 0;margin: 0 0 0.5em 20px;width: 80%;" >
-                                    <h4><?php _e( "Responsive front end design", 'wpdev-booking-overview' ); ?></h4>
-                                    <p><?php  _e( "We have completely rewritten the CSS of calendar skins and booking form. Booking form and calendar support fully responsive design that looks great on any device.", 'wpdev-booking-overview' ); ?>
+                                    <h4><?php echo( "Responsive front end design" ); ?></h4>
+                                    <p><?php  echo( "We have completely rewritten the CSS of calendar skins and booking form. Booking form and calendar support fully responsive design that looks great on any device." ); ?>
                                     </p>
                                 </div>
 
                                 <div>
                                     <img src="<?php echo $this->asset_path; ?>5.0/insert.png" style="border:none;box-shadow: 0 1px 3px #777777;margin: 3px 0 1em 3px;width: 99%;" >
-                                    <h4><?php _e( "Easy to customize", 'wpdev-booking-overview' ); ?></h4>
-                                    <p><?php printf(__( "Much  more easy to configure for fitting to your site design. Configure calendar width, height or even structure %s(number of months in a row)%s from settings in a minute.", 'wpdev-booking-overview' ),'<em>','</em>'); ?></p>                                        
+                                    <h4><?php echo( "Easy to customize" ); ?></h4>
+                                    <p><?php printf( "Much  more easy to configure for fitting to your site design. Configure calendar width, height or even structure %s(number of months in a row)%s from settings in a minute." ,'<em>','</em>'); ?></p>                                        
                                 </div>
                                 
                                 <div class="last-feature">
                                     <img src="<?php echo $this->asset_path; ?>5.0/sleek-design.png" style="border:none;box-shadow: 0 1px 3px #777777;margin: 3px 3px 1em 0px;width: 95%;" >
-                                    <h4><?php _e( "Smoother Booking Experience", 'wpdev-booking-overview' ); ?></h4>
-                                    <p><?php  _e( "Booking form has new attractive calendar skins and sleek form fields with nice warning messages.", 'wpdev-booking-overview' ); ?></p>
+                                    <h4><?php echo( "Smoother Booking Experience" ); ?></h4>
+                                    <p><?php  echo( "Booking form has new attractive calendar skins and sleek form fields with nice warning messages." ); ?></p>
                                 </div>
 
                             </div>
@@ -302,18 +302,18 @@ class WPBC_Welcome {
 
                         <?php if ( (  $_SERVER['HTTP_HOST'] === 'dev'  ) || ! class_exists('wpdev_bk_personal')) { ?>                    
                         <div class="changelog"> 
-                            <h3><?php _e('Configure your predefined set of form fields','wpdev-booking-overview');?></h3>
+                            <h3><?php echo('Configure your predefined set of form fields');?></h3>
                             <div class="feature-section images-stagger-right">
                                 
                                <img src="<?php echo $this->asset_path; ?>5.0/settings-fields-free.png" style="width:40%; border:none;box-shadow: 0 1px 3px #777777;margin-top: 1px;">
-                               <h4><?php _e( "Write Labels for your fields", 'wpdev-booking-overview' ); ?></h4>
-                               <p><?php  printf(__( "Now %s(at Booking %s Settings %s Fields page)%s is possible to change the form fields labels.", 'wpdev-booking-overview' ),'<em>','&gt;','&gt;','</em>'); ?></p> 
+                               <h4><?php echo( "Write Labels for your fields" ); ?></h4>
+                               <p><?php  printf( "Now %s(at Booking %s Settings %s Fields page)%s is possible to change the form fields labels." ,'<em>','&gt;','&gt;','</em>'); ?></p> 
                                
-                               <h4><?php _e( "Activate or Deactivate fields", 'wpdev-booking-overview' ); ?></h4>
-                               <p><?php  _e( "You can activate or deactivate the fields from the predefined fields set.", 'wpdev-booking-overview' ); ?></p>
+                               <h4><?php echo( "Activate or Deactivate fields" ); ?></h4>
+                               <p><?php  echo( "You can activate or deactivate the fields from the predefined fields set." ); ?></p>
                                
-                               <h4><?php _e( "Set as required specific fields", 'wpdev-booking-overview' ); ?></h4>
-                               <p><?php  _e( "You can set as required specific fields in your booking form from the predefined fields set.", 'wpdev-booking-overview' ); ?></p>
+                               <h4><?php echo( "Set as required specific fields" ); ?></h4>
+                               <p><?php  echo( "You can set as required specific fields in your booking form from the predefined fields set." ); ?></p>
                                
                             </div>
                         </div>
@@ -322,11 +322,11 @@ class WPBC_Welcome {
                     
                         <div class="changelog">
                             <div class="feature-section">  
-                                <h3><?php _e( "Nice and Easy to Understand Interface with Buttons for Fast Actions", 'wpdev-booking-overview' ); ?></h3> 
+                                <h3><?php echo( "Nice and Easy to Understand Interface with Buttons for Fast Actions" ); ?></h3> 
                                 <img src="<?php echo $this->asset_path; ?>5.0/interface.png" style="border: medium none;box-shadow: 0 1px 3px #777777;width: 98%;margin:0px 3px;">
                                 <div class="last-feature">           
-                                    <h4><?php _e( "Approve or Reject Booking in 1 Click on Calendar Overview page", 'wpdev-booking-overview' ); ?></h4> 
-                                    <p><?php _e( "Make common actions, like Approve, Decline or Delete of the booking in One Click on the Calendar Overview panel", 'wpdev-booking-overview' ); ?>.
+                                    <h4><?php echo( "Approve or Reject Booking in 1 Click on Calendar Overview page" ); ?></h4> 
+                                    <p><?php echo( "Make common actions, like Approve, Decline or Delete of the booking in One Click on the Calendar Overview panel" ); ?>.
                                     </p>
                                 </div>
                             </div>
@@ -335,30 +335,30 @@ class WPBC_Welcome {
                     
                         <div class="changelog"> 
                             
-                            <h3><?php _e('Under the Hood','wpdev-booking-overview');?></h3>
+                            <h3><?php echo('Under the Hood');?></h3>
                             <div class="feature-section col two-col">
                                 
                                 <div>
                                     <!--img src="<?php echo $this->asset_path; ?>5.0/code-css-black10.png" style="border:none;box-shadow: 0 1px 3px #777777;margin: 3px 0 1em 3px;width: 99%;" -->
-                                    <h4><?php _e( "Customize the Calendar Skins", 'wpdev-booking-overview' ); ?></h4>                            
-                                    <p><?php  printf(__( "The calendar skins %s are located separately from the calendar structure file %s and very well commented. So you do not need to worry about the structure, sizes or responsive design of the calendar and concentrate only on design.", 'wpdev-booking-overview' ),'<code>../css/skins/</code>','<code>../css/calendar.css</code>'); ?></p> 
+                                    <h4><?php echo( "Customize the Calendar Skins" ); ?></h4>                            
+                                    <p><?php  printf( "The calendar skins %s are located separately from the calendar structure file %s and very well commented. So you do not need to worry about the structure, sizes or responsive design of the calendar and concentrate only on design." ,'<code>../css/skins/</code>','<code>../css/calendar.css</code>'); ?></p> 
                                     </p>
                                 </div>     
 
                                 <div class="last-feature">
-                                    <h4><?php _e( "Improved Performance", 'wpdev-booking-overview' ); ?></h4>
-                                    <p><?php  echo "WP Booking Calendar"; _e( "%s has been dramatically improved in terms of performance to make your site run better and faster.", 'wpdev-booking-overview' ); ?></p>
+                                    <h4><?php echo( "Improved Performance" ); ?></h4>
+                                    <p><?php  echo "WP Booking Calendar "; echo( "has been dramatically improved in terms of performance to make your site run better and faster." ); ?></p>
                                 </div>
                                 
                             </div>
                             
-                            <p><?php _e( "Many other improvements and small issues fixing.", 'wpdev-booking-overview' ); ?> <?php 
-                               printf( __( 'For more information, see %sthe release notes%s', 'wpdev-booking-overview' ),'<a href="http://wpbookingcalendar.com/changelog/" target="_blank">','</a>') ?>.</p>                            
+                            <p><?php echo( "Many other improvements and small issues fixing." ); ?> <?php 
+                               printf(  'For more information, see %sthe release notes%s' ,'<a href="http://wpbookingcalendar.com/changelog/" target="_blank">','</a>') ?>.</p>                            
                     
                         </div>
                         
 			<!--div class="return-to-dashboard">
-				<a href="<?php echo esc_url( admin_url( add_query_arg( array( 'page' =>  WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME . 'wpdev-booking-option' ), 'admin.php' ) ) ); ?>"><?php _e( 'Go to WP Booking Calendar Settings', 'wpdev-booking-overview' ); ?></a>
+				<a href="<?php echo esc_url( admin_url( add_query_arg( array( 'page' =>  WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME . 'wpdev-booking-option' ), 'admin.php' ) ) ); ?>"><?php echo( 'Go to WP Booking Calendar Settings' ); ?></a>
 			</div-->
                         <?php wpbc_welcome_panel(); ?>
                         <?php if (false) {                                      // Get Remote News or some other info
@@ -394,10 +394,10 @@ class WPBC_Welcome {
                 <?php 
                 $this->title_section();                                     // Show Title of Welcome page
                 ?>
-                <p class="update-nag"><?php _e( "New Features in the Paid versions of", 'wpdev-booking-overview' ); ?> <?php echo ' WP Booking Calendar '.$display_version ; ?></p>
+                <p class="update-nag"><?php echo( "New Features in the Paid versions of" ); ?> <?php echo ' WP Booking Calendar '.$display_version ; ?></p>
 
                 <div class="changelog">
-                    <h2 style="margin:0.2em 0;" class="about-headline-callout"><?php _e( "Responsive and easy to use Booking Admin Panel", 'wpdev-booking-overview' ); ?></h2>
+                    <h2 style="margin:0.2em 0;" class="about-headline-callout"><?php echo( "Responsive and easy to use Booking Admin Panel" ); ?></h2>
                     <div style="margin:0 1% auto;width:100%">    
                         <img src="<?php echo $this->asset_path; ?>5.1/booking-overview-p.png" style="width: 71%;float:left;border:none;box-shadow: 0 1px 3px #777777;">
                         <img src="<?php echo $this->asset_path; ?>5.1/booking-overview-p-m.png" style="width: 21.9%;margin-left: 3%;float:left;border:none;box-shadow: 0 1px 3px #777777;">                        
@@ -405,10 +405,10 @@ class WPBC_Welcome {
                     </div>
                     <div class="clear"></div>
 
-                    <p><?php _e( "Booking Admin Panel support fully responsive design that looks great on any device", 'wpdev-booking-overview' ); ?>. <br/>
-                       <?php _e( "Industry standard Interface - resources at the first column and booking dates in right rows", 'wpdev-booking-overview' ); ?>.
+                    <p><?php echo( "Booking Admin Panel support fully responsive design that looks great on any device" ); ?>. <br/>
+                       <?php echo( "Industry standard Interface - resources at the first column and booking dates in right rows" ); ?>.
                     </p>
-                    <span class="versions">{ <?php _e( "Available in", 'wpdev-booking-overview' ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Personal, Business Small / Medium / Large, MultiUser</a> <?php _e( "versions", 'wpdev-booking-overview' ); ?> }</span>
+                    <span class="versions">{ <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Personal, Business Small / Medium / Large, MultiUser</a> <?php echo( "versions" ); ?> }</span>
                 </div>
                 
                 <div class="clear" style="height:20px;border-bottom:1px solid #DFDFDF;"></div>
@@ -418,9 +418,9 @@ class WPBC_Welcome {
                     
                     <div >
                         <img src="<?php echo $this->asset_path; ?>5.1/deposit.png" style="width: 60%;border:none;box-shadow: 0 1px 3px #777777;">
-                        <h4><?php _e( "Conditions for Deposit payment", 'wpdev-booking-overview' ); ?></h4>
+                        <h4><?php echo( "Conditions for Deposit payment" ); ?></h4>
                         <p><?php  
-                            printf(__( "Show deposit payment, only if difference between %sToday%s and %sCheck In%s days higher then specific number of days.", 'wpdev-booking-overview' )
+                            printf( "Show deposit payment, only if difference between %sToday%s and %sCheck In%s days higher then specific number of days." 
                                     ,'<strong>"','"</strong>' 
                                     ,'<strong>"','"</strong>' 
                                   ); 
@@ -431,9 +431,9 @@ class WPBC_Welcome {
                         <img src="<?php echo $this->asset_path; ?>5.1/valuation.png" style="width: 100%;border:none;box-shadow: 0 1px 3px #777777;">
                         <div >
 
-                            <h4><?php _e( "Valuation days for cost per night", 'wpdev-booking-overview' ); ?></h4>
+                            <h4><?php echo( "Valuation days for cost per night" ); ?></h4>
                             <p><?php  
-                                printf(__( "Ability to set %sValuation days%s cost settings if was setting %scost per night%s option. ", 'wpdev-booking-overview' )
+                                printf( "Ability to set %sValuation days%s cost settings if was setting %scost per night%s option. " 
                                         ,'<strong>"','"</strong>' 
                                         ,'<strong>"','"</strong>' 
                                       ); 
@@ -441,9 +441,9 @@ class WPBC_Welcome {
                         </div>
 
                         <div>
-                            <h4><?php _e( "Valuation days depend from Check In", 'wpdev-booking-overview' ); ?></h4>
+                            <h4><?php echo( "Valuation days depend from Check In" ); ?></h4>
                             <p><?php  
-                                printf(__( "Calculation %sValuation days%s cost setting that depend from Season Filter of %sCheck In%s date.", 'wpdev-booking-overview' )
+                                printf( "Calculation %sValuation days%s cost setting that depend from Season Filter of %sCheck In%s date." 
                                         ,'<strong>"','"</strong>' 
                                         ,'<strong>"','"</strong>' 
                                       ); 
@@ -451,47 +451,47 @@ class WPBC_Welcome {
                         </div>
                     </div>
                     <div class="clear"></div>
-                    <span class="versions">{ <?php _e( "Available in", 'wpdev-booking-overview' ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Business Medium / Large, MultiUser</a> <?php _e( "versions", 'wpdev-booking-overview' ); ?> }</span>
+                    <span class="versions">{ <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Business Medium / Large, MultiUser</a> <?php echo( "versions" ); ?> }</span>
                 </div>
                 
                 <div class="clear" style="height:10px;border-bottom:1px solid #DFDFDF;"></div>
                 
                 <div class="changelog"> 
-                    <h3><?php _e('Under the Hood','wpdev-booking-overview');?></h3>
+                    <h3><?php echo('Under the Hood');?></h3>
                     <div class="feature-section col three-col">
                         <div class="col-1">
-                            <h4><?php _e( "Users Pagination", 'wpdev-booking-overview' ); ?></h4>
-                            <p><?php  _e( "Pagination of users listing on the Settings Users page", 'wpdev-booking-overview' ); ?></p>
-                            <span class="versions">{ <?php _e( "Available in", 'wpdev-booking-overview' ); ?> <a href="http://wpbookingcalendar.com" target="_blank">MultiUser</a> <?php _e( "version", 'wpdev-booking-overview' ); ?> }</span>
+                            <h4><?php echo( "Users Pagination" ); ?></h4>
+                            <p><?php  echo( "Pagination of users listing on the Settings Users page" ); ?></p>
+                            <span class="versions">{ <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">MultiUser</a> <?php echo( "version" ); ?> }</span>
                         </div>                        
                         <div class="col-2">
-                            <h4><?php _e( "Custom form selection", 'wpdev-booking-overview' ); ?></h4>
-                            <p><?php  _e( "Ability to select default custom booking form during creation of booking resources", 'wpdev-booking-overview' ); ?></p>
-                            <span class="versions">{ <?php _e( "Available in", 'wpdev-booking-overview' ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Business Large, MultiUser</a> <?php _e( "versions", 'wpdev-booking-overview' ); ?> }</span>
+                            <h4><?php echo( "Custom form selection" ); ?></h4>
+                            <p><?php  echo( "Ability to select default custom booking form during creation of booking resources" ); ?></p>
+                            <span class="versions">{ <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Business Large, MultiUser</a> <?php echo( "versions" ); ?> }</span>
                         </div>     
                         <?php /*
                         <div class="col-2">
-                            <h4><?php _e( "Payment page depend from locale", 'wpdev-booking-overview' ); ?></h4>
-                            <p><?php  _e( "Load the PayPal payment page that depend from the locale of original website", 'wpdev-booking-overview' ); ?></p>
-                            <span class="versions">{ <?php _e( "Available in", 'wpdev-booking-overview' ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Business Small / Medium / Large, MultiUser</a> <?php _e( "versions", 'wpdev-booking-overview' ); ?> }</span>
+                            <h4><?php echo( "Payment page depend from locale" ); ?></h4>
+                            <p><?php  echo( "Load the PayPal payment page that depend from the locale of original website" ); ?></p>
+                            <span class="versions">{ <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Business Small / Medium / Large, MultiUser</a> <?php echo( "versions" ); ?> }</span>
                         </div> */ ?>
                         <div class="col-3 last-feature">
-                            <h4><?php _e( "Custom forms for regular users", 'wpdev-booking-overview' ); ?></h4>
-                            <p><?php echo '<strong>'; _e('Trick'); echo '.</strong> '; printf(__( "Ability to set %s of the constant %s in %s file for activation additional %scustom forms%s functionality for %sregular users%s", 'wpdev-booking-overview' )
+                            <h4><?php echo( "Custom forms for regular users" ); ?></h4>
+                            <p><?php echo '<strong>'; echo('Trick'); echo '.</strong> '; printf( "Ability to set %s of the constant %s in %s file for activation additional %scustom forms%s functionality for %sregular users%s" 
                                     ,'<code>TRUE</code>'
                                     ,'<code>WP_BK_CUSTOM_FORMS_FOR_REGULAR_USERS</code>'
                                     ,' <em>wpdev-booking.php</em> '
                                     ,'<em>"','"</em>'
                                     ,'<em>"','"</em>'                                    
                                     ); ?></p>
-                            <span class="versions">{ <?php _e( "Available in", 'wpdev-booking-overview' ); ?> <a href="http://wpbookingcalendar.com" target="_blank">MultiUser</a> <?php _e( "version", 'wpdev-booking-overview' ); ?> }</span>
+                            <span class="versions">{ <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">MultiUser</a> <?php echo( "version" ); ?> }</span>
                         </div>                        
 
                         <div class="clear" style="width:100%;"></div>
                         
                         <div class="col-1">
-                            <h4><?php _e( "Auto select Default Custom Form", 'wpdev-booking-overview' ); ?></h4>
-                            <p><?php printf(__( "Auto select %sDefault Custom Form%s of specific resource, for %sbooking resource selection%s shortcode - %s. %sNote, parameter %sform_type%s in this shortcode must be skipped%s.", 'wpdev-booking-overview' )
+                            <h4><?php echo( "Auto select Default Custom Form" ); ?></h4>
+                            <p><?php printf( "Auto select %sDefault Custom Form%s of specific resource, for %sbooking resource selection%s shortcode - %s. %sNote, parameter %sform_type%s in this shortcode must be skipped%s." 
                                     ,'<strong>','</strong>'
                                     ,'<strong>','</strong>'
                                     ,'<code>[bookingselect]</code>'
@@ -500,29 +500,29 @@ class WPBC_Welcome {
                                     ,'</em>'
                                     ); 
                             ?></p>
-                            <span class="versions">{ <?php _e( "Available in", 'wpdev-booking-overview' ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Business Medium / Large, MultiUser</a> <?php _e( "versions", 'wpdev-booking-overview' ); ?> }</span>
+                            <span class="versions">{ <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Business Medium / Large, MultiUser</a> <?php echo( "versions" ); ?> }</span>
                         </div>                                                
                         <div class="col-2">
-                            <h4><?php _e( "Using 'options' for booking resources selection", 'wpdev-booking-overview' ); ?></h4>
+                            <h4><?php echo( "Using 'options' for booking resources selection" ); ?></h4>
                             <p><?php
-                            printf(__( "Ability to use %s parameter in the %s shortcode in the same way, as it possible to use for %s shortcode.", 'wpdev-booking-overview' )
+                            printf( "Ability to use %s parameter in the %s shortcode in the same way, as it possible to use for %s shortcode." 
                                     ,'<code>option</code>'
                                     ,'<code>[bookingselect ...]</code>'
                                     ,'<code>[booking ...]</code>'
                                     ); 
                             ?></p>
-                            <span class="versions">{ <?php _e( "Available in", 'wpdev-booking-overview' ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Business Medium / Large, MultiUser</a> <?php _e( "versions", 'wpdev-booking-overview' ); ?> }</span>
+                            <span class="versions">{ <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Business Medium / Large, MultiUser</a> <?php echo( "versions" ); ?> }</span>
                         </div>     
                         <div class="col-3 last-feature">
-                            <h4><?php _e( "Auto expand booking notes", 'wpdev-booking-overview' ); ?></h4>
-                            <p><?php echo '<strong>'; _e('Trick'); echo '.</strong> '; printf(__( "Ability to set %s of the constant %s in %s file for expand %sfilled notes section%s of bookings in booking listing page", 'wpdev-booking-overview' )
+                            <h4><?php echo( "Auto expand booking notes" ); ?></h4>
+                            <p><?php echo '<strong>'; echo('Trick'); echo '.</strong> '; printf( "Ability to set %s of the constant %s in %s file for expand %sfilled notes section%s of bookings in booking listing page" 
                                     ,'<code>TRUE</code>'
                                     ,'<code>WP_BK_SHOW_BOOKING_NOTES</code>'
                                     ,' <em>wpdev-booking.php</em> '
                                     ,'<em>"','"</em>'
                                     ,'<em>"','"</em>'                                    
                                     ); ?></p>                            
-                            <span class="versions">{ <?php _e( "Available in", 'wpdev-booking-overview' ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Personal, Business Small / Medium / Large, MultiUser</a> <?php _e( "versions", 'wpdev-booking-overview' ); ?> }</span>
+                            <span class="versions">{ <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Personal, Business Small / Medium / Large, MultiUser</a> <?php echo( "versions" ); ?> }</span>
                         </div>     
                     </div>
                 </div>
@@ -531,14 +531,14 @@ class WPBC_Welcome {
                 
                 <div>
                     <p class='description'>                        
-                    <?php printf( __( 'For more information about current update, see %srelease notes%s or check', 'wpdev-booking-overview' )
+                    <?php printf(  'For more information about current update, see %srelease notes%s or check' 
                             ,'<a class="button button-secondary" href="http://wpbookingcalendar.com/changelog/" target="_blank">','</a>'); 
-                    ?> <a class='button button-primary'  href="http://wpbookingcalendar.com/updates/whats-new-5-0/" target="_blank"><?php _e( "What's New in previous Update", 'wpdev-booking-overview' );?> 5.0 ...</a>                    
+                    ?> <a class='button button-primary'  href="http://wpbookingcalendar.com/updates/whats-new-5-0/" target="_blank"><?php echo( "What's New in previous Update" );?> 5.0 ...</a>                    
                     </p>
                 </div>
 
                 <div class="return-to-dashboard">
-                        <a href="<?php echo esc_url( admin_url( add_query_arg( array( 'page' =>  WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME . 'wpdev-booking-option' ), 'admin.php' ) ) ); ?>"><?php _e( 'Go to WP Booking Calendar Settings', 'wpdev-booking-overview' ); ?></a>
+                        <a href="<?php echo esc_url( admin_url( add_query_arg( array( 'page' =>  WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME . 'wpdev-booking-option' ), 'admin.php' ) ) ); ?>"><?php echo( 'Go to WP Booking Calendar Settings' ); ?></a>
                 </div>
             <?php
         }
@@ -552,89 +552,89 @@ class WPBC_Welcome {
                     <?php 
                     $this->title_section();                                     // Show Title of Welcome page
                     ?>
-                    <p class="update-nag"><?php _e( "New Features in the Paid versions of", 'wpdev-booking-overview' ); ?> <?php echo ' WP Booking Calendar '.$display_version ; ?></p>
+                    <p class="update-nag"><?php echo( "New Features in the Paid versions of" ); ?> <?php echo ' WP Booking Calendar '.$display_version ; ?></p>
                     
                     
                     <div class="changelog">
-                        <h3><?php _e( "New Calendar Overview panel for Multiple Booking Resources ('Matrix')", 'wpdev-booking-overview' ); ?></h3>
+                        <h3><?php echo( "New Calendar Overview panel for Multiple Booking Resources ('Matrix')" ); ?></h3>
                         <div class="feature-section col three-col">
                             <img src="<?php echo $this->asset_path; ?>5.0/calendar-overview-for-several-resources.png" style="width: 99%;border:none;box-shadow: 0 1px 3px #777777;margin-top: 1px;">
                             <div>
-                                <h4><?php _e( "Beautiful Easy to Understand Interface", 'wpdev-booking-overview' ); ?></h4>
-                                <p><?php _e( "Resources at the first column and booking dates are in right rows.", 'wpdev-booking-overview' ); ?></p>
+                                <h4><?php echo( "Beautiful Easy to Understand Interface" ); ?></h4>
+                                <p><?php echo( "Resources at the first column and booking dates are in right rows." ); ?></p>
                             </div>
                             <div>
-                                <h4><?php _e( "Day, Week, Month or 2 Months View Mode", 'wpdev-booking-overview' ); ?></h4>
-                                <p><?php _e( "Possibility to set a Day, Week, Month or 2 Months view mode for the 'Matrix' Calendar Overview panel.", 'wpdev-booking-overview' ); ?> </p>
+                                <h4><?php echo( "Day, Week, Month or 2 Months View Mode" ); ?></h4>
+                                <p><?php echo( "Possibility to set a Day, Week, Month or 2 Months view mode for the 'Matrix' Calendar Overview panel." ); ?> </p>
                             </div>
                             <div class="last-feature">
-                                <h4><?php _e( "Select Several Specific or All Resources", 'wpdev-booking-overview' ); ?></h4>
-                                <p><?php _e( "Possibility to select several specific or all booking resources at 'Filter tab' of Booking Listing or Calendar Overview panel.", 'wpdev-booking-overview' ); ?></p>
+                                <h4><?php echo( "Select Several Specific or All Resources" ); ?></h4>
+                                <p><?php echo( "Possibility to select several specific or all booking resources at 'Filter tab' of Booking Listing or Calendar Overview panel." ); ?></p>
                             </div>
-                            <span class="versions">{ <?php _e( "Available in", 'wpdev-booking-overview' ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Personal, Business Small / Medium / Large, MultiUser</a> <?php _e( "versions", 'wpdev-booking-overview' ); ?> }</span>
+                            <span class="versions">{ <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Personal, Business Small / Medium / Large, MultiUser</a> <?php echo( "versions" ); ?> }</span>
                         </div>        
                     </div>                    
                
                     
                     <div class="changelog">
                         <div class="feature-section images-stagger-right">
-                           <h3><?php _e( "Show Pending Days as Available", 'wpdev-booking-overview' ); ?></h3> 
+                           <h3><?php echo( "Show Pending Days as Available" ); ?></h3> 
                            <img src="<?php echo $this->asset_path; ?>5.0/pending-days-available.png" style="width: 50%;border:none;box-shadow: 0 1px 3px #777777;margin-top: 1px;">
                            <div>
-                                <h4><?php _e( "Possibility to book Pending Days", 'wpdev-booking-overview' ); ?></h4>
-                                <p><?php _e( "Set Pending booked dates as available in calendar, until you'll Approve some booking. Do not lose any bookings, if some bookings were made by mistake or it was spam.", 'wpdev-booking-overview' ); ?> 
+                                <h4><?php echo( "Possibility to book Pending Days" ); ?></h4>
+                                <p><?php echo( "Set Pending booked dates as available in calendar, until you'll Approve some booking. Do not lose any bookings, if some bookings were made by mistake or it was spam." ); ?> 
                                    </p>
                            </div>
                            <div class="last-feature">
-                                <h4><?php _e( "Auto Decline", 'wpdev-booking-overview' ); ?></h4>
-                                <p><?php _e( "Activate the Auto decline (delete) all pending bookings in your booking resource for the specific date(s), if you've approved other booking for these date(s).", 'wpdev-booking-overview' ); ?>
+                                <h4><?php echo( "Auto Decline" ); ?></h4>
+                                <p><?php echo( "Activate the Auto decline (delete) all pending bookings in your booking resource for the specific date(s), if you've approved other booking for these date(s)." ); ?>
                                    </p>
                            </div>
-                           <span class="versions">{ <?php _e( "Available in", 'wpdev-booking-overview' ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Business Large, MultiUser</a> <?php _e( "versions", 'wpdev-booking-overview' ); ?> }</span>
+                           <span class="versions">{ <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Business Large, MultiUser</a> <?php echo( "versions" ); ?> }</span>
                         </div>
                     </div>                    
       
                     
                     <div class="changelog">
                         <div class="feature-section images-stagger-left">  
-                            <h3><?php _e( "Different Time Slots (or other content) for the Different Selected Days.", 'wpdev-booking-overview' ); ?></h3> 
+                            <h3><?php echo( "Different Time Slots (or other content) for the Different Selected Days." ); ?></h3> 
                             <img src="<?php echo $this->asset_path; ?>5.0/different-times-selection.png" style="border: medium none;box-shadow: 0 1px 3px #777777;width: 45%;">
                             <div>
-                                <br><h4><?php _e( "Set Different Time Slots for the Different Days.", 'wpdev-booking-overview' ); ?></h4>
-                                <p><?php _e( "You can configure different Time Slots availability for the different days (weekday or date from season filter). Each week day (day of specific season filter) can have different time slots list.", 'wpdev-booking-overview' ); ?>               
-                                   <?php printf( __( "Check  more %shere%s.", 'wpdev-booking-overview' ),"<a href='http://wpbookingcalendar.com/help/different-time-slots-selections-for-different-days/' target='_blank'>",'</a>') ?>.</p>
+                                <br><h4><?php echo( "Set Different Time Slots for the Different Days." ); ?></h4>
+                                <p><?php echo( "You can configure different Time Slots availability for the different days (weekday or date from season filter). Each week day (day of specific season filter) can have different time slots list." ); ?>               
+                                   <?php printf(  "Check  more %shere%s." ,"<a href='http://wpbookingcalendar.com/help/different-time-slots-selections-for-different-days/' target='_blank'>",'</a>') ?>.</p>
                             </div>
                             <div class="last-feature">
-                                <h4><?php _e( "Show Specific Form Content, if Desire Date is Selected", 'wpdev-booking-overview' ); ?></h4>
-                                <p><?php _e( "You need to show specific field(s), form section or just text, if specific date is selected (weekday or date from season filter) - it's also possible.", 'wpdev-booking-overview' ); ?>
-                                   <?php printf( __( "Check  more %shere%s.", 'wpdev-booking-overview' ),"<a href='http://wpbookingcalendar.com/help/different-content-for-different-days-selection/' target='_blank'>",'</a>') ?>.</p>
+                                <h4><?php echo( "Show Specific Form Content, if Desire Date is Selected" ); ?></h4>
+                                <p><?php echo( "You need to show specific field(s), form section or just text, if specific date is selected (weekday or date from season filter) - it's also possible." ); ?>
+                                   <?php printf(  "Check  more %shere%s." ,"<a href='http://wpbookingcalendar.com/help/different-content-for-different-days-selection/' target='_blank'>",'</a>') ?>.</p>
                             </div>
-                            <span class="versions"> { <?php _e( "Available in", 'wpdev-booking-overview' ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Business Medium/Large, MultiUser</a> <?php _e( "versions", 'wpdev-booking-overview' ); ?> }</span>
+                            <span class="versions"> { <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Business Medium/Large, MultiUser</a> <?php echo( "versions" ); ?> }</span>
                         </div>
                     </div>
                     
                     
                     <div class="changelog">
                         <div class="feature-section images-stagger-right">
-                            <h3><?php _e( "Configure Days Selection as You Need.", 'wpdev-booking-overview' ); ?></h3> 
+                            <h3><?php echo( "Configure Days Selection as You Need." ); ?></h3> 
                             
                                 <img src="<?php echo $this->asset_path; ?>5.0/days-selection-configuration.png" style="border: medium none;box-shadow: 0 1px 3px #777777;width: 45%;">
                                 
-                                <h4><?php _e( "Configure Number of Days selection", 'wpdev-booking-overview' ); ?></h4>
-                                <p><?php _e( "Specify that during certain seasons (or week days), the specific minimum (or fixed) number of days must be booked.", 'wpdev-booking-overview' ); ?>
-                                   <?php printf( __( "Check  more about 'options' %shere%s.", 'wpdev-booking-overview' ),"<a href='http://wpbookingcalendar.com/help/booking-calendar-shortcodes/' target='_blank'>",'</a>') ?>                                   
-                                   <br><span class="versions" style="clear:both;float:none;"> { <?php _e( "Available in", 'wpdev-booking-overview' ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Business Medium/Large, MultiUser</a> <?php _e( "versions", 'wpdev-booking-overview' ); ?> }</span>
+                                <h4><?php echo( "Configure Number of Days selection" ); ?></h4>
+                                <p><?php echo( "Specify that during certain seasons (or week days), the specific minimum (or fixed) number of days must be booked." ); ?>
+                                   <?php printf(  "Check  more about 'options' %shere%s." ,"<a href='http://wpbookingcalendar.com/help/booking-calendar-shortcodes/' target='_blank'>",'</a>') ?>                                   
+                                   <br><span class="versions" style="clear:both;float:none;"> { <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Business Medium/Large, MultiUser</a> <?php echo( "versions" ); ?> }</span>
                                 </p>
                                 
-                                <h4><?php _e( "Set several Start Days", 'wpdev-booking-overview' ); ?></h4>
-                                <p><?php _e( "Specify several weekdays as possible start day for the range days selection.", 'wpdev-booking-overview' ); ?></p>
+                                <h4><?php echo( "Set several Start Days" ); ?></h4>
+                                <p><?php echo( "Specify several weekdays as possible start day for the range days selection." ); ?></p>
                             
                             
-                                <h4><?php _e( "Easy configuration of range days selection", 'wpdev-booking-overview' ); ?></h4>
-                                <p><?php _e( "Configure 'specific days selections', for the 'range days selection' mode, in more comfortable way.", 'wpdev-booking-overview' ); ?>  
-                                   <?php _e( "Separate days by dash or comma.", 'wpdev-booking-overview' ); ?>
-                                   <br><em><?php printf( __( "Example: '%s'. It's mean possibility to select: %s days.", 'wpdev-booking-overview' ),'3-5,7,14','3, 4, 5, 7, 14'); ?></em>
-                                   <br><span class="versions"> { <?php _e( "Available in", 'wpdev-booking-overview' ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Business Small/Medium/Large, MultiUser</a> <?php _e( "versions", 'wpdev-booking-overview' ); ?> }</span>
+                                <h4><?php echo( "Easy configuration of range days selection" ); ?></h4>
+                                <p><?php echo( "Configure 'specific days selections', for the 'range days selection' mode, in more comfortable way." ); ?>  
+                                   <?php echo( "Separate days by dash or comma." ); ?>
+                                   <br><em><?php printf(  "Example: '%s'. It's mean possibility to select: %s days." ,'3-5,7,14','3, 4, 5, 7, 14'); ?></em>
+                                   <br><span class="versions"> { <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Business Small/Medium/Large, MultiUser</a> <?php echo( "versions" ); ?> }</span>
                                 </p>
                             
                             
@@ -644,41 +644,41 @@ class WPBC_Welcome {
                     
                     <div class="changelog">
                         <div class="feature-section images-stagger-left">  
-                            <h3><?php _e( "Easily configure your booking form fields.", 'wpdev-booking-overview' ); ?></h3> 
+                            <h3><?php echo( "Easily configure your booking form fields." ); ?></h3> 
                             <img src="<?php echo $this->asset_path; ?>5.0/form-fields.png" style="border: medium none;box-shadow: 0 1px 3px #777777;width: 20%;">
                             <div>
-                                <h4><?php _e( "New help system for booking form fields configuration.", 'wpdev-booking-overview' ); ?></h4>
-                                <p><?php _e( "You can configure different form field’s shortcodes easily using smart configuration panel.", 'wpdev-booking-overview' ); ?>               
+                                <h4><?php echo( "New help system for booking form fields configuration." ); ?></h4>
+                                <p><?php echo( "You can configure different form field’s shortcodes easily using smart configuration panel." ); ?>               
                             </div>
                             <div class="last-feature">
-                                <h4><?php _e( "New form Fields and parameters", 'wpdev-booking-overview' ); ?></h4>
-                                <p><?php _e( "Booking Calendar support many new additional parameters for exist shortcodes, and some new fields, like radio buttons.", 'wpdev-booking-overview' ); ?>
+                                <h4><?php echo( "New form Fields and parameters" ); ?></h4>
+                                <p><?php echo( "Booking Calendar support many new additional parameters for exist shortcodes, and some new fields, like radio buttons." ); ?>
                             </div>
-                            <span class="versions"> { <?php _e( "Available in", 'wpdev-booking-overview' ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Personal, Business Small/Medium/Large, MultiUser</a> <?php _e( "versions", 'wpdev-booking-overview' ); ?> }</span>
+                            <span class="versions"> { <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Personal, Business Small/Medium/Large, MultiUser</a> <?php echo( "versions" ); ?> }</span>
                         </div>
                     </div>
                     
                     
                     <div class="changelog">
                         <div class="feature-section images-stagger-right">
-                            <h3><?php _e( "Payments and Costs.", 'wpdev-booking-overview' ); ?></h3> 
+                            <h3><?php echo( "Payments and Costs." ); ?></h3> 
                                 <img src="<?php echo $this->asset_path; ?>5.0/payment-forms.png" style="border: medium none;box-shadow: 0 1px 3px #777777;margin-top: -20px;width: auto;">
                             <h4>Authorize.Net</h4>
-                            <p><?php printf( __( "Integration %s Payment Gateway - Server Integration Method (SIM).", 'wpdev-booking-overview' ),'Authorize.Net'); ?> 
-                               <?php _e( "Integration of this gateway was one of the most our common user requests.", 'wpdev-booking-overview' ); ?> 
-                               <?php _e( "Now it's existing.", 'wpdev-booking-overview' ); ?>
+                            <p><?php printf(  "Integration %s Payment Gateway - Server Integration Method (SIM)." ,'Authorize.Net'); ?> 
+                               <?php echo( "Integration of this gateway was one of the most our common user requests." ); ?> 
+                               <?php echo( "Now it's existing." ); ?>
                             </p>
 
-                            <h4><?php _e( "Currency Format", 'wpdev-booking-overview' ); ?></h4>
-                            <p><?php _e( "Configure format of showing the cost in the payment form.", 'wpdev-booking-overview' ); ?>
-                                <br><span class="versions">{ <?php _e( "Available in", 'wpdev-booking-overview' ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Business Small / Medium / Large, MultiUser</a> <?php _e( "versions", 'wpdev-booking-overview' ); ?> }</span>
+                            <h4><?php echo( "Currency Format" ); ?></h4>
+                            <p><?php echo( "Configure format of showing the cost in the payment form." ); ?>
+                                <br><span class="versions">{ <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Business Small / Medium / Large, MultiUser</a> <?php echo( "versions" ); ?> }</span>
                             </p><br>
                             
-                            <h4><?php _e( "Do More with  Less Actions", 'wpdev-booking-overview' ); ?></h4>     
-                            <p><?php _e( "Assign  Availability, Rates, Valuations days or Deposit amount to the several booking resources in 1 step.", 'wpdev-booking-overview' ); ?> 
-                               <?php _e( "Select several booking resources. Click on Availability, Rates, Valuations days or Deposit button.", 'wpdev-booking-overview' ); ?> 
-                               <?php _e( "Configure and Update settings.  That's it", 'wpdev-booking-overview' ); ?>              
-                               <br><span class="versions">{ <?php _e( "Available in", 'wpdev-booking-overview' ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Business Medium / Large, MultiUser</a> <?php _e( "versions", 'wpdev-booking-overview' ); ?> }</span>
+                            <h4><?php echo( "Do More with  Less Actions" ); ?></h4>     
+                            <p><?php echo( "Assign  Availability, Rates, Valuations days or Deposit amount to the several booking resources in 1 step." ); ?> 
+                               <?php echo( "Select several booking resources. Click on Availability, Rates, Valuations days or Deposit button." ); ?> 
+                               <?php echo( "Configure and Update settings.  That's it" ); ?>              
+                               <br><span class="versions">{ <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Business Medium / Large, MultiUser</a> <?php echo( "versions" ); ?> }</span>
                             </p>
                             
                         </div>
@@ -689,30 +689,30 @@ class WPBC_Welcome {
 
 <div class="changelog"> 
 
-    <h3><?php _e('Under the Hood','wpdev-booking-overview');?></h3>
+    <h3><?php echo('Under the Hood');?></h3>
     <div class="feature-section col three-col">
         <div>                            
-            <h4><?php echo "[denyreason] "; _e( "shortcode for 'Approve' email", 'wpdev-booking-overview' ); ?></h4>                            
-            <p><?php _e( "It means that we can write some text into the 'Reason of cancelation' field for having this custom text in the Approve email template.", 'wpdev-booking-overview' ); ?> 
+            <h4><?php echo "[denyreason] "; echo( "shortcode for 'Approve' email" ); ?></h4>                            
+            <p><?php echo( "It means that we can write some text into the 'Reason of cancelation' field for having this custom text in the Approve email template." ); ?> 
                <br><span class="versions">{ <a href="http://wpbookingcalendar.com" target="_blank">Personal, Business Small / Medium / Large, MultiUser</a> }</span>
             </p>            
         </div>     
         <div>
-            <h4><?php printf( __( "%s Support", 'wpdev-booking-overview' ),'qTranslate'); ?></h4>
-            <p><?php printf( __( "Full support of the %s plugin. ", 'wpdev-booking-overview' ),'qTranslate'); ?> 
-                <?php _e( "Including the search results content and links to the post with booking forms in correct language.", 'wpdev-booking-overview' ); ?>
+            <h4><?php printf(  "%s Support" ,'qTranslate'); ?></h4>
+            <p><?php printf(  "Full support of the %s plugin. " ,'qTranslate'); ?> 
+                <?php echo( "Including the search results content and links to the post with booking forms in correct language." ); ?>
                <br><span class="versions">{ <a href="http://wpbookingcalendar.com" target="_blank">Personal, Business Small / Medium / Large, MultiUser</a> }</span>
             </p>            
             
         </div>
         <div class="last-feature">
-            <h4><?php _e( "Edit Past Bookings", 'wpdev-booking-overview' ); ?></h4>
-            <p><?php _e( "Edit your bookings, where the time or dates have been already in the past.", 'wpdev-booking-overview' ); ?> 
+            <h4><?php echo( "Edit Past Bookings" ); ?></h4>
+            <p><?php echo( "Edit your bookings, where the time or dates have been already in the past." ); ?> 
             <br><span class="versions">{ <a href="http://wpbookingcalendar.com" target="_blank">Personal, Business Small / Medium / Large, MultiUser</a> }</span>
             </p>
 
-            <?php /** ?><h4><?php _e( "Delete your Saved Filter", 'wpdev-booking-overview' ); ?></h4>
-            <p><?php _e( "Delete your Default saved filter template on the Booking Listing page at Filter tab", 'wpdev-booking-overview' ); ?> 
+            <?php /** ?><h4><?php echo( "Delete your Saved Filter" ); ?></h4>
+            <p><?php echo( "Delete your Default saved filter template on the Booking Listing page at Filter tab" ); ?> 
                 <br><span class="versions">{ <a href="http://wpbookingcalendar.com" target="_blank">Personal, Business Small / Medium / Large, MultiUser</a> }</span>
             </p><?php /**/ ?>
             
@@ -722,23 +722,23 @@ class WPBC_Welcome {
     
     <div class="feature-section col three-col">
         <div>
-            <h4><?php _e( "Checking End Time only", 'wpdev-booking-overview' ); ?></h4>
-            <p><?php _e( "Set checking is only for end time of bookings for Today.", 'wpdev-booking-overview' ); ?>  
-               <?php _e( "So start time could be already in a past.", 'wpdev-booking-overview' ); ?> 
-               <?php _e( "Reactivate old checking using", 'wpdev-booking-overview' ); ?> JavaScript <code>is_check_start_time_gone=true;</code>
+            <h4><?php echo( "Checking End Time only" ); ?></h4>
+            <p><?php echo( "Set checking is only for end time of bookings for Today." ); ?>  
+               <?php echo( "So start time could be already in a past." ); ?> 
+               <?php echo( "Reactivate old checking using" ); ?> JavaScript <code>is_check_start_time_gone=true;</code>
             <br><span class="versions">{ <a href="http://wpbookingcalendar.com" target="_blank">Business Small / Medium / Large, MultiUser</a> }</span>
             </p>
         </div>        
         <div>
-            <h4><?php _e( "Set cost for the 'Check Out' date", 'wpdev-booking-overview' ); ?></h4>                            
-            <p><?php printf( __( "Possibility to use new reserved word %s (Check Out date) in the Valuation days cost settings page for the field 'For'. So you can define the cost of the last selected date.", 'wpdev-booking-overview' ),'<strong><code>LAST</code></strong>'); ?>
+            <h4><?php echo( "Set cost for the 'Check Out' date" ); ?></h4>                            
+            <p><?php printf(  "Possibility to use new reserved word %s (Check Out date) in the Valuation days cost settings page for the field 'For'. So you can define the cost of the last selected date." ,'<strong><code>LAST</code></strong>'); ?>
                <br><span class="versions">{ <a href="http://wpbookingcalendar.com" target="_blank">Business Medium / Large, MultiUser</a> }</span>
             </p>
 
         </div>    
         <div class="last-feature">            
-            <h4><?php _e( "Advanced Additional Cost", 'wpdev-booking-overview' ); ?></h4>
-            <p><?php printf( __( "Set additional cost of the booking as percentage of the original booking cost. This original booking cost doesn't have impact from any other additional cost settings. Usage: just write %s sign before percentage number. Example: %s.", 'wpdev-booking-overview' ),"'+'", "+50%"); ?>
+            <h4><?php echo( "Advanced Additional Cost" ); ?></h4>
+            <p><?php printf(  "Set additional cost of the booking as percentage of the original booking cost. This original booking cost doesn't have impact from any other additional cost settings. Usage: just write %s sign before percentage number. Example: %s." ,"'+'", "+50%"); ?>
             <br><span class="versions">{ <a href="http://wpbookingcalendar.com" target="_blank">Business Medium / Large, MultiUser</a> }</span>   
             </p>                        
         </div>
@@ -749,21 +749,21 @@ class WPBC_Welcome {
     
     <div class="feature-section col three-col">
         <div>
-            <h4><?php _e( "Set 'Check In/Out' dates as Available", 'wpdev-booking-overview' ); ?></h4>
-            <p><?php _e( "Set 'check in/out' dates as available for resources with capacity higher than one. It's useful, if check in date of booking have to be the same as check out date of other booking.", 'wpdev-booking-overview' ); ?>
+            <h4><?php echo( "Set 'Check In/Out' dates as Available" ); ?></h4>
+            <p><?php echo( "Set 'check in/out' dates as available for resources with capacity higher than one. It's useful, if check in date of booking have to be the same as check out date of other booking." ); ?>
             <br><span class="versions">{ <a href="http://wpbookingcalendar.com" target="_blank">Business Large, MultiUser</a> }</span>
             </p>
         </div>
         <div>
-            <h4><?php _e( "Visitors Selection in Search Result", 'wpdev-booking-overview' ); ?></h4>
-            <p><?php _e( "Auto selection of the correct visitor number in the booking form, when the user redirected from the search form.", 'wpdev-booking-overview' ); ?> 
+            <h4><?php echo( "Visitors Selection in Search Result" ); ?></h4>
+            <p><?php echo( "Auto selection of the correct visitor number in the booking form, when the user redirected from the search form." ); ?> 
             <br><span class="versions">{ <a href="http://wpbookingcalendar.com" target="_blank">Business Large, MultiUser</a> }</span>    
             </p>
             
         </div>
         <div class="last-feature">
-            <h4><?php _e( "Use 'Unavailable days from today' settings in Search Form", 'wpdev-booking-overview' ); ?></h4>
-            <p><?php _e( "Using the settings of 'Unavailable days from today' for the calendars in the search form.", 'wpdev-booking-overview' ); ?>
+            <h4><?php echo( "Use 'Unavailable days from today' settings in Search Form" ); ?></h4>
+            <p><?php echo( "Using the settings of 'Unavailable days from today' for the calendars in the search form." ); ?>
             <br><span class="versions">{ <a href="http://wpbookingcalendar.com" target="_blank">Business Large, MultiUser</a> }</span>    
             </p>
             
@@ -775,8 +775,8 @@ class WPBC_Welcome {
     
     <div class="feature-section col two-col">
         <div>
-            <h4><?php _e( "Shortcodes for Emails and Content Form", 'wpdev-booking-overview' ); ?></h4>                            
-            <p><?php _e( "Long list of useful shortcodes for the Email Templates and the 'Content of Booking Fields' form", 'wpdev-booking-overview' ); ?>:  
+            <h4><?php echo( "Shortcodes for Emails and Content Form" ); ?></h4>                            
+            <p><?php echo( "Long list of useful shortcodes for the Email Templates and the 'Content of Booking Fields' form" ); ?>:  
                 <code>[cost_hint]</code>, 
                 <code>[original_cost_hint]</code>, 
                 <code>[additional_cost_hint]</code>, 
@@ -797,8 +797,8 @@ class WPBC_Welcome {
              <span class="versions">{ <a href="http://wpbookingcalendar.com" target="_blank">Business Medium / Large, MultiUser</a> }</span>
         </div>    
         <div class="last-feature">            
-            <h4><?php _e( "New Shortcodes for Hints in booking form.", 'wpdev-booking-overview' ); ?></h4>                            
-            <p><?php printf(__( "New shortcodes for showing real-time hints (like %s) inside of the booking form", 'wpdev-booking-overview' ),'[cost_hint]'); ?>:
+            <h4><?php echo( "New Shortcodes for Hints in booking form." ); ?></h4>                            
+            <p><?php printf( "New shortcodes for showing real-time hints (like %s) inside of the booking form" ,'[cost_hint]'); ?>:
                 <code>[deposit_hint]</code>, 
                 <code>[balance_hint]</code>, 
                 <code>[check_in_date_hint]</code>, 
@@ -819,14 +819,14 @@ class WPBC_Welcome {
     
     
     
-    <p><?php _e( "Many other improvements and small issue fixing.", 'wpdev-booking-overview' ); ?> <?php 
-       printf( __( 'For more information, see %sthe release notes%s', 'wpdev-booking-overview' ),'<a href="http://wpbookingcalendar.com/changelog/" target="_blank">','</a>') ?>.</p>                            
+    <p><?php echo( "Many other improvements and small issue fixing." ); ?> <?php 
+       printf(  'For more information, see %sthe release notes%s' ,'<a href="http://wpbookingcalendar.com/changelog/" target="_blank">','</a>') ?>.</p>                            
 
 </div>
 
                                 
                     <div class="return-to-dashboard">
-                            <a href="<?php echo esc_url( admin_url( add_query_arg( array( 'page' =>  WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME . 'wpdev-booking-option' ), 'admin.php' ) ) ); ?>"><?php _e( 'Go to WP Booking Calendar Settings', 'wpdev-booking-overview' ); ?></a>
+                            <a href="<?php echo esc_url( admin_url( add_query_arg( array( 'page' =>  WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME . 'wpdev-booking-option' ), 'admin.php' ) ) ); ?>"><?php echo( 'Go to WP Booking Calendar Settings' ); ?></a>
                     </div>
 
 		</div>
@@ -995,13 +995,15 @@ function wpbc_welcome_panel() {
 </style>                
 <div id="wpbc-panel-get-started" class="wpbc-panel" style="display:none;"> <div class="welcome-panel"> 
 <?php 
+     
     $is_panel_visible = false;
     if ( (class_exists('WPBC_Dismiss')) && (! wpdev_bk_is_this_demo() ) ){
         global $wpbc_Dismiss;
         $is_panel_visible = $wpbc_Dismiss->render(array( 'id'    =>  'wpbc-panel-get-started',
-                                     'title' =>  __( 'Dismiss' , 'wpdev-booking-overview' )
+                                     'title' =>  sprintf( __('Dismiss' , 'wpdev-booking' )  )
                               ));
     }
+    
     if ($is_panel_visible)
         wpbc_welcome_panel_content(); 
 ?> 
@@ -1010,78 +1012,62 @@ function wpbc_welcome_panel() {
 }
 
 function wpbc_welcome_panel_content() {
+    global $wpdb;
 ?>
     <div class="welcome-panel-content">
-    <p class="about-description"><?php _e( 'We&#8217;ve assembled some links to get you started:' ); ?></p>
+    <p class="about-description"><?php _e( 'We&#8217;ve assembled some links to get you started:' , 'wpdev-booking'); ?></p>
     <div class="welcome-panel-column-container">
         <div class="welcome-panel-column">
-            <h4><?php _e( 'Get Started' ,'wpdev-booking-overview'); ?></h4>
+            <h4><?php _e( 'Get Started' , 'wpdev-booking'  ); ?></h4>
             <ul>
-                <li><?php printf( '<div class="welcome-icon">' . 
-                        __( 'Insert booking form %sshortcode%s into your %sPost%s or %sPage%s' , 'wpdev-booking-overview' ) .
-                        '</div>',
+                <li><div class="welcome-icon"><?php printf( __('Insert booking form %sshortcode%s into your %sPost%s or %sPage%s', 'wpdev-booking'), 
                         '<strong>','</strong>', 
                         '<a href="'.admin_url( 'edit.php' ).'">', '</a>', 
-                        '<a href="'.admin_url( 'edit.php?post_type=page' ).'">', '</a>'); ?></li>                            
+                        '<a href="'.admin_url( 'edit.php?post_type=page' ).'">', '</a>'); ?></div></li>                            
 
-                <li><?php printf( '<div class="welcome-icon">' . 
-                        __( 'or add booking calendar %sWidget%s to your sidebar.'  , 'wpdev-booking-overview' ) .
-                        '</div>',
-                        '<a href="'.admin_url( 'widgets.php' ).'">', '</a>'); ?></li>                            
+                <li><div class="welcome-icon"><?php printf( __('or add booking calendar %sWidget%s to your sidebar.', 'wpdev-booking'), 
+                        '<a href="'.admin_url( 'widgets.php' ).'">', '</a>'); ?></div></li>                            
 
-                <li><?php printf( '<div class="welcome-icon">' .                             
-                        __( 'Check %show todo%s that and what %sshortcodes%s are available.' , 'wpdev-booking-overview' ).
-                        '</div>', 
+                <li><div class="welcome-icon"><?php printf( __('Check %show todo%s that and what %sshortcodes%s are available.', 'wpdev-booking'), 
                         '<a href="http://wpbookingcalendar.com/help/inserting-booking-form/" target="_blank">', '</a>', 
-                        '<a href="http://wpbookingcalendar.com/help/booking-calendar-shortcodes/" target="_blank">', '</a>' ); ?></li>
-                <li><?php printf( '<div class="welcome-icon">' .                             
-                        __( 'Add new booking from your post/page or from %sAdmin Panel%s.' , 'wpdev-booking-overview'  ).
-                        '</div>', 
-                        '<a href="'. esc_url( admin_url( add_query_arg( array( 'page' =>  WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME . 'wpdev-booking-reservation' ), 'admin.php' ) ) ) .'">', '</a>' ); ?></li>                    
+                        '<a href="http://wpbookingcalendar.com/help/booking-calendar-shortcodes/" target="_blank">', '</a>' ); ?></div></li>
+                <li><div class="welcome-icon"><?php printf( __('Add new booking from your post/page or from %sAdmin Panel%s.', 'wpdev-booking'), 
+                        '<a href="'. esc_url( admin_url( add_query_arg( array( 'page' =>  WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME . 'wpdev-booking-reservation' ), 'admin.php' ) ) ) .'">', '</a>' ); ?></div></li>                    
             </ul>
         </div>
         <div class="welcome-panel-column">
-                <h4><?php _e( 'Next Steps' ,'wpdev-booking-overview'); ?></h4>
+                <h4><?php _e( 'Next Steps' , 'wpdev-booking' ); ?></h4>
                 <ul>
-                    <li><?php printf( '<div class="welcome-icon">' . 
-                        __( 'Check %sBooking Listing%s page for new bookings.' , 'wpdev-booking-overview'   ) .
-                        '</div>',                            
+                    <li><div class="welcome-icon"><?php printf( __( 'Check %sBooking Listing%s page for new bookings.', 'wpdev-booking'), 
                         '<a href="'. esc_url( admin_url( add_query_arg( array( 'page' =>  WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME . 'wpdev-booking', 'view_mode' => 'vm_listing' ), 'admin.php' ) ) ) .'">', 
-                        '</a>' ); ?></li>                                                    
-                    <li><?php printf( '<div class="welcome-icon">' . 
-                        __( 'Configure booking %sSettings%s.' , 'wpdev-booking-overview'   ) .
-                        '</div>',                            
+                        '</a>' ); ?></div></li>                                                    
+                    <li><div class="welcome-icon"><?php printf(  __( 'Configure booking %sSettings%s.', 'wpdev-booking'), 
                         '<a href="'. esc_url( admin_url( add_query_arg( array( 'page' =>  WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME . 'wpdev-booking-option' ), 'admin.php' ) ) ) .'">', 
-                        '</a>' ); ?></li>                            
-                    <li><?php printf( '<div class="welcome-icon">' . 
-                        __( 'Configure predefined set of your %sForm Fields%s.' , 'wpdev-booking-overview'   ) .
-                        '</div>',                            
+                        '</a>' ); ?></div></li>                            
+                    <li><div class="welcome-icon"><?php printf( __( 'Configure predefined set of your %sForm Fields%s.', 'wpdev-booking'), 
                         '<a href="'. esc_url( admin_url( add_query_arg( array( 'page' =>  WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME . 'wpdev-booking-option', 'tab'=>'form' ), 'admin.php' ) ) ) .'">', 
-                        '</a>' ); ?></li>                            
+                        '</a>' ); ?></div></li>
                 </ul>
         </div>
         <div class="welcome-panel-column welcome-panel-last">
-                <h4><?php _e( 'Have a questions?' ,'wpdev-booking-overview'); ?></h4>
+                <h4><?php _e( 'Have a questions?' , 'wpdev-booking'); ?></h4>
                 <ul>
-                    <li><?php printf( '<div class="welcome-icon">' . 
-                        __( 'Check out our %sHelp%s' , 'wpdev-booking-overview'   ) .
-                        '</div>',                            
+                    <li><div class="welcome-icon"><?php printf( __( 'Check out our %sHelp%s', 'wpdev-booking'), 
                         '<a href="http://wpbookingcalendar.com/help/" target="_blank">', 
-                        '</a>' ); ?></li>                            
-                    <li><?php printf( '<div class="welcome-icon">' . 
-                        __( 'See %sFAQ%s.' , 'wpdev-booking-overview'   ) .
-                        '</div>',                            
+                        '</a>' ); ?></div></li>
+                    <li><div class="welcome-icon"><?php printf( __( 'See %sFAQ%s.', 'wpdev-booking'), 
                         '<a href="http://wpbookingcalendar.com/faq/" target="_blank">', 
-                        '</a>' ); ?></li>                            
-                    <li><?php printf( '<div class="welcome-icon">' . 
-                        __( 'Still having questions? Contact %sSupport%s.' , 'wpdev-booking-overview'   ) .
-                        '</div>',                            
+                        '</a>' ); ?></div></li>
+                    <li><div class="welcome-icon"><?php printf( __( 'Still having questions? Contact %sSupport%s.', 'wpdev-booking'), 
                         '<a href="http://wpbookingcalendar.com/support/" target="_blank">', 
-                        '</a>' ); ?></li>                            
+                        '</a>' ); ?></div></li>
                 </ul>
         </div>
     </div>
-    <?php printf( '<div class="welcome-icon welcome-widgets-menus" style="text-align:right;font-style:italic;">' . __( 'Need even more functionality? Check <a href="%1$s" target="_blank">higher versions</a>' ) . '.</div>', 'http://wpbookingcalendar.com/features/' ); ?>
+        <div class="welcome-icon welcome-widgets-menus" style="text-align:right;font-style:italic;"><?php 
+        printf( __( 'Need even more functionality? Check %s higher versions %s', 'wpdev-booking'),
+                '<a href="http://wpbookingcalendar.com/features/" target="_blank">', '</a>' ); ?>
+        </div>
     </div> 
     <?php
 }

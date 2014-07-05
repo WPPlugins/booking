@@ -4,7 +4,7 @@ Donate link: http://wpbookingcalendar.com/buy/
 Tags:  booking, booking calendar, accommodations, appointment, availability, availability calendar, bed and breakfast, booking form, booking system, bookings, calendar, contact form, event, event calendar, events, hotel, meeting, online booking calendar, online reservation, reservation, reservation plugin, rooms, schedule, scheduling
 Requires at least: 3.3
 Tested up to: 3.9.1
-Stable tag: 5.1.3
+Stable tag: 5.1.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -148,6 +148,23 @@ If you have any further questions, please fill free to <a href="mailto:support@w
 10. **Calendar Skins**. Select calendar skin for better fitting to your site design.
 
 == Changelog ==
+= 5.1.4 =
+- Features and issue fixings in All versions:
+ * Improvement. Huge source code refactoring.
+ * Improvement. New way of JS and CSS loading.
+ * Improvement. New way of JavaScript variables definition.
+ * Improvement. New way of sending all Ajax requests.
+ * Updates Polish translation, by Danek Szczepan
+- Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
+ * Improvement. Ability to pass check of "required checkbox", if only one options was checking, and not all as it was previously. Exmaple: [checkbox* MyOption "Option 1 " "Option 2" "Option 3"]  (Personal, Business Small/Medium/Large, MultiUser)
+ * Improvement. Move the "Save chnages" button and actions selection at the Booking > Resources page to the top of resource listing table. (Personal, Business Small/Medium/Large, MultiUser)
+ * Trick. Ability to use in the URL at Booking > Resources ... pages this parameter "&hide=child" to do not show any child resources in the list (Business Large, MultiUser)
+ * Decreese the number of booking resources from 500 to 100 at the Add Resources page, which possible to create during 1 process (Business Large, MultiUser)
+ * Fix of JavaScript error, during range days selection  mode using 1 mouse click, if we was using the "options" parameter  in the booking shortcode and condition for the start-day selection. (Business Medium/Large, MultiUser)
+ * Fix. Adding recehcking of the cost  of parent resource during creation of new child resource. Previously  if the parent resource cost have just empty space "" (not the 0),  its can generate error during creation  of the child resource. (Business Large, MultiUser)
+ * Fix issue of showing paypal payment form during payment request, if was active authorize.net payment system and paypal was disabling at the settings page.(Business Small/Medium/Large, MultiUser)
+ * Fix issue of days selections, when  using the "options" parameter for the custom  days selections for specific week days (Business Medium/Large, MultiUser)
+
 = 5.1.3 =
 - Features and issue fixings in All versions:
  * Booking Calendar icon was changing to fit  WordPress styles.
@@ -157,7 +174,7 @@ If you have any further questions, please fill free to <a href="mailto:support@w
  * Fix CSS of Booking Calendar insert button on Edit post page for "Text mode".
  * Fix. Removed gray-grad.png images for the headers background. In the new WP versions, its can be reason of "File does not exist error" in apache logs.
 - Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
- * New. Adding EMAIL VERIFICATION field to booking form. Description  of usage: The rule for assigning verifications email in CSS parameter: "class:same_as_email". Its must start with this reserved words: "same_as_" and then have to go the name of your Primary email field. Example: Confirm  Email:[email* other_verify_email class:same_as_email]
+ * New. Adding EMAIL VERIFICATION field to booking form. Description  of usage: The rule for assigning verifications email in CSS parameter: "class:same_as_email". Its must start with this reserved words: "same_as_" and then have to go the name of your Primary email field. Example: Confirm  Email:[email* other_verify_email class:same_as_email]  (Personal, Business Small/Medium/Large, MultiUser)
  * Added several default templates for the Search Availability form on the Booking Settings Search page. (Business Large, MultiUser)
  * Impoved styles of the Search Availability form. Now exist separate CSS file (search-form.css) for the style customization of search  form. (Business Large, MultiUser)
  * Impoved styles of the Search results form. (Business Large, MultiUser)
@@ -375,22 +392,23 @@ Responsive, stylish and easy to use Booking Admin Panel. Many other improvements
 Plugin supports following languages:
 
 - English
-- Italian[18% Completed]
-- Spanish[17% Completed]
-- French[39% Completed]
-- German[8% Completed]
-- Danish[84% Completed]
-- Dutch[23% Completed]
-- Belorussian[14% Completed]
-- Russian[26% Completed]
-- Polish[20% Completed]
-- Croatian[99% Completed]
-- Slovak [45% Completed]
-- Hebrew[21% Completed]
+- Polish [100% Completed]
+- Croatian[95% Completed]
+- Norwegian[81% Completed]
+- Danish[82% Completed]
+- Slovak [43% Completed]
+- French[37% Completed]
 - Swedish[28% Completed]
-- Norwegian[84% Completed]
-- Brazilian Portuguese [25% Completed]
+- Russian[25% Completed]
+- Brazilian Portuguese [24% Completed]
+- Dutch[23% Completed]
+- Hebrew[20% Completed]
 - Czech [20% Completed]
+- Italian[17% Completed]
+- Spanish[16% Completed]
+- Belorussian[13% Completed]
+- German[8% Completed]
+
 
 Please recheck the status of each translation, before using plugin. 
 We open for your help in new translations or correcting existing ones. You can translate to new language or update exist one, using this [tutorial of translation](http://wpbookingcalendar.com/faq/make-translation-of-wp-plugin/)

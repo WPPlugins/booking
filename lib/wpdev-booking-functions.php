@@ -1,4 +1,6 @@
-<?php if ( (! isset( $_GET['merchant_return_link'] ) ) && (! isset( $_GET['payed_booking'] ) ) && ( (! isset($_GET['pay_sys']) ) || ($_GET['pay_sys'] != 'authorizenet') ) && (!function_exists ('get_option'))   ) { die('You do not have permission to direct access to this file !!!'); }
+<?php 
+
+if ( ! defined( 'ABSPATH' ) ) exit;                                             // Exit if accessed directly
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     //  S u p p o r t    f u n c t i o n s       ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -1326,6 +1328,7 @@
             echo "<div style=''><pre class='prettyprint linenums' style=''>";
             print_r ( $var );
             echo "</pre></div>";
+            echo '<script type="text/javascript"> jQuery(".ajax_respond_insert").css("display","block"); jQuery(".ajax_respond").css("display","block"); </script>';
             if ($makeexit) {
                 echo '<div style="font-size:18px;float:right;">' . get_num_queries(). '/'  . timer_stop(0, 3) . 'qps</div>';
                 exit;
@@ -1635,7 +1638,6 @@
             $all_headers = $default_headers;
         }
 
-
         foreach ( $all_headers as $field => $regex ) {
             preg_match( '/' . preg_quote( $regex, '/' ) . ':(.*)$/mi', $file_data, ${$field});
             if ( !empty( ${$field} ) )
@@ -1824,11 +1826,11 @@
     function wpdev_ajax_check_bk_news( $sub_url = '' ){
 
         $v=array();
-        if (class_exists('wpdev_bk_personal'))            $v[] = 'wpdev_bk_personal';
-        if (class_exists('wpdev_bk_biz_s'))        $v[] = 'wpdev_bk_biz_s';
-        if (class_exists('wpdev_bk_biz_m'))   $v[] = 'wpdev_bk_biz_m';
-        if (class_exists('wpdev_bk_biz_l'))          $v[] = 'wpdev_bk_biz_l';
-        if (class_exists('wpdev_bk_multiuser'))      $v[] = 'wpdev_bk_multiuser';
+        if (class_exists('wpdev_bk_personal'))          $v[] = 'wpdev_bk_personal';
+        if (class_exists('wpdev_bk_biz_s'))             $v[] = 'wpdev_bk_biz_s';
+        if (class_exists('wpdev_bk_biz_m'))             $v[] = 'wpdev_bk_biz_m';
+        if (class_exists('wpdev_bk_biz_l'))             $v[] = 'wpdev_bk_biz_l';
+        if (class_exists('wpdev_bk_multiuser'))         $v[] = 'wpdev_bk_multiuser';
 
         $obc_settings = array();
         $ver = get_bk_option('bk_version_data');
@@ -1856,6 +1858,10 @@
 
            $string = ($result['body']);                                         //$string = str_replace( "'", '&#039;', $string );
            echo $string;
+           echo ' <script type="text/javascript"> ';  
+           echo '    jQuery("#ajax_bk_respond").after( jQuery("#ajax_bk_respond #bk_news_loaded") );';
+           echo '    jQuery("#bk_news_loaded").slideUp(1).slideDown(1500);';
+           echo ' </script> ';
 
         } else  /**/
             { // Some error appear
@@ -1865,6 +1871,8 @@
             echo '</div>';
             echo ' <script type="text/javascript"> ';
             echo '    document.getElementById("bk_news").style.display="none";';
+            echo '    jQuery("#ajax_bk_respond").after( jQuery("#ajax_bk_respond #bk_errror_loading") );';
+            echo '    jQuery("#bk_errror_loading").slideUp(1).slideDown(1500);';
             echo '    jQuery("#bk_news_section").animate({opacity:1},3000).slideUp(1500);';
             echo ' </script> ';
         }
@@ -1890,8 +1898,6 @@
                     'admin_email'        => get_option('admin_email')
         );
 
-
-
         update_bk_option( 'bk_version_data' ,  serialize($params) );
 
         $request = new WP_Http();
@@ -1905,18 +1911,26 @@
 
            $string = ($result['body']);                                         //$string = str_replace( "'", '&#039;', $string );
            echo $string;
-
+           echo ' <script type="text/javascript"> ';  
+           echo '    jQuery("#ajax_respond").after( jQuery("#ajax_respond #bk_registration_info") );';           
+           echo ' </script> ';
+           
         } else  /**/
             { // Some error appear
-            echo '<div id="bk_errror_loading" class="warning_message" style="font-weight:normal;font-size:12px;">';
-            _e('Warning!!! Some error is occur. ', 'wpdev-booking'); echo '<br /><strong>';
+            echo '<div id="bk_errror_loading" class="warning_message" style="font-weight:normal;font-size:1.2em;">';
+            echo '<h3>'; _e('Warning! Some error occur, during sending registration request.', 'wpdev-booking'); echo '</h3>';
+            
             if (is_wp_error($result))  echo $result->get_error_message();
             else                       echo $result['response']['message'];
-            echo '<br />';
-            _e('Please contact by email (with  info about order number and used site) for finishing the registrations', 'wpdev-booking'); echo ' <a href="mailto:activate@wpbookingcalendar.com">activate@wpbookingcalendar.com</a>';
+            echo '<br /><br />';
+            _e('Please refresh this page and if the same error appear again contact support by email (with  info about order number and website) for finishing the registrations', 'wpdev-booking'); echo ' <a href="mailto:activate@wpbookingcalendar.com">activate@wpbookingcalendar.com</a>';
             echo '</strong></div>';
             echo ' <script type="text/javascript"> ';
             echo '    document.getElementById("ajax_message").style.display="none";';
+            
+            echo '    jQuery("#ajax_respond").after( jQuery("#ajax_respond #bk_errror_loading") );';
+            echo '    jQuery("#bk_errror_loading").slideUp(1).slideDown(1500);';
+            
             echo '    jQuery("#recheck_version").animate({opacity:1},3000).slideUp(1500);';
             echo ' </script> ';
         }
@@ -1949,7 +1963,7 @@
     // Show Ajax message at the top of page //////////////////////////////////////////////////////////////////////////////////////////////////////
     if (!function_exists ('wpdev_bk_show_ajax_message')) {
          function wpdev_bk_show_ajax_message($mess, $show_time = 3000, $is_hide=false) {
-        ?> <script type="text/javascript">
+        ?> <script type="text/javascript"> 
             document.getElementById('ajax_working').innerHTML =
             '<div class="updated ajax_message" id="ajax_message">\n\
                 <div style="float:left;">'+'<?php echo $mess; ?>'+'</div> \n\

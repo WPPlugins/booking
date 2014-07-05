@@ -1,5 +1,23 @@
-<?php
+<?php 
+/**
+ * @version 1.0
+ * @package Booking Calendar 
+ * @subpackage Settings
+ * @category Interface
+ * 
+ * @author wpdevelop
+ * @link http://wpbookingcalendar.com/
+ * @email info@wpbookingcalendar.com
+ *
+ * @modified 2014.05.18
+ */
 
+if ( ! defined( 'ABSPATH' ) ) exit;                                             // Exit if accessed directly
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//  S e t t i n g s                ///////////////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     // Show Settings content of main page
     function wpdev_bk_settings_general() {
 
@@ -257,9 +275,6 @@
                     <div <?php $my_close_open_win_id = 'bk_general_settings_main'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle','wpdev-booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
                         <h3 class='hndle'><span><?php _e('Main', 'wpdev-booking'); ?></span></h3> <div class="inside">
                             <table class="form-table"><tbody>
-
-                            <?php  // make_bk_action('wpdev_bk_general_settings_a'); ?>
-
 
                             <tr valign="top">
                                 <th scope="row"><label for="email_reservation_adress" ><?php _e('Admin email', 'wpdev-booking'); ?>:</label></th>
@@ -1043,7 +1058,7 @@
 
                     <div style="width:100%;border:none; clear:both;margin:10px 0px;" id="bk_news_section"> 
                             <div id="bk_news"><span style="font-size:11px;text-align:center;">Loading...</span></div>
-                            <div id="ajax_bk_respond" style=""></div>
+                            <div id="ajax_bk_respond" style="display:none;"></div>
                                     <?php /*
                                     $response = wp_remote_post( OBC_CHECK_URL . 'info/', array() );
 
@@ -1058,13 +1073,15 @@
                                     ?>                    
                             <script type="text/javascript">
                                 jQuery.ajax({                                           // Start Ajax Sending
-                                    url: '<?php echo WPDEV_BK_PLUGIN_URL , '/' ,  WPDEV_BK_PLUGIN_FILENAME ; ?>' ,
+                                    // url: '<?php echo WPDEV_BK_PLUGIN_URL , '/' ,  WPDEV_BK_PLUGIN_FILENAME ; ?>' ,
+                                    url: '<?php echo admin_url( 'admin-ajax.php' ); ?>',
                                     type:'POST',
                                     success: function (data, textStatus){if( textStatus == 'success')   jQuery('#ajax_bk_respond').html( data );},
                                     error:function (XMLHttpRequest, textStatus, errorThrown){window.status = 'Ajax sending Error status:'+ textStatus;
                                     },                            
                                     data:{
-                                        ajax_action : 'CHECK_BK_FEATURES',
+                                        // ajax_action : 'CHECK_BK_FEATURES',
+                                        action : 'CHECK_BK_FEATURES',
                                         wpbc_nonce: document.getElementById('wpbc_admin_panel_nonce').value         
                                     }
                                 });
@@ -1096,8 +1113,6 @@
         }
     }
 
-    // S e t t i n g s /////////////////////////////////////////////////////
-    //
     // Settings for selecting default booking resource
     function wpdev_bk_settings_legend_section(){
             if (isset($_POST['booking_legend_text_for_item_available'])) {
@@ -1220,256 +1235,256 @@
         <?php
     }
 
-    
-        function wpdev_bk_settings_form_labels(){ 
-            ?>
-            <div class="clear" style="height:0px;"></div>
-            <div id="ajax_working"></div>
-            <div id="poststuff0" class="metabox-holder">
-                <form  name="post_settings_form_fields" action="" method="post" id="post_settings_form_fields" class="form-horizontal">
-                
-                  <div id="visibility_container_form_fields" class="visibility_container wpdevbk" style="display:block;">
-                    <div class='meta-box'>
-                        <div <?php $my_close_open_win_id = 'bk_settings_form_fields'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle','wpdev-booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
-                            <h3 class='hndle'><span><?php _e('Form fields labels', 'wpdev-booking'); ?></span></h3><div class="inside">
 
-                                
-                                <?php // FIELD # 1 //////////////////////////////////////////////////////////////////////////////////////////////////////////
-                                if (isset( $_POST['Submit'] )) {
-                                    
-                                    if (isset( $_POST['booking_form_field_active1'] )) $booking_form_field_active1 = 'On';
-                                    else                                               $booking_form_field_active1 = 'Off';
-                                    update_bk_option( 'booking_form_field_active1',    $booking_form_field_active1 );
-                                
-                                    if (isset( $_POST['booking_form_field_required1'] )) $booking_form_field_required1 = 'On';
-                                    else                                                 $booking_form_field_required1 = 'Off';
-                                    update_bk_option( 'booking_form_field_required1',    $booking_form_field_required1 );
-                                
-                                    update_bk_option( 'booking_form_field_label1',    $_POST['booking_form_field_label1'] );
-                                }
-                                $booking_form_field_active1 = get_bk_option( 'booking_form_field_active1');
-                                $booking_form_field_required1 = get_bk_option( 'booking_form_field_required1');
-                                $booking_form_field_label1 = get_bk_option( 'booking_form_field_label1');
+    function wpdev_bk_settings_form_labels(){ 
+        ?>
+        <div class="clear" style="height:0px;"></div>
+        <div id="ajax_working"></div>
+        <div id="poststuff0" class="metabox-holder">
+            <form  name="post_settings_form_fields" action="" method="post" id="post_settings_form_fields" class="form-horizontal">
 
-                                ?>
-                                <div class="control-group">
-                                  <label for="name" class="control-label" style="font-weight:bold;"><?php _e('Field Label', 'wpdev-booking'); ?> #1:</label>
-                                  <div class="controls"> 
-                                      
-                                    <input type="text" class="large-text" 
-                                           name="booking_form_field_label1" value="<?php echo $booking_form_field_label1; ?>">&nbsp;&nbsp;&nbsp;
-                                    
-                                    <label class="checkbox inline">
-                                        <input type="checkbox"  name="booking_form_field_active1"
-                                            <?php if ($booking_form_field_active1 == 'On') {echo ' checked="checked" ';} ?>  
-                                            value="<?php echo $booking_form_field_active1; ?>" >
-                                        <?php _e('Active', 'wpdev-booking'); ?>
-                                    </label> 
-                                    
-                                    <label class="checkbox inline">
-                                        <input type="checkbox"  name="booking_form_field_required1"
-                                            <?php if ($booking_form_field_required1 == 'On') {echo ' checked="checked" ';} ?>  
-                                            value="<?php echo $booking_form_field_required1; ?>" >
-                                        <?php _e('Required', 'wpdev-booking'); ?>
-                                    </label> 
-                                    
-                                    <p class="help-block"><?php _e('Activate or deactivate field and change the label title', 'wpdev-booking'); ?></p>
-                                  </div>
-                                </div>
-
-                                <?php // FIELD # 2 //////////////////////////////////////////////////////////////////////////////////////////////////////////
-                                if (isset( $_POST['Submit'] )) {
-                                    
-                                    if (isset( $_POST['booking_form_field_active2'] )) $booking_form_field_active2 = 'On';
-                                    else                                               $booking_form_field_active2 = 'Off';
-                                    update_bk_option( 'booking_form_field_active2',    $booking_form_field_active2 );
-                                
-                                    if (isset( $_POST['booking_form_field_required2'] )) $booking_form_field_required2 = 'On';
-                                    else                                                 $booking_form_field_required2 = 'Off';
-                                    update_bk_option( 'booking_form_field_required2',    $booking_form_field_required2 );
-                                
-                                    update_bk_option( 'booking_form_field_label2',    $_POST['booking_form_field_label2'] );
-                                }
-                                $booking_form_field_active2 = get_bk_option( 'booking_form_field_active2');
-                                $booking_form_field_required2 = get_bk_option( 'booking_form_field_required2');
-                                $booking_form_field_label2 = get_bk_option( 'booking_form_field_label2');
-
-                                ?>
-                                <div class="control-group">
-                                  <label for="name" class="control-label" style="font-weight:bold;"><?php _e('Field Label', 'wpdev-booking'); ?> #2:</label>
-                                  <div class="controls"> 
-                                      
-                                    <input type="text" class="large-text" 
-                                           name="booking_form_field_label2" value="<?php echo $booking_form_field_label2; ?>">&nbsp;&nbsp;&nbsp;
-                                    
-                                    <label class="checkbox inline">
-                                        <input type="checkbox"  name="booking_form_field_active2"
-                                            <?php if ($booking_form_field_active2 == 'On') {echo ' checked="checked" ';} ?>  
-                                            value="<?php echo $booking_form_field_active2; ?>" >
-                                        <?php _e('Active', 'wpdev-booking'); ?>
-                                    </label> 
-                                    
-                                    <label class="checkbox inline">
-                                        <input type="checkbox"  name="booking_form_field_required2"
-                                            <?php if ($booking_form_field_required2 == 'On') {echo ' checked="checked" ';} ?>  
-                                            value="<?php echo $booking_form_field_required2; ?>" >
-                                        <?php _e('Required', 'wpdev-booking'); ?>
-                                    </label> 
-                                    
-                                    <p class="help-block"><?php _e('Activate or deactivate field and change the label title', 'wpdev-booking'); ?></p>
-                                  </div>
-                                </div>
-
-                                <?php // FIELD # 3 //////////////////////////////////////////////////////////////////////////////////////////////////////////
-                                if (isset( $_POST['Submit'] )) {
-                                    
-                                    //if (isset( $_POST['booking_form_field_active3'] )) $booking_form_field_active3 = 'On';
-                                    //else                                               $booking_form_field_active3 = 'Off';
-                                    $booking_form_field_active3 = 'On';
-                                    update_bk_option( 'booking_form_field_active3',    $booking_form_field_active3 );
-                                
-                                    //if (isset( $_POST['booking_form_field_required3'] )) $booking_form_field_required3 = 'On';
-                                    //else                                                 $booking_form_field_required3 = 'Off';
-                                    $booking_form_field_required3 = 'On';
-                                    update_bk_option( 'booking_form_field_required3',    $booking_form_field_required3 );
-                                
-                                    update_bk_option( 'booking_form_field_label3',    $_POST['booking_form_field_label3'] );
-                                }
-                                $booking_form_field_active3 = get_bk_option( 'booking_form_field_active3');
-                                $booking_form_field_required3 = get_bk_option( 'booking_form_field_required3');
-                                $booking_form_field_label3 = get_bk_option( 'booking_form_field_label3');
-
-                                ?>
-                                <div class="control-group">
-                                  <label for="name" class="control-label" style="font-weight:bold;"><?php _e('Email Label', 'wpdev-booking'); ?>:</label>
-                                  <div class="controls"> 
-                                      
-                                    <input type="text" class="large-text" 
-                                           name="booking_form_field_label3" value="<?php echo $booking_form_field_label3; ?>">&nbsp;&nbsp;&nbsp;
-                                    
-                                    <label class="checkbox inline">
-                                        <input type="checkbox"  name="booking_form_field_active3" disabled=""
-                                            <?php if (($booking_form_field_active3 == 'On') || (true)) {echo ' checked="checked" ';} ?>  
-                                            value="<?php echo $booking_form_field_active3; ?>" >
-                                        <?php _e('Active', 'wpdev-booking'); ?>
-                                    </label> 
-                                    
-                                    <label class="checkbox inline">
-                                        <input type="checkbox"  name="booking_form_field_required3" disabled=""
-                                            <?php if (($booking_form_field_required3 == 'On') || (true)) {echo ' checked="checked" ';} ?>  
-                                            value="<?php echo $booking_form_field_required3; ?>" >
-                                        <?php _e('Required', 'wpdev-booking'); ?>
-                                    </label> 
-                                    
-                                    <p class="help-block"><?php _e('Change the label title of this field. Email is obligatory field in booking form.', 'wpdev-booking'); ?></p>
-                                  </div>
-                                </div>
-
-                                <?php // FIELD # 4 //////////////////////////////////////////////////////////////////////////////////////////////////////////
-                                if (isset( $_POST['Submit'] )) {
-                                    
-                                    if (isset( $_POST['booking_form_field_active4'] )) $booking_form_field_active4 = 'On';
-                                    else                                               $booking_form_field_active4 = 'Off';
-                                    update_bk_option( 'booking_form_field_active4',    $booking_form_field_active4 );
-                                
-                                    if (isset( $_POST['booking_form_field_required4'] )) $booking_form_field_required4 = 'On';
-                                    else                                                 $booking_form_field_required4 = 'Off';
-                                    update_bk_option( 'booking_form_field_required4',    $booking_form_field_required4 );
-                                
-                                    update_bk_option( 'booking_form_field_label4',    $_POST['booking_form_field_label4'] );
-                                }
-                                $booking_form_field_active4 = get_bk_option( 'booking_form_field_active4');
-                                $booking_form_field_required4 = get_bk_option( 'booking_form_field_required4');
-                                $booking_form_field_label4 = get_bk_option( 'booking_form_field_label4');
-
-                                ?>
-                                <div class="control-group">
-                                  <label for="name" class="control-label" style="font-weight:bold;"><?php _e('Field Label', 'wpdev-booking'); ?> #4:</label>
-                                  <div class="controls"> 
-                                      
-                                    <input type="text" class="large-text" 
-                                           name="booking_form_field_label4" value="<?php echo $booking_form_field_label4; ?>">&nbsp;&nbsp;&nbsp;
-                                    
-                                    <label class="checkbox inline">
-                                        <input type="checkbox"  name="booking_form_field_active4"
-                                            <?php if ($booking_form_field_active4 == 'On') {echo ' checked="checked" ';} ?>  
-                                            value="<?php echo $booking_form_field_active4; ?>" >
-                                        <?php _e('Active', 'wpdev-booking'); ?>
-                                    </label> 
-                                    
-                                    <label class="checkbox inline">
-                                        <input type="checkbox"  name="booking_form_field_required4"
-                                            <?php if ($booking_form_field_required4 == 'On') {echo ' checked="checked" ';} ?>  
-                                            value="<?php echo $booking_form_field_required4; ?>" >
-                                        <?php _e('Required', 'wpdev-booking'); ?>
-                                    </label> 
-                                    
-                                    <p class="help-block"><?php _e('Activate or deactivate field and change the label title', 'wpdev-booking'); ?></p>
-                                  </div>
-                                </div>
-
-                                <?php // FIELD # 5 //////////////////////////////////////////////////////////////////////////////////////////////////////////
-                                if (isset( $_POST['Submit'] )) {
-                                    
-                                    if (isset( $_POST['booking_form_field_active5'] )) $booking_form_field_active5 = 'On';
-                                    else                                               $booking_form_field_active5 = 'Off';
-                                    update_bk_option( 'booking_form_field_active5',    $booking_form_field_active5 );
-                                
-                                    if (isset( $_POST['booking_form_field_required5'] )) $booking_form_field_required5 = 'On';
-                                    else                                                 $booking_form_field_required5 = 'Off';
-                                    update_bk_option( 'booking_form_field_required5',    $booking_form_field_required5 );
-                                
-                                    update_bk_option( 'booking_form_field_label5',    $_POST['booking_form_field_label5'] );
-                                }
-                                $booking_form_field_active5 = get_bk_option( 'booking_form_field_active5');
-                                $booking_form_field_required5 = get_bk_option( 'booking_form_field_required5');
-                                $booking_form_field_label5 = get_bk_option( 'booking_form_field_label5');
-
-                                ?>
-                                <div class="control-group">
-                                  <label for="name" class="control-label" style="font-weight:bold;"><?php _e('Textarea Label', 'wpdev-booking'); ?>:</label>
-                                  <div class="controls"> 
-                                      
-                                    <input type="text" class="large-text" 
-                                           name="booking_form_field_label5" value="<?php echo $booking_form_field_label5; ?>">&nbsp;&nbsp;&nbsp;
-                                    
-                                    <label class="checkbox inline">
-                                        <input type="checkbox"  name="booking_form_field_active5"
-                                            <?php if ($booking_form_field_active5 == 'On') {echo ' checked="checked" ';} ?>  
-                                            value="<?php echo $booking_form_field_active5; ?>" >
-                                        <?php _e('Active', 'wpdev-booking'); ?>
-                                    </label> 
-                                    
-                                    <label class="checkbox inline">
-                                        <input type="checkbox"  name="booking_form_field_required5"
-                                            <?php if ($booking_form_field_required5 == 'On') {echo ' checked="checked" ';} ?>  
-                                            value="<?php echo $booking_form_field_required5; ?>" >
-                                        <?php _e('Required', 'wpdev-booking'); ?>
-                                    </label> 
-                                    
-                                    <p class="help-block"><?php _e('Activate or deactivate field and change the label title', 'wpdev-booking'); ?></p>
-                                  </div>
-                                </div>
+              <div id="visibility_container_form_fields" class="visibility_container wpdevbk" style="display:block;">
+                <div class='meta-box'>
+                    <div <?php $my_close_open_win_id = 'bk_settings_form_fields'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle','wpdev-booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
+                        <h3 class='hndle'><span><?php _e('Form fields labels', 'wpdev-booking'); ?></span></h3><div class="inside">
 
 
-                     </div></div></div>
-                      
-                    <div <?php $my_close_open_alert_id = 'bk_alert_settings_form_in_free'; ?>
-                        class="alert alert-block alert-info <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_alert_id ) ) echo 'closed'; ?>"                             
-                        id="<?php echo $my_close_open_alert_id; ?>">
-                      <a class="close tooltip_left" rel="tooltip" title="Don't show the message anymore" data-dismiss="alert" href="javascript:void(0)"
-                         onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_alert_id; ?>');"
-                         >&times;</a>
-                      <strong class="alert-heading">Note!</strong>
-                          Check how in <a href="http://wpbookingcalendar.com/help/versions-overview/" target="_blank" style="text-decoration:underline;">other versions of Booking Calendar</a> is possible fully <a href="http://wpbookingcalendar.com/help/booking-form-fields/" target="_blank" style="text-decoration:underline;">customize the booking form</a> <em>(add or remove fields, change structure of booking form, etc...)</em>
-                    </div>
-                      
-                  </div>
-                    
-                  <input class="button-primary button" style="" type="submit" value="<?php _e('Save Changes', 'wpdev-booking'); ?>" name="Submit" />
-                  <div class="clear" style="height:10px;"></div>                  
-                </form>
-            </div>
-         <?php
-        }    
+                            <?php // FIELD # 1 //////////////////////////////////////////////////////////////////////////////////////////////////////////
+                            if (isset( $_POST['Submit'] )) {
+
+                                if (isset( $_POST['booking_form_field_active1'] )) $booking_form_field_active1 = 'On';
+                                else                                               $booking_form_field_active1 = 'Off';
+                                update_bk_option( 'booking_form_field_active1',    $booking_form_field_active1 );
+
+                                if (isset( $_POST['booking_form_field_required1'] )) $booking_form_field_required1 = 'On';
+                                else                                                 $booking_form_field_required1 = 'Off';
+                                update_bk_option( 'booking_form_field_required1',    $booking_form_field_required1 );
+
+                                update_bk_option( 'booking_form_field_label1',    $_POST['booking_form_field_label1'] );
+                            }
+                            $booking_form_field_active1 = get_bk_option( 'booking_form_field_active1');
+                            $booking_form_field_required1 = get_bk_option( 'booking_form_field_required1');
+                            $booking_form_field_label1 = get_bk_option( 'booking_form_field_label1');
+
+                            ?>
+                            <div class="control-group">
+                              <label for="name" class="control-label" style="font-weight:bold;"><?php _e('Field Label', 'wpdev-booking'); ?> #1:</label>
+                              <div class="controls"> 
+
+                                <input type="text" class="large-text" 
+                                       name="booking_form_field_label1" value="<?php echo $booking_form_field_label1; ?>">&nbsp;&nbsp;&nbsp;
+
+                                <label class="checkbox inline">
+                                    <input type="checkbox"  name="booking_form_field_active1"
+                                        <?php if ($booking_form_field_active1 == 'On') {echo ' checked="checked" ';} ?>  
+                                        value="<?php echo $booking_form_field_active1; ?>" >
+                                    <?php _e('Active', 'wpdev-booking'); ?>
+                                </label> 
+
+                                <label class="checkbox inline">
+                                    <input type="checkbox"  name="booking_form_field_required1"
+                                        <?php if ($booking_form_field_required1 == 'On') {echo ' checked="checked" ';} ?>  
+                                        value="<?php echo $booking_form_field_required1; ?>" >
+                                    <?php _e('Required', 'wpdev-booking'); ?>
+                                </label> 
+
+                                <p class="help-block"><?php _e('Activate or deactivate field and change the label title', 'wpdev-booking'); ?></p>
+                              </div>
+                            </div>
+
+                            <?php // FIELD # 2 //////////////////////////////////////////////////////////////////////////////////////////////////////////
+                            if (isset( $_POST['Submit'] )) {
+
+                                if (isset( $_POST['booking_form_field_active2'] )) $booking_form_field_active2 = 'On';
+                                else                                               $booking_form_field_active2 = 'Off';
+                                update_bk_option( 'booking_form_field_active2',    $booking_form_field_active2 );
+
+                                if (isset( $_POST['booking_form_field_required2'] )) $booking_form_field_required2 = 'On';
+                                else                                                 $booking_form_field_required2 = 'Off';
+                                update_bk_option( 'booking_form_field_required2',    $booking_form_field_required2 );
+
+                                update_bk_option( 'booking_form_field_label2',    $_POST['booking_form_field_label2'] );
+                            }
+                            $booking_form_field_active2 = get_bk_option( 'booking_form_field_active2');
+                            $booking_form_field_required2 = get_bk_option( 'booking_form_field_required2');
+                            $booking_form_field_label2 = get_bk_option( 'booking_form_field_label2');
+
+                            ?>
+                            <div class="control-group">
+                              <label for="name" class="control-label" style="font-weight:bold;"><?php _e('Field Label', 'wpdev-booking'); ?> #2:</label>
+                              <div class="controls"> 
+
+                                <input type="text" class="large-text" 
+                                       name="booking_form_field_label2" value="<?php echo $booking_form_field_label2; ?>">&nbsp;&nbsp;&nbsp;
+
+                                <label class="checkbox inline">
+                                    <input type="checkbox"  name="booking_form_field_active2"
+                                        <?php if ($booking_form_field_active2 == 'On') {echo ' checked="checked" ';} ?>  
+                                        value="<?php echo $booking_form_field_active2; ?>" >
+                                    <?php _e('Active', 'wpdev-booking'); ?>
+                                </label> 
+
+                                <label class="checkbox inline">
+                                    <input type="checkbox"  name="booking_form_field_required2"
+                                        <?php if ($booking_form_field_required2 == 'On') {echo ' checked="checked" ';} ?>  
+                                        value="<?php echo $booking_form_field_required2; ?>" >
+                                    <?php _e('Required', 'wpdev-booking'); ?>
+                                </label> 
+
+                                <p class="help-block"><?php _e('Activate or deactivate field and change the label title', 'wpdev-booking'); ?></p>
+                              </div>
+                            </div>
+
+                            <?php // FIELD # 3 //////////////////////////////////////////////////////////////////////////////////////////////////////////
+                            if (isset( $_POST['Submit'] )) {
+
+                                //if (isset( $_POST['booking_form_field_active3'] )) $booking_form_field_active3 = 'On';
+                                //else                                               $booking_form_field_active3 = 'Off';
+                                $booking_form_field_active3 = 'On';
+                                update_bk_option( 'booking_form_field_active3',    $booking_form_field_active3 );
+
+                                //if (isset( $_POST['booking_form_field_required3'] )) $booking_form_field_required3 = 'On';
+                                //else                                                 $booking_form_field_required3 = 'Off';
+                                $booking_form_field_required3 = 'On';
+                                update_bk_option( 'booking_form_field_required3',    $booking_form_field_required3 );
+
+                                update_bk_option( 'booking_form_field_label3',    $_POST['booking_form_field_label3'] );
+                            }
+                            $booking_form_field_active3 = get_bk_option( 'booking_form_field_active3');
+                            $booking_form_field_required3 = get_bk_option( 'booking_form_field_required3');
+                            $booking_form_field_label3 = get_bk_option( 'booking_form_field_label3');
+
+                            ?>
+                            <div class="control-group">
+                              <label for="name" class="control-label" style="font-weight:bold;"><?php _e('Email Label', 'wpdev-booking'); ?>:</label>
+                              <div class="controls"> 
+
+                                <input type="text" class="large-text" 
+                                       name="booking_form_field_label3" value="<?php echo $booking_form_field_label3; ?>">&nbsp;&nbsp;&nbsp;
+
+                                <label class="checkbox inline">
+                                    <input type="checkbox"  name="booking_form_field_active3" disabled=""
+                                        <?php if (($booking_form_field_active3 == 'On') || (true)) {echo ' checked="checked" ';} ?>  
+                                        value="<?php echo $booking_form_field_active3; ?>" >
+                                    <?php _e('Active', 'wpdev-booking'); ?>
+                                </label> 
+
+                                <label class="checkbox inline">
+                                    <input type="checkbox"  name="booking_form_field_required3" disabled=""
+                                        <?php if (($booking_form_field_required3 == 'On') || (true)) {echo ' checked="checked" ';} ?>  
+                                        value="<?php echo $booking_form_field_required3; ?>" >
+                                    <?php _e('Required', 'wpdev-booking'); ?>
+                                </label> 
+
+                                <p class="help-block"><?php _e('Change the label title of this field. Email is obligatory field in booking form.', 'wpdev-booking'); ?></p>
+                              </div>
+                            </div>
+
+                            <?php // FIELD # 4 //////////////////////////////////////////////////////////////////////////////////////////////////////////
+                            if (isset( $_POST['Submit'] )) {
+
+                                if (isset( $_POST['booking_form_field_active4'] )) $booking_form_field_active4 = 'On';
+                                else                                               $booking_form_field_active4 = 'Off';
+                                update_bk_option( 'booking_form_field_active4',    $booking_form_field_active4 );
+
+                                if (isset( $_POST['booking_form_field_required4'] )) $booking_form_field_required4 = 'On';
+                                else                                                 $booking_form_field_required4 = 'Off';
+                                update_bk_option( 'booking_form_field_required4',    $booking_form_field_required4 );
+
+                                update_bk_option( 'booking_form_field_label4',    $_POST['booking_form_field_label4'] );
+                            }
+                            $booking_form_field_active4 = get_bk_option( 'booking_form_field_active4');
+                            $booking_form_field_required4 = get_bk_option( 'booking_form_field_required4');
+                            $booking_form_field_label4 = get_bk_option( 'booking_form_field_label4');
+
+                            ?>
+                            <div class="control-group">
+                              <label for="name" class="control-label" style="font-weight:bold;"><?php _e('Field Label', 'wpdev-booking'); ?> #4:</label>
+                              <div class="controls"> 
+
+                                <input type="text" class="large-text" 
+                                       name="booking_form_field_label4" value="<?php echo $booking_form_field_label4; ?>">&nbsp;&nbsp;&nbsp;
+
+                                <label class="checkbox inline">
+                                    <input type="checkbox"  name="booking_form_field_active4"
+                                        <?php if ($booking_form_field_active4 == 'On') {echo ' checked="checked" ';} ?>  
+                                        value="<?php echo $booking_form_field_active4; ?>" >
+                                    <?php _e('Active', 'wpdev-booking'); ?>
+                                </label> 
+
+                                <label class="checkbox inline">
+                                    <input type="checkbox"  name="booking_form_field_required4"
+                                        <?php if ($booking_form_field_required4 == 'On') {echo ' checked="checked" ';} ?>  
+                                        value="<?php echo $booking_form_field_required4; ?>" >
+                                    <?php _e('Required', 'wpdev-booking'); ?>
+                                </label> 
+
+                                <p class="help-block"><?php _e('Activate or deactivate field and change the label title', 'wpdev-booking'); ?></p>
+                              </div>
+                            </div>
+
+                            <?php // FIELD # 5 //////////////////////////////////////////////////////////////////////////////////////////////////////////
+                            if (isset( $_POST['Submit'] )) {
+
+                                if (isset( $_POST['booking_form_field_active5'] )) $booking_form_field_active5 = 'On';
+                                else                                               $booking_form_field_active5 = 'Off';
+                                update_bk_option( 'booking_form_field_active5',    $booking_form_field_active5 );
+
+                                if (isset( $_POST['booking_form_field_required5'] )) $booking_form_field_required5 = 'On';
+                                else                                                 $booking_form_field_required5 = 'Off';
+                                update_bk_option( 'booking_form_field_required5',    $booking_form_field_required5 );
+
+                                update_bk_option( 'booking_form_field_label5',    $_POST['booking_form_field_label5'] );
+                            }
+                            $booking_form_field_active5 = get_bk_option( 'booking_form_field_active5');
+                            $booking_form_field_required5 = get_bk_option( 'booking_form_field_required5');
+                            $booking_form_field_label5 = get_bk_option( 'booking_form_field_label5');
+
+                            ?>
+                            <div class="control-group">
+                              <label for="name" class="control-label" style="font-weight:bold;"><?php _e('Textarea Label', 'wpdev-booking'); ?>:</label>
+                              <div class="controls"> 
+
+                                <input type="text" class="large-text" 
+                                       name="booking_form_field_label5" value="<?php echo $booking_form_field_label5; ?>">&nbsp;&nbsp;&nbsp;
+
+                                <label class="checkbox inline">
+                                    <input type="checkbox"  name="booking_form_field_active5"
+                                        <?php if ($booking_form_field_active5 == 'On') {echo ' checked="checked" ';} ?>  
+                                        value="<?php echo $booking_form_field_active5; ?>" >
+                                    <?php _e('Active', 'wpdev-booking'); ?>
+                                </label> 
+
+                                <label class="checkbox inline">
+                                    <input type="checkbox"  name="booking_form_field_required5"
+                                        <?php if ($booking_form_field_required5 == 'On') {echo ' checked="checked" ';} ?>  
+                                        value="<?php echo $booking_form_field_required5; ?>" >
+                                    <?php _e('Required', 'wpdev-booking'); ?>
+                                </label> 
+
+                                <p class="help-block"><?php _e('Activate or deactivate field and change the label title', 'wpdev-booking'); ?></p>
+                              </div>
+                            </div>
+
+
+                 </div></div></div>
+
+                <div <?php $my_close_open_alert_id = 'bk_alert_settings_form_in_free'; ?>
+                    class="alert alert-block alert-info <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_alert_id ) ) echo 'closed'; ?>"                             
+                    id="<?php echo $my_close_open_alert_id; ?>">
+                  <a class="close tooltip_left" rel="tooltip" title="Don't show the message anymore" data-dismiss="alert" href="javascript:void(0)"
+                     onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_alert_id; ?>');"
+                     >&times;</a>
+                  <strong class="alert-heading">Note!</strong>
+                      Check how in <a href="http://wpbookingcalendar.com/help/versions-overview/" target="_blank" style="text-decoration:underline;">other versions of Booking Calendar</a> is possible fully <a href="http://wpbookingcalendar.com/help/booking-form-fields/" target="_blank" style="text-decoration:underline;">customize the booking form</a> <em>(add or remove fields, change structure of booking form, etc...)</em>
+                </div>
+
+              </div>
+
+              <input class="button-primary button" style="" type="submit" value="<?php _e('Save Changes', 'wpdev-booking'); ?>" name="Submit" />
+              <div class="clear" style="height:10px;"></div>                  
+            </form>
+        </div>
+     <?php
+    }    
 ?>

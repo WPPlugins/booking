@@ -547,10 +547,13 @@
             //var is_send_emeils      = 1;
             var denyreason          = '';
             if (is_send_emeils == 1) {
-                is_send_emeils = jQuery('#is_send_email_for_pending').attr('checked');
-                if (is_send_emeils == undefined) {is_send_emeils = 0 ;}
-                else                             {is_send_emeils = 1 ;}
-                denyreason = jQuery('#denyreason').val();
+                if ( jQuery('#is_send_email_for_pending').length ) {
+                    is_send_emeils = jQuery('#is_send_email_for_pending').attr('checked');
+                    if (is_send_emeils == undefined) {is_send_emeils = 0 ;}
+                    else                             {is_send_emeils = 1 ;}                
+                }
+                if ( jQuery('#denyreason').length )
+                    denyreason = jQuery('#denyreason').val();
             } else {
                 is_send_emeils = 0;
             }
@@ -565,13 +568,15 @@
             </div>';
 
             jQuery.ajax({                                           // Start Ajax Sending
-                url: wpdev_ajax_path,
+                // url: wpdev_ajax_path,
+                url: wpbc_ajaxurl, 
                 type:'POST',
                 success: function (data, textStatus){if( textStatus == 'success')   jQuery('#ajax_respond').html( data );},
                 error:function (XMLHttpRequest, textStatus, errorThrown){window.status = 'Ajax sending Error status:'+ textStatus;alert(XMLHttpRequest.status + ' ' + XMLHttpRequest.statusText);if (XMLHttpRequest.status == 500) {alert('Please check at this page according this error:' + ' http://wpbookingcalendar.com/faq/#ajax-sending-error');}},
                 // beforeSend: someFunction,
                 data:{
-                    ajax_action : ajax_type_action,         // Action
+                    // ajax_action : ajax_type_action,         // Action
+                    action : ajax_type_action,         // Action
                     booking_id : booking_id,                  // ID of Booking  - separator |
                     is_approve_or_pending : is_approve_or_pending,           // Approve: 1, Reject: 0
                     is_send_emeils : is_send_emeils,
@@ -598,10 +603,13 @@
             //var is_send_emeils      = 1;
             var denyreason          = '';
             if (is_send_emeils == 1) {
-                is_send_emeils = jQuery('#is_send_email_for_pending').attr('checked');
-                if (is_send_emeils == undefined) {is_send_emeils = 0 ;}
-                else                             {is_send_emeils = 1 ;}
-                denyreason = jQuery('#denyreason').val();
+                if ( jQuery('#is_send_email_for_pending').length ) {
+                    is_send_emeils = jQuery('#is_send_email_for_pending').attr('checked');
+                    if (is_send_emeils == undefined) {is_send_emeils = 0 ;}
+                    else                             {is_send_emeils = 1 ;}                
+                }
+                if ( jQuery('#denyreason').length )
+                    denyreason = jQuery('#denyreason').val();
             } else {
                 is_send_emeils = 0;
             }
@@ -615,13 +623,15 @@
             </div>';
 
             jQuery.ajax({                                           // Start Ajax Sending
-                url: wpdev_ajax_path,
+                // url: wpdev_ajax_path,
+                url: wpbc_ajaxurl, 
                 type:'POST',
                 success: function (data, textStatus){if( textStatus == 'success')   jQuery('#ajax_respond').html( data );},
                 error:function (XMLHttpRequest, textStatus, errorThrown){window.status = 'Ajax sending Error status:'+ textStatus;alert(XMLHttpRequest.status + ' ' + XMLHttpRequest.statusText);if (XMLHttpRequest.status == 500) {alert('Please check at this page according this error:' + ' http://wpbookingcalendar.com/faq/#ajax-sending-error');}},
                 // beforeSend: someFunction,
                 data:{
-                    ajax_action : ajax_type_action,         // Action
+                    //ajax_action : ajax_type_action,         // Action
+                    action : ajax_type_action,         // Action
                     booking_id : booking_id,                  // ID of Booking  - separator |
                     is_send_emeils : is_send_emeils,
                     denyreason: denyreason,
@@ -655,15 +665,17 @@
             </div>';
 
             jQuery.ajax({                                           // Start Ajax Sending
-                url: wpdev_ajax_path,
+                //url: wpdev_ajax_path,
+                url: wpbc_ajaxurl, 
                 type:'POST',
                 success: function (data, textStatus){if( textStatus == 'success')   jQuery('#ajax_respond').html( data );},
                 error:function (XMLHttpRequest, textStatus, errorThrown){window.status = 'Ajax sending Error status:'+ textStatus;alert(XMLHttpRequest.status + ' ' + XMLHttpRequest.statusText);if (XMLHttpRequest.status == 500) {alert('Please check at this page according this error:' + ' http://wpbookingcalendar.com/faq/#ajax-sending-error');}},
                 // beforeSend: someFunction,
                 data:{
-                    ajax_action : ajax_type_action,         // Action
-                    booking_id : booking_id,                  // ID of Booking  - separator |
-                    is_read_or_unread : is_read_or_unread,           // Read: 1, Unread: 0
+                    //ajax_action : ajax_type_action,           // Action
+                    action : ajax_type_action,                  // Action
+                    booking_id : booking_id,                    // ID of Booking  - separator |
+                    is_read_or_unread : is_read_or_unread,      // Read: 1, Unread: 0
                     user_id: user_id,
                     wpdev_active_locale:wpdev_active_locale,
                     wpbc_nonce: document.getElementById('wpbc_admin_panel_nonce').value
@@ -710,13 +722,15 @@
             var ajax_type_action='DELETE_BY_VISITOR';
   
             jQuery.ajax({                                           // Start Ajax Sending
-                url: wpdev_ajax_path,
+                // url: wpdev_ajax_path,
+                url: wpbc_ajaxurl,
                 type:'POST',
                 success: function (data, textStatus){if( textStatus == 'success')   jQuery('#ajax_respond_insert' + bk_type).html( data ) ;},
                 error:function (XMLHttpRequest, textStatus, errorThrown){window.status = 'Ajax sending Error status:'+ textStatus;alert(XMLHttpRequest.status + ' ' + XMLHttpRequest.statusText);if (XMLHttpRequest.status == 500) {alert('Please check at this page according this error:' + ' http://wpbookingcalendar.com/faq/#ajax-sending-error');}},
                 // beforeSend: someFunction,
                 data:{
-                    ajax_action : ajax_type_action,
+                    // ajax_action : ajax_type_action,
+                    action : ajax_type_action,
                     booking_hash : booking_hash,
                     bk_type : bk_type,
                     wpdev_active_locale:wpdev_active_locale,
@@ -918,8 +932,16 @@
 
                 // Validation Check --- Requred fields
                 if ( element.className.indexOf('wpdev-validates-as-required') !== -1 ){             
-                    if  ((element.type =='checkbox') && ( element.checked === false))      {showErrorMessage( element , message_verif_requred_for_check_box);return;}
-                    if  ((element.type !='checkbox') && ( inp_value === ''))   {showErrorMessage( element , message_verif_requred);return;}
+                    if  ((element.type =='checkbox') && ( element.checked === false)) {
+                        if ( ! jQuery(':checkbox[name="'+element.name+'"]', submit_form).is(":checked") ) {
+                            showErrorMessage( element , message_verif_requred_for_check_box);
+                            return;                            
+                        }
+                    }
+                    if  ((element.type !='checkbox') && ( inp_value === '')) {
+                        showErrorMessage( element , message_verif_requred);
+                        return;
+                    }
                 }
 
                 // Validation Check --- Email correct filling field
@@ -1109,13 +1131,15 @@
             if ( document.getElementById('bk_type' + bk_type) != null ) my_bk_res = document.getElementById('bk_type' + bk_type).value;
 
             jQuery.ajax({                                           // Start Ajax Sending
-                url: wpdev_bk_plugin_url+ '/' + wpdev_bk_plugin_filename,
+                // url: wpdev_bk_plugin_url+ '/' + wpdev_bk_plugin_filename,
+                url: wpbc_ajaxurl, 
                 type:'POST',
                 success: function (data, textStatus){if( textStatus == 'success')   jQuery('#ajax_respond_insert' + bk_type).html( data ) ;},
                 error:function (XMLHttpRequest, textStatus, errorThrown){window.status = 'Ajax sending Error status:'+ textStatus;alert(XMLHttpRequest.status + ' ' + XMLHttpRequest.statusText);if (XMLHttpRequest.status == 500) {alert('Please check at this page according this error:' + ' http://wpbookingcalendar.com/faq/#ajax-sending-error');}},
                 // beforeSend: someFunction,
                 data:{
-                    ajax_action : 'INSERT_INTO_TABLE',
+                    // ajax_action : 'INSERT_INTO_TABLE',
+                    action : 'INSERT_INTO_TABLE',
                     bktype: my_bk_res ,
                     dates: document.getElementById('date_booking' + bk_type).value ,
                     form: formdata,
@@ -1244,13 +1268,15 @@ function verify_window_opening(us_id,  window_id ){
 
 
         jQuery.ajax({                                           // Start Ajax Sending
-                url: wpdev_bk_plugin_url+ '/' + wpdev_bk_plugin_filename,
+                // url: wpdev_bk_plugin_url+ '/' + wpdev_bk_plugin_filename,
+                url: wpbc_ajaxurl,
                 type:'POST',
                 success: function (data, textStatus){if( textStatus == 'success')   jQuery('#ajax_respond').html( data );},
                 error:function (XMLHttpRequest, textStatus, errorThrown){window.status = 'Ajax sending Error status:'+ textStatus;alert(XMLHttpRequest.status + ' ' + XMLHttpRequest.statusText);if (XMLHttpRequest.status == 500) {alert('Please check at this page according this error:' + ' http://wpbookingcalendar.com/faq/#ajax-sending-error');}},
                 // beforeSend: someFunction,
                 data:{
-                    ajax_action : 'USER_SAVE_WINDOW_STATE',
+                    //ajax_action : 'USER_SAVE_WINDOW_STATE',
+                    action : 'USER_SAVE_WINDOW_STATE',
                     user_id: us_id ,
                     window: window_id,
                     is_closed: is_closed,
@@ -1351,12 +1377,14 @@ function save_bk_listing_filter(us_id,  filter_name, filter_value ){
         </div>';
 
         jQuery.ajax({
-                url: wpdev_ajax_path,
+                // url: wpdev_ajax_path,
+                url: wpbc_ajaxurl,
                 type:'POST',
                 success: function (data, textStatus){if( textStatus == 'success')   jQuery('#ajax_respond').html( data );},
                 error:function (XMLHttpRequest, textStatus, errorThrown){window.status = 'Ajax sending Error status:'+ textStatus;alert(XMLHttpRequest.status + ' ' + XMLHttpRequest.statusText);if (XMLHttpRequest.status == 500) {alert('Please check at this page according this error:' + ' http://wpbookingcalendar.com/faq/#ajax-sending-error');}},
                 data:{
-                    ajax_action : ajax_type_action,
+                    // ajax_action : ajax_type_action,
+                    action : ajax_type_action,        
                     user_id: us_id ,
                     filter_name: filter_name ,
                     filter_value: filter_value,
@@ -1385,12 +1413,14 @@ function delete_bk_listing_filter(us_id,  filter_name ){
         </div>';
 
         jQuery.ajax({
-                url: wpdev_ajax_path,
+                // url: wpdev_ajax_path,
+                url: wpbc_ajaxurl,
                 type:'POST',
                 success: function (data, textStatus){if( textStatus == 'success')   jQuery('#ajax_respond').html( data );},
                 error:function (XMLHttpRequest, textStatus, errorThrown){window.status = 'Ajax sending Error status:'+ textStatus;alert(XMLHttpRequest.status + ' ' + XMLHttpRequest.statusText);if (XMLHttpRequest.status == 500) {alert('Please check at this page according this error:' + ' http://wpbookingcalendar.com/faq/#ajax-sending-error');}},
                 data:{
-                    ajax_action : ajax_type_action,
+                    // ajax_action : ajax_type_action,
+                    action : ajax_type_action,
                     user_id: us_id ,
                     filter_name: filter_name,
                     wpbc_nonce: document.getElementById('wpbc_admin_panel_nonce').value 

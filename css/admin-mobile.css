@@ -216,6 +216,7 @@
     #listing_visible_bookings .wpbc_column_1 span.wpbc_mobile_legend {
         margin-left: 10px;
         vertical-align: middle;
+        display:inline;
     }
     #listing_visible_bookings .wpbc_column_1 .field-date, 
     #listing_visible_bookings .wpbc_column_1 .field-time{
@@ -228,7 +229,7 @@
         text-align: right !important;
     }
     #listing_visible_bookings .booking-listing-collumn .field-booking-cost {
-        height: 39px !important;
+        height: 34px !important;
     }
     /* Calendar Overview */
     .bookings_overview_in_calendar_frame table td:first-child,

@@ -27,7 +27,7 @@ function wpdev_bk_insert_new_booking(){  global $wpdb;
     $bktype         = intval( $_POST[ "bktype" ] );
     if ( $bktype == 0 ) {
         // Error
-        ?> <script type="text/javascript"> document.getElementById('submiting<?php echo $bktype; ?>').innerHTML = '<div style=&quot;height:20px;width:100%;text-align:center;margin:15px auto;&quot;><?php bk_error('Error od saving data into DB. Unknown booking resource.',__FILE__,__LINE__); ?></div>'; </script> <?php
+        ?> <script type="text/javascript"> document.getElementById('submiting<?php echo $bktype; ?>').innerHTML = '<div style=&quot;height:20px;width:100%;text-align:center;margin:15px auto;&quot;><?php bk_error('Error of saving data into DB. Unknown booking resource.',__FILE__,__LINE__); ?></div>'; </script> <?php
         die();
         
     }

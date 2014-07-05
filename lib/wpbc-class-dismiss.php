@@ -20,13 +20,15 @@ class WPBC_Dismiss {
             function wpbc_dismiss_window(us_id,  window_id ){
 
                 jQuery.ajax({                                           // Start Ajax Sending
-                        url: '<?php echo WPDEV_BK_PLUGIN_URL . '/' . WPDEV_BK_PLUGIN_FILENAME; ?>',
+                        // url: '<?php echo WPDEV_BK_PLUGIN_URL . '/' . WPDEV_BK_PLUGIN_FILENAME; ?>',
+                        url: wpbc_ajaxurl,
                         type:'POST',
                         success: function (data, textStatus){if( textStatus == 'success')   jQuery('#ajax_respond').html( data );},
                         error:function (XMLHttpRequest, textStatus, errorThrown){window.status = 'Ajax sending Error status:'+ textStatus;alert(XMLHttpRequest.status + ' ' + XMLHttpRequest.statusText);if (XMLHttpRequest.status == 500) {alert('Please check at this page according this error:' + ' http://wpbookingcalendar.com/faq/#ajax-sending-error');}},
                         // beforeSend: someFunction,
                         data:{
-                            ajax_action : 'USER_SAVE_WINDOW_STATE',
+                            //ajax_action : 'USER_SAVE_WINDOW_STATE',
+                            action : 'USER_SAVE_WINDOW_STATE',
                             user_id: us_id ,
                             window: window_id,
                             is_closed: 1,
