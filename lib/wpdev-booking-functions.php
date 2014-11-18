@@ -35,6 +35,25 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
         return $results;
     }
     
+    // Set URL from absolute to relative (starting from /)                            
+    function wpbc_set_relative_url( $url ){
+
+        $url = esc_url_raw($url);
+
+        $url_path = parse_url($url,  PHP_URL_PATH);
+        $url_path =  ( empty($url_path) ? $url : $url_path );
+
+        $url =  trim($url_path, '/');
+        return  '/' . $url;
+    }
+    
+    // Insert New Line symbols after <br> tags. Usefull for the settings pages to  show in redable view
+    function wpbc_nl_after_br($param) {
+        
+        $value = preg_replace( "@(&lt;|<)br\s*/?(&gt;|>)(\r\n)?@", "<br/>\r\n", $param );
+        
+        return $value;
+    }
     
     // Get Correct Relative URL 
     function wpbc_make_link_relative( $link ){
@@ -465,7 +484,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 
 
     // Get version
-    function get_bk_version(){
+    function get_bk_version(){ 
         $version = 'free';
         if (class_exists('wpdev_bk_personal'))     $version = 'personal';
         if (class_exists('wpdev_bk_biz_s'))        $version = 'biz_s';
@@ -473,88 +492,258 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
         if (class_exists('wpdev_bk_biz_l'))        $version = 'biz_l';
         return $version;
     }
+    
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Dates 
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
+    /*
+     * Get SQL for inserttion Dates into DB
+     */
+    function wpbc_get_SQL_to_insert_dates( $dates_in_diff_formats , $is_approved_dates, $booking_id ) {
 
-    // Change date format
-    function change_date_format( $mydates ) {
-        if (empty($mydates)) return '';
-        $mydates = explode(',',$mydates);
+        $my_dates = $dates_in_diff_formats['array'];
+        $start_time = $dates_in_diff_formats['start_time'];
+        $end_time = $dates_in_diff_formats['end_time'];
 
-        $mydates_result = '';
+        $i=0;
+        $insert = '';
+        $my_date_previos = '';
+        $my_dates4emeil = '';
+        foreach ($my_dates as $my_date) {
+            $i++;          // Loop through all dates
+            $my_date= str_replace('-','.',$my_date);
 
-        $date_format = get_bk_option( 'booking_date_format');
-        $time_format = get_bk_option( 'booking_time_format');
-        if ( $time_format !== false  ) $time_format = ' ' . $time_format;
-        else                           $time_format='';
+            if (strpos($my_date,'.')!==false) {
 
-        if ($date_format == '') $date_format = "d.m.Y";
+                if ( get_bk_option( 'booking_recurrent_time' ) !== 'On') {
+                        $my_date = explode('.',$my_date);
+                        if ($i == 1) {
+                            if ( (! isset($start_time[0])) || (empty($start_time[0])) ) $start_time[0] = '00';
+                            if ( (! isset($start_time[1])) || (empty($start_time[1])) ) $start_time[1] = '00';                        
+                            if ( ($start_time[0] == '00') && ($start_time[1] == '00') ) $start_time[2] = '00';
 
-        foreach ($mydates as $dt) {
-            $dt = trim($dt);
-            $dta = explode(' ',$dt);
-            $tms = $dta[1];
-            $tms = explode(':' , $tms);
-            $dta = $dta[0];
-            $dta = explode('-',$dta);
+                            $date = sprintf( "%04d-%02d-%02d %02d:%02d:%02d", $my_date[0], $my_date[1], $my_date[2], $start_time[0], $start_time[1], $start_time[2] );
+                        }elseif ($i == count($my_dates)) {
 
-            $date_format_now = $date_format . $time_format;
-            if ($tms == array('00','00','00'))     $date_format_now = $date_format;
+                            if ( (! isset($end_time[0])) || (empty($end_time[0])) ) $end_time[0] = '00';
+                            if ( (! isset($end_time[1])) || (empty($end_time[1])) ) $end_time[1] = '00';                        
+                            if ( ($end_time[0] == '00') && ($end_time[1] == '00') ) $end_time[2] = '00';
 
-            //   H        M        S        M        D        Y
-            $mydates_result .= date_i18n($date_format_now, mktime($tms[0], $tms[1], $tms[2], $dta[1], $dta[2], $dta[0])) . ', ';
+                            $date = sprintf( "%04d-%02d-%02d %02d:%02d:%02d", $my_date[0], $my_date[1], $my_date[2], $end_time[0], $end_time[1], $end_time[2] );
+                        }else {
+                            $date = sprintf( "%04d-%02d-%02d %02d:%02d:%02d", $my_date[0], $my_date[1], $my_date[2], '00', '00', '00' );
+                        }
+                        $my_dates4emeil .= $date . ',';
+                        if ( !empty($insert) ) $insert .= ', ';
+                        $insert .= "('$booking_id', '$date', '$is_approved_dates' )";
+                } else {
+                        if ($my_date_previos  == $my_date) continue; // escape for single day selections.
+
+                        $my_date_previos  = $my_date;
+                        $my_date = explode('.',$my_date);
+                        $date = sprintf( "%04d-%02d-%02d %02d:%02d:%02d", $my_date[0], $my_date[1], $my_date[2], $start_time[0], $start_time[1], $start_time[2] );
+                        $my_dates4emeil .= $date . ',';
+                        if ( !empty($insert) ) $insert .= ', ';
+                        $insert .= "('$booking_id', '$date', '$is_approved_dates' )";
+
+                        $date = sprintf( "%04d-%02d-%02d %02d:%02d:%02d", $my_date[0], $my_date[1], $my_date[2], $end_time[0], $end_time[1], $end_time[2] );
+                        $my_dates4emeil .= $date . ',';
+                        if ( !empty($insert) ) $insert .= ', ';
+                        $insert .= "('$booking_id', '$date', '$is_approved_dates' )";
+                }
+
+            }
         }
-
-        return substr($mydates_result,0,-2);
+    //    $my_dates4emeil = substr($my_dates4emeil,0,-1);
+    //    
+    //    return array($insert, $my_dates4emeil) ;
+        return $insert;
     }
 
 
-    // Get dates 4 emeil
-    function get_dates_str ($approved_id_str) {
-        global $wpdb;
-        $dates_approve = $wpdb->get_results( 
-                "SELECT DISTINCT booking_date FROM {$wpdb->prefix}bookingdates WHERE  booking_id IN ({$approved_id_str}) ORDER BY booking_date" );
-        $dates_str = '';
-        // loop with all dates which is selected by someone
-        foreach ($dates_approve as $my_date) {
+    /*
+     * Get the dates in different formats.
+     * 
+     * Reurn:
+     * array(
+              'string' => "30.02.2014, 31.02.2014, 01.03.2014" 
+            , 'array'  => array("2014-02-30", "2014-02-31", ....
+            , 'start_time'  => array('00','00','00');
+            , 'end_time'    => array('00','00','00');
+        );
+     */
+    function wpbc_get_dates_in_diff_formats( $str_dates__dd_mm_yyyy, $booking_type, $booking_form_data ){
 
-            if ($dates_str != '') $dates_str .= ', ';
-            $dates_str .= $my_date->booking_date;//$my_date[1] . '.' .$my_date[2] . '.' . $my_date[0];
+        $str_dates__dd_mm_yyyy = str_replace('|',',',$str_dates__dd_mm_yyyy);       // Check  this for some old versions of plugin
+
+        if ( strpos($str_dates__dd_mm_yyyy,' - ') !== false ) {                     // Recheck for any type of Range Days Formats
+            $arr_check_in_out_dates = explode(' - ', $str_dates__dd_mm_yyyy );
+            $str_dates__dd_mm_yyyy = createDateRangeArray( $arr_check_in_out_dates[0], $arr_check_in_out_dates[1] );
+        }    
+
+
+        $days_array = explode(',', $str_dates__dd_mm_yyyy);                         // Create dates Array
+        $only_days  = array();
+
+        foreach ($days_array as $new_day) {
+
+            if (! empty($new_day)) {
+
+                $new_day = trim( $new_day );       
+
+                $new_day = str_replace( '-', '.', $new_day);
+
+                $new_day = explode( '.', $new_day);
+
+                $only_days[] = sprintf( "%04d-%02d-%02d", intval($new_day[2]), intval($new_day[1]), intval($new_day[0]) );            
+            }
         }
 
-        return $dates_str;
+        sort($only_days);                                                           // Sort Dates
+
+
+        // Get Times from booking form if these fields exist
+        $start_end_time = wpbc_get_times_in_form($booking_form_data, $booking_type); 
+        if ( $start_end_time !== false ) {
+            $start_time = $start_end_time[0];       // array('00','00','01');
+            $end_time   = $start_end_time[1];       // array('00','00','01');
+
+            if ( count( $only_days ) == 1 )         // add end date if selected 1 day only and times is exist
+                $only_days[]=$only_days[0];
+        } else {
+            $start_time = array('00','00','00');
+            $end_time   = array('00','00','00');
+        }
+
+
+
+        return array(
+              'string' => $str_dates__dd_mm_yyyy    // dd_mm_yyyy
+            , 'array'  => $only_days  
+            , 'start_time'  => $start_time
+            , 'end_time'    => $end_time
+        );
     }
 
 
-    // check if AM/PM exist and replace it to havemilitary format
-    function get_time_array_checked_on_AMPM($start_time) {
+    /*
+     * Get  the Times from  the booking form if these form fields exist
+     * If no then return - false
+     * 
+     * Return Times in format:
+     *  array ( array('00','00','01'), array('00','00','01') )
+     * 
+     */
+    function wpbc_get_times_in_form($booking_form_data, $booking_type){
 
-        $start_time = trim($start_time);
-        $start_time_plus = 0;
+        $is_time_exist = false;
 
-        if ( strpos( strtolower( $start_time) ,'am' ) !== false ) {
-            $start_time = str_replace('am', '',  $start_time );
-            $start_time = str_replace('AM', '',  $start_time );
+        if ( ! class_exists('wpdev_bk_biz_s') )         
+            return $is_time_exist;
+
+        $start_time = $end_time = '00:00:00';
+
+
+        if ( strpos($booking_form_data,'rangetime' . $booking_type ) !== false ) {   
+
+            // ~checkbox^mymultiple4^~checkbox^rangetime4^ ~checkbox^rangetime4^12:00 - 13:00~ checkbox^rangetime4^~checkbox^rangetime4^~text^name4^Jonny~ 
+
+            // Types of the conditions
+            $f_type =  '[^\^]*';     
+            $f_name =  'rangetime[\d]*[\[\]]{0,2}';     
+            $f_value =  '[\s]*([0-9:]*)[\s]*\-[\s]*([0-9:]*)[\s]*[^~]*';     
+
+            $pattern_to_search='%[~]?'.$f_type.'\^'.$f_name.'\^'.$f_value.'[~]?%';
+
+            preg_match_all($pattern_to_search, $booking_form_data, $matches, PREG_SET_ORDER);
+            /* Exmaple of $matches:
+
+             Array (  [0] => Array (
+                            [0] => ~checkbox^rangetime4^13:00 - 14:00~
+                            [1] => 13:00
+                            [2] => 14:00
+                                    ) )
+            */   
+
+            if (count($matches)>0){
+
+                    $start_time = get_time_array_checked_on_AMPM( trim($matches[0][1]) );
+                    $start_time[2]='01';
+
+                    $end_time   = get_time_array_checked_on_AMPM( trim($matches[0][2]) );
+                    $end_time[2]='02';
+
+                    $is_time_exist = true; 
+
+            } else {
+                $start_time = array('00','00','01');
+                $end_time   = array('00','00','02');
+            }
+
+        } else {
+
+            if ( strpos($booking_form_data,'starttime' . $booking_type ) !== false ) {      // Get START TIME From form request
+                $pos1 = strpos($booking_form_data,'starttime' . $booking_type );            // Find start time pos
+                $pos1 = strpos($booking_form_data,'^',$pos1)+1;                             // Find TIME pos
+                $pos2 = strpos($booking_form_data,'~',$pos1);                               // Find TIME length
+                if ($pos2 === false) $pos2 = strlen($booking_form_data);
+                $pos2 = $pos2-$pos1;
+                $start_time = substr( $booking_form_data, $pos1,$pos2)  ;
+                $start_time = explode(':',$start_time);
+                if ($start_time == '') $start_time = '00:00';
+                $start_time[2]='01';
+            } else 
+                $start_time = explode(':',$start_time);
+
+            if ( strpos($booking_form_data,'endtime' . $booking_type ) !== false ) {    // Get END TIME From form request
+                $pos1 = strpos($booking_form_data,'endtime' . $booking_type );          // Find start time pos
+                $pos1 = strpos($booking_form_data,'^',$pos1)+1;                         // Find TIME pos
+                $pos2 = strpos($booking_form_data,'~',$pos1);                           // Find TIME length
+                if ($pos2 === false) $pos2 = strlen($booking_form_data);
+                $pos2 = $pos2-$pos1;
+                $end_time = substr( $booking_form_data, $pos1,$pos2)  ;
+                if ($end_time == '') $end_time = '00:00';
+
+                $is_time_exist = true; 
+
+                $end_time = explode(':',$end_time);
+                $end_time[2]='02';
+            } else 
+                $end_time = explode(':',$end_time);
+
+            if ( strpos($booking_form_data,'durationtime' . $booking_type ) !== false ) {   // Get END TIME From form request
+                $pos1 = strpos($booking_form_data,'durationtime' . $booking_type );         // Find start time pos
+                $pos1 = strpos($booking_form_data,'^',$pos1)+1;                             // Find TIME pos
+                $pos2 = strpos($booking_form_data,'~',$pos1);                               // Find TIME length
+                if ($pos2 === false) $pos2 = strlen($booking_form_data);
+                $pos2 = $pos2-$pos1;
+                $end_time = substr( $booking_form_data, $pos1,$pos2)  ;
+
+                $is_time_exist = true; 
+
+                $end_time = explode(':',$end_time);
+
+                // Here we are get start time and add duration for end time
+                $new_end_time = mktime(intval($start_time[0]), intval($start_time[1]));
+                $new_end_time = $new_end_time + $end_time[0]*60*60 + $end_time[1]*60;
+                $end_time = date('H:i',$new_end_time);
+                if ($end_time == '00:00') $end_time = '23:59';
+                $end_time = explode(':',$end_time);
+                $end_time[2]='02';
+            }
+
         }
 
-        if ( strpos( strtolower( $start_time) ,'pm' ) !== false ) {
-            $start_time = str_replace('pm', '',  $start_time );
-            $start_time = str_replace('PM', '',  $start_time );
-            $start_time_plus = 12;
-        }
-
-        $start_time = explode(':',trim($start_time));
-
-        $start_time[0] = $start_time[0] + $start_time_plus;
-        $start_time[1] = $start_time[1] + 0;
-
-        if ($start_time[0] < 10 ) $start_time[0] = '0' . $start_time[0];
-        if ($start_time[1] < 10 ) $start_time[1] = '0' . $start_time[1];
-
-        return $start_time;
-    }
-
+        if ( $is_time_exist )
+            return array( $start_time, $end_time );
+        else 
+            return  false;
+    }    
+    
 
     // Get start and end time from booking form data
+    // Depricated: in 5.2 ;  New function - wpbc_get_times_in_form
     function get_times_from_bk_form($sdform, $my_dates, $bktype){
 
         $start_time = $end_time = '00:00:00';
@@ -656,6 +845,85 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
         return array($start_time, $end_time, $my_dates );
     }
 
+    
+    // Change date format
+    function change_date_format( $mydates ) {
+        if (empty($mydates)) return '';
+        $mydates = explode(',',$mydates);
+
+        $mydates_result = '';
+
+        $date_format = get_bk_option( 'booking_date_format');
+        $time_format = get_bk_option( 'booking_time_format');
+        if ( $time_format !== false  ) $time_format = ' ' . $time_format;
+        else                           $time_format='';
+
+        if ($date_format == '') $date_format = "d.m.Y";
+
+        foreach ($mydates as $dt) {
+            $dt = trim($dt);
+            $dta = explode(' ',$dt);
+            $tms = $dta[1];
+            $tms = explode(':' , $tms);
+            $dta = $dta[0];
+            $dta = explode('-',$dta);
+
+            $date_format_now = $date_format . $time_format;
+            if ($tms == array('00','00','00'))     $date_format_now = $date_format;
+
+            //   H        M        S        M        D        Y
+            $mydates_result .= date_i18n($date_format_now, mktime($tms[0], $tms[1], $tms[2], $dta[1], $dta[2], $dta[0])) . ', ';
+        }
+
+        return substr($mydates_result,0,-2);
+    }
+
+
+    // Get dates 4 emeil
+    function get_dates_str ($approved_id_str) {
+        global $wpdb;
+        $dates_approve = $wpdb->get_results( 
+                "SELECT DISTINCT booking_date FROM {$wpdb->prefix}bookingdates WHERE  booking_id IN ({$approved_id_str}) ORDER BY booking_date" );
+        $dates_str = '';
+        // loop with all dates which is selected by someone
+        foreach ($dates_approve as $my_date) {
+
+            if ($dates_str != '') $dates_str .= ', ';
+            $dates_str .= $my_date->booking_date;//$my_date[1] . '.' .$my_date[2] . '.' . $my_date[0];
+        }
+
+        return $dates_str;
+    }
+
+
+    // check if AM/PM exist and replace it to havemilitary format
+    function get_time_array_checked_on_AMPM($start_time) {
+
+        $start_time = trim($start_time);
+        $start_time_plus = 0;
+
+        if ( strpos( strtolower( $start_time) ,'am' ) !== false ) {
+            $start_time = str_replace('am', '',  $start_time );
+            $start_time = str_replace('AM', '',  $start_time );
+        }
+
+        if ( strpos( strtolower( $start_time) ,'pm' ) !== false ) {
+            $start_time = str_replace('pm', '',  $start_time );
+            $start_time = str_replace('PM', '',  $start_time );
+            $start_time_plus = 12;
+        }
+
+        $start_time = explode(':',trim($start_time));
+
+        $start_time[0] = $start_time[0] + $start_time_plus;
+        $start_time[1] = $start_time[1] + 0;
+
+        if ($start_time[0] < 10 ) $start_time[0] = '0' . $start_time[0];
+        if ($start_time[1] < 10 ) $start_time[1] = '0' . $start_time[1];
+
+        return $start_time;
+    }
+
         
     // Return the number of days between the two dates:
     function getbkDatesDiff ($d1, $d2) {
@@ -693,8 +961,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
         $aryRange=array();
         $strDateFrom = explode('.', $strDateFrom);
         $strDateTo = explode('.', $strDateTo);
-        $iDateFrom=mktime(1,0,0, ($strDateFrom[1]+0),     ($strDateFrom[0]+0),($strDateFrom[2]+0));
-        $iDateTo=mktime(1,0,0,($strDateTo[1]+0),     ($strDateTo[0]+0), ($strDateTo[2]+0));
+        $iDateFrom = mktime( 1, 0, 0, ($strDateFrom[1]+0), ($strDateFrom[0]+0), ($strDateFrom[2]+0));
+        $iDateTo   = mktime( 1, 0, 0, ($strDateTo[1] + 0), ($strDateTo[0] + 0), ($strDateTo[2] + 0));
 
         if ($iDateTo>=$iDateFrom) {
             array_push($aryRange,date('d.m.Y',$iDateFrom)); // first entry
@@ -814,6 +1082,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
         return $result_string;
     }
 
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    
     // Replace the shortcodes in the form by values from array
     function replace_bk_shortcodes_in_form($form, $field_values=array(), $is_delete_unknown_shortcodes = false) {
 
@@ -880,6 +1150,10 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
             $my_check_in_date  = change_date_format($my_dates4emeil_check_in_out[0] );
             $my_check_out_date = change_date_format($my_dates4emeil_check_in_out[ count($my_dates4emeil_check_in_out)-1 ] );
             
+            if ( ( isset($res->sync_gid) ) && (! empty($res->sync_gid)) ) {
+                $res->form .= "~text^sync_gid{$res->booking_type}^{$res->sync_gid}";
+            }
+            
             $booking_form_show = get_form_content( $res->form,
                                                    $res->booking_type,
                                                    '',
@@ -924,21 +1198,28 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 
 
             foreach ($mail_recipients as $mail_recipient) {
-                if ( (get_bk_option( 'booking_is_email_approval_adress'  ) != 'Off')  && ($is_send_emeils != 0 ) ){
-                    if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
-                        @wp_mail($mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers);
-//debuge($mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers);                    
+                if ( 
+                         ( get_bk_option( 'booking_is_email_approval_adress'  ) != 'Off' )  
+                      && ( $is_send_emeils != 0 ) 
+                      && ( strpos($mail_recipient,'@blank.com') === false )  
+                      && ( strpos($mail_body_to_send,'admin@blank.com') === false )  
+                      && (! empty($mail_recipient) )  
+                    ) {
+                        @wp_mail($mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers);                 
+                      }
 
-                }
-
-                $mail_headers_for_admin = "From: $mail_recipient\nContent-Type: text/html\n";
-                // Send to the Admin also
+                // Send copy to Admin      
+                $mail_headers_for_admin = "From: $mail_recipient\nContent-Type: text/html\n";                
                 $mail_recipient =  htmlspecialchars_decode( get_bk_option( 'booking_email_reservation_adress') );
                 $is_email_approval_send_copy_to_admin = get_bk_option( 'booking_is_email_approval_send_copy_to_admin' );
-                if ( $is_email_approval_send_copy_to_admin == 'On')
-                    if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
-                        if ($is_send_emeils != 0 )
-                            @wp_mail($mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers_for_admin);
+                
+                if (   ( $is_email_approval_send_copy_to_admin == 'On' )
+                    && ( strpos($mail_recipient,'@blank.com') === false ) 
+                    && ( strpos($mail_body_to_send,'admin@blank.com') === false ) 
+                    && ($is_send_emeils != 0 )
+                    ) {    
+                        @wp_mail($mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers_for_admin);
+                      }
             }
 
         }
@@ -978,6 +1259,9 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
             $my_check_in_date  = change_date_format($my_dates4emeil_check_in_out[0] );
             $my_check_out_date = change_date_format($my_dates4emeil_check_in_out[ count($my_dates4emeil_check_in_out)-1 ] );
 
+            if ( ( isset($res->sync_gid) ) && (! empty($res->sync_gid)) ) {
+                $res->form .= "~text^sync_gid{$res->booking_type}^{$res->sync_gid}";
+            }
 
             $booking_form_show = get_form_content( $res->form,
                                                    $res->booking_type,
@@ -1066,7 +1350,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
         $my_check_out_date = change_date_format($my_dates4emeil_check_in_out[ count($my_dates4emeil_check_in_out)-1 ] );
 
         $my_cost = apply_bk_filter('get_booking_cost_from_db', '', $booking_id);
-
+        
         $booking_form_show = get_form_content( $formdata,
                                                $bktype,
                                                '',
@@ -1179,11 +1463,25 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
         $mail_body_to_send = str_replace('\n', '<br />', $mail_body_to_send);     // Fix issue of showing /n instead of the new line
 
         if ( strpos($mail_recipients,'[visitoremail]') !== false ) {
-            $mail_recipients = str_replace('[visitoremail]',$booking_form_show['email'],$mail_recipients);
+            $wpbc_email_title =    ((isset($booking_form_show['firstname']))?$booking_form_show['firstname'].' ':'')
+                            .((isset($booking_form_show['name']))?$booking_form_show['name'].' ':'')
+                            .((isset($booking_form_show['secondname']))?$booking_form_show['secondname'].' ':'');
+
+            $wpbc_mail = '"' . ((empty($wpbc_email_title))?__('Booking system','wpdev-booking'):$wpbc_email_title) . '" '    
+                         . '<'.$booking_form_show['email'].'>';
+
+            $mail_recipients = str_replace('[visitoremail]',$wpbc_mail ,$mail_recipients);
         }
         $mail_recipients = replace_bk_shortcodes_in_form($mail_recipients, $booking_form_show['_all_fields_'], true);
         if ( strpos($mail_sender,'[visitoremail]') !== false ) {
-            $mail_sender = str_replace('[visitoremail]',$booking_form_show['email'],$mail_sender);
+            $wpbc_email_title =    ((isset($booking_form_show['firstname']))?$booking_form_show['firstname'].' ':'')
+                            .((isset($booking_form_show['name']))?$booking_form_show['name'].' ':'')
+                            .((isset($booking_form_show['secondname']))?$booking_form_show['secondname'].' ':'');
+
+            $wpbc_mail = '"' . ((empty($wpbc_email_title))?__('Booking system','wpdev-booking'):$wpbc_email_title) . '" '    
+                         . '<'.$booking_form_show['email'].'>';
+            
+            $mail_sender = str_replace('[visitoremail]',$wpbc_mail,$mail_sender);
         }
         $mail_sender = replace_bk_shortcodes_in_form($mail_sender, $booking_form_show['_all_fields_'], true);
         
@@ -1228,11 +1526,25 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 
 
             if ( strpos($mail_recipients,'[visitoremail]') !== false ) {
-                $mail_recipients = str_replace('[visitoremail]',$booking_form_show['email'],$mail_recipients);
+                $wpbc_email_title =    ((isset($booking_form_show['firstname']))?$booking_form_show['firstname'].' ':'')
+                                .((isset($booking_form_show['name']))?$booking_form_show['name'].' ':'')
+                                .((isset($booking_form_show['secondname']))?$booking_form_show['secondname'].' ':'');
+
+                $wpbc_mail = '"' . ((empty($wpbc_email_title))?__('Booking system','wpdev-booking'):$wpbc_email_title) . '" '    
+                             . '<'.$booking_form_show['email'].'>';
+                
+                $mail_recipients = str_replace('[visitoremail]',$wpbc_mail,$mail_recipients);
             }
             $mail_recipients = replace_bk_shortcodes_in_form($mail_recipients, $booking_form_show['_all_fields_'], true);
             if ( strpos($mail_sender,'[visitoremail]') !== false ) {
-                $mail_sender = str_replace('[visitoremail]',$booking_form_show['email'],$mail_sender);
+                $wpbc_email_title =    ((isset($booking_form_show['firstname']))?$booking_form_show['firstname'].' ':'')
+                                .((isset($booking_form_show['name']))?$booking_form_show['name'].' ':'')
+                                .((isset($booking_form_show['secondname']))?$booking_form_show['secondname'].' ':'');
+
+                $wpbc_mail = '"' . ((empty($wpbc_email_title))?__('Booking system','wpdev-booking'):$wpbc_email_title) . '" '    
+                             . '<'.$booking_form_show['email'].'>';
+                
+                $mail_sender = str_replace('[visitoremail]',$wpbc_mail,$mail_sender);
             }
             $mail_sender = replace_bk_shortcodes_in_form($mail_sender, $booking_form_show['_all_fields_'], true);
             
@@ -1768,7 +2080,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 
 
     function wpdev_bk_is_this_demo(){
-        // return  true;
+         // return  true;
         if  (
                 ( strpos($_SERVER['SCRIPT_FILENAME'],'onlinebookingcalendar.com') !== FALSE ) ||
                 ( strpos($_SERVER['HTTP_HOST'],'onlinebookingcalendar.com') !== FALSE ) ||
@@ -2015,7 +2327,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                             '<a target="_blank" href="http://goo.gl/tcrrpK" >',
                             '</a>'   );
 
-            echo '<div id="wpbc-footer" style="position:absolute;bottom:40px;text-align:left;width:100%;font-size:10px;text-shadow:0 1px 0 #fff;margin:0;color:#888;">' . $message . '</div>';
+            echo '<div id="wpbc-footer" style="position:absolute;bottom:40px;text-align:left;width:95%;font-size:10px;text-shadow:0 1px 0 #fff;margin:0;color:#888;">' . $message . '</div>';
             ?>
             <script type="text/javascript">
                 jQuery(document).ready(function(){

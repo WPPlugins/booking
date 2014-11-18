@@ -66,7 +66,25 @@
 .wpbc-settings-data-field div.description{
     display:block;
 }
-
+/* UI Elements */
+.wpbc-info-label {
+    background:none repeat scroll 0 0 #E67622;
+    border:1px solid #E8712D;
+    border-radius:7px 7px 7px 7px;
+    -moz-border-radius:7px 7px 7px 7px;
+    -webkit-border-radius:7px 7px 7px 7px;
+    box-shadow:0 1px 0 #CCCCCC;
+    -moz-box-shadow:0 1px 0 #CCCCCC;
+    -webkit-box-shadow:0 1px 0 #CCCCCC;
+    color:#FFFFFF;
+    font-size:10px;
+    font-weight:bold;
+    letter-spacing:1px;
+    line-height:25px;
+    padding:1px 5px;
+    white-space: nowrap;
+    text-shadow:0 -1px 0 #855050;    
+}
 /* Alerts & Help messages *****************************************************/
 .wpbc-info-message,
 .wpbc-error-message, 
@@ -128,6 +146,16 @@ a.wpbc-help-tooltip:hover{
     text-decoration: none;
 }
 /*form-table settings-table*/
+
+/* Help Tooltip */
+.new-label-settings {
+    margin-left: -41px;
+    position: absolute;
+}
+.new-label-settings-menu {
+    margin-left: -6px;
+    position: absolute;
+}
 
 /* UI Elements ****************************************************************/
 /* Fix for the previous (older 3.8) versions of WP */
@@ -408,7 +436,7 @@ input[type="radio"] {
 .wpdevbk .button-secondary [class^="icon-"] {
     margin-top:2px;
 }
-/* UI Elements */
+/* UI Elements */ 
 .wpbc_mobile_legend {
     display:none;
 }
@@ -1856,6 +1884,19 @@ html[xmlns] .clearfix-height.hidden_items {
 }
 .booking-submenu-tab.bottom-submenu-tab.booking-submenu-tab-selected {
     border-color: #888 #AAA #AAA;
+}
+.booking-submenu-tab.go-to-link, 
+.booking-submenu-tab.go-to-link:hover,
+.booking-submenu-tab.go-to-link:active {
+    box-shadow: 0 0 0;
+    font-weight: normal;
+    border:none;    
+    background: transparent;
+    margin:0px 0 10px;    
+}
+.booking-submenu-tab.go-to-link span {
+    border-bottom: 1px dashed;
+    padding:0 2px;
 }
 .wpdevbk h3.bk-section-header {
     line-height: 16px;

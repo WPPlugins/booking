@@ -104,4 +104,7 @@ class WPBC_Dismiss {
     }
 
 }
+
+global $wpbc_Dismiss;
+$wpbc_Dismiss = new WPBC_Dismiss();
 ?>

@@ -36,6 +36,7 @@ var wpdev_bk_personal                   = wpbc_define_var( wpbc_global1.wpdev_bk
 var block_some_dates_from_today         = wpbc_define_var( wpbc_global1.block_some_dates_from_today );
 var message_verif_requred               = wpbc_global1.message_verif_requred;
 var message_verif_requred_for_check_box = wpbc_global1.message_verif_requred_for_check_box;
+var message_verif_requred_for_radio_box = wpbc_global1.message_verif_requred_for_radio_box;
 var message_verif_emeil                 = wpbc_global1.message_verif_emeil;
 var message_verif_same_emeil            = wpbc_global1.message_verif_same_emeil;
 var message_verif_selectdts             = wpbc_global1.message_verif_selectdts;

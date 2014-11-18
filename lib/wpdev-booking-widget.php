@@ -77,14 +77,14 @@ class BookingWidget extends WP_Widget {
             <input value="<?php echo $booking_widget_title; ?>"
                    name="<?php echo $this->get_field_name('booking_widget_title'); ?>"
                    id="<?php echo $this->get_field_id('booking_widget_title'); ?>"
-                   type="text" class="widefat" style="width:100%;" />
+                   type="text" class="widefat" style="width:100%;line-height: 1.5em;" />
         </p>
 
         <p>
             <label for="<?php echo $this->get_field_id('booking_widget_show'); ?>"><?php _e('Show', 'wpdev-booking'); ?>:</label><br/>
             <select
                    name="<?php echo $this->get_field_name('booking_widget_show'); ?>"
-                   id="<?php echo $this->get_field_id('booking_widget_show'); ?>" style="width:100%;">
+                   id="<?php echo $this->get_field_id('booking_widget_show'); ?>" style="width:100%;line-height: 1.5em;">
                 <option <?php if($booking_widget_show == 'booking_form') echo "selected"; ?> value="booking_form"><?php _e('Booking form', 'wpdev-booking'); ?></option>
                 <option <?php if($booking_widget_show == 'booking_calendar') echo "selected"; ?> value="booking_calendar"><?php _e('Booking calendar', 'wpdev-booking'); ?></option>
             </select>
@@ -100,7 +100,7 @@ class BookingWidget extends WP_Widget {
                 <select
                        name="<?php echo $this->get_field_name('booking_widget_type'); ?>"
                        id="<?php echo $this->get_field_id('booking_widget_type'); ?>"
-                       style="width:100%;">
+                       style="width:100%;line-height: 1.5em;">
                             <?php foreach ($types_list as $tl) { ?>
                     <option  <?php if($booking_widget_type == $tl->id ) echo "selected"; ?>
                         style="<?php if  (isset($tl->parent)) if ($tl->parent == 0 ) { echo 'font-weight:bold;'; } else { echo 'font-size:11px;padding-left:20px;'; } ?>"
@@ -121,7 +121,7 @@ class BookingWidget extends WP_Widget {
             <select
                    name="<?php echo $this->get_field_name('booking_widget_calendar_count'); ?>"
                    id="<?php echo $this->get_field_id('booking_widget_calendar_count'); ?>"
-                   style="width:100%;">
+                   style="width:100%;line-height: 1.5em;">
                         <?php foreach (array(1,2,3,4,5,6,7,8,9,10,11,12) as $tl) { ?>
                 <option  <?php if($booking_widget_calendar_count == $tl ) echo "selected"; ?>
                     style="font-weight:bold;"
@@ -136,11 +136,11 @@ class BookingWidget extends WP_Widget {
             <input value="<?php echo $booking_widget_last_field; ?>"
                    name="<?php echo $this->get_field_name('booking_widget_last_field'); ?>"
                    id="<?php echo $this->get_field_id('booking_widget_last_field'); ?>"
-                   type="text" style="width:100%;" /><br/>
-            <label><?php printf(__("Example: %sMake booking here%s", 'wpdev-booking'),"<code>&lt;a href='LINK'&gt;",'&lt;/a&gt;</code>'); ?></label>
+                   type="text" style="width:100%;line-height: 1.5em;" /><br/>
+            <em style="font-size:11px;"><?php printf(__("Example: %sMake booking here%s", 'wpdev-booking'),"<code>&lt;a href='". get_site_url() ."'&gt;",'&lt;/a&gt;</code>'); ?></em>
         </p>
 
-        <p style="font-size:10px;">
+        <p style="font-size:10px;" > 
                     <?php printf(__("%sImportant!!!%s Please note, if you show booking calendar (inserted into post/page) with widget at the same page, then the last will not be visible.", 'wpdev-booking'),'<strong>','</strong>'); ?>
 
                     <?php if (!class_exists('wpdev_bk_personal')) { ?>
@@ -153,5 +153,8 @@ class BookingWidget extends WP_Widget {
     }
 
 } // class BookingWidget
+
+// register widget - New, since WordPress - 2.8
+add_action('widgets_init', create_function('', 'return register_widget("BookingWidget");'));
 
 ?>

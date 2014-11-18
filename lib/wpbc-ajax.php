@@ -23,8 +23,16 @@ function wpdev_check_nonce_in_admin_panel( $action_check = 'wpbc_ajax_admin_nonc
     
     $nonce = ( isset($_REQUEST['wpbc_nonce']) ) ? $_REQUEST['wpbc_nonce'] : '';
     
-    if ( ! wp_verify_nonce( $nonce, $action_check ) ) {                         // This nonce is not valid.                                     
-        echo "<div class='wpdevbk'><div class='alert alert-danger'>" .sprintf(__('%sError!%s Request do not pass security check! Please refresh the page and try one more time.','wpdev-booking'),'<strong>','</strong>') . "</div></div>";
+    if ( ! wp_verify_nonce( $nonce, $action_check ) ) {                         // This nonce is not valid.     
+        ?>
+        <script type="text/javascript">
+           jQuery("#ajax_respond").after( "<div class='wpdevbk'><div class='alert alert-danger'><?php 
+            printf(__('%sError!%s Request do not pass security check! Please refresh the page and try one more time.','wpdev-booking'),'<strong>','</strong>');
+            ?></div></div>" );  
+           if ( jQuery("#ajax_message").length )     
+            jQuery("#ajax_message").slideUp();
+        </script>
+        <?php
         die;                
     } 
 }
@@ -36,21 +44,20 @@ function wpbc_check_locale_for_ajax() {
     add_bk_filter('wpdev_check_for_active_language', 'wpdev_check_for_active_language');   // Add Hook for ability  to check  the content for active lanaguges
         
     if  (isset($_POST['wpdev_active_locale'])) {    // Reload locale according request parameter
-            global  $l10n;
-            if (isset($l10n['wpdev-booking'])) unset($l10n['wpdev-booking']);
+        global  $l10n;
+        if (isset($l10n['wpdev-booking'])) unset($l10n['wpdev-booking']);
 
-            if(! defined('WPDEV_BK_LOCALE_RELOAD') ) define('WPDEV_BK_LOCALE_RELOAD', $_POST['wpdev_active_locale']);
+        if(! defined('WPDEV_BK_LOCALE_RELOAD') ) define('WPDEV_BK_LOCALE_RELOAD', $_POST['wpdev_active_locale']);
 
-            // Reload locale settings, its required for the correct  dates format
-            if (isset($l10n['default'])) unset($l10n['default']);               // Unload locale     
-            add_filter('locale', 'getBookingLocale',999);                       // Set filter to load the locale of the Booking Calendar
-            load_default_textdomain();                                          // Load default locale            
-            global $wp_locale;
-            $wp_locale = new WP_Locale();                                       // Reload class
+        // Reload locale settings, its required for the correct  dates format
+        if (isset($l10n['default'])) unset($l10n['default']);               // Unload locale     
+        add_filter('locale', 'getBookingLocale',999);                       // Set filter to load the locale of the Booking Calendar
+        load_default_textdomain();                                          // Load default locale            
+        global $wp_locale;
+        $wp_locale = new WP_Locale();                                       // Reload class
 
-            loadLocale(WPDEV_BK_LOCALE_RELOAD);
+        loadLocale(WPDEV_BK_LOCALE_RELOAD);
     }
-
 }
  
 
@@ -315,11 +322,17 @@ function wpbc_ajax_EXPORT_BOOKINGS_TO_CSV() {
 }
 
 
+function wpbc_ajax_WPBC_IMPORT_GCAL_EVENTS() {
+    wpdev_check_nonce_in_admin_panel();
+    make_bk_action('check_multiuser_params_for_client_side_by_user_id', $_POST['user_id'] );
+    make_bk_action('wpbc_import_gcal_events');    
+}
+
 ////////////////////////////////////////////////////////////////////////////////
 //    R u n     A j a x                       //////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////
 if (  is_admin() && ( defined( 'DOING_AJAX' ) ) && ( DOING_AJAX )  ) {
-    
+
     // Reload Locale if its required
     add_action( 'admin_init', 'wpbc_check_locale_for_ajax' );    
 
@@ -345,6 +358,7 @@ if (  is_admin() && ( defined( 'DOING_AJAX' ) ) && ( DOING_AJAX )  ) {
                             ,'SAVE_BK_LISTING_FILTER'       => 'admin'
                             ,'DELETE_BK_LISTING_FILTER'     => 'admin'
                             ,'EXPORT_BOOKINGS_TO_CSV'       => 'admin'
+                            ,'WPBC_IMPORT_GCAL_EVENTS'      => 'admin'          // Version:5.2
                          );
     
     foreach ($actions_list as $action_name => $action_where) {

@@ -302,6 +302,9 @@
 }
 
 /* Corrections of some CSS in Interface elements from Filter section **********/
+.advanced_booking_filter .inline.controls {
+    height:28px;
+}
 #wh_booking_date,
 #wh_booking_date2,
 #wh_modification_date,
@@ -327,4 +330,22 @@
 #wh_cost, 
 #wh_cost2 {
     width:75px;
+}
+
+/* Modal Google Calendar Events Import */
+#wpbc_gcal_import_events span.description {
+    display:none;
+}
+#wpbc_gcal_import_events #booking_gcal_events_until, 
+#wpbc_gcal_import_events .booking_gcal_events_until_offset, 
+#wpbc_gcal_import_events #booking_gcal_events_from, 
+#wpbc_gcal_import_events .booking_gcal_events_from_offset {
+    float:left;
+    margin:5px 0 0 0 !important;
+}
+#wpbc_gcal_import_events .booking_gcal_events_from_offset label, 
+#wpbc_gcal_import_events .booking_gcal_events_until_offset label {
+    margin: 0 10px;
+    float:left;
+    line-height: 29px;
 }

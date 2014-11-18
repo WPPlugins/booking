@@ -240,6 +240,10 @@
     #listing_visible_bookings .booking-listing-collumn .field-booking-cost {
         height: 34px !important;
     }
+    #wpbc_gcal_import_events {
+        width:85% !important;
+    }
+
     /* Calendar Overview */
     .bookings_overview_in_calendar_frame table td:first-child,
     .bookings_overview_in_calendar_frame table th:first-child{

@@ -3,7 +3,7 @@
 Plugin Name: Booking Calendar
 Plugin URI: http://wpbookingcalendar.com/demo/
 Description: Online reservation and availability checking service for your site.
-Version: 5.1.6
+Version: 5.2
 Author: wpdevelop
 Author URI: http://wpbookingcalendar.com/
 Tested WordPress Versions: 3.3 - 4.0
@@ -31,8 +31,20 @@ Change Log and Features for Future Releases :
 -----------------------------------------------
  * New/OLD Files:
  * =====================================
- * 
- * 
+ * ../js/admin.js
+ * ../js/client.js
+ *
+ * ../lib/wpbc-class-settings.php
+ * ../lib/wpbc-gcal.php
+ * ../lib/wpbc-gcal-class.php
+ * ../lib/wpbc-cron.php
+ *
+ * ../inc/wpbc-br-table-for-settings.php
+ * ../inc/sync/index.php
+ * ../inc/sync/wpbc-sync-gcal-api.php
+ * ../inc/sync/wpbc-sync-gcal-feed.php
+ * Remove:
+ * - ../js/wpdev.bk.js
  * ====================================
 */
     

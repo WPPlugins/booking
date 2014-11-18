@@ -22,7 +22,7 @@ class WPBC_Welcome {
 	 * @var string The capability users should have to view the page
 	 */
 	public $minimum_capability = 'read';    //'manage_options';
-        private $asset_path = 'http://wpbookingcalendar.com/assets/';        
+        private $asset_path = 'http://wpbookingcalendar.com/assets/';
         /**
 	 * Get things started
 	 *
@@ -125,7 +125,9 @@ class WPBC_Welcome {
                     margin: 15px 0 0;   
                     width:90%;
                 }
-
+                .wpbc-welcome-page .feature-section {
+                    margin-top:20px;
+                }
 		/*]]>*/
 		</style>
 		<?php
@@ -140,7 +142,9 @@ class WPBC_Welcome {
                 <h1><?php printf(  'Welcome to WP Booking Calendar %s' , $display_version ); ?></h1>
                 <div class="about-text"><?php 
                     echo('Thank you for updating to the latest version!'); 
-                    printf(  '%s is more polished, powerful and easy to use than ever before.' , ' WP Booking Calendar ' . $display_version ); ?></div>
+                    // printf(  '%s is more polished, powerful and easy to use than ever before.' , ' WP Booking Calendar ' . $display_version ); 
+                    printf(  '%s become more powerful and flexible in configuration and easy to use than ever before.' , '<br/>Booking Calendar '); 
+                    ?></div>
                 <!--div class="wpbc-badge"><?php printf(  'Version %s' , $display_version ); ?></div-->
 
                 <h2 class="nav-tab-wrapper">
@@ -192,192 +196,87 @@ class WPBC_Welcome {
 
                 <?php $this->maintence_section(); ?>
               
-                <div class="changelog">  
-                    <h2 class="about-headline-callout"><?php echo( "Responsive, modern and easy to use Booking Admin Panel" );?></h2>
-                    <div style="margin:0 1% auto;width:100%">
-                        <img src="<?php echo $this->asset_path; ?>5.1/booking-listing.png" style="width: 70%;float:left;border:none;box-shadow: 0 1px 3px #777777;">
-                        <img src="<?php echo $this->asset_path; ?>5.1/booking-listing-m.png" style="width: 20.85%;float:left;margin-left: 3%;border:none;box-shadow: 0 1px 3px #777777;">
+            <div class="feature-section col two-col">
+                    <div class="col-1">
+                        <h3>Allow multiple bookings per same day</h3>
+                        <p>Your website visitors will be able to make <strong>several bookings per same date(s) in same calendar</strong>.</p>
                     </div>
-<!--                    <div style="margin:0 3% auto;width:100%">    
-                        <img src="<?php echo $this->asset_path; ?>5.1/booking-overview.png" style="width: 64.3%;float:left;border:none;box-shadow: 0 1px 3px #777777;">
-                        <img src="<?php echo $this->asset_path; ?>5.1/booking-overview-m.png" style="width: 25%;float:left;margin-left: 3%;border:none;box-shadow: 0 1px 3px #777777;">
-                        
-                    </div>-->
-                </div>
+                    <div class="col-2 last-feature">
+                        <img src="<?php echo $this->asset_path; ?>5.2/multiple-bookings.png" style="border:none;box-shadow: 0 1px 3px #777777;">
+                    </div>
+            </div>              
               
-                <div class="clear" style="height:30px;border-bottom:1px solid #DFDFDF;"></div>
+            <div class="clear" style="height:30px;border-bottom:1px solid #DFDFDF;"></div>  
               
-                <div class="changelog">  
-                    <div class="feature-section col two-col">
-                        <div class="col-1">
-                            <img src="<?php echo $this->asset_path; ?>5.1/form-fields.png" style="width: 75%;margin:10px 12%;float:right;border:none;box-shadow: 0 1px 3px #777777;">
-                        </div>
-                        <div class="col-2 last-feature">                            
-                            <h3><?php echo( 'Multilingual Form Fields' ); ?></h3>
-                            <p><?php echo( 'Ability to define booking form fields in several languages, while using multilingual plugins like WPML or qTranslate.' ); ?></p>
-                        </div>
+            <div class="changelog">  
+                <div class="feature-section col two-col">
+                    <div class="col-1">
+                        <img src="<?php echo $this->asset_path; ?>5.2/emails.png" style="width: 85%;margin:10px 12%;float:right;border:none;box-shadow: 0 1px 3px #777777;">
+                    </div>
+                    <div class="col-2 last-feature">                            
+                        <h3>Emails Configuration</h3>
+                        <p>Activate and configure <strong>Email Templates</strong> about <strong>new booking</strong>, <strong>approval</strong> of booking, <strong>decline</strong> of booking, which is sending to visitor, who made the booking and also copy to administrator.</p>
                     </div>
                 </div>
+            </div>
               
-                <div class="clear" style="height:1px;border-bottom:1px solid #DFDFDF;"></div>
-                
+            <div class="clear" style="height:1px;border-bottom:1px solid #DFDFDF;"></div>
+            
+            <div class="feature-section col two-col">
+                    <div class="col-1">
+                        <h3>Import Google Calendar Events</h3>
+                        <p>Importing Google Calendar Events. Configuration of different parameters for feeds importing. Ability to set auto-import of Google Calendar Events during specific times.</p>
+                    </div>
+                    <div class="col-2 last-feature">
+                        <img src="<?php echo $this->asset_path; ?>5.2/import-events.png" style="border:none;box-shadow: 0 1px 3px #777777;">
+                    </div>
+            </div>              
+            
+            <div class="clear" style="height:30px;border-bottom:1px solid #DFDFDF;"></div> 
+            
                 <div class="changelog"> 
 
                     <h3><?php echo('Under the Hood');?></h3>
                     <div class="feature-section col three-col">
 
                         <div class="col-1">
-                            <h4><?php echo( "New translations" ); ?></h4>
-                            <p><?php printf( "Support translations of several new languages (%sNorwegian%s, %sBrazilian Portuguese%s) and update of some exist lanagues (%sDanish%s, %sDutch%s)." 
-                                    ,'<strong>','</strong>'
-                                    ,'<strong>','</strong>'
-                                    ,'<strong>','</strong>'
-                                    ,'<strong>','</strong>'
-                                    ); ?></p>
+                            <h4>Updated translation</h4>
+                            <p>Updated translations:
+                            <ul>
+                                <li>Spanish</li>
+                            </ul>
+                            </p>
                         </div>
                         
                         <div class="col-2">
-                            <h4><?php echo( "New 'Set Read All' button " ); ?></h4>
-                            <p><?php  echo( "New button to set all bookings as 'read' in the Filters tab on Booking Listing page" ); ?></p>
+                            <h4>Code refactoring and CSS optimization</h4>
+                            <p>Code refactoring and CSS optimization. 
+                                <br/>Replacing <code>/js/wpdev.bk.js</code> file to <code>/js/client.js</code> and <code>/js/admin.js</code> files,  which are loading accordingly.
+                            </p>
                         </div>     
-
+                        
                         <div class="col-3 last-feature">
-                            <h4><?php echo( "Many other improvements and fixes" ); ?></h4>
-                            <p><?php  echo( "This update contain many other small fixes, code refactoring and improvements." ); ?></p>
-                        </div>
-
+                            <h4>Do not show CAPTCHA at admin panel.</h4>
+                            <p>Do not show CAPTCHA in booking form at the "Add booking" page in admin panel, if the CAPTCHA activated.</p>
+                        </div>     
+                        
+                        
                     </div>
                     <div class="clear" style="height:30px;border-top:1px solid #DFDFDF;"></div>
                     <div>
                         <p class='description'>                        
                         <?php printf(  'For more information about current update, see %srelease notes%s or check' 
                                 ,'<a class="button button-secondary" href="http://wpbookingcalendar.com/changelog/" target="_blank">','</a>'); 
-                        ?> <a class='button button-primary'  href="http://wpbookingcalendar.com/updates/whats-new-5-0/" target="_blank"><?php echo( "What's New in previous Update" );?> 5.0 ...</a>                    
+                        ?> <a class='button button-primary'  href="http://wpbookingcalendar.com/updates/" target="_blank"><?php echo( "What's New in previous Updates" );?> ...</a>                    
                         </p>
                     </div>
                 </div>
-              
-                <?php //$this->about_screen_5_0(); ?>    
               
                 <?php wpbc_welcome_panel(); ?>    
               
             </div><?php
         }
         
-	public function about_screen_5_0() {		
-		?>
-		<div class="wrap about-wrap wpbc-welcome-page">
-			
-                    <?php 
-                    //$this->title_section();                                     // Show Title of Welcome page
-                    ?>
-                        
-                    <?php 
-                    //$this->maintence_section();                                 // Template for the Minor updates
-                    ?>
-                        <div class="changelog">                            
-                            <h3><?php echo('Responsive, stylish and easy to customize design');?></h3>
-                            <div class="feature-section col three-col">
-                                <div>                                    
-                                    <img src="<?php echo $this->asset_path; ?>5.0/responsive-design.png" style="border: medium none;box-shadow: 0 0 0;margin: 0 0 0.5em 20px;width: 80%;" >
-                                    <h4><?php echo( "Responsive front end design" ); ?></h4>
-                                    <p><?php  echo( "We have completely rewritten the CSS of calendar skins and booking form. Booking form and calendar support fully responsive design that looks great on any device." ); ?>
-                                    </p>
-                                </div>
-
-                                <div>
-                                    <img src="<?php echo $this->asset_path; ?>5.0/insert.png" style="border:none;box-shadow: 0 1px 3px #777777;margin: 3px 0 1em 3px;width: 99%;" >
-                                    <h4><?php echo( "Easy to customize" ); ?></h4>
-                                    <p><?php printf( "Much  more easy to configure for fitting to your site design. Configure calendar width, height or even structure %s(number of months in a row)%s from settings in a minute." ,'<em>','</em>'); ?></p>                                        
-                                </div>
-                                
-                                <div class="last-feature">
-                                    <img src="<?php echo $this->asset_path; ?>5.0/sleek-design.png" style="border:none;box-shadow: 0 1px 3px #777777;margin: 3px 3px 1em 0px;width: 95%;" >
-                                    <h4><?php echo( "Smoother Booking Experience" ); ?></h4>
-                                    <p><?php  echo( "Booking form has new attractive calendar skins and sleek form fields with nice warning messages." ); ?></p>
-                                </div>
-
-                            </div>
-                        </div>
-
-                        <?php if ( (  $_SERVER['HTTP_HOST'] === 'dev'  ) || ! class_exists('wpdev_bk_personal')) { ?>                    
-                        <div class="changelog"> 
-                            <h3><?php echo('Configure your predefined set of form fields');?></h3>
-                            <div class="feature-section images-stagger-right">
-                                
-                               <img src="<?php echo $this->asset_path; ?>5.0/settings-fields-free.png" style="width:40%; border:none;box-shadow: 0 1px 3px #777777;margin-top: 1px;">
-                               <h4><?php echo( "Write Labels for your fields" ); ?></h4>
-                               <p><?php  printf( "Now %s(at Booking %s Settings %s Fields page)%s is possible to change the form fields labels." ,'<em>','&gt;','&gt;','</em>'); ?></p> 
-                               
-                               <h4><?php echo( "Activate or Deactivate fields" ); ?></h4>
-                               <p><?php  echo( "You can activate or deactivate the fields from the predefined fields set." ); ?></p>
-                               
-                               <h4><?php echo( "Set as required specific fields" ); ?></h4>
-                               <p><?php  echo( "You can set as required specific fields in your booking form from the predefined fields set." ); ?></p>
-                               
-                            </div>
-                        </div>
-                        <?php } ?>
-                    
-                    
-                        <div class="changelog">
-                            <div class="feature-section">  
-                                <h3><?php echo( "Nice and Easy to Understand Interface with Buttons for Fast Actions" ); ?></h3> 
-                                <img src="<?php echo $this->asset_path; ?>5.0/interface.png" style="border: medium none;box-shadow: 0 1px 3px #777777;width: 98%;margin:0px 3px;">
-                                <div class="last-feature">           
-                                    <h4><?php echo( "Approve or Reject Booking in 1 Click on Calendar Overview page" ); ?></h4> 
-                                    <p><?php echo( "Make common actions, like Approve, Decline or Delete of the booking in One Click on the Calendar Overview panel" ); ?>.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    
-                    
-                        <div class="changelog"> 
-                            
-                            <h3><?php echo('Under the Hood');?></h3>
-                            <div class="feature-section col two-col">
-                                
-                                <div>
-                                    <!--img src="<?php echo $this->asset_path; ?>5.0/code-css-black10.png" style="border:none;box-shadow: 0 1px 3px #777777;margin: 3px 0 1em 3px;width: 99%;" -->
-                                    <h4><?php echo( "Customize the Calendar Skins" ); ?></h4>                            
-                                    <p><?php  printf( "The calendar skins %s are located separately from the calendar structure file %s and very well commented. So you do not need to worry about the structure, sizes or responsive design of the calendar and concentrate only on design." ,'<code>../css/skins/</code>','<code>../css/calendar.css</code>'); ?></p> 
-                                    </p>
-                                </div>     
-
-                                <div class="last-feature">
-                                    <h4><?php echo( "Improved Performance" ); ?></h4>
-                                    <p><?php  echo "WP Booking Calendar "; echo( "has been dramatically improved in terms of performance to make your site run better and faster." ); ?></p>
-                                </div>
-                                
-                            </div>
-                            
-                            <p><?php echo( "Many other improvements and small issues fixing." ); ?> <?php 
-                               printf(  'For more information, see %sthe release notes%s' ,'<a href="http://wpbookingcalendar.com/changelog/" target="_blank">','</a>') ?>.</p>                            
-                    
-                        </div>
-                        
-			<!--div class="return-to-dashboard">
-				<a href="<?php echo esc_url( admin_url( add_query_arg( array( 'page' =>  WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME . 'wpdev-booking-option' ), 'admin.php' ) ) ); ?>"><?php echo( 'Go to WP Booking Calendar Settings' ); ?></a>
-			</div-->
-                        <?php wpbc_welcome_panel(); ?>
-                        <?php if (false) {                                      // Get Remote News or some other info
-
-                            $response = wp_remote_post( OBC_CHECK_URL . 'info/', array() );
-
-                            if (! ( is_wp_error( $response ) || 200 != wp_remote_retrieve_response_code( $response ) ) ) {
-
-                                $body_to_show = json_decode( wp_remote_retrieve_body( $response ) );
-
-                                ?><style type="text/css" media="screen">#bk_news_loaded{display:block !important;}</style><?php
-
-                                echo $body_to_show ;
-                            }
-                        } ?>                                              
-		</div>
-		<?php
-	}
-
         
 	/**
 	 * Render Credits Screen
@@ -394,136 +293,65 @@ class WPBC_Welcome {
                 <?php 
                 $this->title_section();                                     // Show Title of Welcome page
                 ?>
-                <p class="update-nag"><?php echo( "New Features in the Paid versions of" ); ?> <?php echo ' WP Booking Calendar '.$display_version ; ?></p>
+                <p class="update-nag"><?php echo( "New Features in the Paid versions of" ); ?> <?php echo ' Booking Calendar '.$display_version ; ?></p>
 
-                <div class="changelog">
-                    <h2 style="margin:0.2em 0;" class="about-headline-callout"><?php echo( "Responsive and easy to use Booking Admin Panel" ); ?></h2>
-                    <div style="margin:0 1% auto;width:100%">    
-                        <img src="<?php echo $this->asset_path; ?>5.1/booking-overview-p.png" style="width: 71%;float:left;border:none;box-shadow: 0 1px 3px #777777;">
-                        <img src="<?php echo $this->asset_path; ?>5.1/booking-overview-p-m.png" style="width: 21.9%;margin-left: 3%;float:left;border:none;box-shadow: 0 1px 3px #777777;">                        
-                        
+                <div class="changelog">  
+                    <div class="feature-section col two-col">
+                        <div class="col-1">
+                            <img src="<?php echo $this->asset_path; ?>5.2/import.png" style="width: 85%;margin:10px 12%;float:right;border:none;box-shadow: 0 1px 3px #777777;">
+                        </div>
+                        <div class="col-2 last-feature">                            
+                            <h3>Advanced configuration of importing Google Calendar Events</h3>
+                            <p>Configurations of Google Calendar Events feeds separately for the each specific booking resources.</p>
+                        </div>
                     </div>
-                    <div class="clear"></div>
-
-                    <p><?php echo( "Booking Admin Panel support fully responsive design that looks great on any device" ); ?>. <br/>
-                       <?php echo( "Industry standard Interface - resources at the first column and booking dates in right rows" ); ?>.
-                    </p>
-                    <span class="versions">{ <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Personal, Business Small / Medium / Large, MultiUser</a> <?php echo( "versions" ); ?> }</span>
                 </div>
                 
                 <div class="clear" style="height:20px;border-bottom:1px solid #DFDFDF;"></div>
-                <div class="clear" style="height:20px;"></div>
                 
-                <div class="feature-section col two-col">
-                    
-                    <div >
-                        <img src="<?php echo $this->asset_path; ?>5.1/deposit.png" style="width: 60%;border:none;box-shadow: 0 1px 3px #777777;">
-                        <h4><?php echo( "Conditions for Deposit payment" ); ?></h4>
-                        <p><?php  
-                            printf( "Show deposit payment, only if difference between %sToday%s and %sCheck In%s days higher then specific number of days." 
-                                    ,'<strong>"','"</strong>' 
-                                    ,'<strong>"','"</strong>' 
-                                  ); 
-                            ?>
-                        </p>
-                    </div>
-                    <div class="last-feature">
-                        <img src="<?php echo $this->asset_path; ?>5.1/valuation.png" style="width: 100%;border:none;box-shadow: 0 1px 3px #777777;">
-                        <div >
-
-                            <h4><?php echo( "Valuation days for cost per night" ); ?></h4>
-                            <p><?php  
-                                printf( "Ability to set %sValuation days%s cost settings if was setting %scost per night%s option. " 
-                                        ,'<strong>"','"</strong>' 
-                                        ,'<strong>"','"</strong>' 
-                                      ); 
-                                ?>
-                        </div>
-
-                        <div>
-                            <h4><?php echo( "Valuation days depend from Check In" ); ?></h4>
-                            <p><?php  
-                                printf( "Calculation %sValuation days%s cost setting that depend from Season Filter of %sCheck In%s date." 
-                                        ,'<strong>"','"</strong>' 
-                                        ,'<strong>"','"</strong>' 
-                                      ); 
-                                ?>
-                        </div>
-                    </div>
-                    <div class="clear"></div>
-                    <span class="versions">{ <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Business Medium / Large, MultiUser</a> <?php echo( "versions" ); ?> }</span>
-                </div>
-                
-                <div class="clear" style="height:10px;border-bottom:1px solid #DFDFDF;"></div>
                 
                 <div class="changelog"> 
                     <h3><?php echo('Under the Hood');?></h3>
                     <div class="feature-section col three-col">
+                        
                         <div class="col-1">
-                            <h4><?php echo( "Users Pagination" ); ?></h4>
-                            <p><?php  echo( "Pagination of users listing on the Settings Users page" ); ?></p>
-                            <span class="versions">{ <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">MultiUser</a> <?php echo( "version" ); ?> }</span>
-                        </div>                        
+                            <h4>Improve of update process</h4>
+                            <p>Rechecking, if the update from previous version was making in not correct way <em>(relative to FAQ)</em> and then reupdate plugin. It fixes issues, if update was making in wrong way.</p>
+                            <span class="versions">{ <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Personal, Business Small / Medium / Large, MultiUser</a> <?php echo( "versions" ); ?> }</span>
+                        </div>   
+                        
                         <div class="col-2">
-                            <h4><?php echo( "Custom form selection" ); ?></h4>
-                            <p><?php  echo( "Ability to select default custom booking form during creation of booking resources" ); ?></p>
-                            <span class="versions">{ <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Business Large, MultiUser</a> <?php echo( "versions" ); ?> }</span>
+                            <h4>Ability to use "required" radio fields</h4>
+                            <p>You can set the radio buttons fields as required fields at the Booking &gt; Settings &gt; Fields  page. Example: <code>[radio* fiel_dname "1" "2" "3" "4"]</code> </p>
+                            <span class="versions">{ <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Personal, Business Small / Medium / Large, MultiUser</a> <?php echo( "versions" ); ?> }</span>
                         </div>     
-                        <?php /*
-                        <div class="col-2">
-                            <h4><?php echo( "Payment page depend from locale" ); ?></h4>
-                            <p><?php  echo( "Load the PayPal payment page that depend from the locale of original website" ); ?></p>
-                            <span class="versions">{ <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Business Small / Medium / Large, MultiUser</a> <?php echo( "versions" ); ?> }</span>
-                        </div> */ ?>
+                        
                         <div class="col-3 last-feature">
-                            <h4><?php echo( "Custom forms for regular users" ); ?></h4>
-                            <p><?php echo '<strong>'; echo('Trick'); echo '.</strong> '; printf( "Ability to set %s of the constant %s in %s file for activation additional %scustom forms%s functionality for %sregular users%s" 
-                                    ,'<code>TRUE</code>'
-                                    ,'<code>WP_BK_CUSTOM_FORMS_FOR_REGULAR_USERS</code>'
-                                    ,' <em>wpdev-booking.php</em> '
-                                    ,'<em>"','"</em>'
-                                    ,'<em>"','"</em>'                                    
-                                    ); ?></p>
-                            <span class="versions">{ <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">MultiUser</a> <?php echo( "version" ); ?> }</span>
-                        </div>                        
-
+                            <h4>Show events ID for bookings</h4>
+                            <p>Ability to use <code>[sync_gid]</code> shortcode at the Booking > Settings &gt; Fields &gt; Content of Booking Fields page to  show ID of Google Calendar Event, which was imported by Booking Calendar</p>
+                            <span class="versions">{ <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Personal, Business Small / Medium / Large, MultiUser</a> <?php echo( "versions" ); ?> }</span>
+                        </div>
+                                             
                         <div class="clear" style="width:100%;"></div>
                         
                         <div class="col-1">
-                            <h4><?php echo( "Auto select Default Custom Form" ); ?></h4>
-                            <p><?php printf( "Auto select %sDefault Custom Form%s of specific resource, for %sbooking resource selection%s shortcode - %s. %sNote, parameter %sform_type%s in this shortcode must be skipped%s." 
-                                    ,'<strong>','</strong>'
-                                    ,'<strong>','</strong>'
-                                    ,'<code>[bookingselect]</code>'
-                                    ,'<em>'
-                                    ,'<code>','</code>'
-                                    ,'</em>'
-                                    ); 
-                            ?></p>
-                            <span class="versions">{ <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Business Medium / Large, MultiUser</a> <?php echo( "versions" ); ?> }</span>
-                        </div>                                                
+                            <h4>Set default selected resource</h4>
+                            <p>Ability to set default booking resource in <code>[bookingselect...</code> shortcode for auto selection booking form of specific resource. <br/>Example: <code>[bookingselect label='Select:' form_type='standard' nummonths=1 type='17,16,15' selected_type='15'] </code></p>
+                            <span class="versions">{ <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Personal, Business Small / Medium / Large, MultiUser</a> <?php echo( "versions" ); ?> }</span>
+                        </div>   
+                        
                         <div class="col-2">
-                            <h4><?php echo( "Using 'options' for booking resources selection" ); ?></h4>
-                            <p><?php
-                            printf( "Ability to use %s parameter in the %s shortcode in the same way, as it possible to use for %s shortcode." 
-                                    ,'<code>option</code>'
-                                    ,'<code>[bookingselect ...]</code>'
-                                    ,'<code>[booking ...]</code>'
-                                    ); 
-                            ?></p>
-                            <span class="versions">{ <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Business Medium / Large, MultiUser</a> <?php echo( "versions" ); ?> }</span>
-                        </div>     
+                            <h4>Placeholders for Text Fields</h4>
+                            <p>New "placeholder" parameter for text fields at the Booking &gt; Settings &gt; Fields page. Example: <code>[text myname placeholder:First_Name]</code></p>
+                            <span class="versions">{ <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Personal, Business Small / Medium / Large, MultiUser</a> <?php echo( "versions" ); ?> }</span>
+                        </div>   
+                        
                         <div class="col-3 last-feature">
-                            <h4><?php echo( "Auto expand booking notes" ); ?></h4>
-                            <p><?php echo '<strong>'; echo('Trick'); echo '.</strong> '; printf( "Ability to set %s of the constant %s in %s file for expand %sfilled notes section%s of bookings in booking listing page" 
-                                    ,'<code>TRUE</code>'
-                                    ,'<code>WP_BK_SHOW_BOOKING_NOTES</code>'
-                                    ,' <em>wpdev-booking.php</em> '
-                                    ,'<em>"','"</em>'
-                                    ,'<em>"','"</em>'                                    
-                                    ); ?></p>                            
+                            <h4>New help section</h4>
+                            <p>New <strong>"Tips and Tricks"</strong> section at the shortcode generator at Booking &gt; Settings &gt; Fields page. Description  about usage of email verification field.</p>
                             <span class="versions">{ <?php echo( "Available in" ); ?> <a href="http://wpbookingcalendar.com" target="_blank">Personal, Business Small / Medium / Large, MultiUser</a> <?php echo( "versions" ); ?> }</span>
                         </div>     
+                        
                     </div>
                 </div>
                     
@@ -533,7 +361,7 @@ class WPBC_Welcome {
                     <p class='description'>                        
                     <?php printf(  'For more information about current update, see %srelease notes%s or check' 
                             ,'<a class="button button-secondary" href="http://wpbookingcalendar.com/changelog/" target="_blank">','</a>'); 
-                    ?> <a class='button button-primary'  href="http://wpbookingcalendar.com/updates/whats-new-5-0/" target="_blank"><?php echo( "What's New in previous Update" );?> 5.0 ...</a>                    
+                    ?> <a class='button button-primary'  href="http://wpbookingcalendar.com/updates/" target="_blank"><?php echo( "What's New in previous Updates" );?> ...</a>                    
                     </p>
                 </div>
 
@@ -838,6 +666,11 @@ class WPBC_Welcome {
 	 * time plugin is upgraded to a new version
 	 */
 	public function welcome() {
+            
+            $booking_activation_process   = get_bk_option( 'booking_activation_process');
+            if ( $booking_activation_process == 'On' )
+                return;
+            
             // Bail if no activation redirect transient is set
             if ( ! get_transient( '_wpbc_activation_redirect' ) )
                     return;
@@ -1046,6 +879,9 @@ function wpbc_welcome_panel_content() {
                         '</a>' ); ?></div></li>                            
                     <li><div class="welcome-icon"><?php printf( __( 'Configure predefined set of your %sForm Fields%s.', 'wpdev-booking'), 
                         '<a href="'. esc_url( admin_url( add_query_arg( array( 'page' =>  WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME . 'wpdev-booking-option', 'tab'=>'form' ), 'admin.php' ) ) ) .'">', 
+                        '</a>' ); ?></div></li>
+                    <li><div class="welcome-icon"><?php printf( __( 'Configure your predefined %sEmail Templates%s.', 'wpdev-booking'), 
+                        '<a href="'. esc_url( admin_url( add_query_arg( array( 'page' =>  WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME . 'wpdev-booking-option', 'tab'=>'email' ), 'admin.php' ) ) ) .'">', 
                         '</a>' ); ?></div></li>
                 </ul>
         </div>

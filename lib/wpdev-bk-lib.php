@@ -690,7 +690,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
             <li><a href="http://wpbookingcalendar.com/support/" target="_blank"><?php _e('Technical Support', 'wpdev-booking'); ?></a></li>
             <?php if ($version == 'free') { ?>
             <li class="divider"></li>
-            <li><a href="http://wpbookingcalendar.com/buy/" target="_blank"><?php _e('Purchase', 'wpdev-booking'); ?></a></li>
+            <li><a href="http://wpbookingcalendar.com/" target="_blank"><?php _e('Purchase', 'wpdev-booking'); ?></a></li>
             <?php } else if ($version != 'biz_l') { ?>
             <li class="divider"></li>
             <li><a href="<?php echo $upgrade_lnk; ?>" target="_blank"><?php _e('Upgrade', 'wpdev-booking'); ?></a></li>
@@ -1156,8 +1156,13 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
             $bookings[$booking->booking_id]->dates_short=array();
 
             $bk_list_type = (isset($booking->booking_type))?$booking->booking_type:'1';
-            $cont = get_form_content($booking->form, $bk_list_type, '', array('booking_id'=> $booking->booking_id , 
-                                                                              'resource_title'=> (isset($booking_types[$booking->booking_type]))?$booking_types[$booking->booking_type]:''
+            
+            if ( ( isset($booking->sync_gid) ) && (! empty($booking->sync_gid)) ) {
+                $booking->form .= "~text^sync_gid{$booking->booking_type}^{$booking->sync_gid}";
+            }
+            
+            $cont = get_form_content($booking->form, $bk_list_type, '', array('booking_id'=> $booking->booking_id 
+                                                                              , 'resource_title'=> (isset($booking_types[$booking->booking_type]))?$booking_types[$booking->booking_type]:''                                                                              
                                                                               )
                                                          );
 
@@ -1238,7 +1243,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
         // If we selected the Dates as "Check In - Today/Tommorow", then show only the bookings, where check in date is Today 
         if ( (isset($args['wh_booking_date'])) && ($args['wh_booking_date'] == '7') ) {
             //$today_mysql_format = date('Y-m-d');
-            $today_mysql_format = date('Y-m-d', time() +86400 );               //1 Day = 24*60*60 = 86400
+            //$today_mysql_format = date('Y-m-d', time() +86400 );               //1 Day = 24*60*60 = 86400
+            $today_mysql_format = date_i18n( 'Y-m-d',  time() + ( get_option( 'gmt_offset' ) * HOUR_IN_SECONDS ) + DAY_IN_SECONDS ); // Tommorow day with gmt offset
             foreach ($bookings as $bc_id=>$bc_value) {              
                 $check_in_date = $bc_value->dates_short[0];
                 $check_in_date = explode(' ',$check_in_date);
@@ -1248,10 +1254,13 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                     $bookings_count--;
                 }
             }
-        }         
+        }   
+        
+//debuge( 'Before filtering:',  date('Y-m-d', time() +86400 ), $_REQUEST, $bookings ) ;       
         // If we selected the Dates as "Check Out - Tomorow", then show only the bookings, where check out date is Tomorrow 
         if ( (isset($args['wh_booking_date'])) && ($args['wh_booking_date'] == '8') ) {            
-            $tomorrow_mysql_format = date('Y-m-d', time() +86400 );               //1 Day = 24*60*60 = 86400
+            //$tomorrow_mysql_format = date('Y-m-d', time() +86400 );               //1 Day = 24*60*60 = 86400
+            $tomorrow_mysql_format = date_i18n( 'Y-m-d',  time() + ( get_option( 'gmt_offset' ) * HOUR_IN_SECONDS ) + DAY_IN_SECONDS ); // Tommorow day with gmt offset
             foreach ($bookings as $bc_id=>$bc_value) {                
                 if ( count($bc_value->dates_short) == 1 )
                     $check_out_date = $bc_value->dates_short[0];
@@ -1265,7 +1274,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                 }
             }
         }         
-        
+//debuge(  'After filtering:', $tomorrow_mysql_format, $bookings ) ;        
         //debuge(array($bookings , $booking_types, $bookings_count, $page_num,  $page_items_count));
         return array($bookings , $booking_types, $bookings_count, $page_num,  $page_items_count);
     }
@@ -1702,8 +1711,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                                                         <?php echo $user_bk_id; ?>, '<?php echo getBookingLocale(); ?>' , 1  );
                                     " >
                             <?php _e('Delete', 'wpdev-booking'); ?> <i class="icon-trash"></i></a>
-                        <input  type="text" placeholder="<?php echo __('Reason for cancellation here', 'wpdev-booking'); ?>"
-                                class="span3" value="" id="denyreason" name="denyreason" />
+                        <input  type="text" placeholder="<?php echo __('Reason of cancellation', 'wpdev-booking'); ?>"
+                                class="span2" value="" id="denyreason" name="denyreason" />
                     </div>
 
                     <div class="btn-group">
@@ -1724,7 +1733,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                                " /><?php _e('Unread', 'wpdev-booking'); ?> <i class="icon-eye-open"></i></a>
                     </div>
 
-
+                    <?php make_bk_action('wpbc_extend_buttons_in_action_toolbar_booking_listing' ); ?>
+                    
                     <?php if (function_exists('wpdebk_action_field_export_print')) {
                               wpdebk_action_field_export_print();
                     } ?>

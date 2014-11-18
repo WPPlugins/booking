@@ -4,7 +4,7 @@ Donate link: http://wpbookingcalendar.com/buy/
 Tags:  booking, booking calendar, accommodations, appointment, availability, availability calendar, bed and breakfast, booking form, booking system, bookings, calendar, contact form, event, event calendar, events, hotel, meeting, online booking calendar, online reservation, reservation, reservation plugin, rooms, schedule, scheduling
 Requires at least: 3.3
 Tested up to: 4.0
-Stable tag: 5.1.6
+Stable tag: 5.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,7 +46,7 @@ Booking Calendar is built to work out of the box. Just activate it and insert bo
 **Make New Bookings on Client side.**  
 
 - Make bookings in **friendly booking interface** - select the date(s) and fill form fields.
-- **Prevent of double booking** for already reserved days.
+- **Prevent of double booking** for already reserved days (1 booking per 1 day) or **allow multiple (unlimited) bookings per same day** in same calendar.
 - Booking form and calendar support fully **responsive design** that looks great on any device.
 
 **Manage your Bookings in Admin Panel.**  
@@ -60,6 +60,9 @@ Booking Calendar is built to work out of the box. Just activate it and insert bo
 - Possibility to set the **different user roles** for the each plugin menu pages.
 - Administrator can **Approve** or **Decline** specific bookings.
 - View the number of new bookings on the **booking dashboard section**.
+
+**Google Calendar Events**  
+- **Import your Google Calendar** feeds to your booking admin panel.
 
 **Configure Booking Form and Availability Calendar.**  
 
@@ -139,25 +142,60 @@ If you have any further questions, please fill free to <a href="mailto:support@w
 1. **Calendar Overview Panel**. Easy to Understand Interface with Buttons for Fast Actions.
 2. **Booking Listing Panel**. Set Filter to show desire bookings. Approve, Decline your Bookings.
 3. **Add New Bookings**. Create new bookings directly from admin panel.
-4. **Form fields**. Change field Label, Activate or Deactivate or Set Required specific field.
-5. **Inserting booking shortcode into post or page**. Easily configure parameters.
-6. **Client side booking form**. Example of integration booking form into post or page.
-7. **Emails**. Admin and your website visitors, will receive emails, after specific action.
+4. **Inserting booking shortcode into post or page**. Easily configure parameters.
+5. **Client side booking form**. Example of integration booking form into post or page.
+6. **Emails**. Admin and your website visitors, will receive emails, after specific action.
+7. **Widgets**. Add booking form or availability calendar to your sidebar.
 8. **Settings**. Configure different parameters for fitting plugin to your needs.
-9. **Widgets**. Add booking form or availability calendar to your sidebar.
-10. **Calendar Skins**. Select calendar skin for better fitting to your site design.
+9. **Form fields**. Change fields Label, Activate or Deactivate or Set Required specific field.
+10. **Emails**. Configure email templates for different booking actions.
+11. **Sync**. Configure importing Google Calendar events.
+12. **Calendar Skins**. Select calendar skin for better fitting to your web-site design.
 
 == Changelog ==
+= 5.2 =
+- Features and issue fixings in All versions:
+ * **New** **Allow multiple bookings per same day**. Your visitors will be able to make *unlimited bookings per same date(s) in calendar and do not see any booked date(s)* of other visitors.
+ * **New** Email template configuration about the new booking, which is sending to administrator
+ * **New** Email template configuration about the new booking, which is sending to visitor, who made the booking.
+ * **New** Email template configuration about the approval of booking, which is sending to visitor, who made the booking.
+ * **New** Email template configuration about the decline of booking, which is sending to visitor, who made the booking.
+ * **New** Google Calendar Events importing. Activate and configure different parameters for the Google Calendar import.
+ * **New** Activate auto-import of Google Calendar events during specific times.
+ * **Improvement** Do not show CAPTCHA in booking form at the "Add booking" page in admin panel, if the CAPTCHA activated. 
+ * Update of several screenshots in plugin  description.
+ * Support of WordPress 4.0
+ * Updated Spanish translation, by Juan C.
+ * Updated German translation by Andreas Dupp
+ * Code refactoring.
+ * CSS improvements.
+ * *Fix* issue of showing "WordPress" title in "From" field at emails.
+ * *Fix* apply parameter "Check in/out - Tomorrow" from Filter tab at Booking Listing page based on the "time-zone" offset (which is set at  the WordPress > Settings menu).
+- Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
+ * **New** Advanced Google Calendar Events import. Configuration of import **Google Calendar Events** for the each specific booking resources (Personal, Business Small/Medium/Large, MultiUser) 
+ * **New** Ability to set the radio buttons fields as required fields at the Booking > Settings > Fields  page. Example: [radio* field_name "1" "2" "3" "4"] (Personal, Business Small/Medium/Large, MultiUser) 
+ * **Tips & Tricks** Ability to use [sync_gid] shortcode at the Booking > Settings > Fields > Content of Booking Fields page to  show the ID of Google Calendar Event, which was imported by Booking Calendar (Personal, Business Small/Medium/Large, MultiUser) 
+ * **Improvement** New parameter *selected_type* for *[bookingselect...* shortcode for auto selection booking form of specific booking resource. Example: [bookingselect label='Select:' form_type='standard' nummonths=1 type='17,16,15' selected_type='15']  (Personal, Business Small/Medium/Large, MultiUser)
+ * **Improvement** Disabling (set grayed) of "starttime" options selection for the times, which already booked by visitors, for the selected date. (Business Small/Medium/Large, MultiUser)
+ * **Improvement** Rechecking system, if the update from  the previous version was making in not correct  way (relative to FAQ instruction) and then reupdate plugin. (Personal, Business Small/Medium/Large, MultiUser)
+ * **Improvement** Sort booking resources by booking resources titles in ASC order (instead of DESC) (Personal, Business Small/Medium/Large, MultiUser)
+ * **Improvement** Added "placeholder" parameter to the text field shortcode generator at the Booking > Settings > Fields page (Personal, Business Small/Medium/Large, MultiUser)
+ * **Improvement** Added new section "Tips and Tricks" to the shortcode generator at  Booking > Settings > Fields page. Description about usage of email verification field.  (Personal, Business Small/Medium/Large, MultiUser)
+ * **Improvement** Ability to use the several "comma separated" parameters in search availability form for the Custom Fields Parameter. Example:  &lt;select id="booking_color" name="booking_color"&gt; &lt;option value="Green"&gt;Only Green&lt;/option&gt; &lt;option value="Green, Red"&gt;Green, Red all together&lt;/option&gt; &lt;option value="Red"&gt;Only Red&lt;/option&gt;  &lt;/select&gt; ( Business Large, MultiUser)
+ * *Fix* issue of do not correctly export CSV file, if the upload directory do not default (Personal, Business Small/Medium/Large, MultiUser)
+ * *Fix* setting exported CSV file to  UTF-8 encoding (Personal, Business Small/Medium/Large, MultiUser)
+ * *Fix* issue of saving info about each "legend items under calendar" for the "regular users" if the changes was making by super booking admin (MultiUser)
+
 = 5.1.6 =
 - Features and issue fixings in All versions:
  * Fix issue of not saving Booking Calendar Widget for sidebars at the WordPress > Appearance > Widgets menu page. Issue was existing in updates 5.1.4 and 5.1.5
- * Updated Italian transaltion by Nuoro di Murgia Ivan. 
+ * Updated Italian translation by Nuoro di Murgia Ivan. 
 - Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
  * New shortcode for email templates. [remote_ip] - inserting IP address of the user who made this action (Personal, Business Small/Medium/Large, MultiUser)
  * New shortcode for email templates. [user_agent] - inserting contents of the User-Agent: header from the current request, if there is one (Personal, Business Small/Medium/Large, MultiUser)
  * New shortcode for email templates. [request_url] - inserting address of the page (if any), where visitor make this action (Personal, Business Small/Medium/Large, MultiUser)
  * New shortcode for email templates. [current_date] - inserting date of this action (Personal, Business Small/Medium/Large, MultiUser)
- * New shortcode for email templates. [current_time] - inserting time of this action (Personal, Business Small/Medium/Large, MultiUser)
+ * New shortcode for email templates. [current_time] - inserting time of this action (Personal, Business Small/Medium/Large, MultiUser)  
  * Fix issue (exist  in versions 5.1.4 - 5.1.5) of not sending emails to  the correct ("owner") regular  user, depending from the booking resource, where visitor make the new booking, but sending this email  to the last logged in user (MultiUser). 
 
 = 5.1.5 =
@@ -166,7 +204,7 @@ If you have any further questions, please fill free to <a href="mailto:support@w
  * New icons at setting tabs.
  * CSS improvements for the text fields.
 - Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
- * New. Ability to use "placeholders" for the text fields in booking form fields customizaion. Exmaple: First Name (required: [text* name  placeholder:First_Name] , where "_" is meaning white space " ". (Personal, Business Small/Medium/Large, MultiUser)
+ * New. Ability to use "placeholders" for the text fields in booking form fields customizaion. Example: First Name (required: [text* name  placeholder:First_Name] , where "_" is meaning white space " ". (Personal, Business Small/Medium/Large, MultiUser)
 
 = 5.1.4 =
 - Features and issue fixings in All versions:
@@ -404,30 +442,30 @@ If you have any further questions, please fill free to <a href="mailto:support@w
 For more information, see the [full release notes](http://wpbookingcalendar.com/changelog/).
 
 == Upgrade Notice ==
-= 5.1 =
-Responsive, stylish and easy to use Booking Admin Panel. Many other improvements.
+= 5.2 =
+Allow multiple bookings per same day. Import of Google Calendar Events. Many other improvements.
 
 == Languages ==
 
 Plugin supports following languages:
 
 - English
-- Polish [100% Completed]
-- Croatian[95% Completed]
-- Norwegian[81% Completed]
-- Danish[82% Completed]
-- Italian[47% Completed]
-- Slovak [43% Completed]
-- French[37% Completed]
-- Swedish[28% Completed]
-- Russian[25% Completed]
-- Brazilian Portuguese [24% Completed]
-- Dutch[23% Completed]
-- Hebrew[20% Completed]
-- Czech [20% Completed]
-- Spanish[16% Completed]
-- Belorussian[13% Completed]
-- German[8% Completed]
+- Polish [100% Completed]    
+- Spanish[99% Completed]
+- Croatian[87% Completed]
+- Danish[75% Completed]
+- Norwegian[74% Completed]
+- Italian[43% Completed]
+- Slovak [40% Completed]
+- French[34% Completed]
+- Swedish[26% Completed]
+- Russian[23% Completed]
+- Brazilian Portuguese [22% Completed]
+- Dutch[20% Completed]
+- Hebrew[18% Completed]
+- Czech [18% Completed]
+- Belorussian[12% Completed]
+- German[11% Completed]
 
 
 Please recheck the status of each translation, before using plugin. 

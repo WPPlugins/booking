@@ -55,6 +55,7 @@ function wpbc_define_js_vars( $where_to_load = 'both' ) {
         , 'block_some_dates_from_today' =>  get_bk_option('booking_unavailable_days_num_from_today')        
         , 'message_verif_requred' => esc_js(__('This field is required', 'wpdev-booking'))
         , 'message_verif_requred_for_check_box' => esc_js(__('This checkbox must be checked', 'wpdev-booking'))
+        , 'message_verif_requred_for_radio_box' => esc_js(__('At least one option must be selected', 'wpdev-booking'))
         , 'message_verif_emeil' => esc_js(__('Incorrect email field', 'wpdev-booking'))
         , 'message_verif_same_emeil' => esc_js(__('Your emails do not the same', 'wpdev-booking'))
         , 'message_verif_selectdts' => esc_js(__('Please, select booking date(s) at Calendar.', 'wpdev-booking'))
@@ -130,7 +131,12 @@ function wpbc_load_js( $where_to_load = 'both' ) {
     }
     
     // Main  Script
-    wp_enqueue_script( 'wpbc-main', WPDEV_BK_PLUGIN_URL . '/js/wpdev.bk'.((WP_BK_MIN)?'.min':'').'.js', array( 'wpbc-datepick' ), '1.0');
+    // Old wp_enqueue_script( 'wpbc-main', WPDEV_BK_PLUGIN_URL . '/js/wpdev.bk'.((WP_BK_MIN)?'.min':'').'.js', array( 'wpbc-datepick' ), '1.0');
+    if ( ( $where_to_load == 'client' ) || ( $where_to_load == 'both' ) ) 
+        wp_enqueue_script( 'wpbc-main-client', WPDEV_BK_PLUGIN_URL . '/js/client'.((WP_BK_MIN)?'.min':'').'.js', array( 'wpbc-datepick' ), '1.0');
+    
+    if ( ( $where_to_load == 'admin' ) || ( $where_to_load == 'both' ) ) 
+        wp_enqueue_script( 'wpbc-main-admin', WPDEV_BK_PLUGIN_URL . '/js/admin'.((WP_BK_MIN)?'.min':'').'.js', array( 'wpbc-global-vars' ), '1.0');
     
     // Load Bootstrap
     if ( is_admin() ) {
