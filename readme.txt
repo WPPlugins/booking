@@ -3,8 +3,8 @@ Contributors: wpdevelop
 Donate link: http://wpbookingcalendar.com/buy/
 Tags:  booking, booking calendar, accommodations, appointment, availability, availability calendar, bed and breakfast, booking form, booking system, bookings, calendar, contact form, event, event calendar, events, hotel, meeting, online booking calendar, online reservation, reservation, reservation plugin, rooms, schedule, scheduling
 Requires at least: 3.3
-Tested up to: 4.1
-Stable tag: 5.3
+Tested up to: 4.1.1
+Stable tag: 5.3.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -149,8 +149,32 @@ If you have any further questions, please fill free to <a href="mailto:support@w
 11. **Calendar Skins**. Select calendar skin for better fitting to your web-site design.
 
 == Changelog ==
-= 5.3 =
+= 5.3.1 =
 - Features and issue fixings in All versions:
+ * Updated German translation [100% Completed] by Dirk Gabler. 
+ * Updated Swedish translation [100% Completed] by Ruben Salas 
+ * Updated Italian translation [100% Completed] by Fabrizio Pecorelli and Astolfo Vesci
+ * Updated French translation [100% Completed] by Jean-Sébastien DANGLADE
+ * Updated Brazilian Portuguese translation [100% Completed] by David Page
+ * Updated Greece translation [100% Completed] by Dimitris Amanatiadis
+ * Updated Slovak translation [100% Completed] by Lubomir Host
+ * Updated Czech translation [100% Completed] by Ales Dlask
+ * Updated Dutch translation [100% Completed] by Wim Bommerez
+ * Updated Danish translation [79% Completed] by Karen Skovmand. 
+ * **Improvement**. Removed in the email "From" field symbols " and or \",  during sending emails. 
+ * **Improvement**. Additional  support of WPML transaltion for the booking form fields. 
+ * **Fix** Fixing the Return-Path header in emails.
+ * CSS improvements.
+- Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
+ * **Improvement**. Ability  to set separator of data for bookings export to CSV format. *(Personal, Business Small/Medium/Large, MultiUser)*
+ * **Improvement**. Sort selections of booking resources (from the [bookingselect... shortcode) in the same order as specified in the "type" parameter. *(Personal, Business Small/Medium/Large, MultiUser)*
+ * **Improvement**. Loading the default custom booking form for specific booking resource at the Booking > Add booking page. *(Business Medium/Large, MultiUser)*
+ * **Fix** issue of deleting custom booking forms in the Booking Calendar MultiUser version. 
+ * **Fix** issue of not showing default custom booking forms at the Booking > Resources page for the "regulat users" in the Booking Calendar MultiUser version,  if was activated constant "WP_BK_CUSTOM_FORMS_FOR_REGULAR_USERS". 
+ * **Fix** issue of not ability to select 2 or more days during booking for the specific timeslot, if the last selected date contain 2 or more booked timeslots. *(Business Small/Medium/Large, MultiUser)*
+
+= 5.3 =
+- Features and issue fixings in All versions: 
  * **New**. Ability to use **drop down list** (selectbox) in your booking form. You can configure selections of the different options, like number of visitors, times, etc... *(Please note, the times will be saved to the DB and is not using for availability. If you need bookings for the specific times, you need to check the Business Small or higher versions)*.  
  * **New**. Visual editors for the email templates at the Booking > Settings > Emails page. 
  * **New**. Ability to activate **checking for prevent double booking, during submitting booking**. This feature useful to prevent double booking of the same date(s) or time(s), if several visitors try to book the same date(s) in same calendar during the same time. 
@@ -481,20 +505,21 @@ Plugin supports following languages:
 
 - English
 - Spanish[100% Completed]
-- Polish [100% Completed]    
+- German[100% Completed]
+- Italian[100% Completed]
+- Swedish[100% Completed]   
+- Polish [100% Completed] 
+- French[100% Completed]
+- Brazilian Portuguese [100% Completed]
+- Greece [100% Completed]
+- Slovak [100% Completed]
+- Czech [100% Completed]
+- Dutch[100% Completed]
 - Croatian[85% Completed]
-- Danish[73% Completed]
+- Danish[79% Completed]
 - Norwegian[72% Completed]
-- Slovak [67% Completed]
-- Italian[41% Completed]
-- French[33% Completed]
-- German[27% Completed]
-- Swedish[25% Completed]
 - Russian[22% Completed]
-- Brazilian Portuguese [21% Completed]
-- Dutch[20% Completed]
 - Hebrew[17% Completed]
-- Czech [17% Completed]
 - Belorussian[12% Completed]
 
 

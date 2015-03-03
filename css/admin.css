@@ -1632,6 +1632,9 @@ a.wpbc-season-filter-link {
 #printLoyoutModal .modal-header h3 {
     color: #333;
 }
+#printLoyoutModal .modal-header {
+    text-shadow: none;
+}
 #print_loyout_content tr.booking-listing-row td .fieldvalue,
 #print_loyout_content tr.booking-listing-row td .label {
     background: none repeat scroll 0 0 transparent !important;

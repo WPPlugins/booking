@@ -264,6 +264,7 @@ function wpbc_ajax_UPDATE_REMARK() {
 function wpbc_ajax_DELETE_BK_FORM() {
         
     wpdev_check_nonce_in_admin_panel();
+    make_bk_action('check_multiuser_params_for_client_side_by_user_id', $_POST['user_id'] );
     make_bk_action('wpdev_delete_booking_form');          
 }
 

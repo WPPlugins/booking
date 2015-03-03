@@ -507,7 +507,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
      */
     function wpbc_is_table_exists( $tablename ) {
         global $wpdb;
-        if (strpos($tablename, $wpdb->prefix) ===false) $tablename = $wpdb->prefix . $tablename ;
+        if ( (! empty($wpdb->prefix) ) && ( strpos($tablename, $wpdb->prefix) === false ) ) $tablename = $wpdb->prefix . $tablename ;
         $sql_check_table = $wpdb->prepare("
             SELECT COUNT(*) AS count
             FROM information_schema.tables
@@ -529,7 +529,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
      */
     function wpbc_is_field_in_table_exists( $tablename , $fieldname) {
         global $wpdb;
-        if (strpos($tablename, $wpdb->prefix) ===false) $tablename = $wpdb->prefix . $tablename ;
+        if ( (! empty($wpdb->prefix) ) && ( strpos($tablename, $wpdb->prefix) === false ) ) $tablename = $wpdb->prefix . $tablename ;
         $sql_check_table = "SHOW COLUMNS FROM {$tablename}" ;
 
         $res = $wpdb->get_results( $sql_check_table );
@@ -552,7 +552,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
      */
     function wpbc_is_index_in_table_exists( $tablename , $fieldindex) {
         global $wpdb;
-        if (strpos($tablename, $wpdb->prefix) ===false) $tablename = $wpdb->prefix . $tablename ;
+        if ( (! empty($wpdb->prefix) ) && ( strpos($tablename, $wpdb->prefix) === false ) ) $tablename = $wpdb->prefix . $tablename ;
         $sql_check_table = $wpdb->prepare("SHOW INDEX FROM {$tablename} WHERE Key_name = %s", $fieldindex );       
         $res = $wpdb->get_results( $sql_check_table );
         if (count($res)>0) return 1;
@@ -1211,6 +1211,28 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
         }
         return $wpbc_mail;
     }
+
+    
+    class wpbc_email_return_path {
+  	function __construct() {
+		add_action( 'phpmailer_init', array( $this, 'fix' ) );    
+  	}
+ 
+	function fix( $phpmailer ) {
+	  	$phpmailer->Sender = $phpmailer->From;
+	}
+    }
+ 
+    function wpbc_wp_mail( $mail_recipient, $mail_subject, $mail_body, $mail_headers ){
+        
+        $wpbc_email_return_path = new wpbc_email_return_path();
+        
+        $mail_recipient = str_replace( '"', '', $mail_recipient );
+        
+        @wp_mail($mail_recipient, $mail_subject, $mail_body, $mail_headers);
+        
+        unset( $wpbc_email_return_path );
+    }
     
     
     // Approve Email
@@ -1301,7 +1323,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                       && ( strpos($mail_body_to_send,'admin@blank.com') === false )  
                       && (! empty($mail_recipient) )  
                     ) {
-                        @wp_mail($mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers);                 
+                        wpbc_wp_mail( $mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers);                 
                       }
 
                 // Send copy to Admin      
@@ -1314,7 +1336,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                     && ( strpos($mail_body_to_send,'admin@blank.com') === false ) 
                     && ($is_send_emeils != 0 )
                     ) {    
-                        @wp_mail($mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers_for_admin);
+                        wpbc_wp_mail( $mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers_for_admin);
                       }
             }
 
@@ -1406,7 +1428,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                 
                 if ( (get_bk_option( 'booking_is_email_deny_adress'  ) != 'Off')  && ($is_send_emeils != 0 ) ){
                     if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
-                        @wp_mail($mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers);
+                        wpbc_wp_mail( $mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers);
 
                 }
 
@@ -1417,7 +1439,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                 if ( $is_email_deny_send_copy_to_admin == 'On')
                     if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
                         if ($is_send_emeils != 0 )
-                            @wp_mail($mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers_for_admin);
+                            wpbc_wp_mail( $mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers_for_admin);
             }
 
         }
@@ -1489,7 +1511,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
             $mail_recipient = wpbc_format_email_address( $mail_recipient , $booking_form_show );
             if (  (get_bk_option( 'booking_is_email_modification_adress'  ) != 'Off')  ){
                 if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
-                    @wp_mail($mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers);
+                    wpbc_wp_mail( $mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers);
 
             }
 
@@ -1499,7 +1521,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
             $is_email_modification_send_copy_to_admin = get_bk_option( 'booking_is_email_modification_send_copy_to_admin' );
             if ( $is_email_modification_send_copy_to_admin == 'On')
                 if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
-                        @wp_mail($mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers_for_admin);
+                        wpbc_wp_mail( $mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers_for_admin);
         }
 
 
@@ -1582,7 +1604,13 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
         $mail_sender = replace_bk_shortcodes_in_form($mail_sender, $booking_form_show['_all_fields_'], true);
         
         $mail_headers = "From: $mail_sender\nContent-Type: text/html\n";
-
+//        $mail_headers = "From: $mail_sender\n";
+//        preg_match('/<(.*)>/', $mail_sender, $simple_email_matches );
+//        $reply_to_email = ( count( $simple_email_matches ) > 1 ) ? $simple_email_matches[1] : $mail_sender;
+//        $mail_headers .= 'Reply-To: ' . $reply_to_email . "\n";        
+//        $mail_headers .= 'X-Sender: ' . $reply_to_email . "\n";
+//        $mail_headers .= 'Return-Path: ' . $reply_to_email . "\n";
+//        $mail_headers .= 'Content-type: text/html; charset=' . get_option( 'blog_charset' ) . "\n";
 
         if (strpos($mail_recipients, ',')!==false) {        $mail_recipients= explode(',', $mail_recipients);
         } else if (strpos($mail_recipients, ';')!==false) { $mail_recipients= explode(';', $mail_recipients);
@@ -1591,8 +1619,9 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 //debuge($mail_recipients);
         foreach ($mail_recipients as $mail_recipient) {
             if (  (get_bk_option( 'booking_is_email_reservation_adress'  ) != 'Off')  ){
-                if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
-                    @wp_mail($mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers);
+                if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) ) {                    
+                    wpbc_wp_mail( $mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers);
+                }
 
             }
         }
@@ -1635,6 +1664,13 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
             $mail_sender = replace_bk_shortcodes_in_form($mail_sender, $booking_form_show['_all_fields_'], true);
             
             $mail_headers = "From: $mail_sender\nContent-Type: text/html\n";
+//            $mail_headers = "From: $mail_sender\n";
+//            preg_match('/<(.*)>/', $mail_sender, $simple_email_matches );
+//            $reply_to_email = ( count( $simple_email_matches ) > 1 ) ? $simple_email_matches[1] : $mail_sender;
+//            $mail_headers .= 'Reply-To: ' . $reply_to_email . "\n";        
+//            $mail_headers .= 'X-Sender: ' . $reply_to_email . "\n";
+//            $mail_headers .= 'Return-Path: ' . $reply_to_email . "\n";
+//            $mail_headers .= 'Content-type: text/html; charset=' . get_option( 'blog_charset' ) . "\n";
 
 
             if (strpos($mail_recipients, ',')!==false) {        $mail_recipients= explode(',', $mail_recipients);
@@ -1643,8 +1679,9 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 
 //debuge($mail_recipients, 'visitor');
             foreach ($mail_recipients as $mail_recipient) {
-                    if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
-                        @wp_mail($mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers);
+                    if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) ) {
+                        wpbc_wp_mail( $mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers);
+                    }
 
             }
 
@@ -1721,7 +1758,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
             $mail_recipient = wpbc_format_email_address( $mail_recipient , $booking_form_show );
             
             if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
-                @wp_mail($mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers);
+                wpbc_wp_mail( $mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers);
 
 
             $mail_headers_for_admin = "From: $mail_recipient\nContent-Type: text/html\n";
@@ -1730,7 +1767,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
             $mail_recipient =  htmlspecialchars_decode( get_bk_option( 'booking_email_reservation_adress') );
             if ( $is_email_payment_request_send_copy_to_admin == 'On')
                 if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
-                        @wp_mail($mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers_for_admin);
+                        wpbc_wp_mail( $mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers_for_admin);
         }
         if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
             return true;

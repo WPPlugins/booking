@@ -238,6 +238,13 @@ function wpbc_remove_conflict_scripts(){
            wp_dequeue_script( 'cgmp-jquery-tools-tooltip' );                               // Remove this script jquery.tools.tooltip.min.js, which is load by the "Comprehensive Google Map Plugin"
         }
     }
+    
+    if (strpos($_SERVER['REQUEST_URI'], 'wpdev-booking.phpwpdev-booking') !== false) {
+        if (function_exists('wp_dequeue_style')) {
+           wp_dequeue_style( 'toolset-font-awesome-css' );                               // Remove this script sitepress-multilingual-cms/res/css/font-awesome.min.css?ver=3.1.6, which is load by the "sitepress-multilingual-cms"
+        }
+    }
+    
 }
 
 // Remove the scripts, which generated conflicts

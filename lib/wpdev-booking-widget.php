@@ -11,6 +11,9 @@ class BookingWidget extends WP_Widget {
     function widget($args, $instance) {
         extract( $args );
         $booking_widget_title = apply_filters('widget_title', $instance['booking_widget_title']);
+        if (function_exists('icl_translate')) 
+            $booking_widget_title = icl_translate( 'wpml_custom', 'wpml_custom_', $booking_widget_title);
+        
         $booking_widget_show = $instance['booking_widget_show'];
         $booking_widget_type = $instance['booking_widget_type'];
         if (empty($booking_widget_type)) $booking_widget_type=1;

@@ -3,13 +3,13 @@
 Plugin Name: Booking Calendar
 Plugin URI: http://wpbookingcalendar.com/demo/
 Description: Online reservation and availability checking service for your site.
-Version: 5.3
+Version: 5.3.1
 Author: wpdevelop
 Author URI: http://wpbookingcalendar.com/
-Tested WordPress Versions: 3.3 - 4.1
+Tested WordPress Versions: 3.3 - 4.1.1
 */
 
-/*  Copyright 2009 - 2014  www.wpbookingcalendar.com  (email: info@wpbookingcalendar.com),
+/*  Copyright 2009 - 2015  www.wpbookingcalendar.com  (email: info@wpbookingcalendar.com),
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -29,12 +29,13 @@ Tested WordPress Versions: 3.3 - 4.1
 -----------------------------------------------
 Change Log and Features for Future Releases :
 -----------------------------------------------
+ * Updated Files:
+ * ====================================
+ * /lib/wpdev-booking-functions.php
+ * ====================================
  * New Files:
  * ====================================
- * ../inc/wpbc-check-updates.php
- * ../lib/wpbc-notices.php
- * ../inc/payments/ipay88-backend.php
- * and some other...
+ *
  * ====================================
  * 
  * Removed Files:

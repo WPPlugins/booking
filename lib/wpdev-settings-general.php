@@ -818,7 +818,11 @@ function wpdev_bk_settings_general() {
                             </tr>
 
                             <tr valign="top"><td colspan="2"><div style="border-bottom:1px solid #cccccc;"></div></td></tr>
-
+                            
+                            <?php make_bk_action('wpdev_bk_general_settings_export_data_separator'); 
+                            
+                            if (class_exists('wpdev_bk_personal')) { ?><tr valign="top"><td colspan="2"><div style="border-bottom:1px solid #cccccc;"></div></td></tr><?php } ?>
+                            
                             <tr valign="top">
                                 <th scope="row"><label for="booking_date_format" ><?php _e('Date Format', 'wpdev-booking'); ?>:</label></th>
                                 <td>
