@@ -14,7 +14,8 @@ class WPBC_Welcome {
 
     public $minimum_capability = 'read';    //'manage_options';
     
-    private $asset_path = 'http://wpbookingcalendar.com/assets/'; //'http://dev/assets/'; //
+    private $asset_path = 'http://wpbookingcalendar.com/assets/'; 
+    //private $asset_path = 'http://dev/assets/'; 
 
 
     public function __construct() {
@@ -320,27 +321,27 @@ class WPBC_Welcome {
             $this->show_separator();
 
             $this->show_col_section( array( 
-                                          array( 'h4'   => 'Selectbox in booking form',
-                                                 'text' => 'Ability to use **drop down list** in your booking form. You can configure **selections** of the different options, like **number of visitors, times, etc**... *Please note, the times will be saved to the DB and is not using for availability. If you need bookings for the specific times, you need to check <a href="http://wpbookingcalendar.com/demo/">Business Small</a> or higher versions.*' ) 
-                                        , array(  'img'  => '5.3/selectbox.png', 'img_style'=>'margin-top:20px;' ) 
+                                          array( 'h4'   => 'Import of Google Calendar Events',
+                                                 'text' => 'Ability to activate **importing of Google Calendar Events as bookings** into Booking Calendar. Assign event title, description and location to the specific booking field. *Now using new Google Calendar API v3.*' ) 
+                                        , array(  'img'  => '5.4/google-calendar.png', 'img_style'=>'margin-top:20px;' ) 
                                         ) 
                                     );  
 
             $this->show_separator();
 
             $this->show_col_section( array( 
-                                          array(  'img'  => '5.3/email-templates.png', 'img_style' => 'width: 85%;margin:10px 12%;float:right;box-shadow: 0 1px 3px #777777;' ) 
-                                        , array(  'h4'   => 'Improved Emails Configuration'
-                                                , 'text' => 'Visual editors for the email templates at the Booking > Settings > Emails page. You can edit your email templates by using Visual editor or Text *(HTML)* form.' ) 
+                                          array(  'img'  => '5.4/gc-auto-import.png', 'img_style' => 'margin:20px 5px 5px;box-shadow: 0 1px 3px #777777;width: 99%;' ) 
+                                        , array(  'h4'   => 'Auto Import of Google Calendar Events'
+                                                , 'text' => 'Ability to activate and configure **auto import** of Google Calendar **events** during specific intervals of time.' ) 
                                         ) 
                                     );
 
             $this->show_separator();            
 
             $this->show_col_section( array( 
-                              array( 'h4'   => 'Double booking checking on server side',
-                                     'text' => 'You can activate **checking to prevent double booking**, during **submitting booking**. This feature useful to prevent double booking of the same date(s) or time(s), if several visitors try to book the same date(s) in same calendar during the same time (same session).' ) 
-                            , array(  'img'  => '5.3/server-checking.png', 'img_style'=>'margin-top:20px;width: 99%;' ) 
+                              array( 'h4'   => 'Load JS and CSS files only on specific pages',
+                                     'text' => 'Its useful, if exist some conflict(s) or you want to optimize loading of website, and you need to load Booking Calendar JS and CSS files only at  the specific pages, where you are having booking forms or availability calendars. *You can activate and configure this feature at the General Booking Settings page in Advanced section, by expanding "Advanced settings of JavaScript loading"*.' ) 
+                            , array(  'img'  => '5.4/load-on-specific-pages2.png', 'img_style'=>'margin-top:20px;width: 99%;' ) 
                             ) 
                         );  
 
@@ -349,68 +350,147 @@ class WPBC_Welcome {
             $this->show_col_section( array( //'h3'   => 'Under the Hood', 
                                           array(  'h4'   => 'Updated translation', 
                                                   'text' => '<ul>
-                                                                <li style="margin-left: 1em;">**Slovak** *by Martin Galdun* [**67%** completed]</li>
-                                                                <li style="margin-left: 1em;">**German** *by Andreas Dupp* [**27%** completed]</li>
-                                                                <li style="margin-left: 1em;">**Polish** *by Danek Szczepan* [**100%** completed]</li>
-                                                                <li style="margin-left: 1em;">**Spanish** *by Juan C* [**100%** completed]</li>
+                                                                <li style="margin-left: 0.5em;">**Spanish** *by Juan C, Juan García Piosa* [**100%** completed]</li>
+                                                                <li style="margin-left: 0.5em;">**French** *by Carlo Calamar, Terry Atkinson, Jean-Sébastien DANGLADE* [**100%** completed]</li>
+                                                                <li style="margin-left: 0.5em;">**Danish** *by Ib H. Rasmussen* [**100%** completed]</li>
+                                                                <li style="margin-left: 0.5em;">**Dutch** *by Wim Bommerez* [**100%** completed]</li>
+                                                                <li style="margin-left: 0.5em;">**Bulgarian** *by Nadejda Chotorova* [**100%** completed]</li>
+                                                                <li style="margin-left: 0.5em;">**Polish** *by Danek Szczepan* [**100%** completed]</li>
+                                                                <li style="margin-left: 0.5em;">**Russian** *by ARM* [**100%** completed]</li>
+                                                                <li style="margin-left: 0.5em;">**Greece** *by Dimitris Amanatiadis* [**100%** completed]</li>
+                                                                <li style="margin-left: 0.5em;">**Slovak** *by Lubomir Host, Martin Galdun, Martin Ambrus* [**100%** completed]</li>
+                                                                <li style="margin-left: 0.5em;">**Czech** *by Ales Dlask, Martin Ambrus* [**100%** completed]</li>
+                                                                <li style="margin-left: 0.5em;">**Croatian** *by Jirka Pitzmos* [**95%** completed]</li>
                                                             </ul>' 
                                                ), 
-                                        array(  'h4'   => 'Nicer warnings   ', 
-                                                'text' =>  'Showing warning message under calendar, instead of popup alerts, if user did not select day(s) in calendar during submiting booking.' 
-                                              ),
-                                        array(  'h4'  => 'Improvement in booking settings', 
-                                                 'text' => 'Reordering some sections at the General Booking Settings page for having more logical view.'
-                                               )  
+                                        array(  'h4'   => 'Own Calendar Skins', 
+                                                'text' =>  'Ability to **save** own **calendar skin** to the **/wp-content/uploads/wpbc_skins/** folder, that do not overriding during plugin update. Its will save your custom calendar skin, if you will make upgrade of plugin to new plugin update.' 
+                                              )
+//                                        , array(  'h4'  => 'Improvement and fixes', 
+//                                                'text' => 'Improvement of Booking Calendar UI and some fixes of plugin usage.'
+//                                               )  
                                         ) 
                                     );
 
         ?>  
             <h2 style='font-size: 2.1em;margin:40px 0 0 0;'>New features in Premium versions of Booking Calendar</h2>
         <?php
-            $this->show_separator();            
-
-            $this->show_col_section( array( 
-                              array( 'h4'   => 'Rates in days cells',
-                                     'text' => 'Ability to show **daily cost** (rates) inside of the **days cells** in calendar(s). <br>*(Business Medium/Large, MultiUser)*' ) 
-                            , array(  'img'  => '5.3/indays-rates2.png', 'img_style'=>'margin-top:20px;width: 99%;' ) 
-                            ) 
-                        );  
+//            $this->show_separator();            
+//
+//            $this->show_col_section( array( 
+//                              array( 'h4'   => 'Advanced Google Calendar Events import',
+//                                     'text' => 'Configuration of import **Google Calendar Events** for the each specific booking resources. <br>*(Personal, Business Small/Medium/Large, MultiUser)*' ) 
+//                            , array(  'img'  => '5.4/google-calendar-sync-free2.png', 'img_style'=>'margin-top:20px;width: 99%;' ) 
+//                            ) 
+//                        );  
 
             $this->show_separator();
             
             $this->show_col_section( array( 
-                               array(  'img'  => '5.3/form-fields.png', 'img_style'=>'margin-top:20px;width: 99%;margin-left:1%;' ) 
-                             , array( 'h4'   => 'Edit toolbar for booking forms',
-                                     'text' => 'New HMTL **edit toolbar** for the **Booking Forms** and **Content of Booking Fields** form at  Booking > Settings > Fields page. <br>*(Personal, Business Small/Medium/Large, MultiUser)*' ) 
+                               array( 'img'  => '5.4/direct-bank-transfer2.png', 'img_style'=>'margin-top:20px;width: 99%;margin-left:1%;' ) 
+                             , array( 'h4'   => 'Direct Bank Transfer and Cash payments',
+                                     'text' => 'Allow payments for visitors by 
+                                                <ul style="list-style-type:disc;">
+                                                    <li style="margin-left: 1.5em;">direct **bank / wire transfer**</li> 
+                                                    <li style="margin-left: 1.5em;">payments with **cash**</li>
+                                                </ul>*(Business Small/Medium/Large, MultiUser)*' )                 
+                            ) 
+                        );  
+
+//            $this->show_separator();
+//
+//            $this->show_col_section( array( 
+//                              array( 'h4'   => 'Print single booking',
+//                                     'text' => 'Ability to print booking data for the each single specific booking. <br>*(Business Small/Medium/Large, MultiUser)*' ) 
+//                            , array(  'img'  => '5.4/print-single-booking.png', 'img_style'=>'margin-top:20px;' ) 
+//                            ) 
+//                        );  
+
+            $this->show_separator();
+
+            $this->show_col_section( array( 
+                               
+                              array( 'h4'   => 'Show Cost of Booking in Search Results',
+                                     'text' => 'Ability to show **cost of the booking** for specific booking resources in **search  results**. This cost depends from the check in and check out dates and number of selected visitors. 
+                                                <br><br>**Shortcodes** for search results form:
+                                                <br><code>[cost_hint]</code> - total cost of booking,
+                                                <br><code>[original_cost_hint]</code> - booking cost of the selected dates only, 
+                                                <br><code>[additional_cost_hint]</code> - additional cost, which depends on the fields selection in the form, 
+                                                <br><code>[deposit_hint]</code> - deposit cost of the booking, 
+                                                <br><code>[balance_hint]</code> - balance cost of the booking
+                                                <br>*(Business Large, MultiUser)*' ) 
+                            , array(  'img'  => '5.4/search-results-cost.png', 'img_style'=>'margin-top:20px;width: 99%;margin-left:1%;' ) 
                 
                             ) 
                         );  
 
             $this->show_separator();
+            
+            $this->show_col_section( array( 
+                              array(  'img'  => '5.4/deposit-seasons2.png', 'img_style'=>'margin-top:20px;width:99%;' ) 
+                            , array( 'h4'   => 'Show Deposit payment, depends from season',
+                                     'text' => 'Condition to show the "Deposit payment" form, if the "Check In" day of booking is inside of the specific Season Filter. <br>*(Business Medium/Large, MultiUser)*' ) 
+                            
+                            ) 
+                        );  
 
+            $this->show_separator();
+            
+            $this->show_col_section( array( 
+                               
+                               array( 'h4'   => 'Show cost of each additional item',
+                                     'text' => 'Ability to **show cost hints** separately for the each items, that have additional cost *at Booking > Resources > Advanced cost page*. 
+                                         <br>For example, if you have configured additional cost for **my_tax** option at *Advanced cost page*, 
+                                             then in booking form you can use this shortcode <code>[my_tax_hint]</code> to show additional cost of this specific option. 
+                                         <br>Add **"_hint"** term to name of shortcode for creation hint shortcode. 
+                                         <br>*(Business Medium/Large, MultiUser)*' ) 
+                             , array(  'img'  => '5.4/show-tax-cost2.png', 'img_style'=>'margin-top:20px;margin-right:2%;width:98%;' ) 
+                            ) 
+                        );  
+            
+            $this->show_separator();
+                        
+            $this->show_col_section( array( 
+                               array( 'img'  => '5.4/widget-select-resource-3.png', 'img_style'=>'margin-top:20px;margin-left:1%;' )                              
+                             , array( 'h4'   => 'Widget for selection of booking resources',
+                                      'text' => 'Adding to website sidebar **widget for selection of booking resources**. Ability to select specific resource to  list in widget, set preselected resource and some other parameters.<br>*(Personal, Business Small/Medium/Large, MultiUser)*' ) 
+                            ) 
+                        );  
+            
+            $this->show_separator();
+            
             
             $this->show_col_section( array( 'h3'   => 'Under the Hood', 
                                         array(  //'h4'   => '', 
-                                                  'text' => '**New**. Automatic **checking of new updates** in paid versions of Booking Calendar and show notifications on WordPress > Plugins page. <br>*(Personal, Business Small/Medium/Large, MultiUser)*' 
+                                                'text' => '**New**. Shortcodes for showing name or cost of booking resources in content of posts or pages.
+                                                    *Example: <br/><code style="font-size:0.8em;">[bookingresource type=3 show="title"]: [bookingresource type=3 show="cost"]</code>.* 
+                                                    <br/>*(Personal, Business Small/Medium/Large, MultiUser)*'
                                                ), 
-                                        array(  //'h4'   => '', 
-                                                'text' =>  '**Improvement**. Showing *"Form Fields"* and *"Content of Booking Fields"* at the same page. To prevent forget of editing both forms. <br>*(Personal, Business Small/Medium/Large, MultiUser)*' 
-                                              ),
                                         array(  //'h4'  => '', 
-                                                 'text' => '**Improvement**. Sort items from search availability results by *"booking resources priority"* descending order. <br/>*(Business Medium/Large, MultiUser)*'
-                                               )  
+                                                 'text' => '**New**. Each booking have **Print** button at Booking Listing page. Easily print booking data for any specific single booking.<br/>*(Business Small/Medium/Large, MultiUser)*'
+                                               ),   
+                                        array(  //'h4'   => '', 
+                                                'text' =>  '**Improvement**. Ability to **print** and **export to CSV** only **selected booking(s)** at the Booking Listing page instead of All bookings. <br/>*(Personal, Business Small/Medium/Large, MultiUser)*' 
+                                              )
                                         ) 
                                     );
             $this->show_col_section( array( 
                                         array(  //'h4'   => '', 
-                                                  'text' => '**Improvement**. You can click on *booking resources labels* at Booking Listing page to show bookings only from specific resource. <br/>*(Personal, Business Small/Medium/Large, MultiUser)*' 
-                                               ), 
-                                        array(  //'h4'   => '', 
-                                                'text' =>  '**Improvement**. You can click on *season filters labels* at Rates and Availability pages for fast editing of specific season. <br/>*(Business Medium/Large, MultiUser)*' 
-                                              ),
+                                                'text' =>  '**New**. Ability to show both payments forms for deposit and total booking cost. 
+                                                            Manual activation in <span style="font-size:0.8em">*../lib/wpbc-constants.php*</span> by setting 
+                                                           <span style="font-size:0.8em">**WP_BK_SHOW_DEPOSIT_AND_TOTAL_PAYMENT**=**TRUE**</span>.
+                                                           <br>* **Important!** In Booking Listing page bookings will have deposit cost and notes about deposit, do not depend from type of payment.*                                                              
+                                                           <br>*(Business Medium/Large, MultiUser)*' 
+                                              ), 
                                         array(  //'h4'  => '', 
-                                                 'text' => '**Improvement**. Do not show *times tooltip* over specific date cell, if booking made for several days with change-over days. <br/>*(Business Small/Medium/Large, MultiUser)*'
-                                               )  
+                                                 'text' => '**Improvement**. Removed "Deposit payment" option  from the General Booking Settings page in Cost section. Its possible to activate/deactivate and configure deposit payments for the specific booking resources at the Cost and rates page. <br/>*(Business Medium/Large, MultiUser)*'
+                                               ),
+                                        array(  //'h4'   => '', 
+                                                  'text' => '**Improvement**. New **preselected** booking **resource** option in '
+                                            . 'popup window of insertion dropdown list of booking resources. '
+                                            . 'Ability to  define text of first option in this dropdown list. '
+                                            . '<br/>*(Personal, Business Small/Medium/Large, MultiUser)*' 
+                                               )                
                                         ) 
                                     );
             
@@ -474,7 +554,7 @@ class WPBC_Welcome {
 
                 $this->show_col_section( array( 
                                               array( 'h4'   => sprintf( 'Add booking form to your post or page' ),
-                                                     'text' => '<ul style="margin:0 -25px;">' 
+                                                     'text' => '<ul style="margin:0px;">' 
                                                      . '<li>' . sprintf( 'Open exist or add new %spost%s or %spage%s' 
                                                                         ,  '<a href="' . admin_url( 'edit.php' ) . '">', '</a>'
                                                                         ,  '<a href="' . admin_url( 'edit.php?post_type=page' ) . '">', '</a>' ) . '</li>'
@@ -506,7 +586,7 @@ class WPBC_Welcome {
 
                 ?>
                 <div class="feature-section col two-col"> 
-                    <div class="col-1 last-feature"  style="margin-top: -110px;width:59%">                    
+                    <div class="col-1 last-feature"  style="margin-top: 0px;width:59%">                    
                         <h4><?php printf( 'Check and manage your bookings' ); ?></h4>
                         <p><?php echo wpbc_recheck_strong_symbols( 'After email notification about new booking(s), you can check and **approve** or **decline** your **booking(s)** in **responsive**, modern and **easy to use Booking Admin Panel**.'); ?></p>                
 
@@ -528,7 +608,7 @@ class WPBC_Welcome {
 
                 $this->show_col_section( array( 
                                               array( 'h4'   => sprintf( 'Configure different settings' ),
-                                                    'text' =>  '<ul style="margin:0 -25px;">' 
+                                                    'text' =>  '<ul style="margin:0px;">' 
 
     . '<li>' . sprintf( 'Select your calendar skin, for natively fit to your website design.' ) . '</li>'
     . '<li>' . sprintf( 'Configure number of month(s) in calendar.' ) . '</li>'
@@ -550,14 +630,15 @@ class WPBC_Welcome {
 
                 $this->show_col_section( array( 
                                               array( 'h4'   => sprintf( 'Customize booking form fields and email templates' ),
-                                                    'text' =>  '<ul style="margin:0 -25px;">' 
+                                                    'text' =>  '<ul style="margin:0px;">' 
 
     . '<li>' . sprintf( 'Activate or deactivate specific form fields in your booking form.' ) . '</li>'
     . '<li>' . sprintf( 'Configure labels in your booking form near form fields.' ) . '</li>'
     . '<li>' . sprintf( 'Set specific form fields as required.' ) . '</li>'
     . '<li style="margin-top:30px;">' . sprintf( 'Activate or deactivate specific email(s).' ) . '</li>'
     . '<li>' . sprintf( 'Customize your email templates.' ) . '</li>'
-    . '<li>' . sprintf( 'And much more ...' ) . '</li>'
+    . '<li style="margin-top:30px;">' . sprintf( 'Or even activate and configure <strong>import</strong> of <strong>Google Calendar Events</strong>.' ) . '</li>'                                                  
+    . '<li style="margin-top:30px;">' . sprintf( 'And much more ...' ) . '</li>'
 
                                                              . '</ul>'
 //                                                  . '<h4>' . sprintf( 'Or even activate importing events from Google Calendar' ) . '</h4>'
@@ -644,8 +725,8 @@ class WPBC_Welcome {
                 </table>                        
             <?php
             
-            echo '<div style="color: #999;font-size: 24px;margin-top: -25px;text-align: center;width: 100%;">';
-                echo 'Get even more functionality with higher versions...';
+            echo '<div style="color: #999;font-size: 24px;margin-top: 0px;text-align: center;width: 100%;">';
+                echo 'Get even more functionality with premium versions...';
             echo '</div>';
             
              echo $this->get_img( 'premium/admin-panel-calendar-overvew4.png', 'margin:15px auto; width: 98%;' ); 
@@ -705,6 +786,7 @@ at the popup configuration dialog, during inserting booking shortcode into post 
     <li style="margin-left: 1em;">Add **notes** to bookings for do not forget important info</li>
     <li style="margin-left: 1em;">**Print** booking listings</li>
     <li style="margin-left: 1em;">**Export** bookings to the **CSV format**</li>
+    <li style="margin-left: 1em;">**Import** bookings from **Google Calendar**</li>
 
     <li style="margin-left: 1em;">And much more...</li>
 </ul>'                                               
@@ -758,6 +840,8 @@ at the popup configuration dialog, during inserting booking shortcode into post 
     '<p>' . 'You can set cost per specific booking resource and activate online payments' . '</p>'                                              
   . '<p>' . 'Suport Payment Gateways:'
   .'<ul>
+      <li style="margin-left: 1em;">Direct/wire bank transfer</li>
+      <li style="margin-left: 1em;">Cash payments</li>
       <li style="margin-left: 1em;">PayPal Standard</li>
       <li style="margin-left: 1em;">PayPal Pro Hosted Solution *(note, its doesn\'t PayPal Pro)*</li>
       <li style="margin-left: 1em;">Authorize.Net *(Server Integration Method (SIM))*</li>
@@ -891,6 +975,11 @@ at the popup configuration dialog, during inserting booking shortcode into post 
 . '<p>' . 'Its means that you can set additional cost for any selected option(s) in select-boxes or checkboxes at your booking form.' . '</p>'
 . '<p>' . 'You can set fixed cost or percentage from the total booking cost or additional cost per each selected day or night.' . '</p>'
 . '<p>' . '* **Configuration.** Firstly you need to configure options selection in select-boxes or checkboxes in your booking form at Booking > Settings > Fields page, then you be able to configure additional cost for each such option at the Booking > Resources > **Advanced cost** page .*' . '</p>'
+. '<p>' . '* **Tip & Trick.** ' .  'You can **show cost hints** separately for the each items, that have additional cost *at Booking > Resources > Advanced cost page*. 
+                                    <br>For example, if you have configured additional cost for **my_tax** option at **Advanced cost page**, 
+                                    then in booking form you can use this shortcode <code>[my_tax_hint]</code> to show additional cost of this specific option. 
+                                    <br>Add **"_hint"** term to name of shortcode for creation hint shortcode. *'
+          .'</p>'                                              
                                               )
                                         , array(  'img'  => 'premium/advanced-cost.png', 'img_style'=>'margin:20px 0;width:99%;' ) 
                                         ) 
@@ -901,8 +990,8 @@ at the popup configuration dialog, during inserting booking shortcode into post 
                                                  'text' => 
   '<p>' . 'You can activate ability to **pay deposit (part of the booking cost)**, after visitor made the booking. ' . '</p>'
 . '<p>' . 'It\'s possible to set fixed deposit value or percent from the original cost for the specific booking resource.' . '</p>'
-. '<p>' . 'You can even activate to show deposit payment form, only when  the difference between *"today"* and *"check in"* days more than specific number of days.' . '</p>'
-. '<p>' . '* **Configuration.** Firstly you need to activate the *"Deposit payment"* option at the General Booking Settings page and then you can activate and configure deposit value for specific booking resources at the Booking > Resources > **Cost and rates** page by clicking on "**Deposit amount**" button.*' . '</p>'
+. '<p>' . 'You can even activate to show deposit payment form, only when  the difference between *"today"* and *"check in"* days more than specific number of days. Or if *"check in"* day inside of specific season.' . '</p>'
+. '<p>' . '* **Configuration.** You can activate and configure **deposit** value for specific booking resources at the Booking > Resources > **Cost and rates** page by clicking on "**Deposit amount**" button.*' . '</p>'
                                               )
                                         , array(  'img'  => 'premium/deposit-settings.png', 'img_style'=>'margin:20px 0;width:99%;' ) 
                                         ) 

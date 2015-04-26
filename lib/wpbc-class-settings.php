@@ -123,7 +123,10 @@ class WPBC_Settings {
 
         // Link
         if ( $is_selected ) {             
-            ?><span class="nav-tab nav-tab-active" <?php if (! empty($this->style)) { echo ' style="'.$this->style.'" '; } ?>><?php             
+            /* ?><span class="nav-tab nav-tab-active" <?php if (! empty($this->style)) { echo ' style="'.$this->style.'" '; } ?>><?php /**/            
+            ?><a title="<?php echo $this->description; ?>" href="<?php echo $this->get_settings_url(); ?>"
+               rel="tooltip" class="nav-tab nav-tab-active" <?php if (! empty($this->style)) { echo ' style="'.$this->style.'" '; } ?>><?php   
+
         } else { 
             ?><a title="<?php echo $this->description; ?>" href="<?php echo $this->get_settings_url(); ?>"
                rel="tooltip" class="nav-tab tooltip_bottom" <?php if (! empty($this->style)) { echo ' style="'.$this->style.'" '; } ?>><?php   
@@ -145,7 +148,7 @@ class WPBC_Settings {
         
         
         if ( $is_selected ) { 
-            ?></span><script type="text/javascript"> jQuery(document).ready(function(){ jQuery('div.bookingpage h2').html( '<?php echo $this->description; ?>'); }); </script><?php             
+            ?></a><script type="text/javascript"> jQuery(document).ready(function(){ jQuery('div.bookingpage h2').html( '<?php echo $this->description; ?>'); }); </script><?php             
         } else { 
             ?></a><?php             
         }

@@ -244,14 +244,26 @@ function wpdev_bk_add_custom_button_function() {
                 text += '[' + cal_tag;
 
                 // Parameters Start:
-                if ( jQuery("#bookingselect_title").length != 0 )       text += ' ' + 'label=\'' + jQuery("#bookingselect_title").val()+ '\'';
-                if ( jQuery("#bookingselect_form_type").length != 0 )   text += ' ' + 'form_type=\'' + jQuery("#bookingselect_form_type").val()+ '\'';
-                if ( jQuery("#bookingselect_calendar_count").length != 0 ) text += ' ' + 'nummonths=' + jQuery("#bookingselect_calendar_count").val();
                 if ( jQuery("#bookingselect_resources").length != 0 ) {
                     var selectedOptions = jQuery('#bookingselect_resources option:selected');
                     var selectedValues = jQuery.map(selectedOptions ,function(option) { if (option.value != '') {return option.value;} }).join(',');
                     text += ' ' + 'type=\'' + selectedValues+ '\'';
                 }
+                
+                if ( jQuery("#bookingselect_preselected_resource").length != 0 ) 
+                    text += ' ' + 'selected_type=\'' + jQuery("#bookingselect_preselected_resource").val()+ '\'';
+                
+                if ( jQuery("#bookingselect_calendar_count").length != 0 ) 
+                    text += ' ' + 'nummonths=' + jQuery("#bookingselect_calendar_count").val();
+
+                if ( jQuery("#bookingselect_form_type").length != 0 )   
+                    text += ' ' + 'form_type=\'' + jQuery("#bookingselect_form_type").val()+ '\'';
+
+                if ( jQuery("#bookingselect_title").length != 0 )       
+                    text += ' ' + 'label=\'' + jQuery("#bookingselect_title").val()+ '\'';
+                
+                if ( jQuery("#bookingselect_first_option_title").length != 0 )       
+                    text += ' ' + 'first_option_title=\'' + jQuery("#bookingselect_first_option_title").val()+ '\'';                                
                 // Parameters End !
 
             } else {

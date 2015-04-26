@@ -79,6 +79,9 @@ function wpbc_load_js_on_admin_side() {
 }
 
 function wpbc_load_js_on_client_side() {
+    
+    if ( ! wpbc_is_load_CSS_JS_on_this_page() ) return;                         // Check if we activated loading of JS/CSS only on specific pages and then load or no it
+    
     wpbc_load_js('client');
 }
 
@@ -117,6 +120,8 @@ function wpbc_load_js( $where_to_load = 'both' ) {
             )  
        ) wp_enqueue_script( 'jquery-ui-dialog' );                               // Requireed for the Payment request dialog                                                
     
+    if ( $where_to_load == 'admin' )
+        wp_enqueue_script( 'jquery-ui-sortable' );
     
     // Define JS Variables
     wpbc_define_js_vars( $where_to_load );
@@ -128,7 +133,10 @@ function wpbc_load_js( $where_to_load = 'both' ) {
     $locale = getBookingLocale();                                               // Load translation for calendar. Exmaple: $locale = 'fr_FR';   
     if ( ( ! empty( $locale ) ) && ( substr($locale,0,2) !== 'en') && ( file_exists( WPDEV_BK_PLUGIN_DIR . '/js/datepick/jquery.datepick-'. substr($locale,0,2) . '.js' ) ) ) {        
         wp_enqueue_script( 'wpbc-datepick-localize', WPDEV_BK_PLUGIN_URL . '/js/datepick/jquery.datepick-' . substr($locale,0,2) . ((WP_BK_MIN)?'.min':'') . '.js', array( 'wpbc-datepick' ), '1.0');            
-    } else if ( ( ! empty( $locale ) ) && ( strtolower( substr($locale,3) ) !== 'us') && ( file_exists( WPDEV_BK_PLUGIN_DIR . '/js/datepick/jquery.datepick-'. strtolower( substr($locale,3) ) . '.js' ) ) ) {        
+    } else if ( ( ! empty( $locale ) ) 
+             && ( ! in_array( $locale, array( 'en_US', 'en_CA', 'en_GB', 'en_AU' ) ) )     // Exceptions 
+             && ( file_exists( WPDEV_BK_PLUGIN_DIR . '/js/datepick/jquery.datepick-'. strtolower( substr($locale,3) ) . '.js' ) ) ) 
+           {        
         wp_enqueue_script( 'wpbc-datepick-localize', WPDEV_BK_PLUGIN_URL . '/js/datepick/jquery.datepick-' . strtolower( substr($locale,3) ) . ((WP_BK_MIN)?'.min':'') . '.js', array( 'wpbc-datepick' ), '1.0');            
     } 
     
@@ -178,7 +186,10 @@ function wpbc_load_css_on_admin_side() {
 
 
 function wpbc_load_css_on_client_side() {
-    wpbc_load_css('client');
+    
+    if ( ! wpbc_is_load_CSS_JS_on_this_page() ) return;                         // Check if we activated loading of JS/CSS only on specific pages and then load or no it
+        
+    wpbc_load_css('client');        
 }
 
 function wpbc_load_css_skip_client_css() {
@@ -204,7 +215,25 @@ function wpbc_load_css( $where_to_load = 'both', $skip_files = array() ) {
         if (! in_array('client', $skip_files) )
             wp_enqueue_style('wpbc-css-client', WPDEV_BK_PLUGIN_URL . '/css/client'.((WP_BK_MIN)?'.min':'').'.css', array( ), '1.1');    
         wp_enqueue_style('wpbc-css-calendar', WPDEV_BK_PLUGIN_URL . '/css/calendar'.((WP_BK_MIN)?'.min':'').'.css', array( ), '1.0');
-        wp_enqueue_style('wpbc-css-calendar-skin', WPDEV_BK_PLUGIN_URL . str_replace(WPDEV_BK_PLUGIN_URL, '', get_bk_option( 'booking_skin')) , array( ), '1.0');
+        
+        // Calendar Skin ///////////////////////////////////////////////////////
+        $calendar_skin_path = false;
+        
+        // Check if this skin exist in the plugin  folder //////////////////////
+        if ( file_exists( WPDEV_BK_PLUGIN_DIR . str_replace( WPDEV_BK_PLUGIN_URL, '', get_bk_option( 'booking_skin') ) ) ) {
+            $calendar_skin_path = WPDEV_BK_PLUGIN_URL . str_replace( WPDEV_BK_PLUGIN_URL, '', get_bk_option( 'booking_skin') );
+        }
+        
+        // Check  if this skin exist  int he Custom User folder at  the http://example.com/wp-content/uploads/wpbc_skins/
+        $upload_dir = wp_upload_dir(); 
+        $custom_user_skin_folder = $upload_dir['basedir'] ;
+        $custom_user_skin_url    = $upload_dir['baseurl'] ;
+        if ( file_exists( $custom_user_skin_folder . str_replace(  array( WPDEV_BK_PLUGIN_URL , $custom_user_skin_url ), '', get_bk_option( 'booking_skin') ) ) ) {
+            $calendar_skin_path = $custom_user_skin_url . str_replace( array(WPDEV_BK_PLUGIN_URL, $custom_user_skin_url ), '', get_bk_option( 'booking_skin') );
+        }
+        
+        if ( ! empty($calendar_skin_path) )
+            wp_enqueue_style('wpbc-css-calendar-skin', $calendar_skin_path , array( ), '1.0');
     }
     
     do_action( 'wpbc_enqueue_css_files', $where_to_load );
@@ -271,4 +300,26 @@ function wpbc_remove_conflict_scripts_on_admin_enqueue(){
 }
 
 add_action('admin_enqueue_scripts', 'wpbc_remove_conflict_scripts_on_admin_enqueue', 999);
+
+
+/**
+ * Check if we activated loading of JS/CSS only on specific pages and then load or no it
+ *
+ * @return TRUE | FALSE
+ */
+function wpbc_is_load_CSS_JS_on_this_page() {
+    
+    $booking_is_load_js_css_on_specific_pages = get_bk_option( 'booking_is_load_js_css_on_specific_pages'  );
+    if ( $booking_is_load_js_css_on_specific_pages == 'On' ) {
+        $booking_pages_for_load_js_css = get_bk_option( 'booking_pages_for_load_js_css' );
+        
+        $booking_pages_for_load_js_css = preg_split('/[\r\n]+/', $booking_pages_for_load_js_css, -1, PREG_SPLIT_NO_EMPTY);
+        
+        if (  ( ! empty($booking_pages_for_load_js_css ) ) && ( ! in_array( $_SERVER['REQUEST_URI'], $booking_pages_for_load_js_css ) )  )
+                return false;
+    }
+
+    return true;
+}
+
 ?>

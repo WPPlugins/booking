@@ -59,7 +59,9 @@ class wpdev_booking {
         add_shortcode('bookingsearch', array(&$this, 'bookingsearch_shortcode'));
         add_shortcode('bookingsearchresults', array(&$this, 'bookingsearchresults_shortcode'));
         add_shortcode('bookingselect', array(&$this, 'bookingselect_shortcode'));
+        add_shortcode('bookingresource', array(&$this, 'bookingresource_shortcode'));        
 
+        add_shortcode('bookingtimeline', array(&$this, 'bookingtimeline_shortcode'));
 
         // Add settings link at the plugin page
         add_filter('plugin_action_links', array(&$this, 'plugin_links'), 10, 2 );
@@ -607,10 +609,10 @@ class wpdev_booking {
             );
 
         for ($i = 0 ; $i < count($users_roles) ; $i++) {
-           
-		    if ( empty($users_roles[$i]) )              $users_roles[$i] = 'editor';         //Fix: 2015-03-02 Need to have this fix for WordPress MU installations.             
-
-            if ( $users_roles[$i] == 'administrator' )  $users_roles[$i] = 'manage_options';
+            
+            if ( empty($users_roles[$i]) )              $users_roles[$i] = 'editor';         //Fix: 2015-03-02 Need to have this fix for WordPress MU installations.             
+            
+            if ( $users_roles[$i] == 'administrator' )  $users_roles[$i] = 'manage_options'; //Fix: 2015-03-02 Need to have this fix for WordPress MU installations.             
             if ( $users_roles[$i] == 'editor' )         $users_roles[$i] = 'publish_pages';
             if ( $users_roles[$i] == 'author' )         $users_roles[$i] = 'publish_posts';
             if ( $users_roles[$i] == 'contributor' )    $users_roles[$i] = 'edit_posts';
@@ -1083,7 +1085,7 @@ class wpdev_booking {
 
     //content of    S E T T I N G S     page  - actions runs
     function content_of_settings_page () {
-        
+
         do_action('wpbc_hook_settings_page_header', 'settings');
 
         wp_nonce_field('wpbc_ajax_admin_nonce',  "wpbc_admin_panel_nonce" ,  true , true );
@@ -1146,11 +1148,12 @@ class wpdev_booking {
 
         global $wpbc_settings;
         
-        if ( $is_super_hero )        
-        $wpbc_settings[10] = new WPBC_Settings( array( 'term' => 'main' 
-                                                     , 'title'       => __('General', 'wpdev-booking')
-                                                     , 'description' => __('General Settings', 'wpdev-booking')
-                                                     , 'icon'        => 'icon-asterisk' ) ); 
+        if ( $is_super_hero ) {
+            $wpbc_settings[10] = new WPBC_Settings( array( 'term' => 'main' 
+                                                         , 'title'       => __('General', 'wpdev-booking')
+                                                         , 'description' => __('General Settings', 'wpdev-booking')
+                                                         , 'icon'        => 'icon-asterisk' ) ); 
+        }
         $wpbc_settings[20] = new WPBC_Settings( array( 'term' => 'form' 
                                                      , 'title'       => __('Fields', 'wpdev-booking')
                                                      , 'description' => __('Fields Settings', 'wpdev-booking')
@@ -1903,6 +1906,10 @@ class wpdev_booking {
             $additional_bk_types = $attr['agregate'];
             $my_boook_type .= ';'.$additional_bk_types;
         }
+        if ( isset( $attr['aggregate'] )  && (! empty( $attr['aggregate'] )) ) {
+            $additional_bk_types = $attr['aggregate'];
+            $my_boook_type .= ';'.$additional_bk_types;
+        }
 
 
         if ( isset( $attr['startmonth'] ) ) { // Set start month of calendar, fomrat: '2011-1'
@@ -2023,7 +2030,33 @@ class wpdev_booking {
         return $search_form ;
     }
 
+    // Select Booking form using the selectbox
+    function bookingresource_shortcode($attr) {
 
+        $search_form = apply_bk_filter('wpbc_booking_resource_info','', $attr );
+
+        return $search_form ;
+    }
+    
+
+    // TimeLine shortcode
+    // TODO: Finish  here with  ability to show the timeline at the front-end.
+    function bookingtimeline_shortcode($attr) {
+        
+        ob_start();
+        
+        bookings_overview_in_calendar();
+        wpdevbk_booking_listing_write_js();                                     // Wtite inline  JS
+        wpdevbk_booking_listing_write_css();                                    // Write inline  CSS        
+        
+        $timeline_results = ob_get_contents();
+
+        ob_end_clean();
+        
+        return $timeline_results ;
+    }
+    
+    
     // </editor-fold>
 
 
@@ -2092,7 +2125,9 @@ class wpdev_booking {
         add_bk_option( 'booking_is_use_hints_at_admin_panel' , 'On' );
         add_bk_option( 'booking_is_not_load_bs_script_in_client' , 'Off' );
         add_bk_option( 'booking_is_not_load_bs_script_in_admin' , 'Off' );
-
+        add_bk_option( 'booking_is_load_js_css_on_specific_pages' , 'Off' );
+        add_bk_option( 'booking_pages_for_load_js_css' , '' );
+        
         // Set the type of days selections based on the previous saved data ....
         $booking_type_of_day_selections = 'multiple'; //'single';
         
@@ -2401,6 +2436,8 @@ class wpdev_booking {
             delete_bk_option( 'booking_is_use_hints_at_admin_panel'  );
             delete_bk_option( 'booking_is_not_load_bs_script_in_client'  );
             delete_bk_option( 'booking_is_not_load_bs_script_in_admin'  );
+            delete_bk_option( 'booking_is_load_js_css_on_specific_pages'  );
+            delete_bk_option( 'booking_pages_for_load_js_css' );
 
             delete_bk_option( 'booking_multiple_day_selections' );
             delete_bk_option( 'booking_type_of_day_selections' );

@@ -12,7 +12,7 @@ class BookingWidget extends WP_Widget {
         extract( $args );
         $booking_widget_title = apply_filters('widget_title', $instance['booking_widget_title']);
         if (function_exists('icl_translate')) 
-            $booking_widget_title = icl_translate( 'wpml_custom', 'wpml_custom_', $booking_widget_title);
+            $booking_widget_title = icl_translate( 'wpml_custom', 'wpbc_custom_widget_booking_title1', $booking_widget_title);
         
         $booking_widget_show = $instance['booking_widget_show'];
         $booking_widget_type = $instance['booking_widget_type'];
@@ -88,8 +88,8 @@ class BookingWidget extends WP_Widget {
             <select
                    name="<?php echo $this->get_field_name('booking_widget_show'); ?>"
                    id="<?php echo $this->get_field_id('booking_widget_show'); ?>" style="width:100%;line-height: 1.5em;">
-                <option <?php if($booking_widget_show == 'booking_form') echo "selected"; ?> value="booking_form"><?php _e('Booking form', 'wpdev-booking'); ?></option>
-                <option <?php if($booking_widget_show == 'booking_calendar') echo "selected"; ?> value="booking_calendar"><?php _e('Booking calendar', 'wpdev-booking'); ?></option>
+                <option <?php if($booking_widget_show == 'booking_form') echo "selected"; ?> value="booking_form"><?php _e('Booking form with calendar', 'wpdev-booking'); ?></option>
+                <option <?php if($booking_widget_show == 'booking_calendar') echo "selected"; ?> value="booking_calendar"><?php _e('Only availability calendar', 'wpdev-booking'); ?></option>
             </select>
         </p>
 
@@ -116,22 +116,17 @@ class BookingWidget extends WP_Widget {
 
         <p>
             <label for="<?php echo $this->get_field_id('booking_widget_calendar_count'); ?>"><?php _e('Visible months', 'wpdev-booking'); ?>:</label><br/>
-            <!--input value="<?php echo $booking_widget_calendar_count; ?>"
-                   name="<?php echo $this->get_field_name('booking_widget_calendar_count'); ?>"
-                   id="<?php echo $this->get_field_id('booking_widget_calendar_count'); ?>"
-                   type="text" style="width:100%;" /-->
 
-            <select
-                   name="<?php echo $this->get_field_name('booking_widget_calendar_count'); ?>"
-                   id="<?php echo $this->get_field_id('booking_widget_calendar_count'); ?>"
-                   style="width:100%;line-height: 1.5em;">
-                        <?php foreach (array(1,2,3,4,5,6,7,8,9,10,11,12) as $tl) { ?>
+            <select style="width:100%;line-height: 1.5em;"
+                    name="<?php echo $this->get_field_name('booking_widget_calendar_count'); ?>"
+                    id="<?php echo $this->get_field_id('booking_widget_calendar_count'); ?>"
+            >
+            <?php foreach ( array(1,2,3,4,5,6,7,8,9,10,11,12) as $tl) { ?>
                 <option  <?php if($booking_widget_calendar_count == $tl ) echo "selected"; ?>
-                    style="font-weight:bold;"
-                    value="<?php echo $tl; ?>"><?php echo $tl; ?></option>
-                            <?php } ?>
+                        style="font-weight:bold;"
+                        value="<?php echo $tl; ?>"><?php echo $tl; ?></option>
+            <?php } ?>
             </select>
-
         </p>
 
         <p>

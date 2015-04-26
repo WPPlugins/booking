@@ -244,7 +244,7 @@ td.timespartly.check_out_time div.check-out-div {                               
     float: right;
 }
 
-td.timespartly.check_in_time.check_out_time div.check-in-div,                   /* If we are have togather the check  in and check  out times, so  this date is booked.*/
+td.timespartly.check_in_time.check_out_time div.check-in-div,                   /* If we are have Together the check  in and check  out times, so  this date is booked.*/
 td.timespartly.check_in_time.check_out_time div.check-out-div {
     display: none;
 }

@@ -582,7 +582,7 @@ function mybooking_submit( submit_form , bk_type, wpdev_active_locale){
 
             // Validation Check --- Email correct filling field
             if ( element.className.indexOf('wpdev-validates-as-email') !== -1 ){                
-                var reg = /^([A-Za-z0-9_\-\.])+\@([A-Za-z0-9_\-\.])+\.([A-Za-z]{2,4})$/;
+                var reg = /^([A-Za-z0-9_\-\.])+\@([A-Za-z0-9_\-\.])+\.([A-Za-z]{2,})$/;
                 if ( inp_value != '' )
                     if(reg.test(inp_value) == false) {showErrorMessage( element , message_verif_emeil);return;}
             }

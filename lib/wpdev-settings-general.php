@@ -141,16 +141,20 @@ function wpdev_bk_settings_general() {
         if (isset($_POST['unavailable_day5']))  $unavailable_day5  = $_POST['unavailable_day5'];
         if (isset($_POST['unavailable_day6']))  $unavailable_day6  = $_POST['unavailable_day6'];
 
-        $user_role_booking      = $_POST['user_role_booking'];
-        $user_role_addbooking   = $_POST['user_role_addbooking'];
-        $booking_user_role_settings     = $_POST['user_role_settings'];
-        if (isset($_POST['user_role_resources']))
-            $user_role_resources     = $_POST['user_role_resources'];
+        if ( isset( $_POST['user_role_booking'] ) )
+            $user_role_booking          = $_POST['user_role_booking'];
+        if ( isset( $_POST['user_role_addbooking'] ) )
+            $user_role_addbooking       = $_POST['user_role_addbooking'];
+        if ( isset( $_POST['user_role_settings'] ) )
+            $booking_user_role_settings = $_POST['user_role_settings'];
+        if ( isset( $_POST['user_role_resources'] ) )
+            $user_role_resources    = $_POST['user_role_resources'];
+        
         if ( wpdev_bk_is_this_demo() ) {
-            $user_role_booking      = 'subscriber';
-            $user_role_addbooking   = 'subscriber';
-            $booking_user_role_settings     = 'subscriber';
-            $user_role_resources    = 'subscriber';
+            $user_role_booking          = 'subscriber';
+            $user_role_addbooking       = 'subscriber';
+            $booking_user_role_settings = 'subscriber';
+            $user_role_resources        = 'subscriber';
         }
         ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -216,6 +220,13 @@ function wpdev_bk_settings_general() {
             if (isset( $_POST['is_not_load_bs_script_in_admin'] ))   $is_not_load_bs_script_in_admin = 'On';
             else                                                      $is_not_load_bs_script_in_admin = 'Off';
             update_bk_option( 'booking_is_not_load_bs_script_in_admin' , $is_not_load_bs_script_in_admin );
+            
+            if (isset( $_POST['is_load_js_css_on_specific_pages'] ))   $is_load_js_css_on_specific_pages = 'On';
+            else                                                      $is_load_js_css_on_specific_pages = 'Off';
+            update_bk_option( 'booking_is_load_js_css_on_specific_pages' , $is_load_js_css_on_specific_pages );
+            
+            update_bk_option( 'booking_pages_for_load_js_css' , $_POST['booking_pages_for_load_js_css'] );                        
+            $booking_pages_for_load_js_css = get_bk_option( 'booking_pages_for_load_js_css'  );
         }
 
 
@@ -308,8 +319,9 @@ function wpdev_bk_settings_general() {
         $start_day_weeek  = get_bk_option( 'booking_start_day_weeek' );
         $is_use_hints_at_admin_panel    = get_bk_option( 'booking_is_use_hints_at_admin_panel' );
         $is_not_load_bs_script_in_client = get_bk_option( 'booking_is_not_load_bs_script_in_client'  );
-        $is_not_load_bs_script_in_admin = get_bk_option( 'booking_is_not_load_bs_script_in_admin'  );
-
+        $is_not_load_bs_script_in_admin = get_bk_option( 'booking_is_not_load_bs_script_in_admin'  );        
+        $is_load_js_css_on_specific_pages = get_bk_option( 'booking_is_load_js_css_on_specific_pages'  );
+        $booking_pages_for_load_js_css = get_bk_option( 'booking_pages_for_load_js_css'  );
 
         $type_of_day_selections =  get_bk_option( 'booking_type_of_day_selections');
 
@@ -379,12 +391,25 @@ function wpdev_bk_settings_general() {
                         <tr valign="top">
                             <th scope="row"><label for="booking_skin" ><?php _e('Calendar Skin', 'wpdev-booking'); ?>:</label></th>
                             <td>
-                                    <?php $dir_list = wpdev_bk_dir_list( array(  '/css/skins/', '/inc/skins/' ) ); ?>
+                                <?php 
+                                // Check  for the skins in the Custom User Skins folderm  that do not ovveriden during update of plugin
+                                // Exmaple: http://example.com/wp-content/uploads/wpbc_skins/
+                                // User  need to create it manually.
+                                $upload_dir = wp_upload_dir(); 
+                                $custom_user_skin_folder = $upload_dir['basedir'] . '/wpbc_skins/';
+                                
+                                $dir_list = wpdev_bk_dir_list( array(  '/css/skins/', '/inc/skins/', $custom_user_skin_folder ) ); 
+//debuge($dir_list);
+                                ?>
                                 <select id="booking_skin" name="booking_skin" style="text-transform:capitalize;">
-                                    <?php foreach ($dir_list as $value) {
+                                <?php 
+                                    foreach ($dir_list as $value) {
+                                        
+                                        $value[1] = str_replace( array( WPDEV_BK_PLUGIN_URL, $upload_dir['basedir'] ), '', $value[1] );
+                                        
                                         if($booking_skin == $value[1]) $selected_item =  'selected="SELECTED"';
                                         else $selected_item='';
-                                        if (  strpos( str_replace(WPDEV_BK_PLUGIN_URL, '', $booking_skin) , $value[0]) !== false ) $selected_item =  'selected="SELECTED"';
+                                        if (  strpos( str_replace( array(WPDEV_BK_PLUGIN_URL, $upload_dir['basedir'] ) , '', $booking_skin) , $value[0]) !== false ) $selected_item =  'selected="SELECTED"';
                                         echo '<option '.$selected_item.' value="'.$value[1].'" >' .  $value[2] . '</option>';
                                     } ?>
                                 </select>
@@ -998,6 +1023,45 @@ function wpdev_bk_settings_general() {
                                         </td>
                                     </tr>
 
+                                    <tr valign="top" style="border-top:1px solid #ccc;">
+                                        <th scope="row">
+                                            <?php $show_untill_version_update = '5.5';  $wpbc_settings_element = 'dismiss_new_booking_is_load_js_css_on_specific_pages'; if ( ( version_compare(WP_BK_VERSION_NUM, $show_untill_version_update ) < 0 ) && ( '1' != get_user_option( 'booking_win_' . $wpbc_settings_element ) ) ) { ?><div id="<?php echo $wpbc_settings_element; ?>"  class="new-label clearfix-height new-label-settings"><a class="tooltip_bottom" data-original-title="<?php _e('Hide','wpdev-booking'); ?>" rel="tooltip" href="javascript:void(0)"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $wpbc_settings_element; ?>');jQuery('#<?php echo $wpbc_settings_element; ?>').hide();" ><img src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/label_new_blue.png" style="width:24px; height:24px;"></a></div><?php } /**/ ?> 
+                                            <?php _e('Load JS and CSS files only on specific pages', 'wpdev-booking'); ?>:
+                                        </th>
+                                        <td>
+                                            <fieldset>
+                                                <label for="is_load_js_css_on_specific_pages" >
+                                                    <input id="is_load_js_css_on_specific_pages" type="checkbox" <?php if ($is_load_js_css_on_specific_pages == 'On') echo "checked"; ?>  value="<?php echo $is_load_js_css_on_specific_pages; ?>" name="is_load_js_css_on_specific_pages"
+                                                    onclick="javascript: if (this.checked) { var answer = confirm('<?php  _e('Warning','wpdev-booking'); echo '! '; _e("You are need to be sure what you are doing. You are disable of loading some JavaScripts Do you really want to do this?", 'wpdev-booking'); ?>'); if ( answer){ this.checked = true; jQuery('#togle_settings_load_js_css_on_specific_pages').slideDown('normal'); } else {this.checked = false; } } else { jQuery('#togle_settings_load_js_css_on_specific_pages').slideUp('normal'); }"
+                                                       />
+                                                    <?php _e('Activate loading of CSS and JavaScript files of plugin only at specific pages.', 'wpdev-booking'); ?>
+                                                </label>
+                                            </fieldset>
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr valign="top" style="padding: 0px;"><td colspan="2"  style="padding:0px;">                                         
+                                        <div style="margin: -10px 0 10px 50px;">
+                                            
+                                        <?php  if ( wpdev_bk_is_this_demo() ) { ?> <div class="wpbc-error-message" style="text-align:left;"> <span class="wpbc-demo-alert-not-allow"><strong>Warning!</strong> Demo test version does not allow changes to these items.</span></div> <?php } ?>    
+
+                                        <table id="togle_settings_load_js_css_on_specific_pages" style="width:100%;<?php 
+                                               if ($is_load_js_css_on_specific_pages != 'On') echo 'display:none;';/**/ ?>" class="hided_settings_table">
+                                            <tr valign="top" colspan="2">
+                                                <th><label for="booking_pages_for_load_js_css"><?php _e('Relative URLs of pages, where to load plugin CSS and JS files', 'wpdev-booking'); ?>:</label></th>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2">
+                                                    <textarea id="booking_pages_for_load_js_css" name="booking_pages_for_load_js_css" style="width:100%;" rows="5" ><?php echo $booking_pages_for_load_js_css; ?></textarea>
+                                                    <p class="description"><?php printf(__('Enter relative URLs of pages, where you have Booking Calendar elements (booking forms or availability calendars). Please enter one URL per line. Example: %s', 'wpdev-booking'),'<code>/booking-form/</code>');?></p>                                                
+                                                </td>
+                                            </tr>
+                                        </table>
+
+                                        </div>
+                                    </td></tr>
+                                    
+                                    
                                 </table>
                             </td></tr>
 

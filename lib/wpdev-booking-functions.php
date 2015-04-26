@@ -14,7 +14,10 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 
         if (is_string($directories)) $directories = array($directories);
         foreach ($directories as $dir) {
-            $directory = WPDEV_BK_PLUGIN_DIR . $dir ;
+            if ( is_dir($dir) )
+                $directory = $dir ;
+            else
+                $directory = WPDEV_BK_PLUGIN_DIR . $dir ;
             // create a handler for the directory
             $handler = @opendir($directory);
             if ($handler !== false) {
@@ -286,7 +289,13 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
         $all_fields_array = array();
         $all_fields_array_without_types = array();
         $checkbox_value=array();
+     
         for ( $i=0 ; $i < $formdata_array_count ; $i++) {
+            
+            if ( empty( $formdata_array[$i] ) ) {
+                continue;
+            }
+            
             $elemnts = explode('^',$formdata_array[$i]);
 
             $type = $elemnts[0];
@@ -2415,7 +2424,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                     'plugins' => $plugins,                    
                     )));
 
-            debuge($request);
+//debuge($request);
             
             if ( is_wp_error($request) )     $res = false;
             else                             $res = maybe_unserialize($request['body']);

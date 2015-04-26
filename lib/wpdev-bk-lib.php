@@ -1999,7 +1999,10 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                         ><i class="icon-trash"></i><?php
                         /** ?><img src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/delete_type.png" style="width:13px; height:13px;"><?php /**/ ?></a><?php 
                         
+                         make_bk_action('wpdev_bk_listing_show_print_btn', $booking_id );
+                         
                          make_bk_action('wpdev_bk_listing_show_payment_status_btn', $booking_id );                           
+                         
                         ?>                      
                     <div class="field-date" style="<?php echo ($is_free?'margin-top:5px;float: none;white-space: normal;':''); ?>"><span ><?php _e('Created', 'wpdev-booking'); ?>:</span> <span><?php echo $cr_date, ' ', $cr_time; ?></span></div>
                   </div>

@@ -56,7 +56,7 @@ function wpbc_import_gcal_events(){ global $wpdb;
     
     $wpbc_Google_Calendar->set_events_max(   $_POST['booking_gcal_events_max']  );
         
-    
+
     if ( ( isset($_POST['wpbc_booking_resource']) ) && ( empty($_POST['wpbc_booking_resource']) ) ) {
         
         $wpbc_Google_Calendar->setUrl( get_bk_option( 'booking_gcal_feed') );
@@ -85,7 +85,7 @@ function wpbc_import_gcal_events(){ global $wpdb;
             $my_sql = "SELECT booking_type_id, import FROM {$wpdb->prefix}bookingtypes {$where}";
 
             $types_list = $wpdb->get_results( $my_sql );
-          
+
             foreach ($types_list as $wpbc_booking_resource) {
                 $wpbc_booking_resource_id = $wpbc_booking_resource->booking_type_id;
                 $wpbc_booking_resource_feed = $wpbc_booking_resource->import;
@@ -98,7 +98,7 @@ function wpbc_import_gcal_events(){ global $wpdb;
             }            
         }        
     }
-    if ( $import_result!= false )
+    if ( (isset($import_result)) && ( $import_result!= false ) )
         $wpbc_Google_Calendar->show_message( __('Done','wpdev-booking') );
     else $wpbc_Google_Calendar->show_message( __('Imported 0 events.','wpdev-booking') );
     ?> <script type="text/javascript">        
@@ -181,7 +181,7 @@ function wpbc_define_top_menu_settings_for_sync_gcal() {
     // Add "TAB" section
     $wpbc_settings[50]->add_sub_menu( array(
                                             'selected' => true
-                                          , 'title' => __('Google Calendar', 'wpdev-booking')  .' ' . __('Feeds', 'wpdev-booking')   .' ' . __('Import', 'wpdev-booking')   
+                                          , 'title' => __('Google Calendar', 'wpdev-booking')  .'  - ' . __('Events Import', 'wpdev-booking')   
                                           , 'description' => __('Customization of synchronization with Google Calendar', 'wpdev-booking')
                                           , 'visibility_container' => 'visibility_container_sync_google_calendar'
                                          // , 'active_status' => 'booking_gcal_is_active'          
@@ -202,7 +202,7 @@ function wpbc_gcal_settings_submit() {
 
     
     if (! class_exists('wpdev_bk_personal')) 
-        update_bk_option( 'booking_gcal_feed', wpbc_set_relative_url( $_POST['booking_gcal_feed'] ) );    
+        update_bk_option( 'booking_gcal_feed',  $_POST['booking_gcal_feed']  );    //update_bk_option( 'booking_gcal_feed', wpbc_set_relative_url( $_POST['booking_gcal_feed'] ) );    
     
     update_bk_option( 'booking_gcal_events_from', $_POST['booking_gcal_events_from'] );
     if( $_POST['booking_gcal_events_from'] != 'date' ) {
@@ -228,6 +228,8 @@ function wpbc_gcal_settings_submit() {
 
     
     update_bk_option( 'booking_gcal_events_max', $_POST['booking_gcal_events_max'] );
+    update_bk_option( 'booking_gcal_api_key', $_POST['booking_gcal_api_key'] );
+    
     update_bk_option( 'booking_gcal_timezone', $_POST['booking_gcal_timezone'] );
     
     // update_bk_option( 'booking_gcal_is_send_email' , ( ( isset( $_POST['booking_gcal_is_send_email'] ) ) ? 'On' : 'Off' )  );
@@ -291,6 +293,8 @@ function wpbc_gcal_settings_content() {
     $booking_gcal_events_until_offset_type = get_bk_option( 'booking_gcal_events_until_offset_type' );
     
     $booking_gcal_events_max = get_bk_option( 'booking_gcal_events_max');
+    $booking_gcal_api_key = get_bk_option( 'booking_gcal_api_key');
+    
     $booking_gcal_timezone = get_bk_option( 'booking_gcal_timezone');
     $booking_gcal_is_send_email = get_bk_option( 'booking_gcal_is_send_email');
     
@@ -343,13 +347,17 @@ function wpbc_gcal_settings_content() {
        
      <div class='meta-box' style="">                
         <div <?php $my_close_open_win_id = 'bk_settings_gcal_sync'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle','wpdev-booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
-            <h3 class='hndle'><span><?php _e('Google Calendar Feeds - General Settings', 'wpdev-booking'); ?></span></h3>          
+            <h3 class='hndle'><span><?php _e('Google Calendar - General Settings', 'wpdev-booking'); ?></span></h3>          
        <div class="inside" style="margin:0px;">
            
         <table class="visibility_gcal_feeds_settings form-table settings-table">
             <tbody>
                 <?php 
+                    wpbc_gcal_settings_content_api_key( $booking_gcal_api_key ); 
+                
                     wpbc_gcal_settings_content_field_timezone($booking_gcal_timezone);
+                    
+                    
                     /*
                 ?>
                 <tr valign="top">
@@ -380,18 +388,19 @@ function wpbc_gcal_settings_content() {
                 
                 <?php if ( ! class_exists('wpdev_bk_personal') ) { ?>
                 <tr valign="top">
-                    <th scope="row"><label for="booking_gcal_feed" ><?php _e('Feed URL', 'wpdev-booking'); ?>:</label></th>
+                    <th scope="row"><label for="booking_gcal_feed" ><?php _e('Google Calendar ID', 'wpdev-booking'); ?>:</label></th>
                     <td class="wpdevbk">
                         <div class="control-group">
                         <div class="inline controls">
-                            <div class="input-prepend">
-                                <span class="add-on" style="float:left!important;box-sizing: content-box;font-size: 14px;padding:9px 0;" >&nbsp;https://www.google.com&nbsp;</span>
+<!--                            <div class="input-prepend">-->
+<!--                                <span class="add-on" style="float:left!important;box-sizing: content-box;font-size: 14px;padding:9px 0;" >&nbsp;https://www.google.com&nbsp;</span>-->
                                 <input style="box-sizing: content-box;font-size: 14px;width: 50%;" 
                                        id="booking_gcal_feed" name="booking_gcal_feed" 
                                        type="text" value="<?php echo $booking_gcal_feed; ?>"
-                                       placeholder="calendar/feeds/your-email@group.calendar.google.com/public/basic"
+
                                        />
-                            </div>
+<!--                                       placeholder="calendar/feeds/your-email@group.calendar.google.com/public/basic"-->                                
+<!--                            </div>-->
                         </div>                   
                         </div>
                         <p class="description"><?php ?></p>
@@ -409,25 +418,51 @@ function wpbc_gcal_settings_content() {
        
      <div class='meta-box' style="">                
         <div <?php $my_close_open_win_id = 'bk_settings_gcal_sync_help'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle','wpdev-booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
-            <h3 class='hndle'><span><?php _e('Google Calendar Feeds - Help Info', 'wpdev-booking'); ?></span></h3>          
+            <h3 class='hndle'><span><?php _e('Google Calendar - Help Info', 'wpdev-booking'); ?></span></h3>          
        <div class="inside" style="margin:0px;">
         
             <div class="wpbc-help-message" style="margin-top:10px;">                
-                <p class="description">
-                    <strong><?php _e('To get Google Calendar Feed URL please follow this instruction', 'wpdev-booking');?></strong>                
+                <table class="resource_table booking_table" style="border:none !important;background: none !important;box-shadow: 0 0 0 #fff !important;">
+                    <tbody>
+                    <tr>
+                        <td style="vertical-align: top;border:none;">
+                            
+                <h4>01. <?php _e('To get Google Calendar API key please follow this instruction', 'wpdev-booking');?>:</h4>                                
+                <ol style="list-style-type: decimal !important;margin-left: 20px;">
+                    <li><?php printf(__('Go to Google Developer Console: %s.', 'wpdev-booking'),'<a href="https://console.developers.google.com" target="_blank">https://console.developers.google.com</a>');?></li>
+                    <li><?php printf(__('Give your project a name and click "Create".', 'wpdev-booking'));?></li>
+                    <li><?php printf(__('In the sidebar click on "APIs & auth".', 'wpdev-booking'));?></li>
+                    <li><?php printf(__('Click APIs and make sure "Calendar API" is set to ON.', 'wpdev-booking'));?></li>
+                    <li><?php printf(__('Now click on "Credentials" in the sidebar.', 'wpdev-booking'));?></li>
+                    <li><?php printf(__('Under the section "Public API access" click the button "Create new Key".', 'wpdev-booking'));?></li>
+                    <li><?php printf(__('On the popup click the button "Server Key" and click "Create".', 'wpdev-booking'));?></li>
+                    <li><?php printf(__('You will now see a table loaded with the top item being the API Key. Copy this and paste it into %sGoogle API Key%s field at this page.', 'wpdev-booking'),'<strong>','</strong>');?></li>
+                </ol>                    
+                            
+                        </td>
+                        <td style="vertical-align: top;border:none;">
+                            
+                <h4>02. <?php _e('Set Your Calendar to Public', 'wpdev-booking');?>:</h4>                                
+                <ol style="list-style-type: decimal !important;margin-left: 20px;">
+                    <li><?php printf(__('Navigate to your Google calendars.', 'wpdev-booking'),'<a href="https://console.developers.google.com" target="_blank">https://console.developers.google.com</a>');?></li>
+                    <li><?php printf(__('Open the settings for the calendar.', 'wpdev-booking'));?></li>
+                    <li><?php printf(__('Click the "Share this Calendar" link.', 'wpdev-booking'));?></li>
+                    <li><?php printf(__('Click the checkbox to make calendar public. Do not check the other option.', 'wpdev-booking'));?></li>
+                </ol>                    
 
-                    <p class="wpdevbk"><?php 
-                        printf(__('Set Google Calendar Address similar to this: %s or this %s', 'wpdev-booking')
-                                ,'<code>https://www.google.com/calendar/feeds/your-email@group.calendar.google.com/public/basic</code><br>'
-                                ,'<code>https://www.google.com/calendar/feeds/your-email@group.calendar.google.com/private-002635ede567431255ff274247f90746/basic</code>');                                                
-                  ?></p>
+                <h4>03. <?php _e('Find Your Calendar ID', 'wpdev-booking');?>:</h4>                                
+                <ol style="list-style-type: decimal !important;margin-left: 20px;">
+                    <li><?php printf(__('Navigate to your Google calendars.', 'wpdev-booking'),'<a href="https://console.developers.google.com" target="_blank">https://console.developers.google.com</a>');?></li>
+                    <li><?php printf(__('Open the settings for the calendar.', 'wpdev-booking'));?></li>
+                    <li><?php printf(__('Now copy the Calendar ID to use in the plugin settings in your WordPress admin. Make sure to %suse the Calendar ID only, not the entire XML feed URL%s.', 'wpdev-booking'),'<strong>','</strong>');?></li>
+                </ol>                    
+                            
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
 
-                    <ul style="list-style:  disc;margin-left: 20px;">
-                        <li><?php printf(__('Go to Google Calendar by clicking %s. Login to your Google account if you are not already logged in.', 'wpdev-booking'),'<a href="https://www.google.com/calendar" target="_blank">https://www.google.com/calendar</a>');?></li>
-                        <li><?php printf(__('At the left side near specific calendar click expand (down arrow) icon to show menu and select Calendar Settings.', 'wpdev-booking'));?></li>
-                        <li><?php printf(__('Find "Calendar Address" or "Private Address" and copy XML URL of specific calendar.', 'wpdev-booking'));?></li>
-                    </ul>                    
-                </p>
+
             </div>  
            
        </div>
@@ -678,6 +713,24 @@ function wpbc_gcal_settings_content() {
     }
     
     
+    function wpbc_gcal_settings_content_api_key($booking_gcal_api_key) {
+        ?>
+        <tr valign="top">
+            <th scope="row"><label for="booking_gcal_api_key" ><?php _e('Google API Key', 'wpdev-booking'); ?>:</label></th>
+            <td><input id="booking_gcal_api_key"  name="booking_gcal_api_key" class="regular-text" type="text" style="width:350px;" value="<?php echo $booking_gcal_api_key; ?>" />
+                <span class="description"><?php _e('Please enter your Google API key. This field required to import events.', 'wpdev-booking'); ?></span>  
+                <p class="description"><?php 
+                    printf(__('You can check in this %sinstruction how to generate and use your Google API key%s.', 'wpdev-booking')
+                            , '<a href="http://wpbookingcalendar.com/faq/import-gc-events/">'
+                            ,'</a>'
+                      );
+              ?></p>
+            </td>
+        </tr>                
+        <?php
+    }
+    
+    
     function wpbc_gcal_settings_content_field_timezone($booking_gcal_timezone) {
         ?>
         <tr valign="top">
@@ -832,11 +885,11 @@ function wpbc_gcal_extend_buttons_in_action_toolbar_booking_listing() {
         <div class="modal-footer" style="text-align:center;"> 
          <?php if ($is_this_btn_disabled) { ?>   
          <a href="<?php  echo $settigns_link; ?>" 
-            class="btn btn-primary"  style="float:none;" >
+            class="button button-primary"  style="float:none;" >
              <?php _e('Configure','wpdev-booking'); ?>
          </a>
          <?php } else { ?>
-         <a href="javascript:void(0)" class="btn btn-primary"  style="float:none;"                                        
+         <a href="javascript:void(0)" class="button button-primary"  style="float:none;"                                        
             onclick="javascript:wpbc_import_gcal_events('<?php echo get_bk_current_user_id(); ?>'
                                                             , [ jQuery('#booking_gcal_events_from').val(), jQuery('#booking_gcal_events_from_offset').val(), jQuery('#booking_gcal_events_from_offset_type').val() ]
                                                         , [ jQuery('#booking_gcal_events_until').val(), jQuery('#booking_gcal_events_until_offset').val(), jQuery('#booking_gcal_events_until_offset_type').val() ]
@@ -845,7 +898,7 @@ function wpbc_gcal_extend_buttons_in_action_toolbar_booking_listing() {
                  );jQuery('#wpbc_gcal_import_events').modal('hide');"
             ><?php _e('Import Google Calendar Events','wpdev-booking'); ?></a>
          <?php } ?>   
-         <a href="javascript:void(0)" class="btn" style="float:none;" data-dismiss="modal"><?php _e('Close','wpdev-booking'); ?></a>
+         <a href="javascript:void(0)" class="button" style="float:none;" data-dismiss="modal"><?php _e('Close','wpdev-booking'); ?></a>
        </div>
     </div>
     <div class="btn-group">                            
@@ -913,6 +966,7 @@ function wpbc_sync_gcal_activate() {
     add_bk_option( 'booking_gcal_events_until_offset' , '' );
     add_bk_option( 'booking_gcal_events_until_offset_type' , '' );
     add_bk_option( 'booking_gcal_events_max', '25');
+    add_bk_option( 'booking_gcal_api_key', '');
     add_bk_option( 'booking_gcal_timezone','');
     add_bk_option( 'booking_gcal_is_send_email' , 'Off' );
     add_bk_option( 'booking_gcal_auto_import_is_active' , 'Off'  );
@@ -937,6 +991,7 @@ function wpbc_sync_gcal_deactivate() {
     delete_bk_option( 'booking_gcal_events_until_offset_type' );
     
     delete_bk_option( 'booking_gcal_events_max' );    
+    delete_bk_option( 'booking_gcal_api_key' );    
     delete_bk_option( 'booking_gcal_timezone');
     delete_bk_option( 'booking_gcal_is_send_email' );
     delete_bk_option( 'booking_gcal_auto_import_is_active' );

@@ -84,7 +84,8 @@ class WPBC_Google_Calendar {
     }
     
     public function setUrl( $relative_url ) {
-        $this->feed_url = 'https://www.google.com' . $relative_url ;
+        $this->feed_url = $relative_url ;
+       // $this->feed_url = 'https://www.google.com' . $relative_url ;
     }
     
     public function setResource($param) {
@@ -232,46 +233,72 @@ class WPBC_Google_Calendar {
         
         $this->events = array();
         
-        $url = $this->feed_url;
-
-        // Break the feed URL up into its parts (scheme, host, path, query)
-        $url_parts = parse_url( $url );
-        
-        if (! isset($url_parts['path']))                                        // Something wrong with  URL
-            return  false;
-
-        $scheme_and_host = $url_parts['scheme'] . '://' . $url_parts['host'];
-
-        // Remove the exisitng projection from the path, and replace it with '/full-noattendees'
-        $path = substr( $url_parts['path'], 0, strrpos( $url_parts['path'], '/' ) ) . '/full-noattendees';
-
-        // Add the default parameters to the querystring (retrieving JSON, not XML)
-        $query = '?alt=json&singleevents=false&sortorder=ascending&orderby=starttime';
+//        $url = $this->feed_url;
+//
+//        // Break the feed URL up into its parts (scheme, host, path, query)
+//        $url_parts = parse_url( $url );
+//        
+//        if (! isset($url_parts['path']))                                        // Something wrong with  URL
+//            return  false;
+//
+//        $scheme_and_host = $url_parts['scheme'] . '://' . $url_parts['host'];
+//
+//        // Remove the exisitng projection from the path, and replace it with '/full-noattendees'
+//        $path = substr( $url_parts['path'], 0, strrpos( $url_parts['path'], '/' ) ) . '/full-noattendees';
+//
+//        // Add the default parameters to the querystring (retrieving JSON, not XML)
+//        $query = '?alt=json&singleevents=false&sortorder=ascending&orderby=starttime';
 
         $gmt_offset = get_option( 'gmt_offset' ) * 3600;
+        
+        
+//$this->feed_url = '2bfu44fmv0fu8or1duckjj11mo@group.calendar.google.com';
+        
+        $url = 'https://www.googleapis.com/calendar/v3/calendars/' . $this->feed_url . '/events';
 
-        //Append the feed specific parameters to the querystring
-        $query .= '&start-min=' . date( 'Y-m-d\TH:i:s', $this->booking_gcal_events_from - $gmt_offset );
-        $query .= '&start-max=' . date( 'Y-m-d\TH:i:s', $this->booking_gcal_events_until - $gmt_offset );
-        $query .= '&max-results=' . $this->booking_gcal_events_max;
+        // Google API Key    -- public Google API key shared across all plugin users. Currently the shared key is limited to 500,000 requests per day and 5 requests per second.        
+        $api_key = get_bk_option( 'booking_gcal_api_key');
 
+        // Set API key
+        $url .= '?key=' . $api_key;
+
+
+        $args['timeMin'] = urlencode( date( 'c', $this->booking_gcal_events_from - $gmt_offset ) );
+
+        $args['timeMax'] = urlencode( date( 'c', $this->booking_gcal_events_until - $gmt_offset ) );
+
+        $args['maxResults'] = $this->booking_gcal_events_max;
+        
+        $args['singleEvents'] = 'True'; //'False';                              // Each  recurrent event will be showing as separate booking.  Google Description: Whether to expand recurring events into instances and only return single one-off events and instances of recurring events, but not the underlying recurring events themselves. Optional. The default is False. 
+       
         if ( ! empty( $this->booking_gcal_timezone ) )
-                $query .= '&ctz=' . $this->booking_gcal_timezone;
+            $args['timeZone'] = $this->booking_gcal_timezone;
+        
+        $url = add_query_arg( $args, $url );
+        
 
-        //If enabled, use experimental 'fields' parameter of Google Data API, so that only necessary data is retrieved. This *significantly* reduces amount of data to retrieve and process
-        // $query .= '&fields=entry(title,link[@rel="alternate"],content,gd:where,gd:when,gCal:uid)';
-
-        $url =  $scheme_and_host . $path . $query;               
+//        //Append the feed specific parameters to the querystring
+//        $query .= '&start-min=' . date( 'Y-m-d\TH:i:s', $this->booking_gcal_events_from - $gmt_offset );
+//        $query .= '&start-max=' . date( 'Y-m-d\TH:i:s', $this->booking_gcal_events_until - $gmt_offset );
+//        $query .= '&max-results=' . $this->booking_gcal_events_max;
+//
+//        if ( ! empty( $this->booking_gcal_timezone ) )
+//                $query .= '&ctz=' . $this->booking_gcal_timezone;
+//
+//        //If enabled, use experimental 'fields' parameter of Google Data API, so that only necessary data is retrieved. This *significantly* reduces amount of data to retrieve and process
+//        // $query .= '&fields=entry(title,link[@rel="alternate"],content,gd:where,gd:when,gCal:uid)';
+//
+//        $url =  $scheme_and_host . $path . $query;               
        
         $this->show_message( __('Importing Feed','wpdev-booking') . ': ' . $url , true );
-debuge($url);        
+//debuge($url);        
         //Retrieve the feed data
         $raw_data = wp_remote_get( $url, array(
                 'sslverify' => false, //sslverify is set to false to ensure https URLs work reliably. Data source is Google's servers, so is trustworthy
                 'timeout'   => 10     //Increase timeout from the default 5 seconds to ensure even large feeds are retrieved successfully
         ) );
                
-debuge($raw_data);
+//debuge($raw_data);
 
         //If $raw_data is a WP_Error, something went wrong
         if ( ! is_wp_error( $raw_data ) ) {
@@ -283,32 +310,32 @@ debuge($raw_data);
                     
                     //Attempt to convert the returned JSON into an array
                     $raw_data = json_decode( $raw_data['body'], true );
-
+//debuge($raw_data);
                     //If decoding was successful
                     if ( ! empty( $raw_data ) ) {
 
                         //If there are some entries (events) to process
-                        if ( isset( $raw_data['feed']['entry'] ) ) {
+                        if ( isset( $raw_data['items'] ) ) {
                             //Loop through each event, extracting the relevant information
-                            foreach ( $raw_data['feed']['entry'] as $event ) {
-
-                                $id          = esc_html( substr( $event['gCal$uid']['value'], 0, strpos( $event['gCal$uid']['value'], '@' ) ) );
-                                $title       = esc_html( $event['title']['$t'] );
-                                $description = esc_html( $event['content']['$t'] );
+                            foreach ( $raw_data['items'] as $event ) {
+//debuge($event);
+                                $id          = esc_html( $event['id'] );
+                                $title       = (isset($event['summary']))?esc_html( $event['summary'] ):'';
+                                $description = (isset($event['description']))?esc_html( $event['description'] ):'';
                                 //$link        = esc_url( $event['link'][0]['href'] );
-                                $location    = esc_html( $event['gd$where'][0]['valueString'] );
+                                $location    = (isset($event['location']))?esc_html( $event['location'] ):'';
                                 
-                                if ( (isset($event['author'])) && (isset($event['author'][0])) && (isset($event['author'][0]['email'])) && (isset($event['author'][0]['email']['$t'] )) )
-                                     $event_author_email    = esc_html( $event['author'][0]['email']['$t'] );
+                                if ( isset($event['creator'])  &&  isset($event['creator']['email']) )
+                                     $event_author_email    = esc_html( $event['creator']['email'] );
                                 else $event_author_email = '';
                                 
 
-                                if ( isset( $event['gd$when'] ) ) 
-                                    list($range_dates, $range_time) = $this->getCommaSeparatedDates( $event['gd$when'] );
+                                if ( isset( $event['start'] ) && isset( $event['end'] ) ) 
+                                    list($range_dates, $range_time) = $this->getCommaSeparatedDates( $event['start'], $event['end'] );
                                 else
                                     continue;                                   // Skip  if we gave no dates
 
-                                
+//debuge($range_dates, $range_time);                                
                                 $bktype = $this->getResource();
                                 
                                 
@@ -436,57 +463,42 @@ debuge($raw_data);
     }
 
     
-    private function getCommaSeparatedDates( $event_dates ) {
-        
-        
-        $dates = array();
-        
-        foreach ($event_dates as $e_date) {
+    private function getCommaSeparatedDates( $event_dates_start, $event_dates_end ) {                        
 
-//debuge(  date_i18n('d.m.Y H:i', $this->iso_to_ts( $e_date['startTime'] ) )  );            
-//debuge(  date_i18n('d.m.Y H:i', $this->iso_to_ts( $e_date['endTime'] ) )  );            
-            
-            $start_time  = $this->iso_to_ts( $e_date['startTime'] );
-            
-            /*
-             * Google Calendar for 1 day  event return  2 days like this 04.09.2014 00:00 - 05.09.2014 00:00
-             * So  we need to extract 1 date from end time to  have 04.09.2014 00:00 - 04.09.2014 23:59
-             */
-            if ( date_i18n('H:i', $this->iso_to_ts( $e_date['endTime'] ) ) == '00:00' ) 
-                $end_time = $this->iso_to_ts( $e_date['endTime'] ) - 86400; // 24 hours - 60*60*24 = 86400
-            else 
-                $end_time = $this->iso_to_ts( $e_date['endTime'] );
-
-//debuge(  date_i18n('d.m.Y H:i', $end_time )  );     
-
-            // Loop to  add days between $start_time & $end_time
-            if ( $end_time >= $start_time ) {
-                
-                array_push($dates, date( 'd.m.Y', $start_time ) );              // Check In day
-
-                $start_time += 86400;                                           // add 24 hours - 60*60*24 = 86400
-                while ( $start_time <= $end_time ) {
-                    
-                    array_push($dates, date('d.m.Y',$start_time) );
-                    $start_time += 86400;                                       // add 24 hours - 60*60*24 = 86400
-                }
-            }            
-            
+        if ( isset($event_dates_start['date']) &&  isset($event_dates_end['date']) ) {
+            //$start_date = date_i18n('Y-m-d',   $this->iso_to_ts( $event_dates_start['date'] )  ); 
+            //$end_date   = date_i18n('Y-m-d', ( $this->iso_to_ts( $event_dates_end['date'] ) - 86400 ) );
+            $start_date =  $this->iso_to_ts( $event_dates_start['date'] )  ; 
+            $end_date   =  $this->iso_to_ts( $event_dates_end['date']   ) - 86400 ;
+            $range_time = '00:00 - 00:00';
         }
+        
+        if ( isset($event_dates_start['dateTime']) &&  isset($event_dates_end['dateTime']) ) {
+            $start_date = $this->iso_to_ts( $event_dates_start['dateTime'] );
+            $end_date   = $this->iso_to_ts( $event_dates_end['dateTime'] );
+            
+            $range_time  = date_i18n('H:i', $start_date ) . ' - ' . date_i18n('H:i', $end_date );
+            
+            //$start_date = date_i18n('Y-m-d', $start_date );
+            //$end_date   = date_i18n('Y-m-d', $end_date );            
+        }
+        
+        $dates_comma = createDateRangeArray( date_i18n("d.m.Y", $start_date ), date_i18n("d.m.Y", $end_date ) ) ;
+        //$dates = wpdevbkGetDaysBetween($start_date, $end_date );
 
-        $dates_comma = implode(', ', $dates);
+        //$dates_comma = implode(', ', $dates);
         
         
-        // Get Times
-        $start_time  = $this->iso_to_ts( $event_dates[0]['startTime'] );
-        
-        if ( date_i18n('H:i', $this->iso_to_ts( $event_dates[ (count($event_dates)-1) ]['endTime'] ) ) == '00:00' ) 
-            $end_time = $this->iso_to_ts( $event_dates[ (count($event_dates)-1) ]['endTime'] ) - 86400; // 24 hours - 60*60*24 = 86400
-        else 
-            $end_time = $this->iso_to_ts( $event_dates[ (count($event_dates)-1) ]['endTime'] );
-        
-
-        $range_time  = date_i18n('H:i', $start_time ) . ' - ' . date_i18n('H:i', $end_time );
+//        // Get Times
+//        $start_time  = $this->iso_to_ts( $event_dates[0]['startTime'] );
+//        
+//        if ( date_i18n('H:i', $this->iso_to_ts( $event_dates[ (count($event_dates)-1) ]['endTime'] ) ) == '00:00' ) 
+//            $end_time = $this->iso_to_ts( $event_dates[ (count($event_dates)-1) ]['endTime'] ) - 86400; // 24 hours - 60*60*24 = 86400
+//        else 
+//            $end_time = $this->iso_to_ts( $event_dates[ (count($event_dates)-1) ]['endTime'] );
+//        
+//
+//        $range_time  = date_i18n('H:i', $start_time ) . ' - ' . date_i18n('H:i', $end_time );
         if ( $range_time != '00:00 - 00:00' ) { 
             $bktype = $this->getResource();
             $range_time = "select-one^rangetime{$bktype}^{$range_time}~";
@@ -507,7 +519,7 @@ debuge($raw_data);
             if ( ! in_array( $event['sync_gid'], $exist_bookings_guid ) ) {   
                 
                 $submit_array = $event['booking_submit_data'];
-                
+//debuge($submit_array);                
                 $booking_id = apply_bk_filter('wpbc_add_new_booking_filter' , $submit_array ); 
                 
                 $this->events[$key]['id'] = $booking_id;
@@ -616,11 +628,11 @@ debuge($raw_data);
 
             <tr class="wpbc_table_footer">
                 <td colspan="6" style="text-align: center;"> 
-                    <a href="javascript:void(0)" class="btn btn-primary" style="float:none;margin:10px;" 
+                    <a href="javascript:void(0)" class="button button-primary" style="float:none;margin:10px;" 
                        onclick="javascript:location.reload();" ><?php _e('Reload page','wpdev-booking'); ?></a>                    
-                    <a href="javascript:void(0)" class="btn" style="float:none;margin:10px;" 
+                    <a href="javascript:void(0)" class="button" style="float:none;margin:10px;" 
                        onclick="javascript:jQuery('#gcal_imported_events<?php echo $this->getResource(); ?>').remove();" ><?php _e('Hide','wpdev-booking'); ?></a>                    
-                    <a href="javascript:void(0)" class="btn"  style="float:none;margin:10px;"                                        
+                    <a href="javascript:void(0)" class="button"  style="float:none;margin:10px;"                                        
                        onclick="javascript: if ( bk_are_you_sure('<?php echo esc_js(__('Do you really want to delete selected booking(s) ?', 'wpdev-booking')); ?>') ) {
                                                     delete_booking( 
                                                                     get_selected_bookings_id_in_this_list('#gcal_imported_events<?php echo $this->getResource(); ?> .events_items', 13) 
