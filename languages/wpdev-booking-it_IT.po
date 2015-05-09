@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wpdev-booking\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-04-03 23:05+0200\n"
+"POT-Creation-Date: 2015-04-08 10:57+0200\n"
 "PO-Revision-Date: \n"
 "Last-Translator: wpdevelop <info@wpdevelop.com>\n"
 "Language-Team: wpdevelop <wpdevelop.com>\n"
@@ -69,7 +69,7 @@ msgstr "Email (richiesto)"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:129
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:247
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:111
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1394
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1397
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:316
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:4030
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:4044
@@ -216,8 +216,8 @@ msgstr "Limite massimo disponibile di prenotazioni"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:4739
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:4835
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:4898
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1496
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2237
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1499
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2240
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/multiuser.php:1352
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:346
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:341
@@ -234,10 +234,10 @@ msgstr "Limite massimo disponibile di prenotazioni"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3995
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-class-settings.php:46
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:75
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1255
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1740
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2267
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2394
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1257
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1742
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2269
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2396
 msgid "Save Changes"
 msgstr "Salva modifiche"
 
@@ -249,10 +249,10 @@ msgstr "Salva modifiche"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:3827
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:3925
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:4566
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:830
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1335
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1978
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2103
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:833
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1338
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1981
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2106
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:100
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:111
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:104
@@ -278,14 +278,14 @@ msgstr "Salva modifiche"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:572
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:695
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:922
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1130
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1159
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1229
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1445
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1929
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2009
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2082
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2169
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1132
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1161
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1231
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1447
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1931
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2011
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2084
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2171
 msgid "Click to toggle"
 msgstr "Clicca per attivare"
 
@@ -362,7 +362,7 @@ msgstr "Numero di ospiti per la tipologia scelta"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:2905
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4047
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1769
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1772
 msgid "Max"
 msgstr "Massimo"
 
@@ -555,7 +555,7 @@ msgstr ""
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:613
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:649
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:949
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1422
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1424
 msgid "Note"
 msgstr "Nota"
 
@@ -716,7 +716,7 @@ msgstr "Inserisci il costo minimo per la prenotazione quando un buono sconto è 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/multiuser.php:1251
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:755
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-class.php:654
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1191
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1193
 msgid "Resources"
 msgstr "Risorse"
 
@@ -762,7 +762,7 @@ msgid "Resource list, which supports this coupon"
 msgstr "Lista delle tipologie supportate per il buono"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:3661
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1919
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1922
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:327
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:585
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:273
@@ -772,7 +772,7 @@ msgstr "Lista delle tipologie supportate per il buono"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1003
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1018
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1035
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1239
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1241
 msgid "Warning"
 msgstr "Attenzione"
 
@@ -866,7 +866,7 @@ msgstr "%s - Bottone Ricerca"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:3763
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:3816
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/index.php:232
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2342
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2344
 msgid "HTML tags is accepted."
 msgstr "Tag HTML accettati"
 
@@ -1064,9 +1064,9 @@ msgid "Default form"
 msgstr "Modulo predefinito"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4224
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4427
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4433
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4481
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4428
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4434
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4482
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:852
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:1059
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:1103
@@ -1085,7 +1085,7 @@ msgstr "Seleziona modulo di prenotazione predefinito"
 msgid "Available: "
 msgstr "Disponibile:"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4427
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4428
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/multiuser.php:653
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:4158
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:742
@@ -1093,37 +1093,37 @@ msgstr "Disponibile:"
 msgid "Default"
 msgstr "Predefinito"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4428
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4434
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4469
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4429
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4435
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4470
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4482
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4471
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4483
 msgid "Superior"
 msgstr "Superior"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4428
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2410
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4429
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2413
 msgid "Resource #1"
 msgstr "Tipologia #1"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4429
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4435
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4430
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4436
 msgid "Presidential Suite"
 msgstr "Suite Presidenziale"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4429
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2411
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4430
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2414
 msgid "Resource #2"
 msgstr "Tipologia #2"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4430
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4436
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4431
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4437
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/multiuser.php:1432
 msgid "Royal Villa"
 msgstr "Villa reale"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4430
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2412
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4431
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2415
 msgid "Resource #3"
 msgstr "Tipologia #3"
 
@@ -1327,7 +1327,7 @@ msgstr "%s - inserisci costo diretto nel pannello di amministrazione a pagina:"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:1529
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-class.php:643
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-class.php:710
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1177
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1179
 msgid "Add booking"
 msgstr "Aggiungi prenotazione"
 
@@ -1361,7 +1361,7 @@ msgstr "Valutazione giorni"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:2287
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:444
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:454
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:764
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:766
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:526
 msgid "Deposit"
 msgstr "deposito fisso"
@@ -1443,7 +1443,7 @@ msgstr "Descrizione"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3044
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3174
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3355
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:845
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:848
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:107
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:191
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:211
@@ -1454,16 +1454,16 @@ msgstr "Descrizione"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3687
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3777
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/sync/wpbc-sync-gcal-api.php:91
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1480
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1523
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1568
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1614
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1668
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1711
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1944
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2025
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2097
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2185
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1482
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1525
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1570
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1616
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1670
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1713
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1946
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2027
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2099
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2187
 msgid "Active"
 msgstr "Attivo"
 
@@ -1500,13 +1500,13 @@ msgstr "Tariffe"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:2679
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:2699
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1987
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1990
 msgid "for 1 day"
 msgstr "per 1 giorno"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:2680
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:2700
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1988
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1991
 msgid "for 1 night"
 msgstr "per una notte"
 
@@ -1517,7 +1517,7 @@ msgstr "deposito fisso"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:2682
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:2702
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1990
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1993
 msgid "for 1 hour"
 msgstr "per 1 ora"
 
@@ -1593,24 +1593,24 @@ msgstr "Per"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3075
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3186
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3532
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:866
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:869
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3461
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3536
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3621
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3708
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3798
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:581
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1957
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2031
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2117
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2206
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1959
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2033
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2119
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2208
 msgid "From"
 msgstr "Da"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:2961
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:2963
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3454
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1950
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1952
 msgid "To"
 msgstr "A"
 
@@ -1664,7 +1664,7 @@ msgstr "a"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3012
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3090
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2158
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2161
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:805
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:292
 msgid "day"
@@ -1681,7 +1681,7 @@ msgstr "giorno"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/lib_s.php:309
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:445
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:455
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:765
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:767
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:527
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:832
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:833
@@ -1696,7 +1696,7 @@ msgid "Any days"
 msgstr "Qualsiasi Giorno"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3091
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2161
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2164
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:618
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:682
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:808
@@ -1734,7 +1734,7 @@ msgid "Deposit payment is not active for booking resource"
 msgstr "Il pagamento del deposito non è attivo per questa risorsa"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3347
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:836
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:839
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3439
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3521
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3592
@@ -1742,10 +1742,10 @@ msgstr "Il pagamento del deposito non è attivo per questa risorsa"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3768
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/sync/wpbc-sync-gcal-api.php:82
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1505
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1935
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2016
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2088
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2177
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1937
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2018
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2090
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2179
 msgid "Status"
 msgstr "Stato"
 
@@ -1763,7 +1763,7 @@ msgstr "Pagamento"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3378
 msgid "Conditions"
-msgstr ""
+msgstr "﻿Condizioni"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3381
 #, php-format
@@ -1776,6 +1776,8 @@ msgstr ""
 #, php-format
 msgid "Show deposit payment form, only if %sCheck In%s day inside of this %sSeason Filter%s"
 msgstr ""
+"Visualizza la form per il metodo di pagamento della caparra, solo se il %s check in %s sulla "
+"base del %s filtro %s"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3421
 msgid "Update Deposit"
@@ -1970,8 +1972,8 @@ msgid "Days of week"
 msgstr "Giorni della settimana"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3986
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1735
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1824
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1738
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1827
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:453
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:599
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:110
@@ -1986,8 +1988,8 @@ msgid "Sunday"
 msgstr "Domenica"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3992
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1737
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1828
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1740
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1831
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:454
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:600
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:110
@@ -2002,8 +2004,8 @@ msgid "Monday"
 msgstr "Lunedì"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3998
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1739
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1832
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1742
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1835
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:455
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:601
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:110
@@ -2018,8 +2020,8 @@ msgid "Tuesday"
 msgstr "Martedì"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:4004
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1741
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1836
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1744
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1839
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:456
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:602
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:110
@@ -2034,8 +2036,8 @@ msgid "Wednesday"
 msgstr "Mercoledì"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:4010
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1743
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1840
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1746
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1843
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:457
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:603
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:110
@@ -2050,8 +2052,8 @@ msgid "Thursday"
 msgstr "Giovedì"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:4016
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1745
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1844
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1748
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1847
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:458
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:604
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:110
@@ -2066,8 +2068,8 @@ msgid "Friday"
 msgstr "Venerdì"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:4022
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1747
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1848
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1750
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1851
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:459
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:605
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:110
@@ -2173,7 +2175,7 @@ msgstr "Vuoi realmente cancellare?"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-notices.php:104
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:936
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1028
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1602
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1604
 msgid "Hide"
 msgstr "Nascondi"
 
@@ -2193,7 +2195,7 @@ msgid "Currency symbol"
 msgstr "Simbolo Moneta"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:4385
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1581
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1584
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:547
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:597
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:870
@@ -2518,93 +2520,93 @@ msgstr "Invia Richiesta"
 msgid "Close"
 msgstr "Chiudi"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:749
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:752
 msgid "Request has been sent"
 msgstr "La richiesta è stata spedita"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:755
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:758
 msgid "Request has failed"
 msgstr "Richiesta fallita"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:780
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:783
 msgid "The payment status is changed successfully"
 msgstr "Lo stato del pagamento è stato cambiato con successo"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:787
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:790
 msgid "The changing of payment status is failed"
 msgstr "Il cambiamento di stato del pagamento non è andato a buon fine"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:831
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:834
 msgid "Email to \"Person\" with payment request"
 msgstr "Scrivi alla \"Persona\" con la richiesta di pagamento"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:851
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:854
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3607
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3693
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3783
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2103
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2191
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2105
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2193
 msgid "Send to Admin"
 msgstr "Invia all'amministratore"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:859
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:862
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3615
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3701
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3791
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2111
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2199
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2113
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2201
 msgid "Check this box to send copy of this email to Admin"
 msgstr "Seleziona questa casella per inviare copia di questa email all'amministratore"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:868
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:871
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3538
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3623
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3710
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3800
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2033
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2119
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2208
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2035
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2121
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2210
 #, php-format
 msgid "Type the default %sadmin email%s sending the booking confimation"
 msgstr "Immettere %sla email amministratore%s per il controllo delle prenotazioni"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:873
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:876
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3468
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3543
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3628
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3715
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3805
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1964
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2038
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2124
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2213
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1966
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2040
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2126
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2215
 msgid "Subject"
 msgstr "Soggetto"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:875
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:878
 #, php-format
 msgid "Type email subject for %spayment request%s."
 msgstr "Immetti il soggetto della email per la  %srichiesta di pagamento%s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:880
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:883
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3475
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3552
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3635
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3722
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3812
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1971
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2046
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2131
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2220
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1973
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2048
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2133
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2222
 msgid "Content"
 msgstr "Contenuto"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:895
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:898
 #, php-format
 msgid "Type your %semail message for payment request%s"
 msgstr "Immetti il tuo %smessaggio email per la richiesta di pagamento%s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:904
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:907
 #, php-format
 msgid ""
 "You need to make payment %s for booking %s at %s. %s You can make payment at this %s  Thank you, "
@@ -2613,31 +2615,31 @@ msgstr ""
 "Hai bisogno di effettuare il pagamento %s per prenotare  %s a %s. %s Devi effettuare il "
 "pagamento a questa %s grazie, servizio di prenotazione."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:904
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:907
 msgid "page"
 msgstr "pagina"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1180
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1183
 msgid "deposit"
 msgstr "deposito"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1181
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1184
 msgid "Total cost"
 msgstr "Costo totale"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1182
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1185
 msgid "balance"
 msgstr "saldo"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1236
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1239
 msgid "Auto-fill form"
 msgstr "Riempimento automatico modulo"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1336
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1339
 msgid "Billing form fields customization"
 msgstr "Personalizzazione campi modulo di fatturazione"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1348
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1351
 msgid ""
 "Please select a field from your booking form. This field will be automatically assigned to the "
 "current field in the billing form."
@@ -2645,63 +2647,63 @@ msgstr ""
 "Per favore, seleziona i campi modulo dal tuo modulo di prenotazione. Questo campo verrà "
 "automaticamente assegnato al campo corrente dal modulo di fatturazione."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1354
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1357
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:316
 msgid "Customer Email"
 msgstr "Email Cliente"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1367
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1370
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:316
 msgid "First Name(s)"
 msgstr "Nome"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1380
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1383
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:316
 msgid "Last name"
 msgstr "Cognome"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1414
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1417
 msgid "Billing Address"
 msgstr "Indirizzo di fatturazione"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1427
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1430
 msgid "Billing City"
 msgstr "Città di fatturazione"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1440
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1443
 msgid "Post Code"
 msgstr "Codice postale"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1453
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1456
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:4112
 msgid "Country"
 msgstr "Paese"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1472
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1475
 msgid "State"
 msgstr "Stato"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1489
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1492
 #, php-format
 msgid "Configuring these %sfields is required for the some payment%s systems!"
 msgstr "La configurazione di questi %scampi è obbligatoria, per alcuni sistemi%s di pagamento!"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1544
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1547
 msgid "Title of booked timeslot(s)"
 msgstr "Nome della(e) fascia(e) oraria(e) prenotata(e)"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1548
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1551
 #, php-format
 msgid "Type your %stitle%s, what will show in mouseover tooltip near booked timeslot(s)"
 msgstr ""
 "Digita il tuo %stitolo%s, sarà quello che verrà mostrato nel fumetto al passaggio del mouse "
 "vicino la(e) fascia(e) oraria(e) prenotata(e)"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1566
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1569
 msgid "Time Format"
 msgstr "Formato ora"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1589
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1592
 #, php-format
 msgid ""
 "Type your time format for emails and the booking table. %sDocumentation on time formatting%s"
@@ -2709,60 +2711,60 @@ msgstr ""
 "Immetti il tuo formato di data da visualizzare nelle email e nella tabella di prenotazione "
 "%sDocumentation on date formatting.%s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1677
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1680
 #, php-format
 msgid "Select a %sFIXED%s number of days with %s1 mouse click%s"
 msgstr "Selezione di un numero %sFISSO%s di giorni con %sUN click del mouse%s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1685
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1688
 #, php-format
 msgid "Select a %sDYNAMIC%s range of days with %s2 mouse clicks%s"
 msgstr "Selezione di un numero %sDINAMICO%s di giorni con %sDUE click del mouse%s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1693
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1759
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1696
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1762
 msgid "Days selection number"
 msgstr "Selezione numero di giorni"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1700
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1703
 #, php-format
 msgid "Type your %snumber of days for range selection%s"
 msgstr "Immetti il tuo %snumero di giorni per la selezione di intervallo%s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1707
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1795
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1710
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1798
 msgid "Start day of range"
 msgstr "Giorno di inizio"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1716
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1804
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1719
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1807
 msgid "Any day of week"
 msgstr "Ogni giorno della settimana"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1727
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1815
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1730
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1818
 msgid "Specific day(s) of week"
 msgstr "Giorno(i) specifico(i) della settimana"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1749
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1851
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1752
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1854
 msgid "Select your start day of range selection at week"
 msgstr "Seleziona il giorno iniziale dell'intervallo di selezione per la settimana"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1761
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1764
 msgid "Min"
 msgstr "Min"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1775
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1778
 #, php-format
 msgid "Select your %sminimum and maximum number of days for range selection%s"
 msgstr "Immetti il tuo %snumero minimo e massimo di giorni per la selezione dell'intervallo%s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1781
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1784
 msgid "Specific days selections"
 msgstr "Selezione giorni specifici"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1785
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1788
 #, php-format
 msgid ""
 "Type your %sspecific%s days, which can be selected by visitors, or leave this value empty. It "
@@ -2773,11 +2775,11 @@ msgstr ""
 "questo valore. Può essere diversi giorni, separati da virgola (es:%s) o trattino (esempio: %s, è "
 "la stessa in questo modo:%s) o la combinazione (esempio:%s, è la stessa in questo modo:%s)"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1894
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1897
 msgid "Use time selections as recurrent time slots"
 msgstr "Usa la selezione temporale come fascia oraria ricorrente"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1905
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1908
 msgid ""
 "Check this box if you want to use recurrent time to reserve several days. This means that middle "
 "days will be partially booked by actual times, otherwise the time in the booking form will be "
@@ -2788,113 +2790,113 @@ msgstr ""
 "altrimenti il tempo nel modulo di prenotazione sarà utilizzato come / check-in e check-out per "
 "il primo e l'ultimo giorno della prenotazione."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1912
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1915
 msgid "Use check in/out time"
 msgstr "Usa durata arrivo/partenza"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1919
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1922
 msgid "This option will overwrite any times selection in your booking form."
 msgstr "Questa opzione sovrascriverà ogni selezione temporale nel tuo modulo di prenotazione"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1924
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1927
 msgid "Check this option, to use check in/out time during booking process. "
 msgstr ""
 "Seleziona questa opzione, per usare le date di arrivo e partenza durante il processo di "
 "prenotazione"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1927
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1930
 #, php-format
 msgid "%s Important!%s This will overwrite any times selection in your booking form."
 msgstr ""
 "%s Importante!%s Questa opzione sovrascriverà ogni selezione temporale nel tuo modulo di "
 "prenotazione"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1936
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1939
 msgid "Check-in time"
 msgstr "Orario di Arrivo"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1936
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1939
 #, php-format
 msgid "%sstart booking time%s"
 msgstr "%sprenotazione ora di arrivo%s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1938
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1941
 #, php-format
 msgid "Type your %sCheck-in%s time of booking"
 msgstr "Immetti il tuo orario di %sArrivo%s per la prenotazione"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1943
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1946
 msgid "Check-Out time"
 msgstr "Orario Partenza"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1943
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1946
 #, php-format
 msgid "%send booking time%s"
 msgstr "%sinvia prenotazione orari%s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1945
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1948
 #, php-format
 msgid "Type your %sCheck-Out%s time of booking"
 msgstr "Immettere il tuo orario di %spartenza%s della prenotazione"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1979
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1982
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:50
 msgid "Costs"
 msgstr "Costi"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1984
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1987
 msgid "Set the cost"
 msgstr "Fissa il costo"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1989
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1992
 msgid "fixed sum"
 msgstr "deposito fisso"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1992
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1995
 msgid " Select your cost configuration."
 msgstr "seleziona la tua configurazione costo"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1997
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2000
 msgid "Currency format"
 msgstr "Formato moneta"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2000
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2003
 msgid "Number of decimal points"
 msgstr "Numero di cifre decimali"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2007
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2010
 msgid "Separator for the decimal point"
 msgstr "Separatore per i decimali"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2011
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2025
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2014
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2028
 msgid "No separator"
 msgstr "Nessun separatore"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2012
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2026
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2015
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2029
 msgid "Space"
 msgstr "Spazio"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2013
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2027
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2016
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2030
 msgid "Dot"
 msgstr "Punto"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2014
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2028
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2017
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2031
 msgid "Comma"
 msgstr "Virgola"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2021
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2024
 msgid "Thousands separator"
 msgstr "Separatore migliaia"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2039
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2042
 msgid "Time impact to cost"
 msgstr "Influenza dei tempi sul costo"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2044
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2047
 #, php-format
 msgid ""
 "Check this box if you want the %stime selection%s on the booking form %sapplied to the cost "
@@ -2903,11 +2905,11 @@ msgstr ""
 "Selezionare questa casella se si desidera che la %sselezione temporale%s sul modulo di "
 "prenotazione venga %sapplicata al calcolo dei costi%s."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2053
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2056
 msgid "Show booking details in payment form"
 msgstr "Mostra i dettagli della prenotazione nel modulo di pagamento"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2059
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2062
 #, php-format
 msgid ""
 " Check this checkbox if you want to show the %sbooking details summary%s  above the payment form"
@@ -2915,87 +2917,87 @@ msgstr ""
 "Selezionare questa casella se si desidera mostrare i %sdettagli della prenotazione%s al di sopra "
 "del modulo di pagamento"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2104
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2107
 msgid "Auto cancellation / auto approval of bookings"
 msgstr "Cancellazione automatica / approvazione automatica delle prenotazioni"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2110
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2113
 msgid "Auto approve all new bookings"
 msgstr "Auto approvare tutte le nuove prenotazioni"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2119
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2122
 #, php-format
 msgid "Check this checkbox to %sactivate%s auto approve of all new pending bookings."
 msgstr ""
 "Seleziona questa casella per %sattivare%s l'auto approvazione di tutte le nuove richieste di "
 "prenotazione in attesa."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2126
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2129
 msgid "Auto-cancel bookings"
 msgstr "Cancellazione automatica delle prenotazioni"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2136
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2139
 #, php-format
 msgid "Check this box to %sactivate%s auto-cancellation for pending, unpaid bookings."
 msgstr ""
 "Seleziona questa casella per %sattivare%s auto-cancellazione delle prenotazioni non pagate in "
 "attesa."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2147
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2150
 msgid "Cancel bookings older"
 msgstr "Cancella prenotazioni più vecchie"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2152
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2155
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:799
 msgid "hour"
 msgstr "ora"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2155
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2158
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:617
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:681
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:802
 msgid "hours"
 msgstr "ore"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2165
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2168
 msgid "Cancel only pending, unpaid bookings, which are older than this selection."
 msgstr ""
 "Cancella solo, prenotazioni in attesa non pagate, che sono più vecchie di questa selezione."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2170
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2173
 msgid "Cancellation email sent"
 msgstr "Email di cancellazione spedita"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2175
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2178
 #, php-format
 msgid "Check this box to %ssend%s cancellation email for this resource."
 msgstr "Seleziona questa casella per %sspedire%s email di cancellazione da questa risorsa"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2187
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2190
 msgid "Reason for cancellation"
 msgstr "Inserire qui il motivo della cancellazione"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2189
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2192
 #, php-format
 msgid "Type the reason for %scancellation%s for the email template."
 msgstr "Digita il motivo per %sla cancellazione%s del modello di email."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2234
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2237
 msgid ""
 "Customization of billing fields, which automatically assign from booking form to billing form"
 msgstr ""
 "Personalizzazione dei campi di fatturazione, che assegnano automaticamente dal modulo di "
 "prenotazione a modulo di fatturazione"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2235
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2238
 msgid "Billing form fields"
 msgstr "Campi modulo di fatturazione"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2261
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2264
 msgid "Booked Times:"
 msgstr "Durata Prenotata:"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2284
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2287
 msgid ""
 "This booking canceled because we did not receive payment and the administrator did not approve "
 "it."
@@ -3003,11 +3005,11 @@ msgstr ""
 "Questa prenotazione è stata cancellata perché non abbiamo ricevuto il pagamento e non è stata "
 "approvata dall'amministratore."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2303
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2306
 msgid "You need to make payment for this reservation"
 msgstr "Devi effettuare il pagamento per questa prenotazione"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2305
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2308
 #, php-format
 msgid ""
 "You need to make payment %s for reservation %s at %s. %s Please make payment on this page: %s  "
@@ -3016,19 +3018,19 @@ msgstr ""
 "Devi effettuare il pagamento per %s questa prenotazione %s a %s. %s Si prega di effettuare il "
 "pagamento a questa pagina: %s Grazie, %s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2410
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2413
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/multiuser.php:1434
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:4159
 msgid "Apartment#1"
 msgstr "Appartamento #1"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2411
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2414
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/multiuser.php:1435
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:4160
 msgid "Apartment#2"
 msgstr "Appartamento #2"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2412
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2415
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:4161
 msgid "Apartment#3"
 msgstr "Appartamento #3"
@@ -3964,7 +3966,7 @@ msgstr "﻿Dati"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:1612
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1501
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1957
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2379
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2381
 msgid "Approved"
 msgstr "Approvato"
 
@@ -4713,7 +4715,7 @@ msgstr ""
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:715
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:752
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:973
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:975
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:810
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:707
 #, php-format
@@ -4722,7 +4724,7 @@ msgstr "Pagamento per la prenotazione  %s per questo(i) giorno(i): %s"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:717
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:747
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:974
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:976
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:814
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:711
 msgid "Pay via"
@@ -4730,78 +4732,78 @@ msgstr "Paga con"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:23
 msgid "Integration of Bank Transfer payment system"
-msgstr ""
+msgstr "﻿Integrazione del sistema di pagamento tramite bonifico bancario"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:24
 msgid "Bank Transfer"
-msgstr ""
+msgstr "﻿Bonifico Bancario"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:112
 msgid "Bank Transfer customization"
-msgstr ""
+msgstr "﻿Personalizzazione Bonifico Bancario"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:121
 #, php-format
 msgid "Allow payments by %sdirect bank / wire transfer%s"
-msgstr ""
+msgstr "﻿Consenti pagamenti tramite %s bonifico / carta di credito %s"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:127
 msgid "Bank Transfer active"
-msgstr ""
+msgstr "Attiva Bonifico Bancario"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:134
 msgid "Check this box to use Bank Transfer"
-msgstr ""
+msgstr "﻿Seleziona questa casella per usare il trasferimento bancario"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:143
 msgid "Account details"
-msgstr ""
+msgstr "﻿Dettagli account"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:182
 msgid "+ Add Account"
-msgstr ""
+msgstr "﻿Aggiungi un account"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:182
 msgid "Remove selected account(s)"
-msgstr ""
+msgstr "﻿Elimina account selezionato"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:321
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/pay-cash.php:109
 msgid "Payment method description that the customer will see on your payment page."
-msgstr ""
+msgstr "﻿Descrizione di pagamento metodo che il cliente vedrà sulla tua pagina di pagamento."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:356
 msgid "BSB"
-msgstr ""
+msgstr "﻿Bsb"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:357
 msgid "Bank Transit Number"
-msgstr ""
+msgstr "﻿Numero transazione bancaria:"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:358
 msgid "IFSC"
-msgstr ""
+msgstr "IFSC"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:359
 msgid "Branch Sort"
-msgstr ""
+msgstr "Agenzia"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:360
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:361
 msgid "Bank Code"
-msgstr ""
+msgstr "﻿Codice bancario"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:362
 msgid "Routing Number"
-msgstr ""
+msgstr "﻿Numero di registrazione"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:363
 msgid "Branch Code"
-msgstr ""
+msgstr "Codice Agenzia"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:583
 msgid "Sort Code"
-msgstr ""
+msgstr "﻿Codice di ordinamento"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:588
 #, php-format
@@ -4809,29 +4811,31 @@ msgid ""
 "Dear %sMake your payment %s directly into our bank account. %sPlease use your Booking ID %s as "
 "the payment reference! %s %s: %s %s: %s %s: %s %s: %s"
 msgstr ""
+"Gentile %s il pagamento %s &egrave; stato accreditato sul nostro conto bancario. %s Si prega di "
+"utilizzare l&#39; ID della prenotazione %s come riferimento ! %s %s: %s %s: %s %s: %s %s: %s"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:594
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:603
 msgid "Account Number"
-msgstr ""
+msgstr "﻿Numero conto"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:596
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:606
 msgid "IBAN"
-msgstr ""
+msgstr "﻿IBAN"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:597
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:607
 msgid "BIC / Swift"
-msgstr ""
+msgstr "﻿BIC/SWIFT"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:602
 msgid "Account Name"
-msgstr ""
+msgstr "﻿Intestatario conto"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:604
 msgid "Bank Name"
-msgstr ""
+msgstr "﻿Nome Banca"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/index.php:165
 msgid "Dates:"
@@ -4842,48 +4846,48 @@ msgid "Booking Details:"
 msgstr "Dettagli Prenotazione:"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/index.php:185
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2283
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2285
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2287
 msgid "You can use following shortcodes in content of this template"
 msgstr "﻿È possibile utilizzare seguenti shortcodes nel ​​contenuto di questo modello"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/index.php:189
 #, php-format
 msgid "%s - inserting all bank accounts details"
-msgstr ""
+msgstr "%s - inserimento di tutti conti bancari dettagli"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/index.php:192
 #, php-format
 msgid "%s - inserting account name"
-msgstr ""
+msgstr "%s - inserire nome account"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/index.php:195
 #, php-format
 msgid "%s - inserting account number"
-msgstr ""
+msgstr "%s - inserendo numero di conto"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/index.php:198
 #, php-format
 msgid "%s - inserting bank name "
-msgstr ""
+msgstr "%s - inserire nome della banca"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/index.php:201
 #, php-format
 msgid "%s - inserting sort code "
-msgstr ""
+msgstr "%s - inserendo il codice ordinamento"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/index.php:204
 #, php-format
 msgid "%s - inserting IBAN "
-msgstr ""
+msgstr "%s - inserimento di IBAN"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/index.php:207
 #, php-format
 msgid "%s - inserting BIC "
-msgstr ""
+msgstr "%s- inserimento BIC"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/index.php:211
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2291
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2293
 #, php-format
 msgid ""
 "%s - inserting data info about the booking, which you configured in the content form at Settings "
@@ -4893,43 +4897,43 @@ msgstr ""
 "contenuto nella pagina Impostazioni campi"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/index.php:213
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2293
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2295
 #, php-format
 msgid "%s - inserting ID of booking "
 msgstr "%s - inserimento ID di prenotazione,"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/index.php:215
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2295
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2297
 #, php-format
 msgid "%s or %s - inserting the title of the booking resource "
 msgstr "﻿%s o %s - inserire il titolo della tipologia di prenotazione"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/index.php:217
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2297
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2299
 #, php-format
 msgid "%s - inserting the cost of  booking "
 msgstr "%s - inserimento prezzo di questa prenotazione,"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/index.php:221
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2301
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2303
 #, php-format
 msgid "%s - inserting the dates of booking"
 msgstr "%s - inserimento date di prenotazione,"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/index.php:223
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2303
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2305
 #, php-format
 msgid "%s - inserting check-in date (first day of reservation),"
 msgstr "﻿%s - inserire data di arrivo (primo giorno della prenotazione),"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/index.php:225
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2305
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2307
 #, php-format
 msgid "%s - inserting check-out date (last day of reservation),"
 msgstr "%s - inserire data di partenza (ultimo giorno della prenotazione),"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/index.php:227
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2307
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2309
 #, php-format
 msgid "%s - inserting the number of booking dates "
 msgstr "﻿%s - inserendo il numero di date della prenotazione "
@@ -5063,33 +5067,35 @@ msgstr "IPN non valido"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/pay-cash.php:21
 msgid "Integration of Pay in Cash payment system"
-msgstr ""
+msgstr "Integrazione sistema di pagamento in contanti"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/pay-cash.php:22
 msgid "Pay in Cash"
-msgstr ""
+msgstr "﻿Pagare in contanti"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/pay-cash.php:57
 msgid "Pay in Cash customization"
-msgstr ""
+msgstr "﻿Pagare in contanti personalizzazione"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/pay-cash.php:66
 #, php-format
 msgid "If you accept %scash payment%s, you can write details about it here"
-msgstr ""
+msgstr "﻿Se si accetta il pagamento %s in contanti %s, è possibile aggiungere commenti"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/pay-cash.php:73
 msgid "Pay in Cash active"
-msgstr ""
+msgstr "Pagamento in contanti attivo"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/pay-cash.php:81
 msgid "Check this box to use Pay in Cash"
-msgstr ""
+msgstr "Seleziona questa casella per utilizzare il pagamento in contanti"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/pay-cash.php:276
 #, php-format
 msgid "Dear %sPay in cash %s for your booking %s on check in %sFor reference your booking ID: %s"
 msgstr ""
+"﻿Gentile %s per il pagamento in contanti %s della prenotazione %s al check in %s fare riferimento "
+"all&#39;ID della prenotazione:%s"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:23
 msgid "Integration of Paypal payment system"
@@ -5468,11 +5474,11 @@ msgstr ""
 "un pagamento con successo, o cancella automaticamente la prenotazione quando un utente cancella "
 "il pagamento."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:857
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:859
 msgid "Make payments with payPal - its fast, free and secure!"
 msgstr "Effettua il pagamento con Paypal - è veloce, gratis e sicuro!"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:979
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:981
 msgid "Enter your phone number"
 msgstr "Inserisci il tuo telefono"
 
@@ -5684,12 +5690,12 @@ msgstr ""
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:212
 #, php-format
 msgid "You can use shortcode %s for showing title of booking resource "
-msgstr ""
+msgstr "﻿È possibile utilizzare codice funzione %s per mostrare il titolo di risorsa prenotazione "
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:215
 #, php-format
 msgid "or cost of booking resource %s"
-msgstr ""
+msgstr "﻿o il costo della prenotazione %s"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:225
 #, php-format
@@ -5794,7 +5800,7 @@ msgstr ""
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:354
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/wpbc-booking-select-widget.php:162
 msgid "Preselected resource"
-msgstr ""
+msgstr "﻿Risorsa prescelta"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:356
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/wpbc-booking-select-widget.php:169
@@ -5805,7 +5811,7 @@ msgstr "﻿Nessuno"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:363
 msgid "Define preselected resource."
-msgstr ""
+msgstr "﻿Definire risorsa prescelta."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:371
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-edit-toolbar-buttons.php:393
@@ -5828,7 +5834,7 @@ msgstr "﻿Titolo vicino alla tua casella di selezione."
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:402
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/wpbc-booking-select-widget.php:228
 msgid "First option title"
-msgstr ""
+msgstr "﻿Titolo Prima opzione"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:403
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:848
@@ -5838,12 +5844,12 @@ msgstr "Per favore seleziona"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:404
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/wpbc-booking-select-widget.php:235
 msgid "First option in dropdown list."
-msgstr ""
+msgstr "﻿Prima opzione nella lista a discesa."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:405
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/wpbc-booking-select-widget.php:237
 msgid "Please leave it empty if you want to skip it."
-msgstr ""
+msgstr "﻿Si prega di lasciare vuoto se si vuole saltare."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:412
 #, php-format
@@ -6007,42 +6013,42 @@ msgid "Example #2: \"%s\" - English and French translation of some message"
 msgstr "Esempio # 2:  \"%s\" - traduzione di qualche messaggio in inglese e francese"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:1593
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2360
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2362
 msgid "Customization of email template, which is sending to Admin after new booking"
 msgstr "﻿Personalizzazione del modello e-mail che viene inviato ad Admin dopo nuova prenotazione"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:1594
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2361
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2363
 msgid "New for Admin"
 msgstr "﻿Nuovo per Admin"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:1602
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2369
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2371
 msgid "Customization of email template, which is sending to Visitor after new booking"
 msgstr ""
 "﻿Personalizzazione del modello e-mail che viene inviato al visitatore dopo nuova prenotazione"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:1603
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2370
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2372
 msgid "New for Visitor"
 msgstr "﻿Nuovo per il visitatore"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:1611
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2378
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2380
 msgid "Customization of email template, which is sending to Visitor after approval of booking"
 msgstr ""
 "Personalizzazione del modello e-mail che viene inviato al visitatore dopo l'approvazione della "
 "prenotazione"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:1620
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2387
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2389
 msgid "Customization of email template, which is sending to Visitor after Cancellation of booking"
 msgstr ""
 "﻿Personalizzazione del modello e-mail che viene inviata al visitatore dopo la cancellazione della "
 "prenotazione"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:1621
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2388
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2390
 msgid "Declined"
 msgstr "﻿Rifiutata"
 
@@ -6190,18 +6196,18 @@ msgid "Warning! The resource was not changed. Current dates are already booked t
 msgstr "Attenzione! La tipologia non è stata cambiata. La data corrente è già stata prenotata."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3434
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1930
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1932
 msgid "Email to \"Admin\" after a new booking"
 msgstr "Scrivi a \"Admin\" dopo una nuova prenotazione"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3456
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1952
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1954
 #, php-format
 msgid "Type default %sadmin email%s for booking confirmation"
 msgstr "Immettere %sla email amministratore%s per la conferma delle prenotazioni"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3463
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1959
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1961
 #, php-format
 msgid ""
 "Type the default %sadmin email%s sending the booking confimation. You can use this %s shortcode."
@@ -6210,13 +6216,13 @@ msgstr ""
 "questo %s shortcode."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3470
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1966
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1968
 #, php-format
 msgid "Type your email %ssubject%s for the booking confimation message."
 msgstr "Immetti il %ssoggetto%s dell'email per il messaggio di conferma prenotazione."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3491
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1986
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1988
 #, php-format
 msgid "Type your %semail message content for checking booking%s in. "
 msgstr "Immetti il %smessaggio email per il controllo della prenotazione%s."
@@ -6237,17 +6243,17 @@ msgstr ""
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3837
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:862
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-functions.php:1589
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1995
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1997
 msgid "here"
 msgstr "qui"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3515
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2010
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2012
 msgid "Email to \"Person\" after they make a new reservation"
 msgstr "Email alla \"Persona\"dopo che ha effettuato una prenotazione"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3545
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2040
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2042
 #, php-format
 msgid "Type email subject for %svisitor after creating a new reservation%s."
 msgstr ""
@@ -6259,7 +6265,7 @@ msgid "Use these %s shortcodes."
 msgstr "Utilizza questi %s shortcodes."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3567
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2061
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2063
 #, php-format
 msgid "Type your %semail message for visitor after creating a new reservation%s"
 msgstr ""
@@ -6277,18 +6283,18 @@ msgstr ""
 "servizio prenotazioni.\""
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3587
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2083
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2085
 msgid "Email to \"Person\" after booking is approved"
 msgstr "Email alla \"Persona\" in seguito all'approvazione della prenotazione"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3630
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2126
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2128
 #, php-format
 msgid "Type your email subject for the %sapproved booking%s."
 msgstr "Immetti il soggetto del messaggio email per l'%sapprovazione della prenotazione%s."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3650
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2146
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2148
 #, php-format
 msgid "Type your %semail message for the approved booking%s from the website"
 msgstr "Immetti il %smessaggio email per l'approvazione della prenotazione%s dal sito"
@@ -6303,24 +6309,24 @@ msgstr ""
 "modificare questa prenotazione in questa pagina:%s Grazie, il servizio prenotazioni. \""
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3672
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2170
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2172
 msgid "Email to \"Person\" after their booking has been denied"
 msgstr "Email alla \"Persona\"dopo che la sua prenotazione è stata rifiutata"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3717
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2215
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2217
 #, php-format
 msgid "Type your email subject for the %sdenied booking%s."
 msgstr "Immetti il soggetto del messaggio email per %sprenotazione rifiutata%s."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3737
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2235
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2237
 #, php-format
 msgid "Type your %semail message for the denied booking%s from the website"
 msgstr "Immetti il tuo %smessaggio email per il rifiuto della prenotazione%s nel sito"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3746
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2245
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2247
 #, php-format
 msgid ""
 "For example: \"Your reservation %s on these date(s): %s has been canceled. Please contact us for "
@@ -6479,7 +6485,7 @@ msgstr "﻿Impostazioni generali"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/sync/wpbc-sync-gcal-feed.php:81
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:391
 msgid "Google Calendar ID"
-msgstr ""
+msgstr "﻿Google Calendar ID"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/sync/wpbc-sync-gcal-feed.php:97
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/wpbc-booking-select-widget.php:134
@@ -6638,7 +6644,7 @@ msgstr ""
 "ricaricare questa pagina ed effettuare nuovamente la prenotazione."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-class-dismiss.php:80
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1331
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1333
 msgid "Dismiss"
 msgstr "﻿Elimina"
 
@@ -6719,7 +6725,7 @@ msgstr "﻿Impostazioni di sincronizzazione delle prenotazioni"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:184
 msgid "Events Import"
-msgstr ""
+msgstr "﻿Importa eventi"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:312
 msgid "Assign events fields to specific booking form field"
@@ -6731,7 +6737,7 @@ msgstr "Importazione automatica eventi"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:350
 msgid "Google Calendar - General Settings"
-msgstr ""
+msgstr "﻿Google Calendar - Impostazioni generali"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:377
 msgid "Default settings for retrieving events"
@@ -6739,40 +6745,42 @@ msgstr "﻿Impostazioni predefinite per il recupero di eventi"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:421
 msgid "Google Calendar - Help Info"
-msgstr ""
+msgstr "﻿Google Calendar - Guida di Info"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:430
 msgid "To get Google Calendar API key please follow this instruction"
-msgstr ""
+msgstr "﻿Per ottenere la chiave API Google Calendar seguire queste istruzioni"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:432
 #, php-format
 msgid "Go to Google Developer Console: %s."
-msgstr ""
+msgstr "﻿Vai a Google Developer Console: %s."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:433
 msgid "Give your project a name and click \"Create\"."
-msgstr ""
+msgstr "﻿Dare un nome al progetto e fare clic su &quot;Crea&quot;."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:434
 msgid "In the sidebar click on \"APIs & auth\"."
-msgstr ""
+msgstr "﻿Nella barra laterale clicca su &quot;API e autenticazione&quot;."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:435
 msgid "Click APIs and make sure \"Calendar API\" is set to ON."
-msgstr ""
+msgstr "﻿Fare clic API e assicurarsi che &quot;Calendar API&quot; è impostata su ON."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:436
 msgid "Now click on \"Credentials\" in the sidebar."
-msgstr ""
+msgstr "﻿Ora cliccate su &quot;credenziali&quot; nella barra laterale."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:437
 msgid "Under the section \"Public API access\" click the button \"Create new Key\"."
 msgstr ""
+"﻿Nella sezione &quot;accesso API pubblica&quot; fare clic sul pulsante &quot;Crea nuova "
+"chiave&quot;."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:438
 msgid "On the popup click the button \"Server Key\" and click \"Create\"."
-msgstr ""
+msgstr "﻿Sul popup fare clic sul pulsante &quot;Chiave Server&quot; e cliccare su &quot;Crea&quot;."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:439
 #, php-format
@@ -6780,32 +6788,36 @@ msgid ""
 "You will now see a table loaded with the top item being the API Key. Copy this and paste it into "
 "%sGoogle API Key%s field at this page."
 msgstr ""
+"Questa &egrave; l&#39;API Key. Copia questo e incollarlo nel campo %s Key di Google API %s in "
+"questa pagina."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:445
 msgid "Set Your Calendar to Public"
-msgstr ""
+msgstr "﻿Impostare il tuo calendario su Pubblico"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:447
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:455
 msgid "Navigate to your Google calendars."
-msgstr ""
+msgstr "Visualizza i tuoi calendari di Google."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:448
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:456
 msgid "Open the settings for the calendar."
-msgstr ""
+msgstr "﻿Aprire le impostazioni per il calendario."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:449
 msgid "Click the \"Share this Calendar\" link."
-msgstr ""
+msgstr "﻿Fare clic sul collegamento &quot;Condividi questo calendario&quot;."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:450
 msgid "Click the checkbox to make calendar public. Do not check the other option."
 msgstr ""
+"﻿Fare clic sulla casella di controllo per rendere calendario pubblico. Non controllare l&#39;"
+"altra opzione."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:453
 msgid "Find Your Calendar ID"
-msgstr ""
+msgstr "﻿Trova il tuo ID Calendario"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:457
 #, php-format
@@ -6813,6 +6825,8 @@ msgid ""
 "Now copy the Calendar ID to use in the plugin settings in your WordPress admin. Make sure to "
 "%suse the Calendar ID only, not the entire XML feed URL%s."
 msgstr ""
+"﻿Ora copiare l&#39;ID del calendario di utilizzare nelle impostazioni del plugin in WordPress "
+"admin. Assicurati di% suse l&#39;ID calendario unico, non l&#39;intero feed XML URL% s."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:557
 #, php-format
@@ -6930,16 +6944,16 @@ msgstr "﻿È possibile specificare il numero massimo di eventi da importare dur
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:719
 msgid "Google API Key"
-msgstr ""
+msgstr "﻿Google APIs"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:721
 msgid "Please enter your Google API key. This field required to import events."
-msgstr ""
+msgstr "﻿Inserisci il tuo chiave API di Google. Questo campo necessaria per importare gli eventi."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:723
 #, php-format
 msgid "You can check in this %sinstruction how to generate and use your Google API key%s."
-msgstr ""
+msgstr "Controlla la %s guida su come generare e utilizzare la vostra chiave API Google %s."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:737
 msgid "Timezone"
@@ -7024,93 +7038,93 @@ msgstr "﻿Le e-mail non corrispondono"
 msgid "Please, select booking date(s) at Calendar."
 msgstr "Perfavore, seleziona la data della prenotazione/i nel calendario."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:720
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1169
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:722
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1171
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-class.php:372
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1303
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1305
 msgid "Purchase"
 msgstr "Acquista"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:720
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1169
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:722
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1171
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:679
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-class.php:372
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1303
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1305
 msgid "Upgrade Now"
 msgstr "Aggiorna Ora"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1347
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1349
 msgid "We&#8217;ve assembled some links to get you started:"
 msgstr "﻿Abbiamo assemblato alcuni link per farti iniziare:"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1351
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1353
 msgid "Get Started"
 msgstr "﻿Per iniziare"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1355
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1357
 #, php-format
 msgid "Insert booking form %sshortcode%s into your %sPost%s or %sPage%s"
 msgstr "﻿Inserire modulo di prenotazione %sshortcode%s nel vostro %spost%s o%spagina%s "
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1364
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1366
 #, php-format
 msgid "or add booking calendar %sWidget%s to your sidebar."
 msgstr "﻿o aggiungere il %sWidget%s calendario di prenotazione  nella sidebar."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1371
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1373
 #, php-format
 msgid "Check %show todo%s that and what %sshortcodes%s are available."
 msgstr "﻿Controllare %scosa fare%s che e quali %sshortcodes%s sono disponibili."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1378
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1380
 #, php-format
 msgid "Add new booking from your post/page or from %sAdmin Panel%s."
 msgstr "﻿Aggiungi nuova prenotazione dal tuo post/pagina o dal pannello %sAdmin%s."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1386
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1388
 msgid "Next Steps"
 msgstr "﻿Passi successivi"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1390
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1392
 #, php-format
 msgid "Check %sBooking Listing%s page for new bookings."
 msgstr "﻿Controlla la pagina di %selenco prenotazioni%s per le nuove prenotazioni."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1397
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1399
 #, php-format
 msgid "Configure booking %sSettings%s."
 msgstr "﻿Configurare %sImpostazioni%s prenotazione ."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1402
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1404
 #, php-format
 msgid "Configure predefined set of your %sForm Fields%s."
 msgstr "﻿Configurare il set predefinito dei vostro %sCampi modulo%s."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1408
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1410
 #, php-format
 msgid "Configure your predefined %sEmail Templates%s."
 msgstr "Configura il tuo %sModello Email%s predefinito"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1416
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1418
 msgid "Have a questions?"
 msgstr "﻿Ha una domanda?"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1420
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1422
 #, php-format
 msgid "Check out our %sHelp%s"
 msgstr "﻿Scopri il nostro %sAiuto%s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1425
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1427
 #, php-format
 msgid "See %sFAQ%s."
 msgstr "﻿Vedere le %sFAQ%s."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1430
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1432
 #, php-format
 msgid "Still having questions? Contact %sSupport%s."
 msgstr "﻿Hai ancora domande? Contattatta il %sSupporto%s."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1439
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1441
 #, php-format
 msgid "Need even more functionality? Check %s higher versions %s"
 msgstr "﻿Hai bisogno di ancora più funzionalità? Controllare le %s versioni superiori %s"
@@ -7870,7 +7884,7 @@ msgstr "﻿Pagina delle impostazioni"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-class.php:584
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-class.php:663
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-functions.php:2283
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1205
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1207
 msgid "Settings"
 msgstr "Configurazioni"
 
@@ -7892,7 +7906,7 @@ msgstr "﻿Impostazioni calendario prenotazione"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-class.php:673
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-functions.php:2251
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1164
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1166
 msgid "Bookings"
 msgstr "Prenotazioni"
 
@@ -8529,70 +8543,72 @@ msgstr "﻿Disabilitare il caricamento Bootstrap su Back-End"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1029
 msgid "Load JS and CSS files only on specific pages"
-msgstr ""
+msgstr "﻿Caricare JS e CSS file solo su pagine specifiche"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1037
 msgid "Activate loading of CSS and JavaScript files of plugin only at specific pages."
-msgstr ""
+msgstr "﻿Attiva il caricamento di file CSS e JavaScript di plus solo in determinate pagine."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1049
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1051
 msgid "Relative URLs of pages, where to load plugin CSS and JS files"
-msgstr ""
+msgstr "﻿URL relativi di pagine, dove caricare plugin di file CSS e JS"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1054
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1056
 #, php-format
 msgid ""
 "Enter relative URLs of pages, where you have Booking Calendar elements (booking forms or "
 "availability calendars). Please enter one URL per line. Example: %s"
 msgstr ""
+"﻿Inserisci URL relativi delle pagine, dove si hanno elementi di prenotazione Calendario (moduli "
+"di prenotazione o calendari disponibilità). Inserisci un URL per riga. Esempio:% s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1072
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1074
 msgid "Show settings of powered by notice"
 msgstr "Mostra le configuarazioni del messaggio powered by"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1073
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1075
 msgid "Hide settings of powered by notice"
 msgstr "Nascondi le configuarazioni del messaggio powered by"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1081
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1083
 msgid "Powered by notice"
 msgstr "testo Powered by"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1086
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1088
 msgid " Turn On/Off powered by \"Booking Calendar\" notice under the calendar."
 msgstr "abilitare/disabilitare Powered by \"Booking Calendar\" nel calendario."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1096
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1098
 msgid "Help and info notices"
 msgstr "Aiuto e Informazioni"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1102
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1104
 msgid " Turn On/Off version notice and help info links at booking admin panel."
 msgstr ""
 "﻿Attiva / Disattiva avviso versione e link Aiuto nel pannello di amministrazione della "
 "prenotazione."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1131
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1133
 msgid "Information"
 msgstr "Informazione"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1160
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1162
 msgid "User permissions for plugin menu pages"
 msgstr "﻿Autorizzazioni utente per le pagine del menu Plugin"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1220
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1222
 msgid "Select user access level for the menu pages of plugin"
 msgstr "Seleziona il livello di accesso utente per questa pagina di amministrazione"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1230
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1232
 msgid "Uninstall / deactivation"
 msgstr "﻿Disinstallare / disattivazione"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1234
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1236
 msgid "Delete booking data, when plugin deactivated"
 msgstr "﻿Eliminare i dati delle prenotazioni, quando plugin disattivato"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1239
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1241
 msgid ""
 "If you check this option, all booking data will be deleted when you uninstall this plugin. Do "
 "you really want to do this?"
@@ -8600,113 +8616,113 @@ msgstr ""
 "﻿Se si seleziona questa opzione, verranno eliminati tutti i dati di prenotazione quando si "
 "disinstalla questo plugin. Vuoi davvero fare questo?"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1241
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1243
 msgid "Check this box to delete all booking data when you uninstal this plugin."
 msgstr "Flaggare se si desidera cancellare i dati durante la disinstallazione del plugin."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1361
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1363
 msgid "Show legend below calendar"
 msgstr "﻿Mostra legenda sotto calendario"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1369
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1371
 msgid "Check this box to display a legend of dates below the booking calendar."
 msgstr "Flaggare se si desidera mostrare la legenda delle date sotto il calendario di prenotazione"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1379
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1381
 msgid "Available item"
 msgstr "Disponibile:"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1385
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1387
 #, php-format
 msgid "Activate and type your %stitle of available%s item in legend"
 msgstr "﻿Attivare e digitare il tuo %stitle dell'elemento disponibile%s nella leggenda"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1391
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1393
 msgid "Pending item"
 msgstr "In sospeso"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1397
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1399
 #, php-format
 msgid "Activate and type your %stitle of pending%s item in legend"
 msgstr "Attivare e digitare il tuo %stitolo di in attesa di elemento %s nella leggenda"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1403
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1405
 msgid "Approved item"
 msgstr "Approvato"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1409
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1411
 #, php-format
 msgid "Activate and type your %stitle of approved%s item in legend"
 msgstr "﻿Attivare e digitare il tuo %stitolo dell'elemento approvato%s nella leggenda"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1415
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1417
 msgid "Partially booked item"
 msgstr "Elemento ﻿parzialmente prenotato"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1421
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1423
 #, php-format
 msgid "Activate and type your %stitle of partially booked%s item in legend"
 msgstr "Attivare e digitare il tuo %stitolo dell'elemento parzialmente approvato%s nella leggenda"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1422
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1424
 msgid "Partially booked item - day, which is booked for the specific time-slot(s)."
 msgstr ""
 "﻿Voce Parzialmente prenotata - giornata, che è prenotata per l'intervallo di tempo specifico."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1446
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1448
 msgid "Form fields labels"
 msgstr "﻿Etichette campi modulo"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1470
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1513
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1658
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1472
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1515
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1660
 msgid "Field Label"
 msgstr "﻿Etichetta del campo"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1487
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1530
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1575
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1621
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1675
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1718
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1489
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1532
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1577
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1623
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1677
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1720
 msgid "Required"
 msgstr "﻿Obbligatorio"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1490
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1533
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1633
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1678
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1721
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1492
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1535
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1635
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1680
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1723
 msgid "Activate or deactivate field and change the label title"
 msgstr "﻿Attivare o disattivare il campo e cambiare il titolo etichetta"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1558
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1560
 msgid "Email Label"
 msgstr "﻿Etichetta e-mail"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1578
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1580
 msgid "Change the label title of this field. Email is obligatory field in booking form."
 msgstr ""
 "﻿Cambiare il titolo etichetta di questo campo. Email è un campo obbligatorio nel modulo di "
 "prenotazione."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1604
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1606
 msgid "Selectbox Label"
 msgstr "﻿Etichetta Select"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1627
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1629
 msgid "Selectbox Values"
 msgstr "﻿Valori selectbox"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1634
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1636
 msgid "Enter dropdown options. One option per line."
 msgstr "﻿Inserisci opzioni menù a discesa. Un'opzione per linea."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1701
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1703
 msgid "Textarea Label"
 msgstr "Etichetta area di testo"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1995
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1997
 #, php-format
 msgid ""
 "For example: \"You have a new reservation %s on the following date(s): %s Contact information: "
@@ -8716,7 +8732,7 @@ msgstr ""
 "contatto: %s è possibile approvare o modificare questa prenotazione a: %s Grazie, il servizio di "
 "prenotazione. \""
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2069
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2071
 #, php-format
 msgid ""
 "For example: \"Your reservation %s on these date(s): %s is processing now! We will send "
@@ -8725,7 +8741,7 @@ msgstr ""
 "Per esempio: \"la sua prenotazione %s in queste date: %s  sta per essere processata. %sLe "
 "manderemo una conferma per email. La ringraziamo, Servizio Prenotazione.\""
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2155
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2157
 #, php-format
 msgid ""
 "For example: \"Your reservation %s on these date(s): %s has been approved.%s Thank you, "
@@ -8734,7 +8750,7 @@ msgstr ""
 "Per esempio: \"la sua prenotazione %s in data: %s è stata approvata. %s La ringraziamo, Servizio "
 "Prenotazioni.\""
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2281
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2283
 msgid ""
 "You can use (in subject and content of email template) any shortcodes, which you used in the "
 "booking form. Use the shortcodes in the same way as you used them in the content form at "
@@ -8744,51 +8760,51 @@ msgstr ""
 "hai usato nel modulo di prenotazione. Usare gli shortcodes nello stesso modo come li hai usati "
 "nel contenuto del modulo nella pagina Impostazioni campi."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2289
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2291
 #, php-format
 msgid "%s - inserting data info about the booking"
 msgstr "%s - inserimento dati informazioni per la prenotazione"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2311
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2319
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2313
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2321
 #, php-format
 msgid "%s - inserting your site URL "
 msgstr "﻿%s - inserire laURL del tuo sito "
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2312
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2314
 #, php-format
 msgid "%s - inserting IP address of the user who made this action "
 msgstr "﻿%s -inserendo l'indirizzo IP dell'utente che ha fatto questa azione "
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2313
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2315
 #, php-format
 msgid ""
 "%s - inserting contents of the User-Agent: header from the current request, if there is one "
 msgstr ""
 "﻿%s - inserendo contenuti della User-Agent: intestazione dalla richiesta corrente, se ce n'è una "
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2314
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2316
 #, php-format
 msgid "%s - inserting address of the page (if any), where visitor make this action "
 msgstr ""
 "﻿%s - inserendo l'indirizzo della pagina (se presente), dove il visitatore fa questa azione "
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2315
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2317
 #, php-format
 msgid "%s - inserting date of this action "
 msgstr "﻿%s - inserendo data di questa azione "
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2316
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2318
 #, php-format
 msgid "%s - inserting time of this action "
 msgstr "%s - inserendo l'ora di questa azione "
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2323
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2325
 #, php-format
 msgid "%s - inserting moderate link of new booking "
 msgstr "%s - inserendo link moderato della nuova prenotazione,"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2327
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2329
 #, php-format
 msgid ""
 "%s - inserting link to the page where visitor can edit the reservation,  (possible to use the %s "
@@ -8798,7 +8814,7 @@ msgstr ""
 "possibile utilizzare il parametro %s per  differenti impostazioni %s di questa pagina. Esempio: "
 "%s)"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2329
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2331
 #, php-format
 msgid ""
 "%s - inserting link to the page where visitor can cancel the reservation, (possible to use the "
@@ -8808,7 +8824,7 @@ msgstr ""
 "possibile utilizzare il parametro %s per differenti impostazioni %s di questa pagina. Esempio: "
 "%s)"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2331
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2333
 #, php-format
 msgid ""
 "%s - inserting link to payment page where visitor can pay for the reservation  (possible to use "
@@ -8818,14 +8834,14 @@ msgstr ""
 "prenotazione (è possibile utilizzare il parametro %s per differenti impostazioni di %s di questa "
 "pagina. Esempio: %s)"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2335
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2337
 #, php-format
 msgid "%s - add the reason for booking payment, you can enter it before sending email, "
 msgstr ""
 "﻿%s - aggiungere il motivo del pagamento della prenotazione, è possibile inserirlo prima di "
 "inviare e-mail,"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2339
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2341
 #, php-format
 msgid "%s - add the reason booking was cancelled, you can enter it before sending email, "
 msgstr ""
