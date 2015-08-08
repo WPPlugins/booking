@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wpdev-booking\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-04-12 21:39+0200\n"
+"POT-Creation-Date: 2015-05-09 10:46+0200\n"
 "PO-Revision-Date: \n"
 "Last-Translator: wpdevelop <info@wpdevelop.com>\n"
 "Language-Team: wpdevelop <info@wpbookingcalendar.com>\n"
@@ -27,9 +27,9 @@ msgstr ""
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/lib_s.php:307
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal-class.php:579
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal-class.php:610
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1514
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1571
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1574
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1516
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1573
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1576
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:756
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:817
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:818
@@ -71,7 +71,7 @@ msgstr "Email (obavezno)"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:129
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:247
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:111
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1397
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1412
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:316
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:4030
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:4044
@@ -217,15 +217,15 @@ msgstr "Maksimalno dostupno stavaka za rezervaciju sadržaja"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:4741
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:4837
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:4900
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1499
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2240
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1514
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2255
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/multiuser.php:1352
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:346
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:341
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:320
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/pay-cash.php:126
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:596
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:316
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:337
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:299
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:1398
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:1457
@@ -250,16 +250,16 @@ msgstr "Spremi Promjene"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:3827
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:3925
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:4568
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:833
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1338
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1981
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2106
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:841
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1353
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1996
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2121
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:100
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:111
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:104
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/pay-cash.php:56
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:140
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:81
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:96
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:85
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:1355
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3433
@@ -315,9 +315,9 @@ msgstr "Upravljanje rezervacijama sadržaja"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/wpbc-br-table-for-settings.php:93
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal-class.php:576
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal-class.php:594
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1570
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1573
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1950
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1572
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1575
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1952
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:815
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:816
 msgid "ID"
@@ -363,7 +363,7 @@ msgstr "Maksimalan broj posjetitelja za sadržaj"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:2905
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4047
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1772
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1787
 msgid "Max"
 msgstr "Maks"
 
@@ -377,10 +377,10 @@ msgstr "posjetitelja"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4049
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:4274
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/multiuser.php:1252
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1372
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1759
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1774
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2135
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1374
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1761
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1776
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2137
 msgid "Actions"
 msgstr "Akcije"
 
@@ -394,8 +394,8 @@ msgstr "Dodaj"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:4304
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:4835
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:1396
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1695
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1997
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1697
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1999
 msgid "Delete"
 msgstr "Obriši"
 
@@ -516,26 +516,26 @@ msgstr ""
 "posjetitelja."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:3219
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:119
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:128
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:138
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:199
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:117
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:126
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:136
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:197
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:228
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:230
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:232
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:280
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:293
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:278
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:291
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:303
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:305
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:307
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:341
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:343
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:345
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:380
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:382
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:384
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:499
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:517
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:646
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:660
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:497
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:515
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:644
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:658
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:315
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:311
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:332
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:294
 msgid "Important!"
 msgstr "Važno!"
@@ -761,10 +761,10 @@ msgid "Resource list, which supports this coupon"
 msgstr "Popis sadržaja, koji podržavaju ovaj kupon"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:3661
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1922
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1937
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:327
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:585
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:273
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:294
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:256
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:944
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:969
@@ -821,7 +821,7 @@ msgstr "Resetiraj"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:3799
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:225
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:252
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:224
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:245
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:207
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3982
 msgid "Use these shortcodes for customization: "
@@ -914,27 +914,27 @@ msgid "%s - booking info, taken from the excerpt associated with the post, "
 msgstr "%s - info o rezervaciji, uzeta iz sažetka vezanog uz post, "
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:3808
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:678
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:676
 msgid "Full cost of the booking."
 msgstr "Puna cijena rezervacije."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:3809
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:680
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:678
 msgid "Cost of the booking for the selected dates only."
 msgstr "Cijena rezervacije samo za odabrane datume."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:3810
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:682
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:680
 msgid "Additional cost, which depends on the fields selection in the form."
 msgstr "Dodatna cijena, koja ovisi o odabiru polja u formi."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:3811
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:684
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:682
 msgid "The deposit cost of the booking."
 msgstr "Cijena pologa za rezervaciju."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:3812
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:686
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:684
 msgid "Balance cost of the booking - difference between deposit and full cost."
 msgstr "Stanje cijene rezervacije - razlika između pologa i pune cijene."
 
@@ -1086,7 +1086,7 @@ msgstr "Dostupno:"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/multiuser.php:653
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:4158
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:742
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1804
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1806
 msgid "Default"
 msgstr "Default"
 
@@ -1099,7 +1099,7 @@ msgid "Superior"
 msgstr "Nadređeno"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4429
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2413
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2427
 msgid "Resource #1"
 msgstr "Sadržaj #1"
 
@@ -1109,7 +1109,7 @@ msgid "Presidential Suite"
 msgstr "Predsjednički apartman"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4430
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2414
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2428
 msgid "Resource #2"
 msgstr "Sadržaj #2"
 
@@ -1120,7 +1120,7 @@ msgid "Royal Villa"
 msgstr "Kraljevska vila"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_l.php:4431
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2415
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2429
 msgid "Resource #3"
 msgstr "Sadržaj #3"
 
@@ -1359,7 +1359,7 @@ msgstr "Vrednovanje dana"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:444
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:454
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:766
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:526
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:551
 msgid "Deposit"
 msgstr "Polog"
 
@@ -1423,8 +1423,8 @@ msgstr "Naziv filtera za sezonu"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:2640
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:2711
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:4294
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:420
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:566
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:418
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:564
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/bank-transfer.php:302
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/pay-cash.php:90
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-edit-toolbar-buttons.php:485
@@ -1438,7 +1438,7 @@ msgstr "Opis"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3046
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3176
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3357
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:848
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:856
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:107
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:191
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:211
@@ -1495,13 +1495,13 @@ msgstr "Cijena"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:2681
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:2701
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1990
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2005
 msgid "for 1 day"
 msgstr "za 1 dan"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:2682
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:2702
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1991
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2006
 msgid "for 1 night"
 msgstr "za 1 noć"
 
@@ -1512,7 +1512,7 @@ msgstr "fiksni polog"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:2684
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:2704
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1993
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2008
 msgid "for 1 hour"
 msgstr "za 1 sat"
 
@@ -1583,7 +1583,7 @@ msgstr "Za"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3077
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3188
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3534
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:869
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:877
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3461
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3536
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3621
@@ -1654,7 +1654,7 @@ msgstr "do"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3014
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3092
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2161
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2176
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:805
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:292
 msgid "day"
@@ -1663,8 +1663,8 @@ msgstr "dana"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3018
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3099
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3208
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:343
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:377
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:344
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:378
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/lib_p.php:376
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/lib_s.php:282
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/lib_s.php:304
@@ -1672,7 +1672,7 @@ msgstr "dana"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:445
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:455
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:767
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:527
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:552
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:832
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:833
 msgid "Cost"
@@ -1686,7 +1686,7 @@ msgid "Any days"
 msgstr "Bilo koji dani"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3093
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2164
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2179
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:618
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:682
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:808
@@ -1724,14 +1724,14 @@ msgid "Deposit payment is not active for booking resource"
 msgstr "Plaćanje pologa nije aktivno za rezervaciju sadržaja"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3349
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:839
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:847
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3439
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3521
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3592
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3679
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3768
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/sync/wpbc-sync-gcal-api.php:82
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1505
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1507
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1937
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2018
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2090
@@ -1963,10 +1963,10 @@ msgid "Days of week"
 msgstr "Dani u tjednu"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3988
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1738
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1827
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:453
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:599
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1753
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1842
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:451
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:597
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:110
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:134
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:135
@@ -1979,10 +1979,10 @@ msgid "Sunday"
 msgstr "Nedjelja"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:3994
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1740
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1831
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:454
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:600
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1755
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1846
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:452
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:598
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:110
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:134
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:135
@@ -1995,10 +1995,10 @@ msgid "Monday"
 msgstr "Ponedjeljak"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:4000
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1742
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1835
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:455
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:601
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1757
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1850
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:453
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:599
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:110
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:134
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:135
@@ -2011,10 +2011,10 @@ msgid "Tuesday"
 msgstr "Utorak"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:4006
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1744
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1839
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:456
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:602
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1759
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1854
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:454
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:600
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:110
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:134
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:135
@@ -2027,10 +2027,10 @@ msgid "Wednesday"
 msgstr "Srijeda"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:4012
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1746
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1843
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:457
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:603
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1761
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1858
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:455
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:601
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:110
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:134
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:135
@@ -2043,10 +2043,10 @@ msgid "Thursday"
 msgstr "Četvrtak"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:4018
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1748
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1847
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:458
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:604
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1763
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1862
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:456
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:602
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:110
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:134
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:135
@@ -2059,10 +2059,10 @@ msgid "Friday"
 msgstr "Petak"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:4024
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1750
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1851
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:459
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:605
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1765
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1866
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:457
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:603
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:110
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:134
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-timeline.php:135
@@ -2184,7 +2184,7 @@ msgid "Currency symbol"
 msgstr "Oblik valute"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:4387
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1584
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1599
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:547
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:597
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:870
@@ -2292,10 +2292,10 @@ msgid "%s, then total cost will be (if selected 3 days) %s"
 msgstr "%s, ukupna cijena će biti (ako su odabrana 3 dana) %s"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:4728
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:281
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:294
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:308
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:346
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:279
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:292
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:306
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:344
 msgid "or"
 msgstr "ili"
 
@@ -2320,7 +2320,7 @@ msgstr "ID ili Naslov sadržaja"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_m.php:4810
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:1339
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/wpbc-br-table-for-settings.php:35
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1450
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1452
 msgid "Go"
 msgstr "Idi"
 
@@ -2436,27 +2436,27 @@ msgstr "Vrhunac sezone"
 msgid "Select Times"
 msgstr "Odabir vremena"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:342
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:343
 msgid "Setting cost for the resource"
 msgstr "Postavke cijena za sadržaj"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:345
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:346
 msgid "/ day"
 msgstr "/ dan"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:346
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:347
 msgid "/ night"
 msgstr "/ noć"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:347
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:348
 msgid "fixed"
 msgstr "fiksno"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:348
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:349
 msgid "/ hour"
 msgstr "/ sat"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:415
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:416
 msgid ""
 "Start Time is invalid. The date or time may be booked, or already in the past! Please choose "
 "another date or time."
@@ -2464,7 +2464,7 @@ msgstr ""
 "Vrijeme početka nije ispravno. Datum i vrijeme možda su rezervirani, ili su već u prošlosti! "
 "Odaberite drugi datum ili vrijeme."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:416
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:417
 msgid ""
 "End Time is invalid. The date or time may be booked, or already in the past. The End Time may "
 "also be earlier that the start time, if only 1 day was selected! Please choose another date or "
@@ -2474,33 +2474,33 @@ msgstr ""
 "Vrijeme završetka možda je ranije nego vrijeme početka, ako je odabran samo 1 dan! Molimo "
 "odaberite drugi datum ili vrijeme."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:417
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:418
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:419
 msgid "The time(s) may be booked, or already in the past!"
 msgstr "Vrijeme je možda rezervirano, ili je već u prošlosti!"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:582
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:583
 msgid "Cost saved successfully"
 msgstr "Cijena je spremljena uspješno"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:589
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:590
 msgid "Cost is not correct. It must be greater than 0"
 msgstr "Cijena nije ispravna. Treba biti veća od 0"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:605
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:606
 msgid "Send payment request to customer"
 msgstr "Pošalji kupcu zahtjev za plaćanje"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:609
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:610
 #, php-format
 msgid "Type your %sreason for payment%s request"
 msgstr "Upišite vaš %srazlog za plaćanje%szahtjev"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:617
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:618
 msgid "Send Request"
 msgstr "Pošalji zahtjev"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:618
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:619
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:768
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:1141
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:901
@@ -2510,27 +2510,27 @@ msgstr "Pošalji zahtjev"
 msgid "Close"
 msgstr "Zatvori"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:752
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:760
 msgid "Request has been sent"
 msgstr "Zahtjev je poslan"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:758
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:766
 msgid "Request has failed"
 msgstr "Zahtjev nije uspio"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:783
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:791
 msgid "The payment status is changed successfully"
 msgstr "Status plaćanja je uspješno promijenjen"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:790
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:798
 msgid "The changing of payment status is failed"
 msgstr "Promjena statusa plaćanja nije uspjela"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:834
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:842
 msgid "Email to \"Person\" with payment request"
 msgstr "Pošalji email na \"Osoba\" sa zahtjevom za plaćanje"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:854
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:862
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3607
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3693
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3783
@@ -2539,7 +2539,7 @@ msgstr "Pošalji email na \"Osoba\" sa zahtjevom za plaćanje"
 msgid "Send to Admin"
 msgstr "Pošalji Administratoru"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:862
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:870
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3615
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3701
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3791
@@ -2548,7 +2548,7 @@ msgstr "Pošalji Administratoru"
 msgid "Check this box to send copy of this email to Admin"
 msgstr "Potvrdite ovaj okvir za slanje kopije ove email poruke Administratoru"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:871
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:879
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3538
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3623
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3710
@@ -2560,7 +2560,7 @@ msgstr "Potvrdite ovaj okvir za slanje kopije ove email poruke Administratoru"
 msgid "Type the default %sadmin email%s sending the booking confimation"
 msgstr "Upišite default %sadmin email%s za slanje potvrde za rezervaciju"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:876
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:884
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3468
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3543
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3628
@@ -2573,12 +2573,12 @@ msgstr "Upišite default %sadmin email%s za slanje potvrde za rezervaciju"
 msgid "Subject"
 msgstr "Predmet"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:878
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:886
 #, php-format
 msgid "Type email subject for %spayment request%s."
 msgstr "Upišite predmet emaila za %szahtjev za plaćanje%s."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:883
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:891
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3475
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3552
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:3635
@@ -2591,12 +2591,12 @@ msgstr "Upišite predmet emaila za %szahtjev za plaćanje%s."
 msgid "Content"
 msgstr "Sadržaj"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:898
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:906
 #, php-format
 msgid "Type your %semail message for payment request%s"
 msgstr "Upišite vašu %semail poruku za zahtjev za plaćanje%s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:907
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:915
 #, php-format
 msgid ""
 "You need to make payment %s for booking %s at %s. %s You can make payment at this %s  Thank you, "
@@ -2605,31 +2605,31 @@ msgstr ""
 "Vi trebate uplatiti %s za rezervaciju %s na %s. %s Vi možete izvršiti uplatu na ovom %s  Hvala, "
 "usluga rezervacije."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:907
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:915
 msgid "page"
 msgstr "stranica"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1183
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1191
 msgid "deposit"
 msgstr "polog"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1184
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1192
 msgid "Total cost"
 msgstr "Ukupna cijena"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1185
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1193
 msgid "balance"
 msgstr "stanje"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1239
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1254
 msgid "Auto-fill form"
 msgstr "Automatski ispuni formu"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1339
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1354
 msgid "Billing form fields customization"
 msgstr "Prilagođavanje polja forme za naplatu"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1351
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1366
 msgid ""
 "Please select a field from your booking form. This field will be automatically assigned to the "
 "current field in the billing form."
@@ -2637,123 +2637,123 @@ msgstr ""
 "Odaberite polje iz vaše forme za rezervaciju. Ovo polje će biti automatski dodijeljeno u "
 "trenutno polje u formu za naplatu."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1357
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1372
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:316
 msgid "Customer Email"
 msgstr "Email kupca"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1370
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1385
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:316
 msgid "First Name(s)"
 msgstr "Ime"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1383
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1398
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:316
 msgid "Last name"
 msgstr "Prezime"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1417
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1432
 msgid "Billing Address"
 msgstr "Adresa za naplatu"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1430
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1445
 msgid "Billing City"
 msgstr "Grad za naplatu"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1443
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1458
 msgid "Post Code"
 msgstr "Poštanski broj"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1456
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1471
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:4112
 msgid "Country"
 msgstr "Država"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1475
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1490
 msgid "State"
 msgstr "Županija-Država"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1492
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1507
 #, php-format
 msgid "Configuring these %sfields is required for the some payment%s systems!"
 msgstr "Konfiguriranje ovih %spolja je obavezno za neke platne%s sisteme!"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1547
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1562
 msgid "Title of booked timeslot(s)"
 msgstr "Naslov rezerviranog termina"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1551
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1566
 #, php-format
 msgid "Type your %stitle%s, what will show in mouseover tooltip near booked timeslot(s)"
 msgstr ""
 "Upišite vaš %snaslov%s, koji će se prikazati u prelasku mišem iznad savjeta u alatu blizu "
 "rezerviranog termina"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1569
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1584
 msgid "Time Format"
 msgstr "Vremenski format"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1592
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1607
 #, php-format
 msgid ""
 "Type your time format for emails and the booking table. %sDocumentation on time formatting%s"
 msgstr ""
 "Upišite format vremena za email i tablicu rezervacije. %sDokumentacija za formatiranje vremena%s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1680
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1695
 #, php-format
 msgid "Select a %sFIXED%s number of days with %s1 mouse click%s"
 msgstr "Odaberite %sFIKSNI%s broj dana sa %s1 klikom miša%s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1688
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1703
 #, php-format
 msgid "Select a %sDYNAMIC%s range of days with %s2 mouse clicks%s"
 msgstr "Odaberite %sDINAMIČNI%s raspon dana sa %s2 klika mišem%s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1696
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1762
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1711
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1777
 msgid "Days selection number"
 msgstr "Broj odabranih dana"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1703
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1718
 #, php-format
 msgid "Type your %snumber of days for range selection%s"
 msgstr "Upišite %sbroj dana za odabrani raspon%s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1710
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1798
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1725
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1813
 msgid "Start day of range"
 msgstr "Početni dan raspona"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1719
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1807
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1734
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1822
 msgid "Any day of week"
 msgstr "Bilo koji dan u tjednu"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1730
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1818
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1745
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1833
 msgid "Specific day(s) of week"
 msgstr "Određeni dan(i) u tjednu"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1752
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1854
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1767
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1869
 msgid "Select your start day of range selection at week"
 msgstr "Odaberite početni dan odabranog raspona u tjednu"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1764
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1779
 msgid "Min"
 msgstr "Min"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1778
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1793
 #, php-format
 msgid "Select your %sminimum and maximum number of days for range selection%s"
 msgstr "Odaberite %sminimalan i maksimalan broj dana za odabrani raspon%s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1784
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1799
 msgid "Specific days selections"
 msgstr "Odabir određenih dana"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1788
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1803
 #, php-format
 msgid ""
 "Type your %sspecific%s days, which can be selected by visitors, or leave this value empty. It "
@@ -2764,11 +2764,11 @@ msgstr ""
 "praznom. To može biti nekoliko dana odvojenih zarezom (primjer: %s) ili crticom (primjer: %s, to "
 "je isto kao ovo: %s) ili kombinirano (primjer:%s, to je isto kao ovo: %s)"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1897
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1912
 msgid "Use time selections as recurrent time slots"
 msgstr "Koristite odabrano vrijeme kao ponavljajući termin"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1908
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1923
 msgid ""
 "Check this box if you want to use recurrent time to reserve several days. This means that middle "
 "days will be partially booked by actual times, otherwise the time in the booking form will be "
@@ -2779,109 +2779,109 @@ msgstr ""
 "formi za rezervaciju biti korišteno kao prijava/odjava vrijeme za prvi i posljednji dan "
 "rezervacije."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1915
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1930
 msgid "Use check in/out time"
 msgstr "Koristi vrijeme prijave/odjave"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1922
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1937
 msgid "This option will overwrite any times selection in your booking form."
 msgstr "Ova opcija će prepisati bilo koji odabir vremena u vašoj formi za rezervaciju."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1927
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1942
 msgid "Check this option, to use check in/out time during booking process. "
 msgstr "Uključite ovu opciju da koristite vrijeme prijave/odjave tijekom procesa rezerviranja."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1930
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1945
 #, php-format
 msgid "%s Important!%s This will overwrite any times selection in your booking form."
 msgstr "%s Važno!%s Ovo će prepisati odabir bilo kojeg vremena u vašoj formi za rezervaciju."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1939
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1954
 msgid "Check-in time"
 msgstr "Vrijeme prijave"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1939
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1954
 #, php-format
 msgid "%sstart booking time%s"
 msgstr "%svrijeme početka rezervacije%s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1941
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1956
 #, php-format
 msgid "Type your %sCheck-in%s time of booking"
 msgstr "Upišite vrijeme %sPrijava%s za rezervaciju"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1946
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1961
 msgid "Check-Out time"
 msgstr "Vrijeme odjave"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1946
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1961
 #, php-format
 msgid "%send booking time%s"
 msgstr "%szavršno vrijeme rezervacije%s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1948
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1963
 #, php-format
 msgid "Type your %sCheck-Out%s time of booking"
 msgstr "Upišite vrijeme %sOdjave%s za rezervaciju"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1982
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1997
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:50
 msgid "Costs"
 msgstr "Cijene"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1987
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2002
 msgid "Set the cost"
 msgstr "Postavite cijenu"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1992
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2007
 msgid "fixed sum"
 msgstr "fiksni iznos"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:1995
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2010
 msgid " Select your cost configuration."
 msgstr "Odaberite konfiguraciju vaše cijene."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2000
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2015
 msgid "Currency format"
 msgstr "Format valute"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2003
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2018
 msgid "Number of decimal points"
 msgstr "Broj decimalne točke"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2010
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2025
 msgid "Separator for the decimal point"
 msgstr "Odjeljivač za decimalnu točku"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2014
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2028
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2029
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2043
 msgid "No separator"
 msgstr "Bez odvajaća"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2015
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2029
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2030
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2044
 msgid "Space"
 msgstr "Razmak"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2016
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2030
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2031
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2045
 msgid "Dot"
 msgstr "Točka"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2017
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2031
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2032
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2046
 msgid "Comma"
 msgstr "Zarez"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2024
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2039
 msgid "Thousands separator"
 msgstr "Odjeljivač tisuće"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2042
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2057
 msgid "Time impact to cost"
 msgstr "Utjecaj vremena na cijenu"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2047
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2062
 #, php-format
 msgid ""
 "Check this box if you want the %stime selection%s on the booking form %sapplied to the cost "
@@ -2890,11 +2890,11 @@ msgstr ""
 "Uključite ovaj okvir ako želite da se %svremenski odabir%s u formi za rezervaciju %sprimjeni na "
 "kalkulaciju cijene%s."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2056
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2071
 msgid "Show booking details in payment form"
 msgstr "Prikaži detalje rezervacije u formi za plaćanje"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2062
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2077
 #, php-format
 msgid ""
 " Check this checkbox if you want to show the %sbooking details summary%s  above the payment form"
@@ -2902,93 +2902,93 @@ msgstr ""
 " Uključite ovaj okvir ako želite prikazati %ssažetak detalja rezervacije%s  iznad forme za "
 "plaćanje"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2107
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2122
 msgid "Auto cancellation / auto approval of bookings"
 msgstr "Auto otkazivanje / odobravanje rezervacija"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2113
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2128
 msgid "Auto approve all new bookings"
 msgstr "Automatski odobri sve nove rezervacije"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2122
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2137
 #, php-format
 msgid "Check this checkbox to %sactivate%s auto approve of all new pending bookings."
 msgstr "Uključi ovaj okvir za %saktivirati%s automatsko odobravanje svih novih  rezervacija."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2129
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2144
 msgid "Auto-cancel bookings"
 msgstr "Automatsko otkazivanje rezervacija"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2139
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2154
 #, php-format
 msgid "Check this box to %sactivate%s auto-cancellation for pending, unpaid bookings."
 msgstr ""
 "Uključite ovaj okvir da %saktivirate%s auto-otkazivanje za neplaćene rezervacije koje dolaze."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2150
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2165
 msgid "Cancel bookings older"
 msgstr "Otkaži rezervacije starije"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2155
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2170
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:799
 msgid "hour"
 msgstr "sat"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2158
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2173
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:617
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:681
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal.php:802
 msgid "hours"
 msgstr "sati"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2168
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2183
 msgid "Cancel only pending, unpaid bookings, which are older than this selection."
 msgstr "Otkaži samo neplaćene rezervacije koje dolaze, koje su starije od ovog odabira."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2173
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2188
 msgid "Cancellation email sent"
 msgstr "Pošalji email o otkazivanju"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2178
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2193
 #, php-format
 msgid "Check this box to %ssend%s cancellation email for this resource."
 msgstr "Uključi ovaj okvir za %sslanje%s email obavijesti o otkazivanju za ovaj sadržaj."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2190
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2205
 msgid "Reason for cancellation"
 msgstr "Razlog za otkazivanje"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2192
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2207
 #, php-format
 msgid "Type the reason for %scancellation%s for the email template."
 msgstr "Upišite razlog za %sotkazivanje%s za email predložak."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2237
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2252
 msgid ""
 "Customization of billing fields, which automatically assign from booking form to billing form"
 msgstr ""
 "Prilagođavanje polja za naplatu, koja su automatski dodijeljena iz forme za rezervaciju u formu "
 "za plaćanje"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2238
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2253
 msgid "Billing form fields"
 msgstr "Polja forme za naplatu"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2264
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2279
 msgid "Booked Times:"
 msgstr "Vrijeme rezervacije:"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2287
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2302
 msgid ""
 "This booking canceled because we did not receive payment and the administrator did not approve "
 "it."
 msgstr "Ova rezervacija je otkazana jer nismo zaprimili uplatu te administrator je nije odobrio."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2306
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2321
 msgid "You need to make payment for this reservation"
 msgstr "Vi trebate platiti za ovu rezervaciju"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2308
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2323
 #, php-format
 msgid ""
 "You need to make payment %s for reservation %s at %s. %s Please make payment on this page: %s  "
@@ -2997,19 +2997,19 @@ msgstr ""
 "Vi trebate uplatiti %s za rezervaciju %s na %s. %s Molimo uplatite na ovoj stranici: %s  Hvala, "
 "%s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2413
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2427
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/multiuser.php:1434
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:4159
 msgid "Apartment#1"
 msgstr "Apartman#1"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2414
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2428
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/multiuser.php:1435
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:4160
 msgid "Apartment#2"
 msgstr "Apartman#2"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2415
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/biz_s.php:2429
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:4161
 msgid "Apartment#3"
 msgstr "Apartman#3"
@@ -3183,37 +3183,32 @@ msgstr "Default forma Predlošci"
 #, php-format
 msgid ""
 "You can reset your active form template by selecting default %sform template%s at the top "
-"toolbar. \n"
-"                                                             Please select the form template and "
-"click on %sReset%s button for resetting only active form (Booking Form or Content of Booking "
-"Fields form).\n"
-"                                                             Click  on %sBoth%s button if you "
-"want to reset both forms: Booking Form and Content of Booking Fields form."
+"toolbar. Please select the form template and click on %sReset%s button for resetting only active "
+"form (Booking Form or Content of Booking Fields form). Click  on %sBoth%s button if you want to "
+"reset both forms: Booking Form and Content of Booking Fields form."
 msgstr ""
 "Možete resetirati predložak vaše aktivne forme tako što ćete odabrati default %spredložak forme"
-"%s na vrhu alatne trake. \n"
-"                                                             Molimo odaberite predložak forme i "
-"kliknite na dugme %sResetiraj%s za resetiranje samo aktivne forme (Forma za rezervaciju ili "
-"Sadržaj polja forme za rezervaciju).\n"
-"                                                             Kliknite na dugme %sOboje%s ako "
-"želite resetirati obje forme: Forma za rezervaciju i Sadržaj polja forme za rezervaciju."
+"%s na vrhu alatne trake. Molimo odaberite predložak forme i kliknite na dugme %sResetiraj%s za "
+"resetiranje samo aktivne forme (Forma za rezervaciju ili Sadržaj polja forme za rezervaciju). "
+"Kliknite na dugme %sOboje%s ako želite resetirati obje forme: Forma za rezervaciju i Sadržaj "
+"polja forme za rezervaciju."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:111
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:109
 msgid "Required Fields in Booking Form"
 msgstr "Obavezna polja u Formi za rezervaciju"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:117
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:115
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:38
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:388
 msgid "Calendar"
 msgstr "Kalendar"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:119
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:117
 #, php-format
 msgid "You must to have this shortcode:%s in the form."
 msgstr "Trebate imati ovaj shortcode:%s u formi."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:121
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:119
 msgid ""
 "You can insert several calendars of different resources into the form allowing you to book "
 "several resources during one booking process."
@@ -3221,12 +3216,12 @@ msgstr ""
 "Možete umetnuti nekoliko kalendara za različit sadržaj u formu što vam omogućava da rezervirate "
 "nekoliko sadržaja tijekom jednog procesa rezervacije."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:122
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:120
 #, php-format
 msgid "Example: %s."
 msgstr "Primjer: %s."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:123
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:121
 #, php-format
 msgid ""
 "where %s – default calendar %s (you can select desired resource of calendar by inserting "
@@ -3235,104 +3230,104 @@ msgstr ""
 "gdje je %s – default kalendar %s (vi možete odabrati željeni sadržaj kalendara tako što ćete "
 "umetnuti shortcode u stranicu)%s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:124
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:125
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:122
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:123
 #, php-format
 msgid "%s – calendar of booking resource with %s"
 msgstr "%s – kalendar sadržaja za rezervaciju sa %s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:126
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:124
 #, php-format
 msgid "Please check more about this feature %shere%s."
 msgstr "Molimo uključite više o ovoj osobini %sovdje%s."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:128
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:199
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:232
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:280
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:293
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:307
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:345
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:384
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:517
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:646
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:660
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:126
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:197
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:230
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:278
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:291
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:305
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:343
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:382
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:515
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:644
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:658
 #, php-format
 msgid "You can %suse this shortcode only once%s in the form."
 msgstr "Možete %skoristiti ovaj shortcode samo jednom%s u formi."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:137
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:135
 msgid "Email Field"
 msgstr "Email Polja"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:138
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:136
 #, php-format
 msgid "You must have this shortcode:%s in the booking form."
 msgstr "Trebate imati ovaj shortcode:%s u formi za rezervaciju."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:138
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:136
 msgid "This is the primary email field, which is used for sending emails to visitors."
 msgstr "Ovo je osnovno email polje, koje se koristi za slanje email poruka posjetiteljima."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:143
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:141
 msgid "Standard Fields"
 msgstr "Normalna polja"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:149
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:147
 msgid "Text"
 msgstr "Tekst"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:158
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:156
 msgid "Textarea"
 msgstr "Tekst okvir"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:165
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:163
 msgid "Drop Down"
 msgstr "Padajući izbornik"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:177
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:175
 msgid "Checkbox(es)"
 msgstr "Checkbox okvir"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:184
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:182
 msgid "Radio Button(s)"
 msgstr "Radio dugme"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:196
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:194
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:585
 msgid "CAPTCHA"
 msgstr "CAPTCHA"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:198
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:196
 #, php-format
 msgid "Insert %s shortcode to prevent SPAM bookings."
 msgstr "Umetnite %s shortcode da spriječite SPAM rezervacije."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:208
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:206
 msgid "Submit Button"
 msgstr "Dugme za pošalji"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:216
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:214
 msgid "Times Fields"
 msgstr "Polja vrijeme"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:222
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:220
 msgid "Time Slot List"
 msgstr "Popis termina"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:224
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:304
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:342
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:381
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:222
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:302
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:340
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:379
 #, php-format
 msgid "Select the %s using the predefined %sTime List%s."
 msgstr "Odaberi %s korištenjem unaprijed postavljenog %sPopisa Vremena%s."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:224
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:222
 msgid "Time Slot"
 msgstr "Termin"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:225
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:223
 #, php-format
 msgid ""
 "Please note, %sthe use of the time shortcode%s. If you select a date with some booked time "
@@ -3342,26 +3337,26 @@ msgstr ""
 "vremenskim terminom, ovo polje za vrijeme će %sonemogućiti rezerviranje vremenskih termina%s "
 "(postavi ih kao sivo)."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:226
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:224
 #, php-format
 msgid "It works only in %ssingle day selection%s mode."
 msgstr "To funkcionira samo u %sodabir pojedinačnog dana%s načinu."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:227
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:225
 msgid ""
 "Also some early versions of the IE do not support disabling of the options in the selectboxes."
 msgstr "Također, neke ranije IE verzije ne podržavaju onemogućavanje opcije u okvirima za odabir."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:228
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:226
 msgid ""
 "Even if visitor selects the booked timeslot, system will not allow them to make the booking."
 msgstr ""
 "Čak ako posjetitelj odabere vremenski okvir rezervacije, sistem im neće dozvoliti da naprave "
 "rezervaciju."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:231
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:344
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:383
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:229
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:342
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:381
 #, php-format
 msgid ""
 "Please note, in the %sOptions list%s you can use times in military time format %s(24 Hour "
@@ -3370,78 +3365,78 @@ msgstr ""
 "Obratite pažnju, u %sPopis Opcija%s vi možete koristiti vrijeme u vojnom vremenskom formatu "
 "%s(24 Sata)%s samo."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:233
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:231
 #, php-format
 msgid "If you use this shortcode, %syou can not use any other time shortcodes%s in the form."
 msgstr ""
 "Ako koristite ovaj shortcode, %svi ne možete koristiti niti jedan drugi vremenski shortcode%s u "
 "formi."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:275
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:273
 msgid "Start Time - Text field"
 msgstr "Vrijeme Početka - Polje tekst"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:277
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:290
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:275
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:288
 #, php-format
 msgid "Enter %s in text field."
 msgstr "Unesite %s u tekst polje."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:277
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:294
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:304
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:346
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:385
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:275
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:292
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:302
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:344
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:383
 msgid "Start Time"
 msgstr "Vrijeme Početka"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:279
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:292
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:498
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:277
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:290
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:496
 #, php-format
 msgid "Please note: this field only supports military time format %s(24 Hour Time)%s."
 msgstr "Imajte na umu: ovo polje podržava jedino format vojnog vremena %s(24 Sata vrijeme)%s."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:281
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:294
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:308
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:346
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:385
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:279
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:292
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:306
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:344
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:383
 #, php-format
 msgid "You can also use the %s in the form."
 msgstr "Također možete koristiti %s u formi."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:281
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:290
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:308
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:342
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:279
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:288
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:306
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:340
 msgid "End Time"
 msgstr "Vrijeme Završetka"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:281
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:294
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:308
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:346
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:381
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:279
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:292
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:306
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:344
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:379
 msgid "Duration Time"
 msgstr "Vrijeme Trajanja"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:281
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:294
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:308
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:346
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:279
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:292
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:306
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:344
 msgid "fields"
 msgstr "polja"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:288
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:286
 msgid "End Time - Text field"
 msgstr "Vrijeme Završetka - Polje tekst"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:302
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:300
 msgid "Start Time - Drop Down list"
 msgstr "Vrijeme Početka - Padajući izbornik"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:306
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:304
 #, php-format
 msgid ""
 "Please note, in the %sOptions list%s you can  use times in military time format %s(24 Hour "
@@ -3450,23 +3445,23 @@ msgstr ""
 "Imajte na umu, u %sPopis Opcija%s vi možete koristiti samo vrijeme u vojnom formatu %s(24 Sata "
 "vrijeme)%s."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:340
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:338
 msgid "End Time - Drop Down list"
 msgstr "Vrijeme Završetka - Padajući izbornik"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:379
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:377
 msgid "Duration Time - Drop Down list"
 msgstr "Vrijeme Trajanja - Padajući izbornik"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:385
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:383
 msgid "field"
 msgstr "polje"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:418
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:416
 msgid "Different time slots, for the different week days"
 msgstr "Različiti termini, za različite dane u tjednu."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:421
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:419
 msgid ""
 "This feature provides the possibility to use the different time slot selections in the booking "
 "form for the different week days or different days - which are assigned to the specific season "
@@ -3477,28 +3472,28 @@ msgstr ""
 "Tako svaki dan u tjednu (dan prema određenom filteru za sezonu) može imati popis različitih "
 "termina."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:423
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:569
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:421
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:567
 msgid "Configuration"
 msgstr "Konfiguracija"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:424
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:570
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:422
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:568
 #, php-format
 msgid "The general structure of the configuration %scondition rule%s is as follows"
 msgstr "Opća struktura konfiguracije %spostavljena pravila%s je kako slijedi"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:430
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:451
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:474
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:576
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:597
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:620
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:428
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:449
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:472
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:574
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:595
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:618
 msgid "Parameters"
 msgstr "Parametri"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:431
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:577
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:429
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:575
 #, php-format
 msgid ""
 "%sname%s – the unique name of the condition group, containing several conditions with different "
@@ -3511,8 +3506,8 @@ msgstr ""
 "imati nekoliko uvjeta, sa istim nazivom ali sa različitim vrijednostima parametara u uvjetima. "
 "Molimo pogledajte više o tome, u primjerima."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:432
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:578
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:430
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:576
 #, php-format
 msgid ""
 "%stype%s – type of the condition. There are 2 types of condition: \"weekday\" and \"season\". "
@@ -3527,7 +3522,7 @@ msgstr ""
 "datuma. Drugim riječima, uvjet je TRUE ako odabrani dan pripada filteru sezone na stranici "
 "Filteri Sezone."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:433
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:431
 #, php-format
 msgid ""
 "%svalue%s – value of the specific conditions. If the value is true, the content of the "
@@ -3540,48 +3535,48 @@ msgstr ""
 "– \"*\") za prikazati sadržaj ovog uvjeta, ako svi drugi uvjeti su FALSE, ili na početnom "
 "stanju, kada datum u kalendaru nije još odabran."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:435
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:581
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:433
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:579
 msgid "Examples"
 msgstr "Primjeri"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:436
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:582
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:434
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:580
 msgid "Week days conditions."
 msgstr "Uvjeti Dani u tjednu"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:452
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:598
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:450
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:596
 msgid "default value, if no dates are selected, or none exist conditions are true."
 msgstr "default vrijednost, ako nema odabranog datuma, ili nijedan od unešenih uvjeta nije true."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:460
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:477
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:458
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:475
 msgid "You can use the several values, separated by comma."
 msgstr "Možete koristiti nekoliko vrijednosti, odvojeno zarezom."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:462
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:608
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:460
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:606
 msgid "Season filters conditions."
 msgstr "Uvjeti Filtera sezone"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:475
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:621
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:473
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:619
 msgid "Season filter on the Season Filters page,"
 msgstr "Filter Sezone na stranici Filteri Sezone,"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:476
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:622
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:474
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:620
 msgid "Season filter on the Season Filters page"
 msgstr "Filter Sezone na stranici Filteri Sezone"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:479
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:625
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:477
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:623
 msgid "Additional info"
 msgstr "Dodatne informacije"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:480
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:626
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:478
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:624
 #, php-format
 msgid ""
 "Please use  %sSingle day%s selection mode in the General Booking Settings page at calendar "
@@ -3590,100 +3585,100 @@ msgstr ""
 "Molimo koristite  %sPojedini dan%s za izbor načina na stranici Opće Postavke Rezervacija u "
 "odjeljku kalendara."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:481
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:627
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:479
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:625
 #, php-format
 msgid "Please check more about this feature at  %sthis page%s"
 msgstr "Molimo pogledajte više o ovoj osobini na  %sovoj stranici%s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:488
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:486
 msgid "Advanced Fields"
 msgstr "Napredna Polja"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:495
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:493
 msgid "Time Field"
 msgstr "Polje Vremena"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:497
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:495
 #, php-format
 msgid "Enter the %sTime%s using the text field."
 msgstr "Unesite %sVrijeme%s koristeći tekst polje."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:500
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:498
 msgid "This field does not impact to availability (booking for the specific time) ."
 msgstr "Ovo polje nema učinak na dostupnost (rezerviranje za određeno vrijeme) ."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:501
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:499
 msgid "The value of this field is just saved into DB."
 msgstr "Vrijednost ovog polja je upravo spremljena u DB."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:511
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:509
 msgid "Country List"
 msgstr "Popis Država"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:513
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:511
 msgid "Select the country from the predefined country list."
 msgstr "Odaberite državu iz unaprijed definiranog popisa država."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:514
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:512
 #, php-format
 msgid "You can customize the country list at this file: %s"
 msgstr "Vi možete prilagoditi popis država u ovoj datoteci: %s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:515
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:513
 msgid "You can insert this field with default selected value."
 msgstr "Vi možete umetnuti ovo polje sa default određenom vrijednošću,"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:516
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:514
 #, php-format
 msgid "Example: %s - %s\"United States\"%s is selected by default."
 msgstr "Primjer: %s - %s\"United States\"%s je odabrano po defaultu."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:525
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:523
 msgid "Language Sections"
 msgstr "Jezici"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:527
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:525
 msgid "Plugin support configurations of the booking form are available in different languages."
 msgstr "Plugin podržava konfiguracije formi za rezervaciju dostupno u različitim jezicima."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:528
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:526
 msgid "The active language of the booking form depends on the active locale of the site."
 msgstr "Aktivni jezik forme za rezervaciju ovisi o aktivnom jeziku na web stranici."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:529
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:527
 msgid ""
 "Booking Calendar supports WPML and qTranslate plugins for dynamic changing of website locale."
 msgstr ""
 "Booking Calendar podržava WPML i qTranslate plugine za dinamićku promjenu jezika na web stranici."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:531
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:529
 msgid "Usage"
 msgstr "Upotreba"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:532
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:530
 #, php-format
 msgid "start new translation section in specific language, where %s - locale of the translation."
 msgstr "pokrenite novi prijevod u određenom jeziku, gdje je %s - lokalni prijevod."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:534
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:537
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:532
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:535
 msgid "Example"
 msgstr "Primjer"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:535
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:533
 msgid "English and French translation"
 msgstr "Engleski i Francuski prijevod"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:538
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:536
 msgid "of configuration booking form in English and French languages"
 msgstr "konfiguracije rezervacija iz Engleskog u Francuski jezik"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:564
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:562
 msgid "Different form fields, for the different week days"
 msgstr "Različita polja forme, za različite dane u tjednu"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:567
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:565
 msgid ""
 "This feature provides the possibility to show the different form fields or any other HTML "
 "content in the booking form, depending on the selection of specific week day in calendar or "
@@ -3693,7 +3688,7 @@ msgstr ""
 "za rezervacije, ovisno o odabiru određenog dana u tjednu u kalendaru ili različitih dana, koji "
 "su dodijeljeni filterima određene sezone"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:579
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:577
 #, php-format
 msgid ""
 "%svalue%s – value of the specific conditions. If the value is true, so then the content of the "
@@ -3706,55 +3701,55 @@ msgstr ""
 "– \"*\") za prikazivanje sadržaja ovih uvjeta, ako svi drugi uvjeti su FALSE, ili u početnom "
 "stanju, kada datum u kalendaru još nije odabran."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:606
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:604
 msgid "You can use several values, separated by comma."
 msgstr "Možete koristiti nekoliko vrijednosti, odvojeno zarezom."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:623
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:621
 msgid "You can use several values, separated by a comma."
 msgstr "Možete koristiti nekoliko vrijednosti, odvojene s jednim zarezom."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:636
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:634
 msgid "Cost Fields"
 msgstr "Polje cijena"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:642
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:640
 msgid "Cost Correction Field"
 msgstr "Polje korekcije cijene"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:644
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:642
 #, php-format
 msgid "This field is visible only in Admin Panel at %sAdd booking page%s."
 msgstr "Ovo polje je vidljivo samo u Admin Ploči na %sDodaj stranicu za rezervaciju%s."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:645
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:643
 #, php-format
 msgid "Use this field for %scorrecting the cost%s during adding new booking."
 msgstr "Koristite ovo polje za %skorigiranje cijene%s tijekom dodavanja nove rezervacije."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:656
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:654
 msgid "Discount Coupon field"
 msgstr "Polje Popust Kupona"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:658
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:656
 msgid "Please use this field for possibility to use coupon discounts by your visitors."
 msgstr "Molimo koristite ovo polje tako da vaši posjetitelji mogu koristiti kupon za popust."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:659
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:657
 #, php-format
 msgid "You can configure the discount coupon codes at this %spage%s."
 msgstr "Vi možete konfigurirati diskont kupon kodove na ovoj %sstranici%s."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:668
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:666
 msgid "Hints for your form"
 msgstr "Upute za vašu formu"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:674
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:672
 msgid "Cost Hints"
 msgstr "Cijena Savjeti"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:676
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:697
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:674
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:695
 #, php-format
 msgid ""
 "Insert these shortcodes into form to %sshow info in real time %s(after selection of the dates in "
@@ -3763,84 +3758,84 @@ msgstr ""
 "Umetnite ove shortcodes u formu u %ssprikaži info u realnom vremenu %s(nakon odjeljka datuma u "
 "kalendaru ili opcija u okvirima za potvrdu ili okvirima za odabir)%s."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:695
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:693
 msgid "Dates and Times Hints"
 msgstr "Savjeti za Datume i Vrijeme"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:699
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:697
 msgid "Selected Check In date."
 msgstr "Odabrani datum Prijave."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:700
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:703
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:706
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:709
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:712
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:715
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:718
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:721
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:724
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:727
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:698
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:701
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:704
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:707
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:710
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:713
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:716
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:719
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:722
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:725
 msgid "Example:"
 msgstr "Primjer:"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:702
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:700
 msgid "Selected Check Out date."
 msgstr "Odabrani datum Odjave."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:705
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:703
 msgid "Selected Start Time."
 msgstr "Odabrano vrijeme Početka."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:708
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:706
 msgid "Selected End Time."
 msgstr "Odabrano vrijeme Završetka."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:711
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:709
 msgid "All selected dates."
 msgstr "Svi odabrani datumi."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:714
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:712
 msgid "All selected dates with times."
 msgstr "Svi odabrani datumi s vremenima."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:717
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:715
 msgid "All selected dates in \"short\" format."
 msgstr "Svi odabrani datumi u \"kratkom\" formatu."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:720
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:718
 msgid "All selected dates with times in \"short\" format.."
 msgstr "Svi odabrani datumi s vremenima u \"kratkom\" formatu."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:723
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:721
 msgid "Number of selected days."
 msgstr "Broj odabranih dana."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:726
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:724
 msgid "Number of selected nights."
 msgstr "Broj odabranih noći."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:734
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:732
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:168
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:170
 msgid "Other"
 msgstr "Druge"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:740
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:738
 msgid "Tips and Tricks"
 msgstr "Upute i ideje"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:742
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:740
 #, php-format
 msgid "%sEmail verification field%s."
 msgstr "%sPolje ovjeravanja Email-a%s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:744
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:742
 #, php-format
 msgid "%sDescription of usage%s."
 msgstr "%sBilješka korištenja%s."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:745
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:743
 #, php-format
 msgid ""
 "To create verification email, you need to use special CSS class in other email field. This CSS "
@@ -3851,20 +3846,20 @@ msgstr ""
 "Ovaj CSS class mora biti pokrenut zajedno s ovim određenim riječima: %s i nakon toga slijedi "
 "glavno e-majl polje: %s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:746
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:744
 #, php-format
 msgid "%sExample%s."
 msgstr "%sPrimjer%s."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:747
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:745
 msgid "confirmation email field of the primary email field"
 msgstr "Potvrdno Email polje za glavno Email polje"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:770
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:768
 msgid "Generate Tag"
 msgstr "Generiraj Tag"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:787
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/form/class-wpbc-form-help.php:785
 msgid "Select option to configure or show help info about tags"
 msgstr "Odaberi opciju za konfigurirati ili prikazati pomoć info o tagovima"
 
@@ -3914,7 +3909,7 @@ msgstr "Izvezi Sve"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/lib_p.php:373
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/multiuser.php:1250
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1759
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1761
 msgid "Labels"
 msgstr "Oznake"
 
@@ -3925,8 +3920,8 @@ msgstr "Podaci"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/lib_p.php:391
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:676
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:1612
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1501
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1957
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1503
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1959
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:2381
 msgid "Approved"
 msgstr "Odobreno"
@@ -3934,8 +3929,8 @@ msgstr "Odobreno"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/lib_p.php:392
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/lib_s.php:147
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:677
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1500
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1956
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1502
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1958
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-class.php:2237
 msgid "Pending"
 msgstr "Na čekanju"
@@ -3993,7 +3988,7 @@ msgstr "U Postupku"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/lib_s.php:126
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/lib_s.php:505
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1906
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1908
 msgid "Unknown"
 msgstr "Nepoznato"
 
@@ -4065,7 +4060,7 @@ msgid "Voided"
 msgstr "Nevažeće"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/lib_s.php:161
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2007
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2009
 msgid "Created"
 msgstr "Kreirano"
 
@@ -4103,7 +4098,7 @@ msgstr "Bilo koji Status"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/lib_s.php:228
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/lib_s.php:502
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1903
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1905
 msgid "Paid OK"
 msgstr "Plaćeno OK"
 
@@ -4345,7 +4340,7 @@ msgstr "Ovaj parametar treba biti dodjeljen vama od %s"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:140
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:328
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:128
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:146
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:132
 msgid "Chose payment mode"
 msgstr "Izaberite način plaćanja"
@@ -4389,7 +4384,7 @@ msgstr ""
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:158
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:341
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:141
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:162
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:145
 msgid "Transaction type"
 msgstr "Vrsta transakcije"
@@ -4410,7 +4405,7 @@ msgstr ""
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:172
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:174
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:354
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:153
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:174
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:157
 msgid "Accepted Currency"
 msgstr "Prihvaćena valuta"
@@ -4418,25 +4413,25 @@ msgstr "Prihvaćena valuta"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:176
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:178
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:359
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:156
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:177
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:160
 msgid "U.S. Dollars"
 msgstr "U.S. dolari"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:177
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:364
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:161
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:182
 msgid "Canadian Dollars"
 msgstr "Kanadski dolari"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:178
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:158
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:179
 msgid "Pounds Sterling"
 msgstr "Britanska funta"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:179
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:360
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:157
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:178
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:161
 msgid "Euros"
 msgstr "Euro"
@@ -4444,7 +4439,7 @@ msgstr "Euro"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:181
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:206
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:384
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:180
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:201
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:163
 msgid "The currency code that gateway will process the payment in."
 msgstr "Šifra valute koju će Gateway obraditi prilikom plaćanja."
@@ -4459,7 +4454,7 @@ msgstr ""
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:187
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:211
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:437
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:185
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:206
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:168
 msgid "Payment button title"
 msgstr "Naslov dugmeta za plaćanje"
@@ -4467,7 +4462,7 @@ msgstr "Naslov dugmeta za plaćanje"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:191
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:216
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:440
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:188
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:209
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:171
 msgid "Enter the title of the payment button"
 msgstr "Unesite naslov dugmeta za plaćanje"
@@ -4475,7 +4470,7 @@ msgstr "Unesite naslov dugmeta za plaćanje"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:196
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:223
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:449
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:195
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:216
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:178
 msgid "Show Payment description"
 msgstr "Prikaži opis plaćanja"
@@ -4483,7 +4478,7 @@ msgstr "Prikaži opis plaćanja"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:204
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:231
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:457
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:203
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:224
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:186
 msgid "Check this box to show payment description in payment form"
 msgstr "Uključite ovaj okvir da pokaže opis plaćanja u formi za plaćanje"
@@ -4491,7 +4486,7 @@ msgstr "Uključite ovaj okvir da pokaže opis plaćanja u formi za plaćanje"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:215
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:242
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:468
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:214
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:235
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:197
 msgid "Payment description"
 msgstr "Opis plaćanja"
@@ -4507,7 +4502,7 @@ msgstr ""
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:226
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:253
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:483
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:225
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:246
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:208
 #, php-format
 msgid "%s[bookingname]%s - inserting name of booking resource, "
@@ -4516,7 +4511,7 @@ msgstr "%s[bookingname]%s - umetanje naziva sadržaja za rezerviranje, "
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:227
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:254
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:484
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:226
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:247
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:209
 #, php-format
 msgid "%s[dates]%s - inserting list of reserved dates "
@@ -4525,7 +4520,7 @@ msgstr "%s[dates]%s - umetanje popisa rezerviranih datuma "
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:228
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:255
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:485
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:227
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:248
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:210
 #, php-format
 msgid "%s[datescount]%s - inserting number of reserved dates "
@@ -4593,14 +4588,14 @@ msgstr ""
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:295
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:271
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:241
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:262
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:224
 msgid "Return URL after Successful order"
 msgstr "Povratni URL nakon uspješnog naručivanja"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:300
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:276
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:246
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:267
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:229
 #, php-format
 msgid ""
@@ -4614,8 +4609,8 @@ msgstr ""
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:312
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:277
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:288
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:247
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:258
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:268
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:279
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:230
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:241
 msgid "Please test this URL, it must be a valid address"
@@ -4623,14 +4618,14 @@ msgstr "Molimo testirajte ovaj URL, to mora biti valjana adresa"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:306
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:282
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:252
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:273
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:235
 msgid "Return URL after Failed order"
 msgstr "Povratni URL nakon što naručivanje nije uspjelo"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:311
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:287
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:257
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:278
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:240
 #, php-format
 msgid ""
@@ -4651,7 +4646,7 @@ msgstr ""
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:327
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:585
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:273
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:294
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:256
 msgid "This will not work, if the visitor leaves the payment page."
 msgstr "Ovo neće raditi, ako posjetitelj napusti stranicu za plaćanje."
@@ -4672,7 +4667,7 @@ msgstr ""
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:715
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:752
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:975
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:810
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:702
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:707
 #, php-format
 msgid "Payment for booking %s on these day(s): %s"
@@ -4681,7 +4676,7 @@ msgstr "Plaćanje za rezervaciju %s na ove dane: %s"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/authorizenet.php:717
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:747
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:976
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:814
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:706
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:711
 msgid "Pay via"
 msgstr "Plati via"
@@ -4975,20 +4970,20 @@ msgstr "Philippines Peso"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:245
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:471
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:217
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:238
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:200
 msgid "Enter the service name or the reason for the payment here."
 msgstr "Unesite naziv usluge ili razlog plaćanja."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:295
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:576
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:263
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:284
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:246
 msgid "Automatically approve/cancel booking"
 msgstr "Automatski odobri/otkaži rezervaciju"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:303
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:271
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:292
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:254
 msgid ""
 "Check this box to automatically approve bookings when visitor makes a successful payment, or "
@@ -4998,7 +4993,7 @@ msgstr ""
 "uplatu, ili automatski otkaži rezervaciju kada posjetitelj otkaže plaćanje."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/ipay88.php:316
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:312
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:333
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:295
 #, php-format
 msgid ""
@@ -5229,57 +5224,57 @@ msgid "Japanese Yen"
 msgstr "Japanski Yen"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:363
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:160
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:181
 msgid "Australian Dollars"
 msgstr "Australski Dolar"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:365
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:162
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:183
 msgid "New Zealand Dollar"
 msgstr "Novozelandski Dolar"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:366
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:163
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:184
 msgid "Swiss Franc"
 msgstr "Švicarski Franak"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:367
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:164
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:185
 msgid "Hong Kong Dollar"
 msgstr "Hongkonški Dolar"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:368
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:165
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:186
 msgid "Singapore Dollar"
 msgstr "Singapurski Dolar"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:369
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:166
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:187
 msgid "Swedish Krona"
 msgstr "Švedska Kruna"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:370
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:167
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:188
 msgid "Danish Krone"
 msgstr "Danska Kruna"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:371
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:168
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:189
 msgid "Polish Zloty"
 msgstr "Poljska Zlota"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:372
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:169
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:190
 msgid "Norwegian Krone"
 msgstr "Norveška Kruna"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:373
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:170
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:191
 msgid "Hungarian Forint"
 msgstr "Mađarska Forinta"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:374
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:171
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:192
 msgid "Czech Koruna"
 msgstr "Češka Kruna"
 
@@ -5288,32 +5283,32 @@ msgid "Israeli New Shekel"
 msgstr "Izraelski Novi Šekel"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:376
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:173
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:194
 msgid "Mexican Peso"
 msgstr "Meksički Pezo"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:377
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:174
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:195
 msgid "Brazilian Real (only for Brazilian users)"
 msgstr "Brazilski Real (samo za korisnike iz Brazila)"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:378
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:175
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:196
 msgid "Malaysian Ringgits (only for Malaysian users)"
 msgstr "Malezijski Rigit (samo za korisnike iz Malezije)"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:379
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:176
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:197
 msgid "Philippine Pesos"
 msgstr "Filipinski Pezo"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:380
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:177
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:198
 msgid "Taiwan New Dollars"
 msgstr "Tajvanski Novi Dolar"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/paypal.php:381
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:178
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:199
 msgid "Thai Baht"
 msgstr "Tailandski Baht"
 
@@ -5430,107 +5425,97 @@ msgstr "Uplati sa PayPal - to je brzo, besplatno i sigurno!"
 msgid "Enter your phone number"
 msgstr "Unesite vaš telefonski broj"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:20
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:33
 msgid "Integration of Sage payment system"
 msgstr "Integracija Sage platnog sistema"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:21
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:34
 msgid "Sage"
 msgstr "Sage"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:82
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:97
 msgid "Sage payment customization"
 msgstr "Sage prilagodba plaćanja"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:84
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:99
 #, php-format
-msgid ""
-"If you have no account on this system, please visit %s to create one. Simulator account emulates "
-"the Sage Pay account as well as a Test and Live account."
-msgstr ""
-"Ako nemate račun na ovom sistemu, molimo posjetite %s da biste otvorili račun. Simulator račun "
-"oponaša Sage Pay račun kao Test i Živi račun."
+msgid "If you have no account on this system, please visit %s to create one."
+msgstr "Ako nemate račun na ovom sistemu, molimo posjetite %s da biste otvorili račun. "
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:88
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:106
 msgid "Active Sage Pay"
 msgstr "Aktiviraj Sage Pay"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:95
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:113
 msgid " Check this box to use Sage Pay payment."
 msgstr "Uključite ovaj okvir za koristiti Sage Pay plaćanje."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:104
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:122
 msgid "Vendor Name"
 msgstr "Vendor Ime"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:108
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:126
 msgid "Set this value to the Vendor Name assigned to you by Sage Pay or chosen when you applied."
 msgstr ""
 "Postavite ovu vrijednost za Vendor Name koju vam je dodijelio Sage Pay ili ste ju izabrali "
 "prilikom registracije."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:115
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:133
 msgid "XOR Encryption password"
 msgstr "XOR Šifrirana lozinka"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:119
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:137
 msgid "Set this value to the XOR Encryption password assigned to you by Sage Pay"
 msgstr "Postavite ovu vrijednost u XOR Šifrirana lozinka koju vam je dodijelio Sage Pay"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:131
-msgid "SIMULATOR"
-msgstr "SIMULATOR"
-
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:132
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:153
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:136
 msgid "TEST"
 msgstr "TEST"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:133
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:154
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:137
 msgid "LIVE"
 msgstr "UŽIVO"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:135
-msgid ""
-"Select SIMULATOR for the Simulator expert system, TEST for the Test Server and LIVE in the live "
-"environment"
-msgstr ""
-"Odaberite SIMULATOR za Simulator ekspertni sistem, TEST za Test Server i UŽIVO za živo okruženje"
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:156
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:139
+msgid "Select TEST for the Test Server and LIVE in the live environment"
+msgstr " Odaberite TEST za Test server i LIVE u realnom okruženju."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:144
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:165
 msgid "PAYMENT"
 msgstr "PLAĆANJE"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:145
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:166
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:149
 msgid "DEFERRED"
 msgstr "ODGOĐENO"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:146
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:167
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:150
 msgid "AUTHENTICATE"
 msgstr "AUTORIZIRANJE"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:148
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:169
 msgid "This can be DEFERRED or AUTHENTICATED if your Sage Pay account supports those payment types"
 msgstr ""
 "Ovo može biti ODGOĐENO ili AUTORIZIRANJE ako vaš Sage Pay račun podržava ove vrste plaćanja"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:159
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:180
 msgid "Yen"
 msgstr "Yen"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:172
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:193
 msgid "Israeli Shekel"
 msgstr "Izraelski Šekel"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:312
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:333
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:295
 msgid "ALL"
 msgstr "SVE"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:542
+#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sage.php:567
 #, php-format
 msgid "Pay using %s payment service"
 msgstr "Plati putem %s platnog servisa"
@@ -5581,10 +5566,6 @@ msgstr "Clave"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:123
 msgid "Set this value to the Clave assigned to you by Sermepa Pay"
 msgstr "Postavite ovu vrijednost u Clave koju vam je dodijelio Sermepa Pay"
-
-#: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:139
-msgid "Select TEST for the Test Server and LIVE in the live environment"
-msgstr " Odaberite TEST za Test server i LIVE u realnom okruženju."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/payments/sermepa.php:152
 msgid ""
@@ -6090,7 +6071,7 @@ msgid "Booking Resource"
 msgstr "Sadržaj za rezervacije"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./inc/personal.php:2082
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1530
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1532
 msgid "All bookings"
 msgstr "Sve rezervacije"
 
@@ -6573,7 +6554,7 @@ msgstr ""
 "pokušjajte ponovo."
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-class-dismiss.php:80
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1334
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1355
 msgid "Dismiss"
 msgstr "Odbaci"
 
@@ -6631,7 +6612,7 @@ msgid "Reload page"
 msgstr "Obnovi stranicu:"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-gcal-class.php:636
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1691
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1693
 msgid "Do you really want to delete selected booking(s) ?"
 msgstr "Da li stvarno želite obrisati odabrane rezervacije ?"
 
@@ -6955,93 +6936,93 @@ msgstr "E-majl adrese se nepodudaraju"
 msgid "Please, select booking date(s) at Calendar."
 msgstr "Molimo, odaberite datume rezervacije na Kalendaru."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:723
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1172
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:744
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1193
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-class.php:372
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1305
 msgid "Purchase"
 msgstr "Kupi"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:723
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1172
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:744
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1193
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:679
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-class.php:372
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1305
 msgid "Upgrade Now"
 msgstr "Nadogradi sada"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1350
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1371
 msgid "We&#8217;ve assembled some links to get you started:"
 msgstr "Pripremili smo neke linkove za početak:"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1354
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1375
 msgid "Get Started"
 msgstr "Počnimo"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1358
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1379
 #, php-format
 msgid "Insert booking form %sshortcode%s into your %sPost%s or %sPage%s"
 msgstr "Unesi predložak rezervacije %sshortcode%s u tvoj %sPost%s ili %sPage%s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1367
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1388
 #, php-format
 msgid "or add booking calendar %sWidget%s to your sidebar."
 msgstr "kaktiviraj booking kalendar %sWidget%s u sidebaru."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1374
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1395
 #, php-format
 msgid "Check %show todo%s that and what %sshortcodes%s are available."
 msgstr "Provjeri %sshow todo%s ovo i što %sshortcodes%s je dostupno."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1381
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1402
 #, php-format
 msgid "Add new booking from your post/page or from %sAdmin Panel%s."
 msgstr "Unesi novi predložak rezervacija sa post/page ili iz %sAdmin Panel%s."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1389
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1410
 msgid "Next Steps"
 msgstr "Sljiedeći"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1393
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1414
 #, php-format
 msgid "Check %sBooking Listing%s page for new bookings."
 msgstr "Provjeri %sBooking Listing%s stranicu ima li novih rezervacija."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1400
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1421
 #, php-format
 msgid "Configure booking %sSettings%s."
 msgstr "Promjeni %sPostavke%s rezervacije"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1405
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1426
 #, php-format
 msgid "Configure predefined set of your %sForm Fields%s."
 msgstr "Podesite pripremljeni skup vaših %sForm Fields%s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1411
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1432
 #, php-format
 msgid "Configure your predefined %sEmail Templates%s."
 msgstr "Podesite vaše pripremljene %sEmail Templates%s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1419
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1440
 msgid "Have a questions?"
 msgstr "Imate li pitanja?"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1423
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1444
 #, php-format
 msgid "Check out our %sHelp%s"
 msgstr "Vrijeme odjave %sHelp%s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1428
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1449
 #, php-format
 msgid "See %sFAQ%s."
 msgstr "Pogledaj %sFAQ%s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1433
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1454
 #, php-format
 msgid "Still having questions? Contact %sSupport%s."
 msgstr "Imate li još pitanja? Kontaktirajte %sSupport%s"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1442
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpbc-welcome.php:1463
 #, php-format
 msgid "Need even more functionality? Check %s higher versions %s"
 msgstr "Treba livam više funcijonalnosti? Provjerite %s višu inačicu %s."
@@ -7176,7 +7157,7 @@ msgid "months"
 msgstr "mjeseci"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:304
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2212
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2214
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:732
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:738
 msgid "Year"
@@ -7200,7 +7181,7 @@ msgstr "Svi datumi"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:311
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:424
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2070
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2072
 msgid "Next"
 msgstr "Slijedeće"
 
@@ -7228,7 +7209,7 @@ msgstr "Odjava na"
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:505
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:567
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:623
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1461
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1463
 msgid "Apply"
 msgstr "Primjeni"
 
@@ -7270,309 +7251,309 @@ msgstr "FAQ"
 msgid "Technical Support"
 msgstr "Tehnička Podrška"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1362
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1364
 msgid "Filter"
 msgstr "Filter"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1407
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1409
 msgid "Expand Advanced Filter"
 msgstr "Proširi Napredni filter"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1408
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1410
 msgid "Collapse Advanced Filter"
 msgstr "Sažmi Napredni filter"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1425
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1427
 msgid "Send email notification to customer after approval, cancellation or deletion of bookings"
 msgstr "Pošalji email potvrdu kupcu nakon odobrenja, otkazivanja ili brisanja rezervacije"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1426
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1428
 msgid "Emails sending"
 msgstr "Slanje email poruka"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1449
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1451
 msgid "Booking ID"
 msgstr "Rezervacija ID"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1458
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1460
 msgid "Refresh booking listing"
 msgstr "Osvježi popis rezervacija"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1462
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1464
 msgid "Reset filter to default values"
 msgstr "Resetiraj filter na default vrijednosti"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1503
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1505
 msgid "Any"
 msgstr "Bilo koje"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1531
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1533
 msgid "New bookings"
 msgstr "Nove rezervacije"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1534
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1536
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-widget.php:87
 msgid "Show"
 msgstr "Prikaži"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1546
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1548
 msgid "Creation"
 msgstr "Kreacija"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1580
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1582
 msgid "Order by"
 msgstr "Naručeno od"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1594
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1596
 msgid ""
 "Save filter settings as default template (Please, click Apply filter button, before saving!)"
 msgstr ""
 "Spremi filter postavke kao default predložak (Molimo, kliknite na dugme Primjeni Filter, prije "
 "spremanja!)"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1597
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1599
 msgid "Save as Default"
 msgstr "Spremi kao Default"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1602
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1604
 msgid "Delete your previously saved default filer template!"
 msgstr "Obriši sve prethodno spremljene default filter predloške!"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1605
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1607
 msgid "Delete template"
 msgstr "Obriši predložak"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1676
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1678
 msgid "Approve selected bookings"
 msgstr "Odobri odabrane rezervacije"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1680
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1987
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1682
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1989
 msgid "Approve"
 msgstr "Odobri"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1681
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1683
 msgid "Set selected bookings as pending"
 msgstr "Postavi odabrane rezervacije kao na čekanju"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1683
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1991
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1685
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1993
 msgid "Do you really want to set booking as pending ?"
 msgstr "Da li stvarno želite postaviti rezervacije kao na čekanju ?"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1686
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1992
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1688
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1994
 msgid "Reject"
 msgstr "Odbaci"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1689
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1691
 msgid "Delete selected bookings"
 msgstr "Obriši odabrane rezervacije"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1696
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1698
 msgid "Reason of cancellation"
 msgstr "Razlog poništenja"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1701
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1703
 msgid "Mark as read all bookings"
 msgstr "Označi kao pročitano sve rezervacije"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1705
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1707
 msgid "Read All"
 msgstr "Sve pročitano"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1706
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1708
 msgid "Mark as read selected bookings"
 msgstr "Označi kao pročitano odabrane rezervacije"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1710
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1712
 msgid "Read"
 msgstr "Pročitano"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1711
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1713
 msgid "Mark as Unread selected bookings"
 msgstr "Označi kao Nije pročitano odabrane rezervacije"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1715
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1929
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1717
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1931
 msgid "Unread"
 msgstr "Nije pročitano"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1760
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1762
 msgid "Booking Data"
 msgstr "Podaci o rezervaciji"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1761
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1763
 msgid "Booking Dates"
 msgstr "Rezervirani datumi"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1766
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1768
 msgid "Show ALL dates of booking"
 msgstr "Prikaži SVE datume rezervacija"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1771
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1773
 msgid "Show only check in/out dates"
 msgstr "Prikaži samo datume dolazak/odlazak"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1778
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1780
 msgid "Nothing found!"
 msgstr "Ništa nije nađeno!"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1812
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1814
 msgid "Resource not exist"
 msgstr "Sadržaj ne postoji"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1929
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1931
 msgid "Mark"
 msgstr "Označi"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1996
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:1998
 msgid "Do you really want to delete this booking ?"
 msgstr "Da li stvarno želite obrisati ovu rezervaciju ?"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2052
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2054
 msgid "Prev"
 msgstr "Pregled"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2201
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2233
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2203
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2235
 msgid "Show month"
 msgstr "Prikaži mjesec"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2204
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2236
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2206
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2238
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:727
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:736
 msgid "Month"
 msgstr "Mjesec"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2205
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2207
 msgid "Show 3 months"
 msgstr "Prikaži 3 mjeseca"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2208
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2210
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:731
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:737
 msgid "3 Months"
 msgstr "3 mjeseca"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2209
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2211
 msgid "Show year"
 msgstr "Prikaži godinu"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2218
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2252
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2220
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2254
 msgid "Calendar view mode"
 msgstr "Način izgleda kalendara"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2225
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2227
 msgid "Show day"
 msgstr "Prikaži dan"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2228
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2230
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:724
 msgid "Day"
 msgstr "Dan"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2229
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2231
 msgid "Show week"
 msgstr "Prikaži tjedan"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2232
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2234
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:725
 msgid "Week"
 msgstr "Tjedan"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2237
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2239
 msgid "Show 2 months"
 msgstr "Prikaži 2 mjeseca"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2240
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2242
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:729
 msgid "2 Months"
 msgstr "2 mjeseca"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2278
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2292
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2339
-msgid "Previous 4 weeks"
-msgstr "Prethodna 4 tjedna"
-
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2279
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2293
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2340
-msgid "Previous week"
-msgstr "Prethodni tjedan"
-
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2280
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2294
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2341
-msgid "Current week"
-msgstr "Trenutni tjedan"
+msgid "Previous 4 weeks"
+msgstr "Prethodna 4 tjedna"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2281
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2295
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2342
-msgid "Next week"
-msgstr "Slijedeći tjedan"
+msgid "Previous week"
+msgstr "Prethodni tjedan"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2282
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2296
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2343
+msgid "Current week"
+msgstr "Trenutni tjedan"
+
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2283
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2297
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2344
+msgid "Next week"
+msgstr "Slijedeći tjedan"
+
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2284
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2298
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2345
 msgid "Next 4 weeks"
 msgstr "Slijedeća 4 tjedna"
-
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2306
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2356
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2371
-msgid "Previous 3 months"
-msgstr "Prethodna 3 mjeseca"
-
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2307
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2357
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2372
-msgid "Previous month"
-msgstr "Prethodni mjesec"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2308
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2358
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2373
-msgid "Current month"
-msgstr "Trenutni mjesec"
+msgid "Previous 3 months"
+msgstr "Prethodna 3 mjeseca"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2309
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2359
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2374
-msgid "Next month"
-msgstr "Slijedeći mjesec"
+msgid "Previous month"
+msgstr "Prethodni mjesec"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2310
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2360
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2375
+msgid "Current month"
+msgstr "Trenutni mjesec"
+
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2311
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2361
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2376
+msgid "Next month"
+msgstr "Slijedeći mjesec"
+
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2312
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2362
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2377
 msgid "Next 3 months"
 msgstr "Slijedeća 3 mjeseca"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2324
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2326
 msgid "Previous 7 days"
 msgstr "Prethodnih 7 dana"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2325
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2327
 msgid "Previous day"
 msgstr "Prethodni dan"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2326
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2328
 msgid "Current day"
 msgstr "Trenutni dan"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2327
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2329
 msgid "Next day"
 msgstr "Slijedeći dan"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2328
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2330
 msgid "Next 7 days"
 msgstr "Slijedećih 7 dana"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2399
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-bk-lib.php:2401
 msgid "Calendar Navigation"
 msgstr "Navigacija Kalendarom"
 
@@ -7793,7 +7774,7 @@ msgstr "stranica s postavkama"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-class.php:584
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-class.php:663
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-functions.php:2283
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-functions.php:2284
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1207
 msgid "Settings"
 msgstr "Postavke"
@@ -7815,7 +7796,7 @@ msgid "Booking Calendar Settings"
 msgstr "Postavke kalendara rezervacija"
 
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-class.php:673
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-functions.php:2251
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-functions.php:2252
 #: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-settings-general.php:1166
 msgid "Bookings"
 msgstr "Rezervacije"
@@ -8036,11 +8017,11 @@ msgstr "ne"
 msgid "Booking system"
 msgstr "Booking sistem"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-functions.php:2391
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-functions.php:2392
 msgid "Warning! Some error occur, during sending registration request."
 msgstr "Upozorenje! Dogodila se pogreška prilikom slanja zahtjeva za registraciju."
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-functions.php:2396
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-functions.php:2397
 msgid ""
 "Please refresh this page and if the same error appear again contact support by email (with  info "
 "about order number and website) for finishing the registrations"
@@ -8048,11 +8029,11 @@ msgstr ""
 "Molimo osvježite ovu stranicu i ako se pojavi ista greška, kontaktirajte podršku putem e-pošte "
 "(s informacijom o broju narudžbe i internet stranici) za završnu obradu registracije"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-functions.php:2456
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-functions.php:2457
 msgid "version"
 msgstr "verzija"
 
-#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-functions.php:2458
+#: w:\www\home\dev\www\wp-content\plugins\booking\./lib/wpdev-booking-functions.php:2459
 #, php-format
 msgid "Add your %s on %swordpress.org%s, if you enjoyed by this plugin."
 msgstr "Dodajte vaš %s na %swordpress.org%s, ako uživate u korištenju ovog plugina."
@@ -8727,6 +8708,40 @@ msgstr ""
 msgid "%s - add the reason booking was cancelled, you can enter it before sending email, "
 msgstr ""
 "%s - dodaje razlog za otkazivanje rezervacije, vi to možete dodati prije slanja email poruke, "
+
+#~ msgid ""
+#~ "You can reset your active form template by selecting default %sform template%s at the top "
+#~ "toolbar. \n"
+#~ "                                                             Please select the form template "
+#~ "and click on %sReset%s button for resetting only active form (Booking Form or Content of "
+#~ "Booking Fields form).\n"
+#~ "                                                             Click  on %sBoth%s button if you "
+#~ "want to reset both forms: Booking Form and Content of Booking Fields form."
+#~ msgstr ""
+#~ "Možete resetirati predložak vaše aktivne forme tako što ćete odabrati default %spredložak "
+#~ "forme%s na vrhu alatne trake. \n"
+#~ "                                                             Molimo odaberite predložak forme "
+#~ "i kliknite na dugme %sResetiraj%s za resetiranje samo aktivne forme (Forma za rezervaciju ili "
+#~ "Sadržaj polja forme za rezervaciju).\n"
+#~ "                                                             Kliknite na dugme %sOboje%s ako "
+#~ "želite resetirati obje forme: Forma za rezervaciju i Sadržaj polja forme za rezervaciju."
+
+#~ msgid ""
+#~ "If you have no account on this system, please visit %s to create one. Simulator account "
+#~ "emulates the Sage Pay account as well as a Test and Live account."
+#~ msgstr ""
+#~ "Ako nemate račun na ovom sistemu, molimo posjetite %s da biste otvorili račun. Simulator "
+#~ "račun oponaša Sage Pay račun kao Test i Živi račun."
+
+#~ msgid "SIMULATOR"
+#~ msgstr "SIMULATOR"
+
+#~ msgid ""
+#~ "Select SIMULATOR for the Simulator expert system, TEST for the Test Server and LIVE in the "
+#~ "live environment"
+#~ msgstr ""
+#~ "Odaberite SIMULATOR za Simulator ekspertni sistem, TEST za Test Server i UŽIVO za živo "
+#~ "okruženje"
 
 #, fuzzy
 #~ msgid "Events"

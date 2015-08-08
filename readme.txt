@@ -3,8 +3,8 @@ Contributors: wpdevelop
 Donate link: http://wpbookingcalendar.com/buy/
 Tags:  booking, booking calendar, accommodations, appointment, availability, availability calendar, bed and breakfast, booking form, booking system, bookings, calendar, contact form, event, event calendar, events, hotel, meeting, online booking calendar, online reservation, reservation, reservation plugin, rooms, schedule, scheduling
 Requires at least: 3.3
-Tested up to: 4.2
-Stable tag: 5.4.1
+Tested up to: 4.3
+Stable tag: 5.4.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ Booking Calendar plugin will enable **online booking services** for your site.
 It's highly supported, *oldest ([since 2009](http://wpbookingcalendar.com/changelog/)) booking wordpress plugin* with **intuitive interface** and **flexible functionality**, which is possible to use in wide range of businesses.
 >[Plugin Homepage](http://wpbookingcalendar.com/ "Booking Calendar Homepage") | [Features](http://wpbookingcalendar.com/features/ "Features") | [Support Forum](http://wpbookingcalendar.com/support/ "Support") | [FAQ](http://wpbookingcalendar.com/faq/ "FAQ on Plugin site") | [Premium Demos](http://wpbookingcalendar.com/demo/ "Live Demos of Premium versions")
 
-Your website visitors can **check availability** of **properties** *(apartments, houses, hotel rooms, etc.)* or any **services** you offer and **make a booking** in a minute.
+Your website visitors can **check availability** of **property** *(like apartment, house, hotel room, etc.)* or any **service** you offer and **make a booking** in a minute.
 
   
 Your Customers will be able to:  
@@ -152,6 +152,16 @@ If you have any further questions, please fill free to <a href="mailto:support@w
 11. **Calendar Skins**. Select calendar skin for better fitting to your web-site design.
 
 == Changelog ==
+= 5.4.2 =
+- Features and issue fixings in All versions:
+ * Updated Swedish translation [100% Completed] by Jan Österling
+ * Updated Norwegian translation [100% Completed] by Patrick Schneider
+ * CSS improvements.
+- Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
+ * Updated **"Sage Pay"** payment gateway for using new protocol v3.00 instead of v2.23 *(Business Small/Medium/Large, MultiUser)*
+ * **Fix** issue of correctly showing currency (GBP) symbol at the payment form. *(Business Small/Medium/Large, MultiUser)*
+ * **Fix** issue of correctly showing additional cost of the booking, if visitor edit this booking (after  clicking on edit booking link from email), and this booking relative to  the booking resource,  that have as default some custom booking form (not standard booking form). *(Business Medium/Large, MultiUser)*
+
 = 5.4.1 =
 - Features and issue fixings in All versions:
  * Updated Italian translation [100% Completed] by Fabrizio Pecorelli, Astolfo Vesci
@@ -450,7 +460,7 @@ If you have any further questions, please fill free to <a href="mailto:support@w
 For more information, see the [full release notes](http://wpbookingcalendar.com/changelog/).
 
 == Upgrade Notice ==
-= 5.4.1 =
+= 5.4 =
 Google Calendar Events importing. Many other improvements.
 
 == Languages ==
@@ -472,8 +482,8 @@ Plugin supports following languages:
 - Croatian [100% Completed]    
 - German [100% Completed]
 - Swedish [100% Completed]   
+- Norwegian [100% Completed]
 - Brazilian Portuguese [95% Completed]    
-- Norwegian [69% Completed]
 - Hebrew [17% Completed]
 - Belorussian [12% Completed]
 
