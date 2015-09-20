@@ -87,6 +87,11 @@ function init_datepick_cal(bk_type,  date_approved_par, my_num_month, start_day_
                 var my_test_date = new Date( wpdev_bk_today[0],(wpdev_bk_today[1]-1), wpdev_bk_today[2] ,0,0,0 );  //Get today           
                 if ( (days_between( date, my_test_date)) < block_some_dates_from_today ) 
                     return [false, 'cal4date-' + class_day +' date_user_unavailable']; 
+                
+                if( typeof( wpbc_available_days_num_from_today  ) !== 'undefined')
+                    if ( parseInt( '0' + wpbc_available_days_num_from_today ) > 0 )
+                        if ( (days_between( date, my_test_date)) > parseInt( '0' + wpbc_available_days_num_from_today ) ) 
+                            return [false, 'cal4date-' + class_day +' date_user_unavailable']; 
             }
 
             if (typeof( is_this_day_available ) == 'function') {
@@ -286,6 +291,7 @@ function init_datepick_cal(bk_type,  date_approved_par, my_num_month, start_day_
                     changeMonth: false, 
                     changeYear: false,
                     minDate: bkMinDate, maxDate: bkMaxDate, //'1Y',
+                    //minDate: '01.01.2016', maxDate: '31.12.2016',             // Ability to set any  start and end date in calendar
                     showStatus: false,
                     multiSeparator: ', ',
                     closeAtTop: false,
@@ -583,7 +589,7 @@ function mybooking_submit( submit_form , bk_type, wpdev_active_locale){
 
             // Validation Check --- Email correct filling field
             if ( element.className.indexOf('wpdev-validates-as-email') !== -1 ){                
-                var reg = /^([A-Za-z0-9_\-\.])+\@([A-Za-z0-9_\-\.])+\.([A-Za-z]{2,})$/;
+                var reg = /^([A-Za-z0-9_\-\.\+])+\@([A-Za-z0-9_\-\.])+\.([A-Za-z]{2,})$/;
                 if ( inp_value != '' )
                     if(reg.test(inp_value) == false) {showErrorMessage( element , message_verif_emeil);return;}
             }
@@ -774,9 +780,11 @@ function send_ajax_submit(bk_type,formdata,captcha_chalange,user_captcha,is_send
 
 // Show Error Message in Booking Form  at Front End
 function showErrorMessage( element , errorMessage) {
-
-    // bk_form_step_click(); // rollback  to 1st  step,  if system  will show warning and booking form  is using this customization: in the Exmaple #2 here: http://wpbookingcalendar.com/faq/customize-booking-form-for-having-several-steps-of-reservation/ 
-
+    
+    if(typeof( bk_form_step_click ) == 'function') {
+        bk_form_step_click();                                                   // rollback  to 1st  step,  if system  will show warning and booking form  is using this customization: in the Exmaple #2 here: http://wpbookingcalendar.com/faq/customize-booking-form-for-having-several-steps-of-reservation/ 
+    }
+    
     makeScroll( element );
 
     jQuery("[name='"+ element.name +"']")
@@ -822,6 +830,10 @@ function showErrorMessage( element , errorMessage) {
  * @param {type} message_type "" | "alert-error" | "alert-success" | "alert-info"
  */
 function showMessageUnderElement( element , errorMessage , message_type) {
+    
+    if(typeof( bk_form_step_click ) == 'function') {
+        bk_form_step_click();                                                   // rollback  to 1st  step,  if system  will show warning and booking form  is using this customization: in the Exmaple #2 here: http://wpbookingcalendar.com/faq/customize-booking-form-for-having-several-steps-of-reservation/ 
+    }
     
      makeScroll( element );
     

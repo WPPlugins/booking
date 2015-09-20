@@ -11,7 +11,7 @@ class wpdev_booking {
     var $wpdev_bk_personal;
     var $captcha_instance;
 
-    function wpdev_booking() {
+    function __construct() {
 
         // Add settings top line before all other menu items.
         add_bk_action('wpdev_booking_settings_top_menu', array($this, 'settings_menu_top_line'));
@@ -888,26 +888,75 @@ class wpdev_booking {
         if (! empty($dates_approve))
             foreach ($dates_approve as $my_date) {
             
-//                ////////////////////////////////////////////////////////////////
-//                // Extend unavailbale interval to extra 1 hour; cleaning time,  or any other service time
-//                if ( substr( $my_date->booking_date, -1 ) == '1' )
-//                    $my_date->booking_date = date( 'Y-m-d H:i:s', strtotime( '-1 hour', strtotime( $my_date->booking_date ) ) );
-//                if ( substr( $my_date->booking_date, -1 ) == '2' )
-//                    $my_date->booking_date = date( 'Y-m-d H:i:s', strtotime( '+1 hour', strtotime( $my_date->booking_date ) ) );
-//                
-//                // Fix overlap of previous times
-//                if ( $my_previous_date !== false ) {
-//                    if (
-//                           ( substr( $my_date->booking_date, -1 ) == '1' ) 
-//                        && ( substr( $my_previous_date, -1 ) == '2' )    
-//                        && ( strtotime( $my_previous_date ) >= strtotime( $my_date->booking_date )  )                                
-//                       ) {
-//                        $my_date->booking_date = date( 'Y-m-d H:i:s', strtotime( '-1 second', strtotime( $my_previous_date ) ) );
-//                    }                    
-//                }
-//                $my_previous_date = $my_date->booking_date;
-//                ////////////////////////////////////////////////////////////////
+                ////////////////////////////////////////////////////////////////
+                // Extend unavailbale interval to extra hours; cleaning time, or any other service time
+                /*
+                $extra_hours_in  = 1;
+                $extra_hours_out = 1;
+                if ( substr( $my_date->booking_date, -1 ) == '1' )
+                    $my_date->booking_date = date( 'Y-m-d H:i:s', strtotime( '-' . $extra_hours_in  . ' hour', strtotime( $my_date->booking_date ) ) );
+                if ( substr( $my_date->booking_date, -1 ) == '2' )
+                    $my_date->booking_date = date( 'Y-m-d H:i:s', strtotime( '+' . $extra_hours_out . ' hour', strtotime( $my_date->booking_date ) ) );
                 
+                // Fix overlap of previous times
+                if ( $my_previous_date !== false ) {
+                    if (
+                           ( substr( $my_date->booking_date, -1 ) == '1' ) 
+                        && ( substr( $my_previous_date, -1 ) == '2' )    
+                        && ( strtotime( $my_previous_date ) >= strtotime( $my_date->booking_date )  )                                
+                       ) {
+                        $my_date->booking_date = date( 'Y-m-d H:i:s', strtotime( '-1 second', strtotime( $my_previous_date ) ) );
+                    }                    
+                }
+                $my_previous_date = $my_date->booking_date;
+                /**/
+                ////////////////////////////////////////////////////////////////                            
+                // Extend unavailbale interval to extra DAYS
+                /*
+                $extra_days_in  = 0;
+                $extra_days_out = 21;
+                $initial_check_in_day = $initial_check_out_day = false;
+                if ( substr( $my_date->booking_date, -1 ) == '1' )  {
+                    $initial_check_in_day = $my_date->booking_date;
+                    $my_date->booking_date = date( 'Y-m-d H:i:s', strtotime( '-' . $extra_days_in . ' day', strtotime( $my_date->booking_date ) ) );
+                } 
+                if ( substr( $my_date->booking_date, -1 ) == '2' ) {
+                    $initial_check_out_day = $my_date->booking_date;
+                    $my_date->booking_date = date( 'Y-m-d H:i:s', strtotime( '+' . $extra_days_out . ' day', strtotime( $my_date->booking_date ) ) );                        
+                } 
+
+                // Fix overlap of previous times
+                if ( $my_previous_date !== false ) {
+                    if (
+                           ( substr( $my_date->booking_date, -1 ) == '1' ) 
+                        && ( substr( $my_previous_date, -1 ) == '2' )    
+                        && ( strtotime( $my_previous_date ) >= strtotime( $my_date->booking_date )  )                                
+                       ) {
+                        $my_date->booking_date = date( 'Y-m-d H:i:s', strtotime( '-1 second', strtotime( $my_previous_date ) ) );
+                    }                    
+                }
+                $my_previous_date = $my_date->booking_date;
+
+                if ( $initial_check_in_day !== false )
+                    for ( $di = 0; $di < $extra_days_in; $di++ ) {
+                        $my_block_date = date( 'Y-m-d', strtotime( '-' . $di . ' day', strtotime( $initial_check_in_day ) ) );
+                        $my_dt = explode( '-', $my_block_date );
+                        array_push( $dates_array , $my_dt );
+                        array_push( $time_array , array( '00', '00', '00' ) );                        
+                    }
+
+                if (  $initial_check_out_day !== false )
+                    for ( $di = 0; $di < $extra_days_out; $di++ ) {
+                        $my_block_date = date( 'Y-m-d', strtotime( '+' . $di . ' day', strtotime( $initial_check_out_day ) ) );        
+                        $my_dt = explode( '-', $my_block_date );
+                        array_push( $dates_array , $my_dt );
+                        array_push( $time_array , array( '00', '00', '00' ) );                        
+                    }
+                 
+                /**/
+                ////////////////////////////////////////////////////////////////
+                
+            
                 $my_date = explode(' ',$my_date->booking_date);
                 
                 $my_dt = explode('-',$my_date[0]);
@@ -1802,7 +1851,13 @@ class wpdev_booking {
                                     if (visible_booking_id_on_page_num !== null ) {
                                         for (var i=0;i< visible_booking_id_on_page_num ;i++){
                                           if ( visible_booking_id_on_page[i]=="booking_form_div'.$my_boook_type.'" ) {
-                                              document.getElementById("'.$my_random_id.'").innerHTML = "'.sprintf(__('%sWarning! Booking calendar for this booking resource are already at the page, please check more about this issue at %sthis page%s','wpdev-booking'),"<span style='color:#A00;font-size:10px;'>","<a target='_blank' href='http://wpbookingcalendar.com/faq/why-the-booking-calendar-widget-not-show-on-page/'>",'</a></span>').'";
+                                              document.getElementById("'.$my_random_id.'").innerHTML = "<span style=\'color:#A00;font-size:10px;\'>'.                                                      
+                                                       sprintf( esc_js( __('%sWarning! Booking calendar for this booking resource are already at the page, please check more about this issue at %sthis page%s', 'wpdev-booking') )
+                                                                , ''
+                                                                , ''
+                                                                , ': http://wpbookingcalendar.com/faq/why-the-booking-calendar-widget-not-show-on-page/'                                                            
+                                                        ) 
+                                                .'</span>";
                                               jQuery("#'.$my_random_id.'").animate( {opacity: 1}, 10000 ).fadeOut(5000);
                                               return;
                                           }
@@ -2084,7 +2139,7 @@ class wpdev_booking {
     function wpdev_booking_activate() {
         update_bk_option( 'booking_activation_process','On');
 
-        update_bk_option( 'booking_version_num',WP_BK_VERSION_NUM);
+        //update_bk_option( 'booking_version_num',WP_BK_VERSION_NUM);             //FixIn:5.4.2
         
         $version = get_bk_version();
         $is_demo = wpdev_bk_is_this_demo();
@@ -2334,6 +2389,8 @@ class wpdev_booking {
         // if( $this->wpdev_bk_personal !== false )  $this->wpdev_bk_personal->pro_activate();
         make_bk_action('wpdev_booking_activation');
 
+        update_bk_option( 'booking_version_num',WP_BK_VERSION_NUM);             //FixIn:5.4.2
+        
         // Examples in demos
         if ( $is_demo ) {  $this->createExamples4Demo(); }
         

@@ -3,8 +3,8 @@
 // BookingWidget Class
 class BookingWidget extends WP_Widget {
     /** constructor */
-    function BookingWidget() {
-        parent::WP_Widget(false, $name = 'Booking Calendar');
+    function __construct() {
+        parent::__construct(false, $name = 'Booking Calendar');
     }
 
     /** @see WP_Widget::widget */

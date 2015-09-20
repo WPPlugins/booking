@@ -52,7 +52,7 @@ var wpbc_active_locale                  = wpbc_global1.wpbc_active_locale;
 if (typeof wpbc_global2 !== 'undefined') {
     var message_time_error              = wpbc_global2.message_time_error;
 }
-if (typeof wpbc_global3 !== 'undefined') {
+if (typeof wpbc_global3 !== 'undefined') {    
     var bk_1click_mode_days_num         = wpbc_define_var( wpbc_global3.bk_1click_mode_days_num ); 
     var bk_1click_mode_days_start       = wpbc_define_var( wpbc_global3.bk_1click_mode_days_start ); 
     var bk_2clicks_mode_days_min        = wpbc_define_var( wpbc_global3.bk_2clicks_mode_days_min ); 
@@ -69,6 +69,7 @@ if (typeof wpbc_global3 !== 'undefined') {
     var bk_show_info_in_form = wpbc_define_var( wpbc_global3.bk_show_info_in_form );
 }
 if (typeof wpbc_global4 !== 'undefined') {
+    var wpbc_available_days_num_from_today = wpbc_define_var( wpbc_global4.wpbc_available_days_num_from_today ); 
     var bk_cost_depends_from_selection_line1        = wpbc_global4.bk_cost_depends_from_selection_line1;
     var bk_cost_depends_from_selection_line2        = wpbc_global4.bk_cost_depends_from_selection_line2;
     var bk_cost_depends_from_selection_line3        = wpbc_global4.bk_cost_depends_from_selection_line3;

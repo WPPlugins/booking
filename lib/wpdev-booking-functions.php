@@ -515,8 +515,18 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
      * @return 0|1
      */
     function wpbc_is_table_exists( $tablename ) {
+        
         global $wpdb;
-        if ( (! empty($wpdb->prefix) ) && ( strpos($tablename, $wpdb->prefix) === false ) ) $tablename = $wpdb->prefix . $tablename ;
+        
+        if ( (! empty($wpdb->prefix) ) && ( strpos($tablename, $wpdb->prefix) === false ) ) 
+            $tablename = $wpdb->prefix . $tablename ;
+        
+        $sql_check_table = $wpdb->prepare("SHOW TABLES LIKE %s" , $tablename ); //FixIn 5.4.3
+        
+        $res = $wpdb->get_results( $sql_check_table );
+        
+        return count($res);                                                     //FixIn 5.4.3
+        /*
         $sql_check_table = $wpdb->prepare("
             SELECT COUNT(*) AS count
             FROM information_schema.tables
@@ -524,7 +534,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
             AND table_name = %s " , $tablename );
 
         $res = $wpdb->get_results( $sql_check_table );
-        return $res[0]->count;
+        return $res[0]->count;*/
     }
 
     
@@ -1206,7 +1216,9 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
      */
     function wpbc_format_email_address( $wpbc_mail, $booking_form_show = array() ) {
         
-        if  ( ( strpos($wpbc_mail, '<') === false ) &&
+        //FixIn:5.4.3
+        if  (  WP_BK_USE_TITLES_IN_EMAILS && 
+              ( strpos($wpbc_mail, '<') === false ) &&
               ( strpos($wpbc_mail, ';') === false ) &&
               ( strpos($wpbc_mail, ',') === false )  
             ) {
@@ -1236,7 +1248,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
         
         $wpbc_email_return_path = new wpbc_email_return_path();
         
-        $mail_recipient = str_replace( '"', '', $mail_recipient );
+        // $mail_recipient = str_replace( '"', '', $mail_recipient );           //FixIn:5.4.3
         
         @wp_mail($mail_recipient, $mail_subject, $mail_body, $mail_headers);
         
@@ -1287,7 +1299,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                                                          'check_in_date' => $my_check_in_date,
                                                          'check_out_date' => $my_check_out_date,
                                                          'dates_count' => count($my_dates4emeil_check_in_out),
-                                                         'cost' => (isset($res->cost))?$res->cost:'',
+                                                         'cost' => (isset($res->cost))?wpdev_bk_cost_number_format($res->cost):'',
                                                          'siteurl' => htmlspecialchars_decode( '<a href="'.home_url().'">' . home_url() . '</a>'),
                                                          'resource_title'=> apply_bk_filter('wpdev_check_for_active_language', $bk_title ),
                                                          'bookingtype' => apply_bk_filter('wpdev_check_for_active_language', $bk_title ),
@@ -1335,8 +1347,12 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                         wpbc_wp_mail( $mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers);                 
                       }
 
-                // Send copy to Admin      
-                $mail_headers_for_admin = "From: $mail_recipient\nContent-Type: text/html\n";                
+                // Send copy to Admin 
+                if ( WP_BK_STRICTLY_FROM_EMAILS ) 
+                    $mail_headers_for_admin = $mail_headers;
+                else                      
+                    $mail_headers_for_admin = "From: $mail_recipient\nContent-Type: text/html\n";                
+                
                 $mail_recipient =  htmlspecialchars_decode( get_bk_option( 'booking_email_reservation_adress') );
                 $is_email_approval_send_copy_to_admin = get_bk_option( 'booking_is_email_approval_send_copy_to_admin' );
                 
@@ -1399,7 +1415,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                                                          'check_in_date' => $my_check_in_date,
                                                          'check_out_date' => $my_check_out_date,
                                                          'dates_count' => count($my_dates4emeil_check_in_out),
-                                                         'cost' => (isset($res->cost))?$res->cost:'',
+                                                         'cost' => (isset($res->cost))?wpdev_bk_cost_number_format($res->cost):'',
                                                          'siteurl' => htmlspecialchars_decode( '<a href="'.home_url().'">' . home_url() . '</a>'),
                                                          'resource_title'=> apply_bk_filter('wpdev_check_for_active_language', $bk_title ),
                                                          'bookingtype' => apply_bk_filter('wpdev_check_for_active_language', $bk_title ),
@@ -1440,8 +1456,11 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                         wpbc_wp_mail( $mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers);
 
                 }
-
-                $mail_headers_for_admin = "From: $mail_recipient\nContent-Type: text/html\n";
+                
+                if ( WP_BK_STRICTLY_FROM_EMAILS ) 
+                    $mail_headers_for_admin = $mail_headers;
+                else
+                    $mail_headers_for_admin = "From: $mail_recipient\nContent-Type: text/html\n";
                 // Send to the Admin also
                 $mail_recipient =  htmlspecialchars_decode( get_bk_option( 'booking_email_reservation_adress') );
                 $is_email_deny_send_copy_to_admin = get_bk_option( 'booking_is_email_deny_send_copy_to_admin' );
@@ -1480,6 +1499,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
         $my_check_out_date = change_date_format($my_dates4emeil_check_in_out[ count($my_dates4emeil_check_in_out)-1 ] );
 
         $my_cost = apply_bk_filter('get_booking_cost_from_db', '', $booking_id);
+        $my_cost = wpdev_bk_cost_number_format( $my_cost );
         
         $booking_form_show = get_form_content( $formdata,
                                                $bktype,
@@ -1524,7 +1544,10 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 
             }
 
-            $mail_headers_for_admin = "From: $mail_recipient\nContent-Type: text/html\n";
+            if ( WP_BK_STRICTLY_FROM_EMAILS ) 
+                $mail_headers_for_admin = $mail_headers;
+            else
+                $mail_headers_for_admin = "From: $mail_recipient\nContent-Type: text/html\n";
             // Send to the Admin also
             $mail_recipient =  htmlspecialchars_decode( get_bk_option( 'booking_email_reservation_adress') );
             $is_email_modification_send_copy_to_admin = get_bk_option( 'booking_is_email_modification_send_copy_to_admin' );
@@ -1562,7 +1585,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
         $my_check_out_date = change_date_format($my_dates4emeil_check_in_out[ count($my_dates4emeil_check_in_out)-1 ] );
 
         $my_cost = apply_bk_filter('get_booking_cost_from_db', '', $booking_id);
-
+        $my_cost = wpdev_bk_cost_number_format( $my_cost );
+        
         $booking_form_show = get_form_content( $formdata,
                                                $bktype,
                                                '',
@@ -1587,6 +1611,11 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
         $mail_body_to_send = str_replace('[moderatelink]', htmlspecialchars_decode(
                 '<a href="'. admin_url( 'admin.php?page='. WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME .'wpdev-booking&view_mode=vm_listing&tab=actions&wh_booking_id='. $booking_id ) . '">'
                 . __('here','wpdev-booking') . '</a>'), $mail_body_to_send);
+        
+//        $mail_body_to_send = str_replace('[moderatelink]', htmlspecialchars_decode(
+//                '<a href="'. admin_url( 'admin.php?page='. WPDEV_BK_PLUGIN_DIRNAME . urlencode('/'). WPDEV_BK_PLUGIN_FILENAME .'wpdev-booking'.urlencode('&').'view_mode=vm_listing'.urlencode('&').'tab=actions'.urlencode('&').'wh_booking_id='. $booking_id ) . '">'
+//                . __('here','wpdev-booking') . '</a>'), $mail_body_to_send);
+        
         $mail_body_to_send = apply_bk_filter('wpdev_booking_set_booking_edit_link_at_email', $mail_body_to_send, $booking_id );
 
         $mail_subject_to_send = replace_bk_shortcodes_in_form($mail_subject_to_send, $booking_form_show['_all_fields_'], true);
@@ -1699,6 +1728,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 
     }
 
+    
     // Payment request Email
     function sendPaymentRequestEmail($booking_id, $bktype, $formdata, $reason = '' ){
 
@@ -1724,7 +1754,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
         $my_check_out_date = change_date_format($my_dates4emeil_check_in_out[ count($my_dates4emeil_check_in_out)-1 ] );
 
         $my_cost = apply_bk_filter('get_booking_cost_from_db', '', $booking_id);
-
+        $my_cost = wpdev_bk_cost_number_format( $my_cost );
+        
         $booking_form_show = get_form_content( $formdata,
                                                $bktype,
                                                '',
@@ -1769,8 +1800,11 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
             if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
                 wpbc_wp_mail( $mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers);
 
-
-            $mail_headers_for_admin = "From: $mail_recipient\nContent-Type: text/html\n";
+            if ( WP_BK_STRICTLY_FROM_EMAILS ) 
+                $mail_headers_for_admin = $mail_headers;
+            else
+                $mail_headers_for_admin = "From: $mail_recipient\nContent-Type: text/html\n";
+            
             // Send to the Admin also
             $is_email_payment_request_send_copy_to_admin = get_bk_option( 'booking_is_email_payment_request_send_copy_to_admin' );
             $mail_recipient =  htmlspecialchars_decode( get_bk_option( 'booking_email_reservation_adress') );

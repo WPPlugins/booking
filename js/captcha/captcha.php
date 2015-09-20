@@ -27,7 +27,7 @@ Author URI: http://ideasilo.wordpress.com/
 
 class wpdevReallySimpleCaptcha {
 
-	function wpdevReallySimpleCaptcha() {
+	function __construct() {
 
 		/* Characters available in images */
 		$this->chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';

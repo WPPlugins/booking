@@ -7,7 +7,10 @@
     margin: 15px auto;
     padding: 15px 10px;
     text-align: center;
-    width: 100%;
+    
+    width: 80%;
+    line-height: 1.5em;
+    padding: 10px 10% 14px !important;
 }
 .submiting_content.wpdev-help-message.alert {
     color:#093;

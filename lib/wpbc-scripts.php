@@ -52,7 +52,7 @@ function wpbc_define_js_vars( $where_to_load = 'both' ) {
         , 'wpdev_bk_plugin_filename' => WPDEV_BK_PLUGIN_FILENAME 
         , 'bk_days_selection_mode' => ( ( get_bk_option('booking_type_of_day_selections') == 'range' ) ? get_bk_option('booking_range_selection_type') : get_bk_option( 'booking_type_of_day_selections') )     /* {'single', 'multiple', 'fixed', 'dynamic'} */
         , 'wpdev_bk_personal' =>  ( (class_exists('wpdev_bk_personal')) ? '1' : '0' )
-        , 'block_some_dates_from_today' =>  get_bk_option('booking_unavailable_days_num_from_today')        
+        , 'block_some_dates_from_today' =>  get_bk_option('booking_unavailable_days_num_from_today') 
         , 'message_verif_requred' => esc_js(__('This field is required', 'wpdev-booking'))
         , 'message_verif_requred_for_check_box' => esc_js(__('This checkbox must be checked', 'wpdev-booking'))
         , 'message_verif_requred_for_radio_box' => esc_js(__('At least one option must be selected', 'wpdev-booking'))

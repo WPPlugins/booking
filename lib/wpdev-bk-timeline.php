@@ -197,7 +197,7 @@ function wpdev_bk_timeline_booking_row( $current_resource_id, $start_date, $book
 
             $real_date = mktime(0, 0, 0, $start_month, ($start_day+$d_inc) , $start_year);
 
-            if (date('m.d.Y') == date("m.d.Y", $real_date) ) $is_today = ' today_date ';
+            if ( date_i18n('m.d.Y') == date_i18n("m.d.Y", $real_date) ) $is_today = ' today_date ';
             else  $is_today = '';
 
             $yy = date("Y", $real_date);    //2012
@@ -519,7 +519,7 @@ function wpdev_bk_timeline_header_row( $start_date = false ) {
 
                     $real_date = mktime(0, 0, 0, $start_month, ($start_day+$d_inc) , $start_year);
 
-                    if (date('m.d.Y') == date("m.d.Y", $real_date) ) $is_today = ' today_date ';
+                    if ( date_i18n('m.d.Y') == date_i18n("m.d.Y", $real_date) ) $is_today = ' today_date ';
                     else  $is_today = '';
  
                     $yy = date("Y", $real_date);    //2012

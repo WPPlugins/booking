@@ -1424,7 +1424,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                 <fieldset>
                     <label for="is_send_email_for_pending" style="display: inline-block;vertical-align: middle;margin: 10px 5px;color: #777777;"    >
                         <input type="checkbox" checked="CHECKED" id="is_send_email_for_pending" name="is_send_email_for_pending"  rel="tooltip" class="tooltip_top"  
-                            data-original-title="<?php _e('Send email notification to customer after approval, cancellation or deletion of bookings'); ?>"
+                            data-original-title="<?php _e('Send email notification to customer after approval, cancellation or deletion of bookings','wpdev-booking'); ?>"
                         /><?php _e('Emails sending','wpdev-booking') ?>
                     </label>
                 </fieldset>
@@ -2569,7 +2569,11 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 
                     if ( isset( $time_array[$ddate]['end'][$ttime_round]  )) // array
                         foreach ($time_array[$ddate]['end'][$ttime_round] as $toDelete) {
-                          $fill_this_date=array_diff($fill_this_date, array($toDelete));
+                        
+                            if ( ! empty($fill_this_date) ) { 
+                                $fill_this_date=array_diff($fill_this_date, array($toDelete));
+                            }
+                          
                         }
                           
 

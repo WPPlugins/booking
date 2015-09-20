@@ -1,10 +1,10 @@
-﻿=== Booking Calendar ===
+=== Booking Calendar ===
 Contributors: wpdevelop
 Donate link: http://wpbookingcalendar.com/buy/
 Tags:  booking, booking calendar, accommodations, appointment, availability, availability calendar, bed and breakfast, booking form, booking system, bookings, calendar, contact form, event, event calendar, events, hotel, meeting, online booking calendar, online reservation, reservation, reservation plugin, rooms, schedule, scheduling
 Requires at least: 3.3
 Tested up to: 4.3
-Stable tag: 5.4.2
+Stable tag: 5.4.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -152,6 +152,37 @@ If you have any further questions, please fill free to <a href="mailto:support@w
 11. **Calendar Skins**. Select calendar skin for better fitting to your web-site design.
 
 == Changelog ==
+= 5.4.3 =
+- Features and issue fixings in All versions:
+ * **New** Hungarian translation [100% Completed] by István Vincze
+ * **New** Finnish translation [100% Completed] by Jukka Turunen
+ * **New** Catalan translation [100% Completed] by Fiiiu - Gerard H. Serra
+ * **Improvement** Plugin will send emails with "From" address, that  defined in "From" field at Booking > Settings > Emails page. If you define constant  WP_BK_STRICTLY_FROM_EMAILS to false at ../lib/wpbc-constants.php file, then sending the copy of Confirmation email to admin, sends a "from" field of email not the email of server, but email from the person, who made reservation. Its useful for "reply to this emails", but when receiving such email, Yahoo mail for instance rejects it, and google mail puts a warning about fishing etc. Check  more [here](http://wpbookingcalendar.com/support/comment-page-296/#comment-10881)
+ * **Improvement** Removing PHP4 style constructors, for support WordPress 4.3 update.
+ * Ability to define constant WP_BK_USE_TITLES_IN_EMAILS in wpbc-constants.php. If true, then system try to send emails in format "Jo Smith" <josmith@server.com>  If false,  then  system  try to send emails in format josmith@server.com . Some servers does not support or generate issues for first email format. 
+ * Fix possible JavaScript Error: "SyntaxError: missing ; before statement" (and because of that do  not show calendar),  if some third party plugin override links incorrectly.  Please check  more [here](http://wpbookingcalendar.com/support/comment-page-297/#comment-10906)
+ * Fix ability  to  use "+" sign in the email fields during booking process. Please read more [here](http://wpbookingcalendar.com/support/comment-page-299/#comment-10968)
+ * Fix issue of showing "today" date in Calendar Overview page based on website timezone,  and not server timezone. 
+ * CSS improvements.
+- Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
+ * **New** Limit available days from today. Select number of available days in calendar start from today. *(Business Medium/Large, MultiUser)*
+ * **New** Ability to define number times of usage coupon codes for discounts *(Business Large, MultiUser)*
+ * **New** Ability to edit exist coupon codes for discounts *(Business Large, MultiUser)*
+ * **Improvement** Do not highlight next date(s), when mouse-over on already selected date. Please check  more [here](http://wpbookingcalendar.com/support/comment-page-296/#comment-10859) *(Business Small/Medium/Large, MultiUser)*
+ * **Improvement** Do not highlight date(s), when mouse outside of calendar. Please check  more [here](http://wpbookingcalendar.com/support/comment-page-296/#comment-10859) *(Business Small/Medium/Large, MultiUser)*
+ * **Improvement** Do not update the cost in the *cost correction field*, if admin edit this booking. *(Business Medium/Large, MultiUser)* 
+ * **Improvement** Prevent of showing any hints (costs, dates...), if selected only *Check In* day, while using range days selection mode using 2 mouse clicks *(Business Medium/Large, MultiUser)* 
+ * **Improvement** Rollback to 1st step, if system will show warning and booking form is using customization of having several steps wizard form. *(Personal, Business Small/Medium/Large, MultiUser)*
+ * **Improvement** Ability  to  show the title of booking resources in booking form (as hint). You can use this shortcode [resource_title_hint] to  show the title of current booking resource.  *(Business Medium/Large, MultiUser)*
+ * **Improvement** showing booking details in payment form. *(Business Medium/Large, MultiUser)*
+ * **Fix** issue for ability to activate users in MultiUser version, while active French translation  of Booking Calendar. *(Business Medium/Large, MultiUser)*  
+ * **Fix** issue for ability to add new "Valuation days" cost settings in French version  of Booking Calendar. *(Business Medium/Large, MultiUser)*  
+ * **Fix** issue of range days selection, when activated specific week days as start days and we have some booked days after our selected date. More [here](http://wpbookingcalendar.com/support/comment-page-290/#comment-10761) *(Business Small/Medium/Large, MultiUser)*
+ * **Fix** issue of correct showing some special symbols during exporting bookings to CSV file. *(Personal, Business Small/Medium/Large, MultiUser)*
+ * **Fix** issue relative to the old times season filters  that can exist  in some old versions *(Business Medium/Large, MultiUser)*
+ * **Fix** issue of **showing cost in correct cost format** (using decimal and thousands separators) **in emails** *(Business Small/Medium/Large, MultiUser)*
+ * **Fix** issue of too many redirects, if upgraded from free to paid version,  and use MySQL version older than 5.0
+
 = 5.4.2 =
 - Features and issue fixings in All versions:
  * Updated Swedish translation [100% Completed] by Jan Österling
@@ -483,9 +514,12 @@ Plugin supports following languages:
 - German [100% Completed]
 - Swedish [100% Completed]   
 - Norwegian [100% Completed]
+- Hungarian [100% Completed]
+- Finnish [100% Completed]
+- Catalan [100% Completed]
 - Brazilian Portuguese [95% Completed]    
 - Hebrew [17% Completed]
-- Belorussian [12% Completed]
+- Belorussian [11% Completed]
 
 
 Please recheck the status of each translation, before using plugin. 

@@ -465,6 +465,7 @@ function wpdev_bk_settings_general() {
                             </td>
                         </tr>
 
+                        <?php do_action('settings_calendar_unavailable_days'); ?>
 
                         <tr valign="top">
                             <th scope="row"><?php _e('Unavailable week days', 'wpdev-booking'); ?>:</th>
