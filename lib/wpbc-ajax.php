@@ -27,7 +27,7 @@ function wpdev_check_nonce_in_admin_panel( $action_check = 'wpbc_ajax_admin_nonc
         ?>
         <script type="text/javascript">
            jQuery("#ajax_respond").after( "<div class='wpdevbk'><div class='alert alert-danger'><?php 
-            printf(__('%sError!%s Request do not pass security check! Please refresh the page and try one more time.','wpdev-booking'),'<strong>','</strong>');
+            printf(__('%sError!%s Request do not pass security check! Please refresh the page and try one more time.' ,'booking'),'<strong>','</strong>');
             ?></div></div>" );  
            if ( jQuery("#ajax_message").length )     
             jQuery("#ajax_message").slideUp();
@@ -45,7 +45,7 @@ function wpbc_check_locale_for_ajax() {
         
     if  (isset($_POST['wpdev_active_locale'])) {    // Reload locale according request parameter
         global  $l10n;
-        if (isset($l10n['wpdev-booking'])) unset($l10n['wpdev-booking']);
+        if (isset($l10n['booking'])) unset($l10n['booking']);
 
         if(! defined('WPDEV_BK_LOCALE_RELOAD') ) define('WPDEV_BK_LOCALE_RELOAD', $_POST['wpdev_active_locale']);
 
@@ -106,7 +106,7 @@ function wpbc_ajax_UPDATE_READ_UNREAD () {
                     set_booking_row_read(<?php echo $bk_id ?>);                                
                 <?php }                    
             } ?>
-            document.getElementById('ajax_message').innerHTML = '<?php if ($is_new == '1') { echo __('Set as Read', 'wpdev-booking'); } else { echo __('Set as Unread', 'wpdev-booking'); } ?>';
+            document.getElementById('ajax_message').innerHTML = '<?php if ($is_new == '1') { echo __('Set as Read' ,'booking'); } else { echo __('Set as Unread' ,'booking'); } ?>';
             jQuery('#ajax_message').fadeOut(1000);
     </script> <?php
 }
@@ -163,7 +163,7 @@ function wpbc_ajax_UPDATE_APPROVE() {
                             set_booking_row_pending(<?php echo $bk_id ?>);
                         <?php }?>
                 <?php } ?>
-                document.getElementById('ajax_message').innerHTML = '<?php if ($is_approve_or_pending == '1') { echo esc_js(__('Set as Approved', 'wpdev-booking')); } else { echo esc_js(__('Set as Pending', 'wpdev-booking')); } ?>';
+                document.getElementById('ajax_message').innerHTML = '<?php if ($is_approve_or_pending == '1') { echo esc_js(__('Set as Approved' ,'booking')); } else { echo esc_js(__('Set as Pending' ,'booking')); } ?>';
                 jQuery('#ajax_message').fadeOut(1000);
             </script> <?php
     }
@@ -181,8 +181,8 @@ function wpbc_ajax_DELETE_APPROVE() {
     if ( ! isset($_POST["denyreason"] ) ) 
         $_POST["denyreason"] = '';
     $denyreason = $_POST["denyreason"];
-    if (       ( $denyreason == __('Reason for cancellation here', 'wpdev-booking')) 
-            || ( $denyreason == __('Reason of cancellation here', 'wpdev-booking')) 
+    if (       ( $denyreason == __('Reason for cancellation here' ,'booking')) 
+            || ( $denyreason == __('Reason of cancellation here' ,'booking')) 
             || ( $denyreason == 'Reason of cancel here') 
         ) $denyreason = '';
     $is_send_emeils = $_POST["is_send_emeils"];
@@ -210,7 +210,7 @@ function wpbc_ajax_DELETE_APPROVE() {
                     set_booking_row_deleted_in_timeline(<?php echo $bk_id ?>);
                     set_booking_row_deleted(<?php echo $bk_id ?>);
                 <?php } ?>
-                document.getElementById('ajax_message').innerHTML = '<?php echo __('Deleted', 'wpdev-booking'); ?>';
+                document.getElementById('ajax_message').innerHTML = '<?php echo __('Deleted' ,'booking'); ?>';
                 jQuery('#ajax_message').fadeOut(1000);
             </script>
         <?php        

@@ -22,7 +22,7 @@ class WPBC_Notices {
     
     function __construct() {
         
-        $this->messages['updated_paid_to_free'] = '<strong>'. __('Warning!','wpdev-booking') . '</strong> ' 
+        $this->messages['updated_paid_to_free'] = '<strong>'. __('Warning!' ,'booking') . '</strong> ' 
                                                 . sprintf( __('Probabaly you updated your paid version of Booking Calendar by free version or update process failed. You can request the new update of your paid version at %1sthis page%2s.')
                                                            , '<a href="http://wpbookingcalendar.com/request-update/" target="_blank">', '</a>' );
         $this->hooks();
@@ -101,10 +101,10 @@ class WPBC_Notices {
         // Escape any JavaScript from  message
         $notice =   html_entity_decode( esc_js( $message ) ,ENT_QUOTES) ;
         
-        $notice .= '<a class="close tooltip_left" rel="tooltip" title="'. esc_js(__("Hide",'wpdev-booking')). '" data-dismiss="alert" href="javascript:void(0)" onclick="javascript:void(0)">&times;</a>';
+        $notice .= '<a class="close tooltip_left" rel="tooltip" title="'. esc_js(__("Hide" ,'booking')). '" data-dismiss="alert" href="javascript:void(0)" onclick="javascript:void(0)">&times;</a>';
 
         // $my_close_open_alert_id = 'wpbc_system_message_id_';
-        // $notice .= '<a class="close tooltip_left" rel="tooltip" title="'. esc_js(__("Don't show the message anymore",'wpdev-booking')). '" data-dismiss="alert" href="javascript:void(0)" onclick="javascript:verify_window_opening('. get_bk_current_user_id() .', \''. $my_close_open_alert_id .'\');">&times;</a>';
+        // $notice .= '<a class="close tooltip_left" rel="tooltip" title="'. esc_js(__("Don't show the message anymore" ,'booking')). '" data-dismiss="alert" href="javascript:void(0)" onclick="javascript:verify_window_opening('. get_bk_current_user_id() .', \''. $my_close_open_alert_id .'\');">&times;</a>';
         if (! empty( $inner_message_id ))
             $inner_message_id = 'id="wpbc_inner_message_'. $inner_message_id .'"';
         
@@ -116,14 +116,14 @@ class WPBC_Notices {
     /*
     function show_alert($message) {
         
-        $alert_head = __('Note', 'wpdev-booking');
+        $alert_head = __('Note' ,'booking');
         
         $my_close_open_alert_id = 'bk_alert_settings_form_in_free';
         
         ?>
         <div  class="alert alert-block alert-info <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_alert_id ) ) echo 'closed'; ?>"                             
               id="<?php echo $my_close_open_alert_id; ?>">
-            <a class="close tooltip_left" rel="tooltip" title="<?php _e("Don't show the message anymore",'wpdev-booking');?>" data-dismiss="alert" 
+            <a class="close tooltip_left" rel="tooltip" title="<?php _e("Don't show the message anymore" ,'booking');?>" data-dismiss="alert" 
                href="javascript:void(0)"
                onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_alert_id; ?>');"
                >&times;</a>

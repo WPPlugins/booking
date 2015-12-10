@@ -3,10 +3,11 @@
 Plugin Name: Booking Calendar
 Plugin URI: http://wpbookingcalendar.com/demo/
 Description: Online reservation and availability checking service for your site.
-Version: 5.4.3
 Author: wpdevelop
 Author URI: http://wpbookingcalendar.com/
-Tested WordPress Versions: 3.3 - 4.3
+Text Domain: booking 
+Domain Path: /languages/
+Version: 5.4.4
 */
 
 /*  Copyright 2009 - 2015  www.wpbookingcalendar.com  (email: info@wpbookingcalendar.com),
@@ -41,32 +42,28 @@ Change Log and Features for Future Releases :
  * ====================================
  * 
  * ====================================
- * Add showing message of selecting check  out date
- * Its inside of function selectDayPro(all_dates,   bk_type){
- * Add insettings ability  to activate and enter message
 */
     
-    // Exit if accessed directly
-    if ( ! defined( 'ABSPATH' ) ) die('<h3>Direct access to this file do not allow!</h3>');
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) die('<h3>Direct access to this file do not allow!</h3>');
 
-    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    // PRIMARY URL CONSTANTS                        //////////////////////////////////////////////////////////////////////////////////////////////////
-    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////    
-    
-    // ..\home\siteurl\www\wp-content\plugins\plugin-name\wpdev-booking.php
-    if ( ! defined( 'WPDEV_BK_FILE' ) )             define( 'WPDEV_BK_FILE', __FILE__ ); 
-    
-    // wpdev-booking.php
-    if ( ! defined('WPDEV_BK_PLUGIN_FILENAME' ) )   define('WPDEV_BK_PLUGIN_FILENAME', basename( __FILE__ ) );                     
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// PRIMARY URL CONSTANTS                        //////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////    
 
-    // plugin-name    
-    if ( ! defined('WPDEV_BK_PLUGIN_DIRNAME' ) )    define('WPDEV_BK_PLUGIN_DIRNAME',  plugin_basename( dirname( __FILE__ ) )  );  
-    
-    // ..\home\siteurl\www\wp-content\plugins\plugin-name
-    if ( ! defined('WPDEV_BK_PLUGIN_DIR' ) )        define('WPDEV_BK_PLUGIN_DIR', untrailingslashit( plugin_dir_path( WPDEV_BK_FILE ) )  );
-    
-    // http: //website.com/wp-content/plugins/plugin-name
-    if ( ! defined('WPDEV_BK_PLUGIN_URL' ) )        define('WPDEV_BK_PLUGIN_URL', untrailingslashit( plugins_url( '', WPDEV_BK_FILE ) )  );     
-          
-    require_once WPDEV_BK_PLUGIN_DIR . '/lib/wpbc.php'; 
-?>
+// ..\home\siteurl\www\wp-content\plugins\plugin-name\wpdev-booking.php
+if ( ! defined( 'WPDEV_BK_FILE' ) )             define( 'WPDEV_BK_FILE', __FILE__ ); 
+
+// wpdev-booking.php
+if ( ! defined('WPDEV_BK_PLUGIN_FILENAME' ) )   define('WPDEV_BK_PLUGIN_FILENAME', basename( __FILE__ ) );                     
+
+// plugin-name    
+if ( ! defined('WPDEV_BK_PLUGIN_DIRNAME' ) )    define('WPDEV_BK_PLUGIN_DIRNAME',  plugin_basename( dirname( __FILE__ ) )  );  
+
+// ..\home\siteurl\www\wp-content\plugins\plugin-name
+if ( ! defined('WPDEV_BK_PLUGIN_DIR' ) )        define('WPDEV_BK_PLUGIN_DIR', untrailingslashit( plugin_dir_path( WPDEV_BK_FILE ) )  );
+
+// http: //website.com/wp-content/plugins/plugin-name
+if ( ! defined('WPDEV_BK_PLUGIN_URL' ) )        define('WPDEV_BK_PLUGIN_URL', untrailingslashit( plugins_url( '', WPDEV_BK_FILE ) )  );     
+
+require_once WPDEV_BK_PLUGIN_DIR . '/lib/wpbc.php'; 

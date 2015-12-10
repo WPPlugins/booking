@@ -741,7 +741,7 @@ class WPBC_Welcome {
                             </a>
                         </td>
                         <td style="width:50%">                            
-                            <a class="button button-primary" style="font-weight: bold;float: right; height: 36px; line-height: 34px;"  href="<?php echo wpbc_up_link(); ?>" target="_blank">&nbsp;<?php if ( wpbc_get_ver_sufix() == '' ) { _e('Purchase', 'wpdev-booking'); } else { _e('Upgrade Now', 'wpdev-booking'); } ?>&nbsp;&nbsp;</a>
+                            <a class="button button-primary" style="font-weight: bold;float: right; height: 36px; line-height: 34px;"  href="<?php echo wpbc_up_link(); ?>" target="_blank">&nbsp;<?php if ( wpbc_get_ver_sufix() == '' ) { _e('Purchase' ,'booking'); } else { _e('Upgrade Now' ,'booking'); } ?>&nbsp;&nbsp;</a>
                         </td>
                     </tr>
                 </table>                        
@@ -1190,7 +1190,7 @@ at the popup configuration dialog, during inserting booking shortcode into post 
                                     , '</a>' 
                                     );
                             ?>
-                            <a class="button button-primary" style="font-weight: bold; height: 36px; line-height: 32px;font-size:15px;margin-top: -3px;"  href="<?php echo wpbc_up_link(); ?>" target="_blank">&nbsp;<?php if ( wpbc_get_ver_sufix() == '' ) { _e('Purchase', 'wpdev-booking'); } else { _e('Upgrade Now', 'wpdev-booking'); } ?>&nbsp;&nbsp;</a>
+                            <a class="button button-primary" style="font-weight: bold; height: 36px; line-height: 32px;font-size:15px;margin-top: -3px;"  href="<?php echo wpbc_up_link(); ?>" target="_blank">&nbsp;<?php if ( wpbc_get_ver_sufix() == '' ) { _e('Purchase' ,'booking'); } else { _e('Upgrade Now' ,'booking'); } ?>&nbsp;&nbsp;</a>
                     </td>
                 </tr>
             </table> 
@@ -1352,7 +1352,7 @@ function wpbc_welcome_panel() {
             $is_panel_visible = $wpbc_Dismiss->render( 
                     array(
                             'id' => 'wpbc-panel-get-started',
-                            'title' => sprintf( __( 'Dismiss', 'wpdev-booking' ) )
+                            'title' => sprintf( __( 'Dismiss' ,'booking') )
                           ) 
                                                      );
         } else $is_panel_visible = false;
@@ -1368,16 +1368,13 @@ function wpbc_welcome_panel_content() {
     global $wpdb;
     ?>
 <div class="welcome-panel-content">
-<p class="about-description"><?php _e( 'We&#8217;ve assembled some links to get you started:',
-        'wpdev-booking' ); ?></p>
+<p class="about-description"><?php _e( 'We&#8217;ve assembled some links to get you started:','booking'); ?></p>
 <div class="welcome-panel-column-container">
 <div class="welcome-panel-column">
-<h4><?php _e( 'Get Started',
-        'wpdev-booking' ); ?></h4>
+<h4><?php _e( 'Get Started','booking'); ?></h4>
 <ul>
 <li><div class="welcome-icon"><?php
-    printf( __( 'Insert booking form %sshortcode%s into your %sPost%s or %sPage%s',
-                    'wpdev-booking' ), '<strong>',
+    printf( __( 'Insert booking form %sshortcode%s into your %sPost%s or %sPage%s','booking'), '<strong>',
             '</strong>',
             '<a href="' . admin_url( 'edit.php' ) . '">',
             '</a>',
@@ -1385,74 +1382,65 @@ function wpbc_welcome_panel_content() {
             '</a>' );
     ?></div></li>                            
 
-<li><div class="welcome-icon"><?php printf( __( 'or add booking calendar %sWidget%s to your sidebar.',
-                'wpdev-booking' ),
+<li><div class="welcome-icon"><?php printf( __( 'or add booking calendar %sWidget%s to your sidebar.','booking'),
         '<a href="' . admin_url( 'widgets.php' ) . '">',
         '</a>' );
     ?></div></li>                            
 
 <li><div class="welcome-icon"><?php
-printf( __( 'Check %show todo%s that and what %sshortcodes%s are available.',
-'wpdev-booking' ),
+printf( __( 'Check %show todo%s that and what %sshortcodes%s are available.','booking'),
 '<a href="http://wpbookingcalendar.com/help/inserting-booking-form/" target="_blank">',
 '</a>',
 '<a href="http://wpbookingcalendar.com/help/booking-calendar-shortcodes/" target="_blank">',
 '</a>' );
 ?></div></li>
-<li><div class="welcome-icon"><?php printf( __( 'Add new booking from your post/page or from %sAdmin Panel%s.',
-'wpdev-booking' ),
+<li><div class="welcome-icon"><?php printf( __( 'Add new booking from your post/page or from %sAdmin Panel%s.','booking'),
 '<a href="' . esc_url( admin_url( add_query_arg( array( 'page' => WPDEV_BK_PLUGIN_DIRNAME . '/' . WPDEV_BK_PLUGIN_FILENAME . 'wpdev-booking-reservation' ),
             'admin.php' ) ) ) . '">', '</a>' );
 ?></div></li>                    
 </ul>
 </div>
 <div class="welcome-panel-column">
-<h4><?php _e( 'Next Steps',
-'wpdev-booking' ); ?></h4>
+<h4><?php _e( 'Next Steps','booking'); ?></h4>
 <ul>
 <li><div class="welcome-icon"><?php
-printf( __( 'Check %sBooking Listing%s page for new bookings.',
-'wpdev-booking' ),
+printf( __( 'Check %sBooking Listing%s page for new bookings.','booking'),
 '<a href="' . esc_url( admin_url( add_query_arg( array( 'page' => WPDEV_BK_PLUGIN_DIRNAME . '/' . WPDEV_BK_PLUGIN_FILENAME . 'wpdev-booking',
 'view_mode' => 'vm_listing' ), 'admin.php' ) ) ) . '">',
 '</a>' );
 ?></div></li>                                                    
 <li><div class="welcome-icon"><?php
-printf( __( 'Configure booking %sSettings%s.', 'wpdev-booking' ),
+printf( __( 'Configure booking %sSettings%s.' ,'booking'),
 '<a href="' . esc_url( admin_url( add_query_arg( array( 'page' => WPDEV_BK_PLUGIN_DIRNAME . '/' . WPDEV_BK_PLUGIN_FILENAME . 'wpdev-booking-option' ),
             'admin.php' ) ) ) . '">', '</a>' );
 ?></div></li>                            
 <li><div class="welcome-icon"><?php
-printf( __( 'Configure predefined set of your %sForm Fields%s.',
-'wpdev-booking' ),
+printf( __( 'Configure predefined set of your %sForm Fields%s.','booking'),
 '<a href="' . esc_url( admin_url( add_query_arg( array( 'page' => WPDEV_BK_PLUGIN_DIRNAME . '/' . WPDEV_BK_PLUGIN_FILENAME . 'wpdev-booking-option',
 'tab' => 'form' ), 'admin.php' ) ) ) . '">', '</a>' );
 ?></div></li>
 <li><div class="welcome-icon"><?php
-printf( __( 'Configure your predefined %sEmail Templates%s.',
-'wpdev-booking' ),
+printf( __( 'Configure your predefined %sEmail Templates%s.','booking'),
 '<a href="' . esc_url( admin_url( add_query_arg( array( 'page' => WPDEV_BK_PLUGIN_DIRNAME . '/' . WPDEV_BK_PLUGIN_FILENAME . 'wpdev-booking-option',
 'tab' => 'email' ), 'admin.php' ) ) ) . '">', '</a>' );
 ?></div></li>
 </ul>
 </div>
 <div class="welcome-panel-column welcome-panel-last">
-<h4><?php _e( 'Have a questions?',
-'wpdev-booking' ); ?></h4>
+<h4><?php _e( 'Have a questions?','booking'); ?></h4>
 <ul>
 <li><div class="welcome-icon"><?php
-printf( __( 'Check out our %sHelp%s', 'wpdev-booking' ),
+printf( __( 'Check out our %sHelp%s' ,'booking'),
 '<a href="http://wpbookingcalendar.com/help/" target="_blank">',
 '</a>' );
 ?></div></li>
 <li><div class="welcome-icon"><?php
-printf( __( 'See %sFAQ%s.', 'wpdev-booking' ),
+printf( __( 'See %sFAQ%s.' ,'booking'),
 '<a href="http://wpbookingcalendar.com/faq/" target="_blank">',
 '</a>' );
 ?></div></li>
 <li><div class="welcome-icon"><?php
-printf( __( 'Still having questions? Contact %sSupport%s.',
-'wpdev-booking' ),
+printf( __( 'Still having questions? Contact %sSupport%s.','booking'),
 '<a href="http://wpbookingcalendar.com/support/" target="_blank">',
 '</a>' );
 ?></div></li>
@@ -1460,8 +1448,7 @@ printf( __( 'Still having questions? Contact %sSupport%s.',
 </div>
 </div>
 <div class="welcome-icon welcome-widgets-menus" style="text-align:right;font-style:italic;"><?php
-printf( __( 'Need even more functionality? Check %s higher versions %s',
-'wpdev-booking' ),
+printf( __( 'Need even more functionality? Check %s higher versions %s','booking'),
 '<a href="http://wpbookingcalendar.com/features/" target="_blank">',
 '</a>' );
 ?>

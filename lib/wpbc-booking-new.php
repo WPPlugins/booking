@@ -34,7 +34,7 @@ function wpbc_check_CAPTCHA( $the_answer_from_respondent, $prefix, $bktype ) {
                 document.getElementById('captcha_input<?php echo $bktype; ?>').value = '';
                 document.getElementById('captcha_img<?php echo $bktype; ?>').src = '<?php echo $captcha_url; ?>';
                 document.getElementById('wpdev_captcha_challenge_<?php echo $bktype; ?>').value = '<?php echo $ref; ?>';
-                document.getElementById('captcha_msg<?php echo $bktype; ?>').innerHTML = '<span class="alert" style="padding: 5px 5px 4px;vertical-align: middle;text-align:center;margin:5px;"><?php echo __('The code you entered is incorrect', 'wpdev-booking'); ?></span>';
+                document.getElementById('captcha_msg<?php echo $bktype; ?>').innerHTML = '<span class="alert" style="padding: 5px 5px 4px;vertical-align: middle;text-align:center;margin:5px;"><?php echo __('The code you entered is incorrect' ,'booking'); ?></span>';
                 document.getElementById('submiting<?php echo $bktype; ?>').innerHTML ='';
                 jQuery('#captcha_input<?php echo $bktype; ?>')
                   .fadeOut( 350 ).fadeIn( 300 )
@@ -121,7 +121,7 @@ function wpdev_bk_insert_new_booking() {
                 if ( jQuery('#ajax_working' ).length ) {
                   document.getElementById('ajax_working').innerHTML =
                     '<div class="updated ajax_message" id="ajax_message">\n\
-                        <div style="float:left;"><?php echo __('Updating...', 'wpdev-booking'); ?></div> \n\
+                        <div style="float:left;"><?php echo __('Updating...' ,'booking'); ?></div> \n\
                         <div class="wpbc_spin_loader">\n\
                                <img src="'+wpdev_bk_plugin_url+'/img/ajax-loader.gif">\n\
                         </div>\n\
@@ -145,9 +145,9 @@ function wpdev_bk_insert_new_booking() {
                 ?> setReservedSelectedDates('<?php echo $bktype; ?>'); <?php
 
             }  else { ?>
-                document.getElementById('ajax_message').innerHTML = '<?php echo __('Updated successfully', 'wpdev-booking'); ?>';
+                document.getElementById('ajax_message').innerHTML = '<?php echo __('Updated successfully' ,'booking'); ?>';
                 jQuery('#ajax_message').fadeOut(1000);
-                document.getElementById('submiting<?php echo $bktype; ?>').innerHTML = '<div style=&quot;height:20px;width:100%;text-align:center;margin:15px auto;&quot;><?php echo __('Updated successfully', 'wpdev-booking'); ?></div>';
+                document.getElementById('submiting<?php echo $bktype; ?>').innerHTML = '<div style=&quot;height:20px;width:100%;text-align:center;margin:15px auto;&quot;><?php echo __('Updated successfully' ,'booking'); ?></div>';
                 if ( jQuery('#wpdev_http_referer').length > 0 ) {
                        location.href=jQuery('#wpdev_http_referer').val();
                 } else location.href='admin.php?page=<?php echo WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME ;?>wpdev-booking&view_mode=vm_listing&tab=actions&wh_booking_id=<?php echo  $is_edit_booking['booking_id'] ; ?>';
@@ -559,8 +559,8 @@ function wpbc_check_if_dates_free($bktype, $formdata ,$dates_in_diff_formats, $s
               document.getElementById('submiting<?php echo $bktype; ?>').innerHTML = '';
               // Show Error message under the calendar
               showMessageUnderElement( '#date_booking<?php echo $bktype; ?>',  
-                                       '<?php echo html_entity_decode( '<strong>' . esc_js( __('Error!','wpdev-booking') ) . '</strong> ' 
-                                               . esc_js( __('Probably these date(s) just was booking by other visitor. Please reload this page and make booking again.', 'wpdev-booking') ) ,ENT_QUOTES); ?>' , 
+                                       '<?php echo html_entity_decode( '<strong>' . esc_js( __('Error!' ,'booking') ) . '</strong> ' 
+                                               . esc_js( __('Probably these date(s) just was booking by other visitor. Please reload this page and make booking again.' ,'booking') ) ,ENT_QUOTES); ?>' , 
                                        'alert-error');
               // Scroll to the calendar                 
               makeScroll('#calendar_booking<?php echo $bktype; ?>');              

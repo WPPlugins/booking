@@ -43,7 +43,7 @@ class WPBC_Settings {
         
         $this->submit_in_toolbar = false;
         $this->submit_form = false;
-        $this->submit_title = __('Save Changes', 'wpdev-booking') ;        
+        $this->submit_title = __('Save Changes' ,'booking') ;        
         
         $this->setParams($params);
         
@@ -163,9 +163,9 @@ class WPBC_Settings {
         /*
         $this->sub_menu[] = array(    
                 selected => true 
-              , 'title' => __('Google Calendar', 'wpdev-booking') 
-              , 'description' => __('Customization of synchronization with Google Calendar', 'wpdev-booking')
-              , 'header' => __('Synchronization Bookings Settings', 'wpdev-booking')
+              , 'title' => __('Google Calendar' ,'booking') 
+              , 'description' => __('Customization of synchronization with Google Calendar' ,'booking')
+              , 'header' => __('Synchronization Bookings Settings' ,'booking')
               , 'visibility_container' => 'visibility_container_sync_google_calendar'
               , 'active_status' => 'booking_is_sync_google_calendar'
               , 'style' => ''

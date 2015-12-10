@@ -53,12 +53,12 @@ function wpbc_define_js_vars( $where_to_load = 'both' ) {
         , 'bk_days_selection_mode' => ( ( get_bk_option('booking_type_of_day_selections') == 'range' ) ? get_bk_option('booking_range_selection_type') : get_bk_option( 'booking_type_of_day_selections') )     /* {'single', 'multiple', 'fixed', 'dynamic'} */
         , 'wpdev_bk_personal' =>  ( (class_exists('wpdev_bk_personal')) ? '1' : '0' )
         , 'block_some_dates_from_today' =>  get_bk_option('booking_unavailable_days_num_from_today') 
-        , 'message_verif_requred' => esc_js(__('This field is required', 'wpdev-booking'))
-        , 'message_verif_requred_for_check_box' => esc_js(__('This checkbox must be checked', 'wpdev-booking'))
-        , 'message_verif_requred_for_radio_box' => esc_js(__('At least one option must be selected', 'wpdev-booking'))
-        , 'message_verif_emeil' => esc_js(__('Incorrect email field', 'wpdev-booking'))
-        , 'message_verif_same_emeil' => esc_js(__('Your emails do not the same', 'wpdev-booking'))
-        , 'message_verif_selectdts' =>  esc_js(__('Please, select booking date(s) at Calendar.', 'wpdev-booking'))
+        , 'message_verif_requred' => esc_js(__('This field is required' ,'booking'))
+        , 'message_verif_requred_for_check_box' => esc_js(__('This checkbox must be checked' ,'booking'))
+        , 'message_verif_requred_for_radio_box' => esc_js(__('At least one option must be selected' ,'booking'))
+        , 'message_verif_emeil' => esc_js(__('Incorrect email field' ,'booking'))
+        , 'message_verif_same_emeil' => esc_js(__('Your emails do not the same' ,'booking'))          // Email Addresses Do Not Match
+        , 'message_verif_selectdts' =>  esc_js(__('Please, select booking date(s) at Calendar.' ,'booking'))
         , 'parent_booking_resources' => '[]'
         , 'new_booking_title' => esc_js( apply_bk_filter('wpdev_check_for_active_language', get_bk_option( 'booking_title_after_reservation' ) ) )
         , 'new_booking_title_time' => get_bk_option('booking_title_after_reservation_time')
@@ -250,7 +250,7 @@ add_action( 'wpbc_load_css_skip_client_css',           'wpbc_load_css_skip_clien
  add_action( 'login_enqueue_scripts',    array($this, 'registerScripts') );        // Enqueue Scripts to Login page 
 /**/
 /* Example of loading Hook  in plugin files:
-        $pagehook1 = add_menu_page( __('Booking calendar', 'wpdev-booking'),  $update_title , $users_roles[0],
+        $pagehook1 = add_menu_page( __('Booking calendar' ,'booking'),  $update_title , $users_roles[0],
         WPDEV_BK_FILE . 'wpdev-booking', array(&$this, 'on_show_booking_page_main'),  WPDEV_BK_PLUGIN_URL . '/img/bc-16x16.png'  );
         add_action("admin_print_scripts-" . $pagehook1 , array( &$this, 'on_add_admin_js_files'));         
    This hook: "wpbc_load_admin_scripts_on_page" ( function on_add_admin_js_files { do_action('wpbc_load_admin_scripts_on_page', $pagehook1); } ) must be executed on the every Admin Page of current plugin (Menu pages, Custom posts, etc...)

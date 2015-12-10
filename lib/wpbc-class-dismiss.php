@@ -77,7 +77,7 @@ class WPBC_Dismiss {
         
         if (isset($params['title'])) 
                 $this->title = $params['title'];
-        else    $this->title = __( 'Dismiss' ,'wpdev-booking');
+        else    $this->title = __( 'Dismiss'  ,'booking');
         
         if (isset($params['class'])) 
                 $this->html_class = $params['class'];

@@ -290,7 +290,7 @@ class WPBC_Google_Calendar {
 //
 //        $url =  $scheme_and_host . $path . $query;               
        
-        $this->show_message( __('Importing Feed','wpdev-booking') . ': ' . $url , true );
+        $this->show_message( __('Importing Feed' ,'booking') . ': ' . $url , true );
 //debuge($url);        
         //Retrieve the feed data
         $raw_data = wp_remote_get( $url, array(
@@ -306,7 +306,7 @@ class WPBC_Google_Calendar {
             //If response code isn't 200, something went wrong
             if ( 200 == $raw_data['response']['code'] ) {
                 
-                    $this->show_message( __('Data Parsing','wpdev-booking') , true );
+                    $this->show_message( __('Data Parsing' ,'booking') , true );
                     
                     //Attempt to convert the returned JSON into an array
                     $raw_data = json_decode( $raw_data['body'], true );
@@ -419,13 +419,13 @@ class WPBC_Google_Calendar {
                 //The response code wasn't 200, so generate a helpful(ish) error message depending on error code 
                 switch ( $raw_data['response']['code'] ) {
                     case 404:
-                        $this->error = __( 'The feed could not be found (404). Please ensure your feed URL is correct.', 'wpdev-booking' );
+                        $this->error = __( 'The feed could not be found (404). Please ensure your feed URL is correct.' ,'booking');
                         break;
                     case 403:
-                        $this->error = __( 'Access to this feed was denied (403). Please ensure you have public sharing enabled for your calendar.', 'wpdev-booking' );
+                        $this->error = __( 'Access to this feed was denied (403). Please ensure you have public sharing enabled for your calendar.' ,'booking');
                         break;
                     default:
-                        $this->error = sprintf( __( 'The feed data could not be retrieved. Error code: %s. Please ensure your feed URL is correct.', 'wpdev-booking' ), $raw_data['response']['code'] );
+                        $this->error = sprintf( __( 'The feed data could not be retrieved. Error code: %s. Please ensure your feed URL is correct.' ,'booking'), $raw_data['response']['code'] );
                 }
             }
         } else {
@@ -441,7 +441,7 @@ class WPBC_Google_Calendar {
             $this->show_message(  $this->error , $is_spin, $is_error);            
             return false;
         } else 
-            $this->show_message(  __('Done', 'wpdev-booking' ) );
+            $this->show_message(  __('Done' ,'booking') );
         
 
         
@@ -573,11 +573,11 @@ class WPBC_Google_Calendar {
             <?php // Headers  ?>
             <tr>
                 <th style="width:15px;"><input type="checkbox" onclick="javascript:jQuery('#gcal_imported_events<?php echo $this->getResource(); ?> .events_items').attr('checked', this.checked);" class="" id="events_items_all"  name="events_items_all" /></th>
-                <th style="width:10px;height:35px;border-left: 1px solid #BBBBBB;"> <?php _e('ID', 'wpdev-booking'); ?> </th>
-                <th style="height:35px;width:220px;" style="border-left: 1px solid #ccc;"> <?php _e('Title', 'wpdev-booking'); ?> </th>                
-                <th style="text-align:center;"> <?php _e('Info', 'wpdev-booking'); ?> </th>
-                <th style="text-align:center;"> <?php _e('Dates', 'wpdev-booking'); ?> </th>
-                <th style="width:10px;height:35px;border-left: 1px solid #BBBBBB;"> <?php _e('GID', 'wpdev-booking'); ?> </th>
+                <th style="width:10px;height:35px;border-left: 1px solid #BBBBBB;"> <?php _e('ID' ,'booking'); ?> </th>
+                <th style="height:35px;width:220px;" style="border-left: 1px solid #ccc;"> <?php _e('Title' ,'booking'); ?> </th>                
+                <th style="text-align:center;"> <?php _e('Info' ,'booking'); ?> </th>
+                <th style="text-align:center;"> <?php _e('Dates' ,'booking'); ?> </th>
+                <th style="width:10px;height:35px;border-left: 1px solid #BBBBBB;"> <?php _e('GID' ,'booking'); ?> </th>
             </tr>
             <?php
             $alternative_color = '';
@@ -590,24 +590,24 @@ class WPBC_Google_Calendar {
                     $alternative_color = '';
                 ?>
                    <tr id="gcal_imported_events_id_<?php echo $bt['id']; ?>">
-                        <td <?php echo $alternative_color; ?> ><span class="wpbc_mobile_legend"><?php _e('Selection', 'wpdev-booking'); ?>:</span><input type="checkbox" class="events_items" id="events_items_<?php echo $bt['id']; ?>" value="<?php echo $bt['id']; ?>"  name="events_items_<?php echo $bt['id']; ?>" /></td>
-                        <td style="border-left: 1px solid #ccc;text-align: center;" <?php echo $alternative_color; ?> ><span class="wpbc_mobile_legend"><?php _e('ID', 'wpdev-booking'); ?>:</span><?php echo $bt['id']; ?></td>
+                        <td <?php echo $alternative_color; ?> ><span class="wpbc_mobile_legend"><?php _e('Selection' ,'booking'); ?>:</span><input type="checkbox" class="events_items" id="events_items_<?php echo $bt['id']; ?>" value="<?php echo $bt['id']; ?>"  name="events_items_<?php echo $bt['id']; ?>" /></td>
+                        <td style="border-left: 1px solid #ccc;text-align: center;" <?php echo $alternative_color; ?> ><span class="wpbc_mobile_legend"><?php _e('ID' ,'booking'); ?>:</span><?php echo $bt['id']; ?></td>
                         <td <?php echo $alternative_color; ?> style="border-left: 1px solid #ccc;">
-                            <span class="wpbc_mobile_legend"><?php _e('Title', 'wpdev-booking'); ?>:</span>
+                            <span class="wpbc_mobile_legend"><?php _e('Title' ,'booking'); ?>:</span>
                             <span ><?php echo $bt['title']; ?></span>
                         </td>                        
                         <td style="border-right: 0px;border-left: 1px solid #ccc;text-align: center;" <?php echo $alternative_color; ?> >
-                            <span class="wpbc_mobile_legend"><?php _e('Info', 'wpdev-booking'); ?>:</span>
+                            <span class="wpbc_mobile_legend"><?php _e('Info' ,'booking'); ?>:</span>
                             <span ><?php echo $bt['description']; ?></span><br/>
                             <?php 
                             if (! empty($bt['location']) )
-                                echo '<span >', __('Location:','wpdev-booking'), ': ' , $bt['location'], '</span>'; 
+                                echo '<span >', __('Location:' ,'booking'), ': ' , $bt['location'], '</span>'; 
                             ?>
                         </td>
 
                         <td style="border-right: 0px;border-left: 1px solid #ccc;text-align: center;" <?php echo $alternative_color; ?> >
                             <span class="booking-listing-collumn booking-dates">
-                                <span class="wpbc_mobile_legend"><?php _e('Dates', 'wpdev-booking'); ?>:</span>
+                                <span class="wpbc_mobile_legend"><?php _e('Dates' ,'booking'); ?>:</span>
                                 <div class="booking_dates_full" style="font-size: 11px;padding:3px 5px;" ><?php 
                                     $bt['dates'] = explode(', ', $bt['dates']);
                                     foreach ($bt['dates'] as $keyd=>$valued) {
@@ -622,18 +622,18 @@ class WPBC_Google_Calendar {
                                 </div>
                             </span>
                         </td>
-                        <td style="border-left: 1px solid #ccc;text-align: center;" <?php echo $alternative_color; ?> ><span class="wpbc_mobile_legend"><?php _e('GID', 'wpdev-booking'); ?>:</span><?php echo $bt['sync_gid']; ?></td>
+                        <td style="border-left: 1px solid #ccc;text-align: center;" <?php echo $alternative_color; ?> ><span class="wpbc_mobile_legend"><?php _e('GID' ,'booking'); ?>:</span><?php echo $bt['sync_gid']; ?></td>
                    </tr>                   
             <?php } ?>
 
             <tr class="wpbc_table_footer">
                 <td colspan="6" style="text-align: center;"> 
                     <a href="javascript:void(0)" class="button button-primary" style="float:none;margin:10px;" 
-                       onclick="javascript:location.reload();" ><?php _e('Reload page','wpdev-booking'); ?></a>                    
+                       onclick="javascript:location.reload();" ><?php _e('Reload page' ,'booking'); ?></a>                    
                     <a href="javascript:void(0)" class="button" style="float:none;margin:10px;" 
-                       onclick="javascript:jQuery('#gcal_imported_events<?php echo $this->getResource(); ?>').remove();" ><?php _e('Hide','wpdev-booking'); ?></a>                    
+                       onclick="javascript:jQuery('#gcal_imported_events<?php echo $this->getResource(); ?>').remove();" ><?php _e('Hide' ,'booking'); ?></a>                    
                     <a href="javascript:void(0)" class="button"  style="float:none;margin:10px;"                                        
-                       onclick="javascript: if ( bk_are_you_sure('<?php echo esc_js(__('Do you really want to delete selected booking(s) ?', 'wpdev-booking')); ?>') ) {
+                       onclick="javascript: if ( bk_are_you_sure('<?php echo esc_js(__('Do you really want to delete selected booking(s) ?' ,'booking')); ?>') ) {
                                                     delete_booking( 
                                                                     get_selected_bookings_id_in_this_list('#gcal_imported_events<?php echo $this->getResource(); ?> .events_items', 13) 
                                                                     , <?php echo $this->getUserID(); ?>
@@ -641,7 +641,7 @@ class WPBC_Google_Calendar {
                                                                     , 1  
                                                     ); 
                                             } "
-                       ><?php _e('Delete selected booking(s)','wpdev-booking'); ?></i></a>
+                       ><?php _e('Delete selected booking(s)' ,'booking'); ?></i></a>
                     
                 </td>
             </tr>

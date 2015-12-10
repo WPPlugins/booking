@@ -107,19 +107,19 @@ function wpdev_bk_timeline_booking_row( $current_resource_id, $start_date, $book
             case '90':
                 $days_num = 7;
                 $cell_width = '13.8%';
-                $dwa = array(1=>__('Monday', 'wpdev-booking'),2=>__('Tuesday', 'wpdev-booking'),3=>__('Wednesday', 'wpdev-booking'),4=>__('Thursday', 'wpdev-booking'),5=>__('Friday', 'wpdev-booking'),6=>__('Saturday', 'wpdev-booking'),7=>__('Sunday', 'wpdev-booking'));
+                $dwa = array(1=>__('Monday' ,'booking'),2=>__('Tuesday' ,'booking'),3=>__('Wednesday' ,'booking'),4=>__('Thursday' ,'booking'),5=>__('Friday' ,'booking'),6=>__('Saturday' ,'booking'),7=>__('Sunday' ,'booking'));
                 $time_selles_num  = 1;
                 break;
             case '365':
                 $days_num = 32;
                 $cell_width = '3%';
-                $dwa = array(1=>__('M', 'wpdev-booking'),2=>__('Tu', 'wpdev-booking'),3=>__('W', 'wpdev-booking'),4=>__('Th', 'wpdev-booking'),5=>__('F', 'wpdev-booking'),6=>__('Sa', 'wpdev-booking'),7=>__('Su', 'wpdev-booking'));
+                $dwa = array(1=>__('M' ,'booking'),2=>__('Tu' ,'booking'),3=>__('W' ,'booking'),4=>__('Th' ,'booking'),5=>__('F' ,'booking'),6=>__('Sa' ,'booking'),7=>__('Su' ,'booking'));
                 $time_selles_num  = 1;
                 break;
             default:  // 30
                 $days_num = 1;
                 $cell_width =  '99%';;
-                $dwa = array(1=>__('Mon', 'wpdev-booking'),2=>__('Tue', 'wpdev-booking'),3=>__('Wed', 'wpdev-booking'),4=>__('Thu', 'wpdev-booking'),5=>__('Fri', 'wpdev-booking'),6=>__('Sat', 'wpdev-booking'),7=>__('Sun', 'wpdev-booking'));
+                $dwa = array(1=>__('Mon' ,'booking'),2=>__('Tue' ,'booking'),3=>__('Wed' ,'booking'),4=>__('Thu' ,'booking'),5=>__('Fri' ,'booking'),6=>__('Sat' ,'booking'),7=>__('Sun' ,'booking'));
                 $time_selles_num  = 24;//25;
                 //$view_days_num = 1;
                 break;
@@ -131,32 +131,32 @@ function wpdev_bk_timeline_booking_row( $current_resource_id, $start_date, $book
             case '1':
                 $days_num = 1;
                 $cell_width = '99%';//(7*4.75*31) . 'px';
-                $dwa = array(1=>__('Monday', 'wpdev-booking'),2=>__('Tuesday', 'wpdev-booking'),3=>__('Wednesday', 'wpdev-booking'),4=>__('Thursday', 'wpdev-booking'),5=>__('Friday', 'wpdev-booking'),6=>__('Saturday', 'wpdev-booking'),7=>__('Sunday', 'wpdev-booking'));
-                $time_selles_num  = 24;$dwa = array(1=>__('Monday', 'wpdev-booking'),2=>__('Tuesday', 'wpdev-booking'),3=>__('Wednesday', 'wpdev-booking'),4=>__('Thursday', 'wpdev-booking'),5=>__('Friday', 'wpdev-booking'),6=>__('Saturday', 'wpdev-booking'),7=>__('Sunday', 'wpdev-booking'));
+                $dwa = array(1=>__('Monday' ,'booking'),2=>__('Tuesday' ,'booking'),3=>__('Wednesday' ,'booking'),4=>__('Thursday' ,'booking'),5=>__('Friday' ,'booking'),6=>__('Saturday' ,'booking'),7=>__('Sunday' ,'booking'));
+                $time_selles_num  = 24;$dwa = array(1=>__('Monday' ,'booking'),2=>__('Tuesday' ,'booking'),3=>__('Wednesday' ,'booking'),4=>__('Thursday' ,'booking'),5=>__('Friday' ,'booking'),6=>__('Saturday' ,'booking'),7=>__('Sunday' ,'booking'));
                 break;
             case '7':
                 $days_num = 7;
                 $cell_width = '13.8%';//(4.75*31) . 'px';
-                $dwa = array(1=>__('Monday', 'wpdev-booking'),2=>__('Tuesday', 'wpdev-booking'),3=>__('Wednesday', 'wpdev-booking'),4=>__('Thursday', 'wpdev-booking'),5=>__('Friday', 'wpdev-booking'),6=>__('Saturday', 'wpdev-booking'),7=>__('Sunday', 'wpdev-booking'));
+                $dwa = array(1=>__('Monday' ,'booking'),2=>__('Tuesday' ,'booking'),3=>__('Wednesday' ,'booking'),4=>__('Thursday' ,'booking'),5=>__('Friday' ,'booking'),6=>__('Saturday' ,'booking'),7=>__('Sunday' ,'booking'));
                 $time_selles_num  = 4;
                 break;
             case '60':
                 $days_num = 62;
                 $cell_width = '1.5%';//(12) . 'px';;
-                $dwa = array(1=>__('M', 'wpdev-booking'),2=>__('T', 'wpdev-booking'),3=>__('W', 'wpdev-booking'),4=>__('T', 'wpdev-booking'),5=>__('F', 'wpdev-booking'),6=>__('S', 'wpdev-booking'),7=>__('S', 'wpdev-booking'));
+                $dwa = array(1=>__('M' ,'booking'),2=>__('T' ,'booking'),3=>__('W' ,'booking'),4=>__('T' ,'booking'),5=>__('F' ,'booking'),6=>__('S' ,'booking'),7=>__('S' ,'booking'));
                 $time_selles_num  = 1;
                 break;
             case 'old_365':
                 $days_num = 365;
                 $cell_width = '1%';//(2) . 'px';;
                 $time_selles_num  = 1;
-                $dwa = array(1=>__('M', 'wpdev-booking'),2=>__('Tu', 'wpdev-booking'),3=>__('W', 'wpdev-booking'),4=>__('Th', 'wpdev-booking'),5=>__('F', 'wpdev-booking'),6=>__('Sa', 'wpdev-booking'),7=>__('Su', 'wpdev-booking'));
+                $dwa = array(1=>__('M' ,'booking'),2=>__('Tu' ,'booking'),3=>__('W' ,'booking'),4=>__('Th' ,'booking'),5=>__('F' ,'booking'),6=>__('Sa' ,'booking'),7=>__('Su' ,'booking'));
                 break;
 
             default:  // 30
                 $days_num = 32;
                 $cell_width = '3%';//(31) . 'px';;
-                $dwa = array(1=>__('Mon', 'wpdev-booking'),2=>__('Tue', 'wpdev-booking'),3=>__('Wed', 'wpdev-booking'),4=>__('Thu', 'wpdev-booking'),5=>__('Fri', 'wpdev-booking'),6=>__('Sat', 'wpdev-booking'),7=>__('Sun', 'wpdev-booking'),);
+                $dwa = array(1=>__('Mon' ,'booking'),2=>__('Tue' ,'booking'),3=>__('Wed' ,'booking'),4=>__('Thu' ,'booking'),5=>__('Fri' ,'booking'),6=>__('Sat' ,'booking'),7=>__('Sun' ,'booking'),);
                 $time_selles_num  = 1;//25;
                 break;
         }
@@ -198,7 +198,12 @@ function wpdev_bk_timeline_booking_row( $current_resource_id, $start_date, $book
             $real_date = mktime(0, 0, 0, $start_month, ($start_day+$d_inc) , $start_year);
 
             if ( date_i18n('m.d.Y') == date_i18n("m.d.Y", $real_date) ) $is_today = ' today_date ';
-            else  $is_today = '';
+            else  {
+                if ( date_i18n('m.d.Y') > date_i18n("m.d.Y", $real_date) ) 
+                    $is_today = ' past_date ';
+                else 
+                    $is_today = '';
+            }
 
             $yy = date("Y", $real_date);    //2012
             $mm = date("m", $real_date);    //09
@@ -217,7 +222,7 @@ function wpdev_bk_timeline_booking_row( $current_resource_id, $start_date, $book
               $day_title  = $day_week . ', ' .  $dd;
             }
             if ($view_days_num==30) {
-              $day_title  = __('Times','wpdev-booking');
+              $day_title  = __('Times' ,'booking');
             }
 
             $day_filter_id = $yy.'-'.$mm.'-'.$dd;
@@ -382,10 +387,14 @@ function wpdev_bk_timeline_booking_row( $current_resource_id, $start_date, $book
                                      rel="popover" class="'.write_bk_id_css_classes('cell_bk_id_',$previous_booking_id).' popover_bottom  ' . ( ($title!='')?'first_day_in_bookin':'' ).' ">'.$title_in_day.'</a>';
                                 }
 
+                                $is_past_time = '';
+                                if (  ( $is_today == ' today_date ' ) && ( intval( date_i18n('H') ) > ($tt*$tm) )  ) { 
+                                        $is_past_time = ' past_time ';
+                                }
 
                                 echo '<div class="'.write_bk_id_css_classes('cell_bk_id_',$previous_booking_id).' time_section_in_day timeslots_in_this_day' . $time_selles_num .
                                                  ' time_hour'.($tt*$tm).'  time_in_days_num_'.$view_days_num.' '.
-                                                 ( $is_bk ?'time_booked_in_day':'' ).' '.( $is_approved ?'approved':'' ).
+                                                 ( $is_bk ? ' time_booked_in_day' . $is_past_time : '' ).' '.( $is_approved ?'approved':'' ).
                                                ' ">'.
                                 (($is_bk)?($my_bkid_title):'').
                                 '</div>';
@@ -437,32 +446,32 @@ function wpdev_bk_timeline_header_row( $start_date = false ) {
             case '1':
                 $days_num = 1;
                 $cell_width =  '99%';;
-                $dwa = array(1=>__('Monday', 'wpdev-booking'),2=>__('Tuesday', 'wpdev-booking'),3=>__('Wednesday', 'wpdev-booking'),4=>__('Thursday', 'wpdev-booking'),5=>__('Friday', 'wpdev-booking'),6=>__('Saturday', 'wpdev-booking'),7=>__('Sunday', 'wpdev-booking'));
+                $dwa = array(1=>__('Monday' ,'booking'),2=>__('Tuesday' ,'booking'),3=>__('Wednesday' ,'booking'),4=>__('Thursday' ,'booking'),5=>__('Friday' ,'booking'),6=>__('Saturday' ,'booking'),7=>__('Sunday' ,'booking'));
                 $time_selles_num  = 24;
                 break;
             case '7':
                 $days_num = 7;
                 $cell_width = '13.8%';
-                // $dwa = array(1=>__('Monday', 'wpdev-booking'),2=>__('Tuesday', 'wpdev-booking'),3=>__('Wednesday', 'wpdev-booking'),4=>__('Thursday', 'wpdev-booking'),5=>__('Friday', 'wpdev-booking'),6=>__('Saturday', 'wpdev-booking'),7=>__('Sunday', 'wpdev-booking'));
-                $dwa = array(1=>__('Mon','wpdev-booking'),2=>__('Tue','wpdev-booking'),3=>__('Wed','wpdev-booking'),4=>__('Thu','wpdev-booking'),5=>__('Fri','wpdev-booking'),6=>__('Sat','wpdev-booking'),7=>__('Sun','wpdev-booking'));
+                // $dwa = array(1=>__('Monday' ,'booking'),2=>__('Tuesday' ,'booking'),3=>__('Wednesday' ,'booking'),4=>__('Thursday' ,'booking'),5=>__('Friday' ,'booking'),6=>__('Saturday' ,'booking'),7=>__('Sunday' ,'booking'));
+                $dwa = array(1=>__('Mon' ,'booking'),2=>__('Tue' ,'booking'),3=>__('Wed' ,'booking'),4=>__('Thu' ,'booking'),5=>__('Fri' ,'booking'),6=>__('Sat' ,'booking'),7=>__('Sun' ,'booking'));
                 $time_selles_num  = 1;
                 break;                
             case '30':
                 $days_num = 31;
                 $cell_width = '3%';
-                $dwa = array(1=>__('Mon','wpdev-booking'),2=>__('Tue','wpdev-booking'),3=>__('Wed','wpdev-booking'),4=>__('Thu','wpdev-booking'),5=>__('Fri','wpdev-booking'),6=>__('Sat','wpdev-booking'),7=>__('Sun','wpdev-booking'));
+                $dwa = array(1=>__('Mon' ,'booking'),2=>__('Tue' ,'booking'),3=>__('Wed' ,'booking'),4=>__('Thu' ,'booking'),5=>__('Fri' ,'booking'),6=>__('Sat' ,'booking'),7=>__('Sun' ,'booking'));
                 $time_selles_num  = 1;
                 break;                    
             case '60':
                 $days_num = 62;
                 $cell_width = '1.5%';
-                $dwa = array( 1 => substr(__('Mon','wpdev-booking'),0,-1), 2 => substr(__('Tue','wpdev-booking'),0,-1), 3 => substr(__('Wed','wpdev-booking'),0,-1), 4 => substr(__('Thu','wpdev-booking'),0,-1), 5 => substr(__('Fri','wpdev-booking'),0,-1), 6 => substr(__('Sat','wpdev-booking'),0,-1), 7 => substr(__('Sun','wpdev-booking'),0,-1) );
+                $dwa = array( 1 => substr(__('Mon' ,'booking'),0,-1), 2 => substr(__('Tue' ,'booking'),0,-1), 3 => substr(__('Wed' ,'booking'),0,-1), 4 => substr(__('Thu' ,'booking'),0,-1), 5 => substr(__('Fri' ,'booking'),0,-1), 6 => substr(__('Sat' ,'booking'),0,-1), 7 => substr(__('Sun' ,'booking'),0,-1) );
                 $time_selles_num  = 1;
                 break;
             default:  // 30
                 $days_num = 31;
                 $cell_width = '3%';
-                $dwa = array(1=>__('Mon','wpdev-booking'),2=>__('Tue','wpdev-booking'),3=>__('Wed','wpdev-booking'),4=>__('Thu','wpdev-booking'),5=>__('Fri','wpdev-booking'),6=>__('Sat','wpdev-booking'),7=>__('Sun','wpdev-booking'));
+                $dwa = array(1=>__('Mon' ,'booking'),2=>__('Tue' ,'booking'),3=>__('Wed' ,'booking'),4=>__('Thu' ,'booking'),5=>__('Fri' ,'booking'),6=>__('Sat' ,'booking'),7=>__('Sun' ,'booking'));
                 $time_selles_num  = 1;
                 break;
         }
@@ -472,19 +481,19 @@ function wpdev_bk_timeline_header_row( $start_date = false ) {
             case '90':
                 $days_num = 7;
                 $cell_width = '13.8%';
-                $dwa = array(1=>__('Monday', 'wpdev-booking'),2=>__('Tuesday', 'wpdev-booking'),3=>__('Wednesday', 'wpdev-booking'),4=>__('Thursday', 'wpdev-booking'),5=>__('Friday', 'wpdev-booking'),6=>__('Saturday', 'wpdev-booking'),7=>__('Sunday', 'wpdev-booking'));
+                $dwa = array(1=>__('Monday' ,'booking'),2=>__('Tuesday' ,'booking'),3=>__('Wednesday' ,'booking'),4=>__('Thursday' ,'booking'),5=>__('Friday' ,'booking'),6=>__('Saturday' ,'booking'),7=>__('Sunday' ,'booking'));
                 $time_selles_num  = 1;
                 break;
             case '365':
                 $days_num = 32;
                 $cell_width = '3%';
-                $dwa = array( 1 => substr(__('Mon','wpdev-booking'),0,-1), 2 => substr(__('Tue','wpdev-booking'),0,-1), 3 => substr(__('Wed','wpdev-booking'),0,-1), 4 => substr(__('Thu','wpdev-booking'),0,-1), 5 => substr(__('Fri','wpdev-booking'),0,-1), 6 => substr(__('Sat','wpdev-booking'),0,-1), 7 => substr(__('Sun','wpdev-booking'),0,-1) );
+                $dwa = array( 1 => substr(__('Mon' ,'booking'),0,-1), 2 => substr(__('Tue' ,'booking'),0,-1), 3 => substr(__('Wed' ,'booking'),0,-1), 4 => substr(__('Thu' ,'booking'),0,-1), 5 => substr(__('Fri' ,'booking'),0,-1), 6 => substr(__('Sat' ,'booking'),0,-1), 7 => substr(__('Sun' ,'booking'),0,-1) );
                 $time_selles_num  = 1;
                 break;
             default:  // 30
                 $days_num = 1;
                 $cell_width =  '99%';;
-                $dwa = array(1=>__('Mon','wpdev-booking'),2=>__('Tue','wpdev-booking'),3=>__('Wed','wpdev-booking'),4=>__('Thu','wpdev-booking'),5=>__('Fri','wpdev-booking'),6=>__('Sat','wpdev-booking'),7=>__('Sun','wpdev-booking'));
+                $dwa = array(1=>__('Mon' ,'booking'),2=>__('Tue' ,'booking'),3=>__('Wed' ,'booking'),4=>__('Thu' ,'booking'),5=>__('Fri' ,'booking'),6=>__('Sat' ,'booking'),7=>__('Sun' ,'booking'));
                 $time_selles_num  = 24;
                 break;
         }
@@ -556,7 +565,7 @@ function wpdev_bk_timeline_header_row( $start_date = false ) {
                           $day_title  = $day_week . '<br/>' .  $dd;
                         }
                         if ($view_days_num==30) {
-                          $day_title  = __('Times','wpdev-booking');
+                          $day_title  = __('Times' ,'booking');
                         }
                         if ($view_days_num==90) {
                           $day_title  = $day_week;
@@ -752,8 +761,8 @@ function wpdev_bk_timeline( $dates_array, $bookings, $booking_types, $time_array
     ?><div class="bookings_overview_in_calendar_frame">
         <table class="bookings_overview_in_calendar booking_table table table-striped" cellpadding="0" cellspacing="0">
         <tr>
-            <th style="width:200px;"><?php  if ($is_show_resources_matrix) { _e('Resources','wpdev-booking'); }?></th>
-            <th style="text-align:center;"><?php  _e('Dates','wpdev-booking'); //wpdev_calendar_overview_buttons_navigations();?></th>
+            <th style="width:200px;"><?php  if ($is_show_resources_matrix) { _e('Resources' ,'booking'); }?></th>
+            <th style="text-align:center;"><?php  _e('Dates' ,'booking'); //wpdev_calendar_overview_buttons_navigations();?></th>
         </tr>
         <tr><td colspan="2"> </td></tr>
         <tr>
@@ -935,7 +944,7 @@ function get_booking_info_4_tooltip( $bk_id, $bookings, $booking_types, $title_i
         $title_hint .= '<div style=\'float:right;\'>';
         if (function_exists ('wpdev_bk_get_payment_status_simple')) {
             $pay_status = wpdev_bk_get_payment_status_simple( $bookings[$bk_id]->pay_status );
-            $pay_status = '<span class=\'label label-payment-status payment-label-unknown\'><span style=\'font-size:07px;\'>'.__('Payment','wpdev-booking').'</span> '.$pay_status.'</span>';
+            $pay_status = '<span class=\'label label-payment-status payment-label-unknown\'><span style=\'font-size:07px;\'>'.__('Payment' ,'booking').'</span> '.$pay_status.'</span>';
         } else $pay_status = '';
         $title_hint .= ' '. $pay_status;
 

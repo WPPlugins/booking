@@ -319,18 +319,18 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 //debuge($type_name , $type,   $element_name, $value);
 //       children   checkbox children11[]    true
                 if ($value == 'true') {
-                    $value = __('yes', 'wpdev-booking');
+                    $value = __('yes' ,'booking');
                 }
 
                 if ($value == 'false') {
-                    $value = __('no', 'wpdev-booking');
+                    $value = __('no' ,'booking');
                 }
 
                 if  ( $value !='' )
                     if ( ( isset($checkbox_value[ str_replace('[]','',(string) $element_name) ]) ) && ( is_array($checkbox_value[ str_replace('[]','',(string) $element_name) ]) ) ) {
                         $checkbox_value[ str_replace('[]','',(string) $element_name) ][] = $value;
                     } else {
-                        //if ($value != __('yes', 'wpdev-booking') )
+                        //if ($value != __('yes' ,'booking') )
                             $checkbox_value[ str_replace('[]','',(string) $element_name) ] = array($value);
                         //else
                             //$checkbox_value[ str_replace('[]','',(string) $element_name) ] = 'checkbox';
@@ -1209,6 +1209,48 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     
     /**
+     * Check email and format  it
+     * 
+     * @param string $emails
+     * @return string
+     */
+    function wpbc_validate_emails( $emails ) {
+
+        $emails = str_replace(';', ',', $emails);
+        
+	if ( !is_array( $emails ) )
+		$emails = explode( ',', $emails );
+
+        $emails_list = array();
+	foreach ( (array) $emails as $recipient ) {
+            
+            // Break $recipient into name and address parts if in the format "Foo <bar@baz.com>"
+            $recipient_name = '';
+            if( preg_match( '/(.*)<(.+)>/', $recipient, $matches ) ) {
+                if ( count( $matches ) == 3 ) {
+                    $recipient_name = $matches[1];
+                    $recipient = $matches[2];                 
+                }
+            } else {                
+                // Check about correct  format  of email
+                if( preg_match( '/([\w\.\-_]+)?\w+@[\w-_]+(\.\w+){1,}/im', $recipient, $matches ) ) {
+                    $recipient = $matches[0];
+                }             
+            }
+
+            $recipient_name = str_replace('"', '', $recipient_name);
+            $recipient_name = trim( wp_specialchars_decode( esc_html( stripslashes( $recipient_name ) ), ENT_QUOTES ) );
+            
+            $emails_list[] =   ( empty( $recipient_name ) ? '' : $recipient_name . ' '  )
+                               . '<' . sanitize_email( $recipient ) . '>';		
+	}
+        
+        $emails_list = implode( ',', $emails_list );
+
+        return $emails_list;
+    }    
+    
+    /**
      * Convert email  address to the correct  format  like  "Jony Smith" <smith@server.com> - tp  prevent "WordPress" title in email.
      * @param string $wpbc_mail - just  simple email
      * @param type $booking_form_show - array with  name and secondname of the person - title
@@ -1216,6 +1258,21 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
      */
     function wpbc_format_email_address( $wpbc_mail, $booking_form_show = array() ) {
         
+        //FixIn:5.4.4
+        $wpbc_email_title =  ((isset($booking_form_show['firstname']))?$booking_form_show['firstname'].' ':'')
+                            .((isset($booking_form_show['name']))?$booking_form_show['name'].' ':'')
+                            .((isset($booking_form_show['lastname']))?$booking_form_show['lastname'].' ':'')
+                            .((isset($booking_form_show['secondname']))?$booking_form_show['secondname'].' ':'');
+        $wpbc_email_title = ( ( empty($wpbc_email_title ) ) ? __('Booking system' ,'booking') : substr( $wpbc_email_title, 0 , -1 ) );
+        
+        $wpbc_email_title = str_replace('"', '', $wpbc_email_title);
+        $wpbc_email_title = trim( wp_specialchars_decode( esc_html( stripslashes( $wpbc_email_title ) ), ENT_QUOTES ) );
+        
+        $wpbc_mail = wpbc_validate_emails( $wpbc_email_title . ' <' .  $wpbc_mail . '> ' );
+        
+        return $wpbc_mail;
+        
+        /*        
         //FixIn:5.4.3
         if  (  WP_BK_USE_TITLES_IN_EMAILS && 
               ( strpos($wpbc_mail, '<') === false ) &&
@@ -1227,10 +1284,11 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                                 .((isset($booking_form_show['lastname']))?$booking_form_show['lastname'].' ':'')
                                 .((isset($booking_form_show['secondname']))?$booking_form_show['secondname'].' ':'');
 
-            $wpbc_mail = '"' . ((empty($wpbc_email_title))?__('Booking system','wpdev-booking'):substr($wpbc_email_title,0,-1)) . '" ' .   
+            $wpbc_mail = '"' . ((empty($wpbc_email_title))?__('Booking system' ,'booking'):substr($wpbc_email_title,0,-1)) . '" ' .   
                          '<' . $wpbc_mail . '>';
         }
         return $wpbc_mail;
+        */
     }
 
     
@@ -1354,6 +1412,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                     $mail_headers_for_admin = "From: $mail_recipient\nContent-Type: text/html\n";                
                 
                 $mail_recipient =  htmlspecialchars_decode( get_bk_option( 'booking_email_reservation_adress') );
+                $mail_recipient = wpbc_validate_emails( $mail_recipient );
                 $is_email_approval_send_copy_to_admin = get_bk_option( 'booking_is_email_approval_send_copy_to_admin' );
                 
                 if (   ( $is_email_approval_send_copy_to_admin == 'On' )
@@ -1463,6 +1522,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                     $mail_headers_for_admin = "From: $mail_recipient\nContent-Type: text/html\n";
                 // Send to the Admin also
                 $mail_recipient =  htmlspecialchars_decode( get_bk_option( 'booking_email_reservation_adress') );
+                $mail_recipient = wpbc_validate_emails( $mail_recipient );
                 $is_email_deny_send_copy_to_admin = get_bk_option( 'booking_is_email_deny_send_copy_to_admin' );
                 if ( $is_email_deny_send_copy_to_admin == 'On')
                     if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
@@ -1550,6 +1610,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                 $mail_headers_for_admin = "From: $mail_recipient\nContent-Type: text/html\n";
             // Send to the Admin also
             $mail_recipient =  htmlspecialchars_decode( get_bk_option( 'booking_email_reservation_adress') );
+            $mail_recipient = wpbc_validate_emails( $mail_recipient );
             $is_email_modification_send_copy_to_admin = get_bk_option( 'booking_is_email_modification_send_copy_to_admin' );
             if ( $is_email_modification_send_copy_to_admin == 'On')
                 if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
@@ -1610,11 +1671,11 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
         $mail_body_to_send = str_replace('[content]', $booking_form_show['content'], $mail_body_to_send);
         $mail_body_to_send = str_replace('[moderatelink]', htmlspecialchars_decode(
                 '<a href="'. admin_url( 'admin.php?page='. WPDEV_BK_PLUGIN_DIRNAME . '/'. WPDEV_BK_PLUGIN_FILENAME .'wpdev-booking&view_mode=vm_listing&tab=actions&wh_booking_id='. $booking_id ) . '">'
-                . __('here','wpdev-booking') . '</a>'), $mail_body_to_send);
+                . __('here' ,'booking') . '</a>'), $mail_body_to_send);
         
 //        $mail_body_to_send = str_replace('[moderatelink]', htmlspecialchars_decode(
 //                '<a href="'. admin_url( 'admin.php?page='. WPDEV_BK_PLUGIN_DIRNAME . urlencode('/'). WPDEV_BK_PLUGIN_FILENAME .'wpdev-booking'.urlencode('&').'view_mode=vm_listing'.urlencode('&').'tab=actions'.urlencode('&').'wh_booking_id='. $booking_id ) . '">'
-//                . __('here','wpdev-booking') . '</a>'), $mail_body_to_send);
+//                . __('here' ,'booking') . '</a>'), $mail_body_to_send);
         
         $mail_body_to_send = apply_bk_filter('wpdev_booking_set_booking_edit_link_at_email', $mail_body_to_send, $booking_id );
 
@@ -1634,7 +1695,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                             .((isset($booking_form_show['lastname']))?$booking_form_show['lastname'].' ':'')
                             .((isset($booking_form_show['secondname']))?$booking_form_show['secondname'].' ':'');
 
-            $wpbc_mail = '"' . ((empty($wpbc_email_title))?__('Booking system','wpdev-booking'):$wpbc_email_title) . '" '    
+            $wpbc_mail = '"' . ((empty($wpbc_email_title))?__('Booking system' ,'booking'):$wpbc_email_title) . '" '    
                          . '<'.$booking_form_show['email'].'>';
             
             $mail_sender = str_replace('[visitoremail]',$wpbc_mail,$mail_sender);
@@ -1656,6 +1717,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 
 //debuge($mail_recipients);
         foreach ($mail_recipients as $mail_recipient) {
+            $mail_recipient = wpbc_validate_emails( $mail_recipient );
             if (  (get_bk_option( 'booking_is_email_reservation_adress'  ) != 'Off')  ){
                 if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) ) {                    
                     wpbc_wp_mail( $mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers);
@@ -1717,6 +1779,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 
 //debuge($mail_recipients, 'visitor');
             foreach ($mail_recipients as $mail_recipient) {
+                    $mail_recipient = wpbc_validate_emails( $mail_recipient );
                     if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) ) {
                         wpbc_wp_mail( $mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers);
                     }
@@ -1808,6 +1871,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
             // Send to the Admin also
             $is_email_payment_request_send_copy_to_admin = get_bk_option( 'booking_is_email_payment_request_send_copy_to_admin' );
             $mail_recipient =  htmlspecialchars_decode( get_bk_option( 'booking_email_reservation_adress') );
+            $mail_recipient = wpbc_validate_emails( $mail_recipient );
             if ( $is_email_payment_request_send_copy_to_admin == 'On')
                 if ( ( strpos($mail_recipient,'@blank.com') === false ) && ( strpos($mail_body_to_send,'admin@blank.com') === false ) )
                         wpbc_wp_mail( $mail_recipient, $mail_subject_to_send, $mail_body_to_send, $mail_headers_for_admin);
@@ -2085,7 +2149,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
         if ( empty( $locale ) ) $locale = getBookingLocale();
         if ( !empty( $locale ) ) {
 
-            $domain = str_replace('.php','',WPDEV_BK_PLUGIN_FILENAME) ;
+            $domain = 'booking';//str_replace('.php','',WPDEV_BK_PLUGIN_FILENAME) ;
             $mofile = WPDEV_BK_PLUGIN_DIR  .'/languages/'.$domain.'-'.$locale.'.mo';
             if (file_exists($mofile)) {
                                                                                 //return load9999_textdomain($domain , $mofile);  // Depricated
@@ -2111,7 +2175,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
     add_filter('plugin_locale', 'plugin_locale_bk_recheck', 100, 2);  // When load_plugin_text_domain is work, its get def loacle and not that, we send to it so need to reupdate it
     function plugin_locale_bk_recheck($locale, $plugin_domain ) {
 
-        if ($plugin_domain == 'wpdev-booking') 
+        if ($plugin_domain == 'booking') 
             if( defined('WPDEV_BK_LOCALE_RELOAD') )
                 return WPDEV_BK_LOCALE_RELOAD;
         
@@ -2283,7 +2347,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 
         $update_count = getNumOfNewBookings();
 
-        $title = __('Bookings', 'wpdev-booking');
+        $title = __('Bookings' ,'booking');
         $update_title = $title;
         if ($update_count > 0) {
             $update_count_title = "&nbsp;<span id='ab-updates' class='booking-count bk-update-count' >" . number_format_i18n($update_count) . "</span>" ; //id='booking-count'
@@ -2315,7 +2379,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
          $wp_admin_bar->add_menu(
                 array(
                     'parent' => 'booking_options',
-                    'title' => __( 'Settings', 'wpdev-booking' ),
+                    'title' => __( 'Settings' ,'booking'),
                     'href' => $link_settings,
                     'id' => 'booking_settings'
                     )
@@ -2423,12 +2487,12 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
         } else  /**/
             { // Some error appear
             echo '<div id="bk_errror_loading" class="warning_message" style="font-weight:normal;font-size:1.2em;">';
-            echo '<h3>'; _e('Warning! Some error occur, during sending registration request.', 'wpdev-booking'); echo '</h3>';
+            echo '<h3>'; _e('Warning! Some error occur, during sending registration request.' ,'booking'); echo '</h3>';
             
             if (is_wp_error($result))  echo $result->get_error_message();
             else                       echo $result['response']['message'];
             echo '<br /><br />';
-            _e('Please refresh this page and if the same error appear again contact support by email (with  info about order number and website) for finishing the registrations', 'wpdev-booking'); echo ' <a href="mailto:activate@wpbookingcalendar.com">activate@wpbookingcalendar.com</a>';
+            _e('Please refresh this page and if the same error appear again contact support by email (with  info about order number and website) for finishing the registrations' ,'booking'); echo ' <a href="mailto:activate@wpbookingcalendar.com">activate@wpbookingcalendar.com</a>';
             echo '</strong></div>';
             echo ' <script type="text/javascript"> ';
             echo '    document.getElementById("ajax_message").style.display="none";';
@@ -2488,9 +2552,9 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
         $wpdev_copyright_adminpanel  = get_bk_option( 'booking_wpdev_copyright_adminpanel' );             // check
         if ( ( $wpdev_copyright_adminpanel !== 'Off' ) && ( ! wpdev_bk_is_this_demo() ) ) {
             $message = '';
-            $message .= '<a target="_blank" href="http://wpbookingcalendar.com/">Booking Calendar</a> ' . __('version','wpdev-booking') . ' ' . WP_BK_VERSION_NUM ;
+            $message .= '<a target="_blank" href="http://wpbookingcalendar.com/">Booking Calendar</a> ' . __('version' ,'booking') . ' ' . WP_BK_VERSION_NUM ;
 
-            $message .= ' | '. sprintf(__('Add your %s on %swordpress.org%s, if you enjoyed by this plugin.','wpdev-booking'), 
+            $message .= ' | '. sprintf(__('Add your %s on %swordpress.org%s, if you enjoyed by this plugin.' ,'booking'), 
                             '<a target="_blank" href="http://goo.gl/tcrrpK" >&#9733;&#9733;&#9733;&#9733;&#9733;</a>',
                             '<a target="_blank" href="http://goo.gl/tcrrpK" >',
                             '</a>'   );

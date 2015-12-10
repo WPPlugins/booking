@@ -23,7 +23,7 @@ class BookingWidget extends WP_Widget {
 
         echo $before_widget;
         if (isset($_GET['booking_hash'])) {
-            _e('You need to use special shortcode [bookingedit] for booking editing.','wpdev-booking');
+            _e('You need to use special shortcode [bookingedit] for booking editing.' ,'booking');
             echo $after_widget;
             return;
         }
@@ -76,7 +76,7 @@ class BookingWidget extends WP_Widget {
         ?>
 
         <p>
-            <label for="<?php echo $this->get_field_id('booking_widget_title'); ?>"><?php _e('Title', 'wpdev-booking'); ?>:</label><br/>
+            <label for="<?php echo $this->get_field_id('booking_widget_title'); ?>"><?php _e('Title' ,'booking'); ?>:</label><br/>
             <input value="<?php echo $booking_widget_title; ?>"
                    name="<?php echo $this->get_field_name('booking_widget_title'); ?>"
                    id="<?php echo $this->get_field_id('booking_widget_title'); ?>"
@@ -84,12 +84,12 @@ class BookingWidget extends WP_Widget {
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('booking_widget_show'); ?>"><?php _e('Show', 'wpdev-booking'); ?>:</label><br/>
+            <label for="<?php echo $this->get_field_id('booking_widget_show'); ?>"><?php _e('Show' ,'booking'); ?>:</label><br/>
             <select
                    name="<?php echo $this->get_field_name('booking_widget_show'); ?>"
                    id="<?php echo $this->get_field_id('booking_widget_show'); ?>" style="width:100%;line-height: 1.5em;">
-                <option <?php if($booking_widget_show == 'booking_form') echo "selected"; ?> value="booking_form"><?php _e('Booking form with calendar', 'wpdev-booking'); ?></option>
-                <option <?php if($booking_widget_show == 'booking_calendar') echo "selected"; ?> value="booking_calendar"><?php _e('Only availability calendar', 'wpdev-booking'); ?></option>
+                <option <?php if($booking_widget_show == 'booking_form') echo "selected"; ?> value="booking_form"><?php _e('Booking form with calendar' ,'booking'); ?></option>
+                <option <?php if($booking_widget_show == 'booking_calendar') echo "selected"; ?> value="booking_calendar"><?php _e('Only availability calendar' ,'booking'); ?></option>
             </select>
         </p>
 
@@ -98,7 +98,7 @@ class BookingWidget extends WP_Widget {
         if ( class_exists('wpdev_bk_personal')) {
             $types_list = get_bk_types(false, false); ?>
             <p>
-                <label for="<?php echo $this->get_field_id('booking_widget_type'); ?>"><?php _e('Booking resource', 'wpdev-booking'); ?>:</label><br/>
+                <label for="<?php echo $this->get_field_id('booking_widget_type'); ?>"><?php _e('Booking resource' ,'booking'); ?>:</label><br/>
                 <!--input id="calendar_type"  name="calendar_type" class="input" type="text" -->
                 <select
                        name="<?php echo $this->get_field_name('booking_widget_type'); ?>"
@@ -115,7 +115,7 @@ class BookingWidget extends WP_Widget {
         <?php } ?>
 
         <p>
-            <label for="<?php echo $this->get_field_id('booking_widget_calendar_count'); ?>"><?php _e('Visible months', 'wpdev-booking'); ?>:</label><br/>
+            <label for="<?php echo $this->get_field_id('booking_widget_calendar_count'); ?>"><?php _e('Visible months' ,'booking'); ?>:</label><br/>
 
             <select style="width:100%;line-height: 1.5em;"
                     name="<?php echo $this->get_field_name('booking_widget_calendar_count'); ?>"
@@ -130,20 +130,20 @@ class BookingWidget extends WP_Widget {
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('booking_widget_last_field'); ?>"><?php _e('Footer', 'wpdev-booking'); ?>:</label><br/>
+            <label for="<?php echo $this->get_field_id('booking_widget_last_field'); ?>"><?php _e('Footer' ,'booking'); ?>:</label><br/>
             <input value="<?php echo $booking_widget_last_field; ?>"
                    name="<?php echo $this->get_field_name('booking_widget_last_field'); ?>"
                    id="<?php echo $this->get_field_id('booking_widget_last_field'); ?>"
                    type="text" style="width:100%;line-height: 1.5em;" /><br/>
-            <em style="font-size:11px;"><?php printf(__("Example: %sMake booking here%s", 'wpdev-booking'),"<code>&lt;a href='". get_site_url() ."'&gt;",'&lt;/a&gt;</code>'); ?></em>
+            <em style="font-size:11px;"><?php printf(__("Example: %sMake booking here%s" ,'booking'),"<code>&lt;a href='". get_site_url() ."'&gt;",'&lt;/a&gt;</code>'); ?></em>
         </p>
 
         <p style="font-size:10px;" > 
-                    <?php printf(__("%sImportant!!!%s Please note, if you show booking calendar (inserted into post/page) with widget at the same page, then the last will not be visible.", 'wpdev-booking'),'<strong>','</strong>'); ?>
+                    <?php printf(__("%sImportant!!!%s Please note, if you show booking calendar (inserted into post/page) with widget at the same page, then the last will not be visible." ,'booking'),'<strong>','</strong>'); ?>
 
                     <?php if (!class_exists('wpdev_bk_personal')) { ?>
 
-                            <em><?php printf(__("%sSeveral widgets are supported at %spaid versions%s.", 'wpdev-booking'),'<span style="">','<a href="http://wpbookingcalendar.com/" target="_blank" style="text-decoration:none;color:#3A5670;">','</a>','</span>'); ?></em>
+                            <em><?php printf(__("%sSeveral widgets are supported at %spaid versions%s." ,'booking'),'<span style="">','<a href="http://wpbookingcalendar.com/" target="_blank" style="text-decoration:none;color:#3A5670;">','</a>','</span>'); ?></em>
 
                     <?php
                     }

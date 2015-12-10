@@ -2664,6 +2664,15 @@ td.bk_resource_selector {
 .matrix_resources .today_date .calendar_inday_title {
     color: #aaa !important;
 }
+/* Past bookins */
+.calendar_overview_cell.past_date .time_booked_in_day, 
+.calendar_overview_cell.today_date .time_booked_in_day.past_time {
+    background-color:#c91;
+}
+.calendar_overview_cell.past_date .time_booked_in_day.approved,  
+.calendar_overview_cell.today_date .time_booked_in_day.past_time.approved{
+    background-color: #457;
+}
 
 /* Show description  title of the booking*/
 .matrix_resources .time_section_in_day{    

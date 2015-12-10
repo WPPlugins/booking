@@ -80,8 +80,8 @@ final class Booking_Calendar {
         $iwpdev_pp_lang_dir = apply_filters( 'wpbc~languages_directory', $iwpdev_pp_lang_dir );
 
         // Plugin locale filter
-        $locale        = apply_filters( 'plugin_locale',  get_locale(), 'wpdev-booking' );
-        $mofile        = sprintf( '%1$s-%2$s.mo', 'wpdev-booking', $locale );
+        $locale        = apply_filters( 'plugin_locale',  get_locale() ,'booking');
+        $mofile        = sprintf( '%1$s-%2$s.mo', 'booking', $locale );
 
         // Setup paths to current locale file
         $mofile_local  = $iwpdev_pp_lang_dir . $mofile;
@@ -89,13 +89,13 @@ final class Booking_Calendar {
 
         if ( file_exists( $mofile_global ) ) {
                 // Look in global /wp-content/languages/iwpdev_pp folder
-                load_textdomain( 'wpdev-booking', $mofile_global );
+                load_textdomain( 'booking', $mofile_global );
         } elseif ( file_exists( $mofile_local ) ) {
                 // Look in local /wp-content/plugins/wpfiledownload/i18n/languages/ folder
-                load_textdomain( 'wpdev-booking', $mofile_local );
+                load_textdomain( 'booking', $mofile_local );
         } else {
                 // Load the default language files
-                load_plugin_textdomain( 'wpdev-booking', false, $iwpdev_pp_lang_dir );
+                load_plugin_textdomain( 'booking', false, $iwpdev_pp_lang_dir );
         }
     }    
     

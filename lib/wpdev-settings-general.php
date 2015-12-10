@@ -32,47 +32,47 @@ function wpbc_general_settings_top_menu_submenu_line(){
             <div class="nav-tabs booking-submenu-tab-insidecontainer">
 
                 <?php /** ?><a href="javascript:void(0)" onclick="javascript:makeScrollInAdminPanel('#bk_general_settings_main' );"
-                   class="nav-tab booking-submenu-tab go-to-link" ><span><?php _e('Main', 'wpdev-booking');?></span></a><?php /**/ ?>
+                   class="nav-tab booking-submenu-tab go-to-link" ><span><?php _e('Main' ,'booking');?></span></a><?php /**/ ?>
 
                 <a href="javascript:void(0)" onclick="javascript:makeScrollInAdminPanel('#bk_general_settings_calendar' );"
-                   class="nav-tab booking-submenu-tab go-to-link" ><span><?php _e('Calendar', 'wpdev-booking');?></span></a>
+                   class="nav-tab booking-submenu-tab go-to-link" ><span><?php _e('Calendar' ,'booking');?></span></a>
 
                 <a href="javascript:void(0)" onclick="javascript:makeScrollInAdminPanel('#bk_general_settings_form' );"
-                   class="nav-tab booking-submenu-tab go-to-link" ><span><?php _e('Form', 'wpdev-booking');?></span></a>
+                   class="nav-tab booking-submenu-tab go-to-link" ><span><?php _e('Form' ,'booking');?></span></a>
                 
                 <a href="javascript:void(0)" onclick="javascript:makeScrollInAdminPanel('#bk_general_settings_bktable' );"
-                   class="nav-tab booking-submenu-tab go-to-link" ><span><?php _e('Booking Listing', 'wpdev-booking');?></span></a>
+                   class="nav-tab booking-submenu-tab go-to-link" ><span><?php _e('Booking Listing' ,'booking');?></span></a>
 
 
                 <?php if ( class_exists('wpdev_bk_biz_s')) { ?>
                 
                     <a href="javascript:void(0)" onclick="javascript:makeScrollInAdminPanel('#bk_settings_general_cost_options' );"
-                        class="nav-tab booking-submenu-tab go-to-link" ><span><?php _e('Costs', 'wpdev-booking');?></span></a>
+                        class="nav-tab booking-submenu-tab go-to-link" ><span><?php _e('Costs' ,'booking');?></span></a>
 
                     <a href="javascript:void(0)" onclick="javascript:makeScrollInAdminPanel('#bk_settings_auto_cancel_pending_nk' );"
-                        class="nav-tab booking-submenu-tab go-to-link" ><span><?php _e('Auto cancellation / approval', 'wpdev-booking');?></span></a>
+                        class="nav-tab booking-submenu-tab go-to-link" ><span><?php _e('Auto cancellation / approval' ,'booking');?></span></a>
 
                     <?php /*if ( class_exists('wpdev_bk_biz_l')) { ?>
                 
                         <a href="javascript:void(0)" onclick="javascript:makeScrollInAdminPanel('#bk_settings_resources_advanced_options' );"
-                            class="nav-tab booking-submenu-tab go-to-link" ><span><?php _e('Advanced', 'wpdev-booking');?></span></a>
+                            class="nav-tab booking-submenu-tab go-to-link" ><span><?php _e('Advanced' ,'booking');?></span></a>
 
                     <?php }/**/ ?>
                 <?php } ?>
                         <a href="javascript:void(0)" onclick="javascript:makeScrollInAdminPanel('#bk_settings_resources_advanced_options' );"
-                            class="nav-tab booking-submenu-tab go-to-link" ><span><?php _e('Advanced', 'wpdev-booking');?></span></a>
+                            class="nav-tab booking-submenu-tab go-to-link" ><span><?php _e('Advanced' ,'booking');?></span></a>
 
                 
                 <a href="javascript:void(0)" onclick="javascript:makeScrollInAdminPanel('#bk_general_settings_users_permissions' );"
-                   class="nav-tab booking-submenu-tab go-to-link" ><span><?php _e('Menu access', 'wpdev-booking');?></span></a>
+                   class="nav-tab booking-submenu-tab go-to-link" ><span><?php _e('Menu access' ,'booking');?></span></a>
                 
                 <a href="javascript:void(0)" onclick="javascript:makeScrollInAdminPanel('#bk_general_settings_uninstall' );"
-                   class="nav-tab booking-submenu-tab go-to-link" ><span><?php _e('Uninstall', 'wpdev-booking');?></span></a>
+                   class="nav-tab booking-submenu-tab go-to-link" ><span><?php _e('Uninstall' ,'booking');?></span></a>
                 
                 <a href="javascript:void(0)" onclick="javascript:makeScrollInAdminPanel('#bk_general_settings_technical_section' );"
-                   class="nav-tab booking-submenu-tab go-to-link" ><span><?php _e('Technical', 'wpdev-booking');?></span></a>
+                   class="nav-tab booking-submenu-tab go-to-link" ><span><?php _e('Technical' ,'booking');?></span></a>
                 
-                <input type="button" class="button-primary button" value="<?php _e('Save Changes','wpdev-booking'); ?>" 
+                <input type="button" class="button-primary button" value="<?php _e('Save Changes' ,'booking'); ?>" 
                    style="float:right;"
                    onclick="document.forms['post_option'].submit();">
                 
@@ -359,7 +359,7 @@ function wpdev_bk_settings_general() {
     if ( isset( $_POST['start_day_weeek'] ) ) {
         $wpbc = wpbookingcalendar();
         if ( isset($wpbc->notice) )
-            $wpbc->notice->show_message( __('Settings saved', 'wpdev-booking'), 15 );    
+            $wpbc->notice->show_message( __('Settings saved' ,'booking'), 15 );    
     }
     ?>
     <div  class="clear" style="height:10px;"></div>
@@ -369,14 +369,14 @@ function wpdev_bk_settings_general() {
         <div class="booking_settings_row"  style="width:64%; float:left;margin-right:1%;">
             <?php /** ?>
             <div class='meta-box'>
-                <div <?php $my_close_open_win_id = 'bk_general_settings_main'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle','wpdev-booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
-                    <h3 class='hndle'><span><?php _e('Main', 'wpdev-booking'); ?></span></h3> <div class="inside">
+                <div <?php $my_close_open_win_id = 'bk_general_settings_main'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle' ,'booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
+                    <h3 class='hndle'><span><?php _e('Main' ,'booking'); ?></span></h3> <div class="inside">
                         <table class="form-table"><tbody>
                         
                         <tr valign="top">
-                            <th scope="row"><label for="email_reservation_adress" ><?php _e('Admin email', 'wpdev-booking'); ?>:</label></th>
+                            <th scope="row"><label for="email_reservation_adress" ><?php _e('Admin email' ,'booking'); ?>:</label></th>
                             <td><input id="email_reservation_adress"  name="email_reservation_adress" class="large-text" type="text" value="<?php echo $email_reservation_adress; ?>" />
-                                <p class="description"><?php printf(__('Type default %sadmin email%s for booking confirmation', 'wpdev-booking'),'<b>','</b>');?></p>
+                                <p class="description"><?php printf(__('Type default %sadmin email%s for booking confirmation' ,'booking'),'<b>','</b>');?></p>
                             </td>
                         </tr>
 
@@ -384,12 +384,12 @@ function wpdev_bk_settings_general() {
     </div></div></div><?php /**/ ?>
 
     <div class='meta-box'>
-        <div <?php $my_close_open_win_id = 'bk_general_settings_calendar'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle','wpdev-booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
-            <h3 class='hndle'><span><?php _e('Calendar', 'wpdev-booking'); ?></span></h3> <div class="inside">
+        <div <?php $my_close_open_win_id = 'bk_general_settings_calendar'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle' ,'booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
+            <h3 class='hndle'><span><?php _e('Calendar' ,'booking'); ?></span></h3> <div class="inside">
                 <table class="form-table"><tbody>
 
                         <tr valign="top">
-                            <th scope="row"><label for="booking_skin" ><?php _e('Calendar Skin', 'wpdev-booking'); ?>:</label></th>
+                            <th scope="row"><label for="booking_skin" ><?php _e('Calendar Skin' ,'booking'); ?>:</label></th>
                             <td>
                                 <?php 
                                 // Check  for the skins in the Custom User Skins folderm  that do not ovveriden during update of plugin
@@ -413,92 +413,92 @@ function wpdev_bk_settings_general() {
                                         echo '<option '.$selected_item.' value="'.$value[1].'" >' .  $value[2] . '</option>';
                                     } ?>
                                 </select>
-                                <span class="description"><?php _e('Select the skin of the booking calendar', 'wpdev-booking');?></span>
+                                <span class="description"><?php _e('Select the skin of the booking calendar' ,'booking');?></span>
                             </td>
                         </tr>
 
                         <tr valign="top">
-                            <th scope="row"><label for="max_monthes_in_calendar" ><?php _e('Number of months', 'wpdev-booking'); ?>:</label></th>
+                            <th scope="row"><label for="max_monthes_in_calendar" ><?php _e('Number of months' ,'booking'); ?>:</label></th>
                             <td>
                                 <select id="max_monthes_in_calendar" name="max_monthes_in_calendar">
                                     <?php for ($mm = 1; $mm < 12; $mm++) { ?>
                                         <option <?php if($max_monthes_in_calendar == $mm .'m') echo "selected"; ?> value="<?php echo $mm; ?>m"><?php echo $mm ,' ';
-                                          _e('month(s)', 'wpdev-booking'); ?></option>
+                                          _e('month(s)' ,'booking'); ?></option>
                                     <?php } ?>
 
                                     <?php for ($mm = 1; $mm < 11; $mm++) { ?>
                                         <option <?php if($max_monthes_in_calendar == $mm .'y') echo "selected"; ?> value="<?php echo $mm; ?>y"><?php echo $mm ,' ';
-                                          _e('year(s)', 'wpdev-booking'); ?></option>
+                                          _e('year(s)' ,'booking'); ?></option>
                                     <?php } ?>
                                 </select>
-                                <span class="description"><?php _e('Select the maximum number of months to show (scroll)', 'wpdev-booking');?></span>
+                                <span class="description"><?php _e('Select the maximum number of months to show (scroll)' ,'booking');?></span>
                             </td>
                         </tr>
 
                         <tr valign="top">
-                            <th scope="row"><label for="start_day_weeek" ><?php _e('Start Day of the week', 'wpdev-booking'); ?>:</label></th>
+                            <th scope="row"><label for="start_day_weeek" ><?php _e('Start Day of the week' ,'booking'); ?>:</label></th>
                             <td>
                                 <select id="start_day_weeek" name="start_day_weeek">
-                                    <option <?php if($start_day_weeek == '0') echo "selected"; ?> value="0"><?php _e('Sunday', 'wpdev-booking'); ?></option>
-                                    <option <?php if($start_day_weeek == '1') echo "selected"; ?> value="1"><?php _e('Monday', 'wpdev-booking'); ?></option>
-                                    <option <?php if($start_day_weeek == '2') echo "selected"; ?> value="2"><?php _e('Tuesday', 'wpdev-booking'); ?></option>
-                                    <option <?php if($start_day_weeek == '3') echo "selected"; ?> value="3"><?php _e('Wednesday', 'wpdev-booking'); ?></option>
-                                    <option <?php if($start_day_weeek == '4') echo "selected"; ?> value="4"><?php _e('Thursday', 'wpdev-booking'); ?></option>
-                                    <option <?php if($start_day_weeek == '5') echo "selected"; ?> value="5"><?php _e('Friday', 'wpdev-booking'); ?></option>
-                                    <option <?php if($start_day_weeek == '6') echo "selected"; ?> value="6"><?php _e('Saturday', 'wpdev-booking'); ?></option>
+                                    <option <?php if($start_day_weeek == '0') echo "selected"; ?> value="0"><?php _e('Sunday' ,'booking'); ?></option>
+                                    <option <?php if($start_day_weeek == '1') echo "selected"; ?> value="1"><?php _e('Monday' ,'booking'); ?></option>
+                                    <option <?php if($start_day_weeek == '2') echo "selected"; ?> value="2"><?php _e('Tuesday' ,'booking'); ?></option>
+                                    <option <?php if($start_day_weeek == '3') echo "selected"; ?> value="3"><?php _e('Wednesday' ,'booking'); ?></option>
+                                    <option <?php if($start_day_weeek == '4') echo "selected"; ?> value="4"><?php _e('Thursday' ,'booking'); ?></option>
+                                    <option <?php if($start_day_weeek == '5') echo "selected"; ?> value="5"><?php _e('Friday' ,'booking'); ?></option>
+                                    <option <?php if($start_day_weeek == '6') echo "selected"; ?> value="6"><?php _e('Saturday' ,'booking'); ?></option>
                                 </select>
-                                <span class="description"><?php _e('Select your start day of the week', 'wpdev-booking');?></span>
+                                <span class="description"><?php _e('Select your start day of the week' ,'booking');?></span>
                             </td>
                         </tr>
 
                         <tr valign="top"><td colspan="2" style="padding:10px 0px; "><div style="border-bottom:1px solid #cccccc;"></div></td></tr>
 
                         <tr valign="top">
-                            <th scope="row"><label for="unavailable_days_num_from_today" ><?php _e('Unavailable days from today', 'wpdev-booking'); ?>:</label></th>
+                            <th scope="row"><label for="unavailable_days_num_from_today" ><?php _e('Unavailable days from today' ,'booking'); ?>:</label></th>
                             <td>
                                 <select id="unavailable_days_num_from_today" name="unavailable_days_num_from_today">
                                     <?php  for ($i = 0; $i < 32; $i++) { ?>
                                     <option <?php if($unavailable_days_num_from_today == $i) echo "selected"; ?> value="<?php echo $i; ?>"><?php echo $i; ?></option>
                                     <?php      } ?>
                                 </select>
-                                <span class="description"><?php _e('Select number of unavailable days in calendar start from today.', 'wpdev-booking');?></span>
+                                <span class="description"><?php _e('Select number of unavailable days in calendar start from today.' ,'booking');?></span>
                             </td>
                         </tr>
 
                         <?php do_action('settings_calendar_unavailable_days'); ?>
 
                         <tr valign="top">
-                            <th scope="row"><?php _e('Unavailable week days', 'wpdev-booking'); ?>:</th>
+                            <th scope="row"><?php _e('Unavailable week days' ,'booking'); ?>:</th>
                             <td>    
                                 <label for="unavailable_day0" class="wpbc-single-checkbox">
                                     <input id="unavailable_day0" name="unavailable_day0" <?php if ($unavailable_day0 == 'On') echo "checked"; ?>  value="<?php echo $unavailable_day0; ?>"  type="checkbox" />
-                                    <?php _e('Sunday', 'wpdev-booking'); ?>
+                                    <?php _e('Sunday' ,'booking'); ?>
                                 </label>
                                 <label for="unavailable_day1" class="wpbc-single-checkbox">
                                     <input id="unavailable_day1" name="unavailable_day1" <?php if ($unavailable_day1 == 'On') echo "checked"; ?>  value="<?php echo $unavailable_day1; ?>"  type="checkbox" />
-                                    <?php _e('Monday', 'wpdev-booking'); ?>
+                                    <?php _e('Monday' ,'booking'); ?>
                                 </label>
                                 <label for="unavailable_day2" class="wpbc-single-checkbox">
                                     <input id="unavailable_day2" name="unavailable_day2" <?php if ($unavailable_day2 == 'On') echo "checked"; ?>  value="<?php echo $unavailable_day2; ?>"  type="checkbox" />
-                                    <?php _e('Tuesday', 'wpdev-booking'); ?>
+                                    <?php _e('Tuesday' ,'booking'); ?>
                                 </label>
                                 <label for="unavailable_day3" class="wpbc-single-checkbox">
                                     <input id="unavailable_day3" name="unavailable_day3" <?php if ($unavailable_day3 == 'On') echo "checked"; ?>  value="<?php echo $unavailable_day3; ?>"  type="checkbox" />
-                                    <?php _e('Wednesday', 'wpdev-booking'); ?>
+                                    <?php _e('Wednesday' ,'booking'); ?>
                                 </label>
                                 <label for="unavailable_day4" class="wpbc-single-checkbox">
                                     <input id="unavailable_day4" name="unavailable_day4" <?php if ($unavailable_day4 == 'On') echo "checked"; ?>  value="<?php echo $unavailable_day4; ?>"  type="checkbox" />
-                                    <?php _e('Thursday', 'wpdev-booking'); ?>
+                                    <?php _e('Thursday' ,'booking'); ?>
                                 </label>
                                 <label for="unavailable_day5" class="wpbc-single-checkbox">
                                     <input id="unavailable_day5" name="unavailable_day5" <?php if ($unavailable_day5 == 'On') echo "checked"; ?>  value="<?php echo $unavailable_day5; ?>"  type="checkbox" />
-                                    <?php _e('Friday', 'wpdev-booking'); ?>
+                                    <?php _e('Friday' ,'booking'); ?>
                                 </label>
                                 <label for="unavailable_day6" class="wpbc-single-checkbox">
                                     <input id="unavailable_day6" name="unavailable_day6" <?php if ($unavailable_day6 == 'On') echo "checked"; ?>  value="<?php echo $unavailable_day6; ?>"  type="checkbox" />
-                                    <?php _e('Saturday', 'wpdev-booking'); ?>
+                                    <?php _e('Saturday' ,'booking'); ?>
                                 </label>
-                                <p class="description"><?php _e('Check unavailable days in calendars. This option will overwrite all other settings.', 'wpdev-booking');?></p>
+                                <p class="description"><?php _e('Check unavailable days in calendars. This option will overwrite all other settings.' ,'booking');?></p>
                             </td>
                         </tr>
 
@@ -508,10 +508,10 @@ function wpdev_bk_settings_general() {
                         <tr valign="top"><td colspan="2" style="padding:10px 0px; "><div style="border-bottom:1px solid #cccccc;"></div></td></tr>
 
                         <tr valign="top">
-                            <th scope="row"><?php _e('Type of days selection in calendar', 'wpdev-booking'); ?>:</th>
+                            <th scope="row"><?php _e('Type of days selection in calendar' ,'booking'); ?>:</th>
                             <td>
                                 <fieldset>
-                                    <legend class="screen-reader-text"><span><?php _e('Type of days selection', 'wpdev-booking'); ?></span></legend>
+                                    <legend class="screen-reader-text"><span><?php _e('Type of days selection' ,'booking'); ?></span></legend>
                                     <label for="type_of_day_selections_single">
                                         <input  value="single" <?php if ( ($type_of_day_selections == 'single') || (empty($type_of_day_selections)) ) echo 'checked="CHECKED"'; ?>
                                             onclick="javascript: jQuery('#togle_settings_range_type_selection').slideUp('normal');
@@ -524,7 +524,7 @@ function wpdev_bk_settings_general() {
                                                     "
                                             name="type_of_day_selections" id="type_of_day_selections_single" type="radio" 
                                              />
-                                        <span><?php _e('Single day', 'wpdev-booking');?></span>
+                                        <span><?php _e('Single day' ,'booking');?></span>
                                     </label><br />
 
                                     <label for="type_of_day_selections_multiple">
@@ -534,7 +534,7 @@ function wpdev_bk_settings_general() {
                                                 "
                                             name="type_of_day_selections" id="type_of_day_selections_multiple"  type="radio" 
                                              />
-                                        <span><?php _e('Multiple days', 'wpdev-booking');?></span>
+                                        <span><?php _e('Multiple days' ,'booking');?></span>
                                     </label><br />
 
                                     <?php if (class_exists('wpdev_bk_biz_s')) { ?>
@@ -545,7 +545,7 @@ function wpdev_bk_settings_general() {
                                                 "
                                             name="type_of_day_selections" id="type_of_day_selections_range"  type="radio" 
                                              />
-                                        <span><?php _e('Range days', 'wpdev-booking');?></span>
+                                        <span><?php _e('Range days' ,'booking');?></span>
                                     </label>
                                     <?php } ?>
 
@@ -570,8 +570,8 @@ function wpdev_bk_settings_general() {
             </div></div></div>
 
             <div class='meta-box'>
-                <div <?php $my_close_open_win_id = 'bk_general_settings_form'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle','wpdev-booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
-                    <h3 class='hndle'><span><?php _e('Form', 'wpdev-booking'); ?></span></h3> <div class="inside">
+                <div <?php $my_close_open_win_id = 'bk_general_settings_form'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle' ,'booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
+                    <h3 class='hndle'><span><?php _e('Form' ,'booking'); ?></span></h3> <div class="inside">
 
                         <table class="form-table"><tbody>
                             <?php // Is using the BootStrap CSS //////////////////////////////////////////////////////////////////////////
@@ -583,35 +583,35 @@ function wpdev_bk_settings_general() {
                             $booking_form_is_using_bs_css = get_bk_option( 'booking_form_is_using_bs_css');
                             ?> 
                             <tr valign="top">
-                                <th scope="row"><?php _e('CAPTCHA', 'wpdev-booking'); ?>:</th>
+                                <th scope="row"><?php _e('CAPTCHA' ,'booking'); ?>:</th>
                                 <td><fieldset><label for="is_use_captcha">                                            
                                         <input id="is_use_captcha" type="checkbox" <?php if ($is_use_captcha == 'On') echo "checked"; ?>  value="<?php echo $is_use_captcha; ?>" name="is_use_captcha"/>
-                                        <?php _e('Check the box to activate CAPTCHA inside the booking form.', 'wpdev-booking');?>
+                                        <?php _e('Check the box to activate CAPTCHA inside the booking form.' ,'booking');?>
                                     </label>
                                     </fieldset>
                                 </td>
                             </tr>
 
                             <tr valign="top">
-                                <th scope="row"><?php _e('Auto-fill fields', 'wpdev-booking'); ?>:</th>
+                                <th scope="row"><?php _e('Auto-fill fields' ,'booking'); ?>:</th>
                                 <td><fieldset><label for="is_use_autofill_4_logged_user" >
                                         <input id="is_use_autofill_4_logged_user" type="checkbox" <?php if ($is_use_autofill_4_logged_user == 'On') echo "checked"; ?>  value="<?php echo $is_use_autofill_4_logged_user; ?>" name="is_use_autofill_4_logged_user"/>
-                                        <?php _e('Check the box to activate auto-fill form fields for logged in users.', 'wpdev-booking');?>
+                                        <?php _e('Check the box to activate auto-fill form fields for logged in users.' ,'booking');?>
                                     </label>
                                     </fieldset>    
                                 </td>
                             </tr>
 
                             <tr valign="top">
-                                <th scope="row"><?php _e('Use CSS BootStrap', 'wpdev-booking'); ?>:</th>
+                                <th scope="row"><?php _e('Use CSS BootStrap' ,'booking'); ?>:</th>
                                 <td><fieldset><label for="booking_form_is_using_bs_css">
                                         <input type="checkbox" name="booking_form_is_using_bs_css" id="booking_form_is_using_bs_css"
                                             <?php if ($booking_form_is_using_bs_css == 'On') {echo ' checked="checked" ';} ?>  
                                             value="<?php echo $booking_form_is_using_bs_css; ?>" >
-                                        <?php _e('Using BootStrap CSS for the form fields', 'wpdev-booking'); ?>
+                                        <?php _e('Using BootStrap CSS for the form fields' ,'booking'); ?>
                                      </label>
                                      </fieldset>   
-                                     <p class="description"><strong><?php _e('Note', 'wpdev-booking'); ?>:</strong> <?php _e('You must not deactivate loading BootStrap files at advanced section of these settings!', 'wpdev-booking'); ?></p>
+                                     <p class="description"><strong><?php _e('Note' ,'booking'); ?>:</strong> <?php _e('You must not deactivate loading BootStrap files at advanced section of these settings!' ,'booking'); ?></p>
                                 </td>
                             </tr>                                    
 
@@ -621,14 +621,14 @@ function wpdev_bk_settings_general() {
                                     /** ?>
 
                                     <tr valign="top">
-                                        <th scope="row"><label for="is_show_legend" ><?php _e('Show legend', 'wpdev-booking'); ?>:</label><br><?php _e('at booking calendar', 'wpdev-booking'); ?></th>
+                                        <th scope="row"><label for="is_show_legend" ><?php _e('Show legend' ,'booking'); ?>:</label><br><?php _e('at booking calendar' ,'booking'); ?></th>
                                         <td><input id="is_show_legend" type="checkbox" <?php if ($is_show_legend == 'On') echo "checked"; ?>  value="<?php echo $is_show_legend; ?>" name="is_show_legend"/>
-                                            <span class="description"> <?php _e('Check this box to display a legend of dates below the booking calendar.', 'wpdev-booking');?></span>
+                                            <span class="description"> <?php _e('Check this box to display a legend of dates below the booking calendar.' ,'booking');?></span>
                                         </td>
                                     </tr><?php /**/ ?>
 
                             <tr valign="top" style="padding: 0px;">
-                                <th scope="row"><?php _e('Action after booking is done', 'wpdev-booking'); ?>:</th>
+                                <th scope="row"><?php _e('Action after booking is done' ,'booking'); ?>:</th>
                                 <td>
                                     <fieldset>
                                     <label for="type_of_thank_you_message_message">
@@ -636,18 +636,18 @@ function wpdev_bk_settings_general() {
                                             value="message" type="radio" 
                                             id="type_of_thank_you_message_message"  name="type_of_thank_you_message"  
                                             onclick="javascript: jQuery('#togle_settings_thank-you_page').slideUp('normal');jQuery('#togle_settings_thank-you_message').slideDown('normal');"  />
-                                        <span><?php _e('Show "Thank You" message', 'wpdev-booking'); ?></span>
+                                        <span><?php _e('Show "Thank You" message' ,'booking'); ?></span>
                                     </label><br />
                                     <label for="type_of_thank_you_message_page">
                                         <input  <?php if ($type_of_thank_you_message == 'page') echo 'checked="checked"';/**/ ?> 
                                             value="page" type="radio" 
                                             id="type_of_thank_you_message_page"  name="type_of_thank_you_message"  
                                             onclick="javascript: jQuery('#togle_settings_thank-you_page').slideDown('normal');jQuery('#togle_settings_thank-you_message').slideUp('normal');"  />
-                                        <span><?php _e('Redirect visitor to a new "Thank You" page', 'wpdev-booking'); ?></span>
+                                        <span><?php _e('Redirect visitor to a new "Thank You" page' ,'booking'); ?></span>
                                     </label>
                                     </fieldset>
                                     <?php if ( class_exists('wpdev_bk_biz_s') ) { ?>
-                                    <p class="description"><strong><?php _e('Note', 'wpdev-booking'); ?>:</strong> <?php _e('This action will have no effect, if the payment form(s) is active!', 'wpdev-booking'); ?></p>
+                                    <p class="description"><strong><?php _e('Note' ,'booking'); ?>:</strong> <?php _e('This action will have no effect, if the payment form(s) is active!' ,'booking'); ?></p>
                                     <?php } ?>
                                 </td>
                             </tr>
@@ -656,30 +656,30 @@ function wpdev_bk_settings_general() {
 
                                 <table id="togle_settings_thank-you_message" style="width:100%;<?php if ($type_of_thank_you_message != 'message') echo 'display:none;';/**/ ?>" class="hided_settings_table">
                                     <tr valign="top">
-                                        <th><label for="new_booking_title"><?php _e('Message title', 'wpdev-booking'); ?>:</label></th>
+                                        <th><label for="new_booking_title"><?php _e('Message title' ,'booking'); ?>:</label></th>
                                         <td>
                                             <input id="new_booking_title" class="large-text" type="text" value="<?php echo $new_booking_title; ?>" name="new_booking_title" />
-                                            <p class="description"><?php printf(__('Type title of message %safter booking has done by user%s', 'wpdev-booking'),'<b>','</b>');?></p>                                                
+                                            <p class="description"><?php printf(__('Type title of message %safter booking has done by user%s' ,'booking'),'<b>','</b>');?></p>                                                
                                         </td>
                                     </tr>
                                     <tr><td colspan="2" style="padding:0px;"><div style="margin-top:-15px;"><?php make_bk_action('show_additional_translation_shortcode_help'); ?></div></td></tr>
                                     <tr>
-                                        <th><label for="new_booking_title_time"><?php _e('Time of message showing', 'wpdev-booking'); ?>:</label></th>
+                                        <th><label for="new_booking_title_time"><?php _e('Time of message showing' ,'booking'); ?>:</label></th>
                                         <td>
                                             <input id="new_booking_title_time" class="small-text" type="text" size="45" value="<?php echo $new_booking_title_time; ?>" name="new_booking_title_time" />
-                                            <p class="description"><?php printf(__('Set duration of time (milliseconds) to show this message', 'wpdev-booking'),'<b>','</b>');?></p>
+                                            <p class="description"><?php printf(__('Set duration of time (milliseconds) to show this message' ,'booking'),'<b>','</b>');?></p>
                                         </td>
                                     </tr>
                                 </table>
 
                                 <table id="togle_settings_thank-you_page" style="width:100%;<?php if ($type_of_thank_you_message != 'page') echo 'display:none;';/**/ ?>" class="hided_settings_table">
                                     <tr valign="top">
-                                    <th scope="row"><label for="thank_you_page_URL" ><?php _e('URL of "thank you" page', 'wpdev-booking'); ?>:</label></th>
+                                    <th scope="row"><label for="thank_you_page_URL" ><?php _e('URL of "thank you" page' ,'booking'); ?>:</label></th>
                                         <td>
                                             <fieldset>
                                                 <code style="font-size:14px;"><?php echo get_option('siteurl'); ?></code><input value="<?php echo $thank_you_page_URL; ?>" name="thank_you_page_URL" id="thank_you_page_URL" class="large-text" type="text" />
                                             </fieldset>
-                                            <p class="description"><?php printf(__('Type URL of %s"Thank You" page%s', 'wpdev-booking'),'<b>','</b>');?></p>
+                                            <p class="description"><?php printf(__('Type URL of %s"Thank You" page%s' ,'booking'),'<b>','</b>');?></p>
                                         </td>
                                     </tr>
                                 </table>
@@ -693,22 +693,22 @@ function wpdev_bk_settings_general() {
             </div></div></div>
 
             <div class='meta-box'>
-                <div <?php $my_close_open_win_id = 'bk_general_settings_bktable'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle','wpdev-booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
-                    <h3 class='hndle'><span><?php _e('Listing of bookings', 'wpdev-booking'); ?></span></h3> <div class="inside">
+                <div <?php $my_close_open_win_id = 'bk_general_settings_bktable'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle' ,'booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
+                    <h3 class='hndle'><span><?php _e('Listing of bookings' ,'booking'); ?></span></h3> <div class="inside">
                         <table class="form-table"><tbody>
                             <tr valign="top">
-                                <th scope="row"><label for="bookings_listing_default_view_mode" ><?php _e('Default booking admin page', 'wpdev-booking'); ?>:</label></th>
+                                <th scope="row"><label for="bookings_listing_default_view_mode" ><?php _e('Default booking admin page' ,'booking'); ?>:</label></th>
                                 <td>
 
-                                    <?php   $wpdevbk_selectors = array(__('Bookings Listing', 'wpdev-booking') =>'vm_listing',
-                                                                       __('Calendar Overview', 'wpdev-booking') =>'vm_calendar'
+                                    <?php   $wpdevbk_selectors = array(__('Bookings Listing' ,'booking') =>'vm_listing',
+                                                                       __('Calendar Overview' ,'booking') =>'vm_calendar'
                                                                       ); ?>
                                     <select id="bookings_listing_default_view_mode" name="bookings_listing_default_view_mode">
                                     <?php foreach ($wpdevbk_selectors as $kk=>$mm) { ?>
                                         <option <?php if($bookings_listing_default_view_mode == strtolower($mm) ) echo "selected"; ?> value="<?php echo strtolower($mm); ?>"><?php echo ($kk) ; ?></option>
                                     <?php } ?>
                                     </select>
-                                    <span class="description"><?php _e('Select your default view mode of bookings at the booking listing page', 'wpdev-booking');?></span>
+                                    <span class="description"><?php _e('Select your default view mode of bookings at the booking listing page' ,'booking');?></span>
                                 </td>
                             </tr>
 
@@ -718,25 +718,25 @@ function wpdev_bk_settings_general() {
 
 
                             <tr valign="top">
-                                <th scope="row"><label for="booking_view_days_num" ><?php _e('Default calendar view mode', 'wpdev-booking'); ?>:</label></th>
+                                <th scope="row"><label for="booking_view_days_num" ><?php _e('Default calendar view mode' ,'booking'); ?>:</label></th>
                                 <td><?php   
                                     if (class_exists('wpdev_bk_personal')) {                                                
                                          $wpdevbk_selectors = array(
-                                                                    __('Day', 'wpdev-booking') =>'1',                                                                                
-                                                                    __('Week', 'wpdev-booking') =>'7',
+                                                                    __('Day' ,'booking') =>'1',                                                                                
+                                                                    __('Week' ,'booking') =>'7',
 
-                                                                    __('Month', 'wpdev-booking') =>'30',
+                                                                    __('Month' ,'booking') =>'30',
 
-                                                                    __('2 Months', 'wpdev-booking') =>'60',
+                                                                    __('2 Months' ,'booking') =>'60',
 
-                                                                    __('3 Months', 'wpdev-booking') =>'90',
-                                                                    __('Year', 'wpdev-booking') =>'365'
+                                                                    __('3 Months' ,'booking') =>'90',
+                                                                    __('Year' ,'booking') =>'365'
                                                               );                                                      
                                     } else {
                                          $wpdevbk_selectors = array(
-                                                                    __('Month', 'wpdev-booking') =>'30',
-                                                                    __('3 Months', 'wpdev-booking') =>'90',
-                                                                    __('Year', 'wpdev-booking') =>'365'
+                                                                    __('Month' ,'booking') =>'30',
+                                                                    __('3 Months' ,'booking') =>'90',
+                                                                    __('Year' ,'booking') =>'365'
                                                               );                                                     
                                     }
                                      ?>
@@ -770,7 +770,7 @@ function wpdev_bk_settings_general() {
                                             }
                                         }
                                     </script>                                                
-                                    <span class="description"><?php _e('Select your default calendar view mode at booking calendar overview page', 'wpdev-booking');?></span>
+                                    <span class="description"><?php _e('Select your default calendar view mode at booking calendar overview page' ,'booking');?></span>
                                 </td>
                             </tr>
 
@@ -780,22 +780,22 @@ function wpdev_bk_settings_general() {
 
 
                             <tr valign="top">
-                                <th scope="row"><label for="booking_default_toolbar_tab" ><?php _e('Default toolbar tab', 'wpdev-booking'); ?>:</label></th>
+                                <th scope="row"><label for="booking_default_toolbar_tab" ><?php _e('Default toolbar tab' ,'booking'); ?>:</label></th>
                                 <td>
-                                    <?php   $wpdevbk_selectors = array(__('Filter tab', 'wpdev-booking') =>'filter',
-                                                                       __('Actions tab', 'wpdev-booking') =>'actions'
+                                    <?php   $wpdevbk_selectors = array(__('Filter tab' ,'booking') =>'filter',
+                                                                       __('Actions tab' ,'booking') =>'actions'
                                                                       ); ?>
                                     <select id="booking_default_toolbar_tab" name="booking_default_toolbar_tab">
                                     <?php foreach ($wpdevbk_selectors as $kk=>$mm) { ?>
                                         <option <?php if($booking_default_toolbar_tab == strtolower($mm) ) echo "selected"; ?> value="<?php echo strtolower($mm); ?>"><?php echo ($kk) ; ?></option>
                                     <?php } ?>
                                     </select>
-                                    <span class="description"><?php _e('Select your default opened tab in toolbar at booking listing page', 'wpdev-booking');?></span>
+                                    <span class="description"><?php _e('Select your default opened tab in toolbar at booking listing page' ,'booking');?></span>
                                 </td>
                             </tr>
 
                             <tr valign="top">
-                                <th scope="row"><label for="bookings_num_per_page" ><?php _e('Bookings number per page', 'wpdev-booking'); ?>:</label></th>
+                                <th scope="row"><label for="bookings_num_per_page" ><?php _e('Bookings number per page' ,'booking'); ?>:</label></th>
                                 <td>
 
                                     <?php  $order_array = array( 5, 10, 20, 25, 50, 75, 100 ); ?>
@@ -804,34 +804,34 @@ function wpdev_bk_settings_general() {
                                         <option <?php if($bookings_num_per_page == strtolower($mm) ) echo "selected"; ?> value="<?php echo strtolower($mm); ?>"><?php echo ($mm) ; ?></option>
                                     <?php } ?>
                                     </select>
-                                    <span class="description"><?php _e('Select number of bookings per page in booking listing', 'wpdev-booking');?></span>
+                                    <span class="description"><?php _e('Select number of bookings per page in booking listing' ,'booking');?></span>
                                 </td>
                             </tr>
 
 
                             <tr valign="top">
-                                <th scope="row"><label for="booking_sort_order" ><?php _e('Bookings default order', 'wpdev-booking'); ?>:</label></th>
+                                <th scope="row"><label for="booking_sort_order" ><?php _e('Bookings default order' ,'booking'); ?>:</label></th>
                                 <td><?php
                                     $order_array = array('ID');
-                                    $wpdevbk_selectors = array(__('ID', 'wpdev-booking').'&nbsp;'.__('ASC', 'wpdev-booking') =>'',
-                                                               __('ID', 'wpdev-booking').'&nbsp;'.__('DESC', 'wpdev-booking') =>'booking_id_asc',
-                                       __('Dates', 'wpdev-booking').'&nbsp;'.__('ASC', 'wpdev-booking') =>'sort_date',
-                                       __('Dates', 'wpdev-booking').'&nbsp;'.__('DESC', 'wpdev-booking') =>'sort_date_asc',
-                                      /* __('Cost', 'wpdev-booking').'&nbsp;'.__('ASC', 'wpdev-booking') =>'cost',
-                                       __('Cost', 'wpdev-booking').'&nbsp;'.__('DESC', 'wpdev-booking') =>'cost_asc',
+                                    $wpdevbk_selectors = array(__('ID' ,'booking').'&nbsp;'.__('ASC' ,'booking') =>'',
+                                                               __('ID' ,'booking').'&nbsp;'.__('DESC' ,'booking') =>'booking_id_asc',
+                                       __('Dates' ,'booking').'&nbsp;'.__('ASC' ,'booking') =>'sort_date',
+                                       __('Dates' ,'booking').'&nbsp;'.__('DESC' ,'booking') =>'sort_date_asc',
+                                      /* __('Cost' ,'booking').'&nbsp;'.__('ASC' ,'booking') =>'cost',
+                                       __('Cost' ,'booking').'&nbsp;'.__('DESC' ,'booking') =>'cost_asc',
 
                                         */
                                       );
                                     if (class_exists('wpdev_bk_personal')) {
                                         $order_array[]= 'Resource';
 
-                                        $wpdevbk_selectors[__('Resource', 'wpdev-booking').'&nbsp;'.__('ASC', 'wpdev-booking') ] = 'booking_type';
-                                        $wpdevbk_selectors[__('Resource', 'wpdev-booking').'&nbsp;'.__('DESC', 'wpdev-booking')] = 'booking_type_asc';
+                                        $wpdevbk_selectors[__('Resource' ,'booking').'&nbsp;'.__('ASC' ,'booking') ] = 'booking_type';
+                                        $wpdevbk_selectors[__('Resource' ,'booking').'&nbsp;'.__('DESC' ,'booking')] = 'booking_type_asc';
                                     }
                                     if (class_exists('wpdev_bk_biz_s')) {
                                         $order_array[]= 'Cost';
-                                       $wpdevbk_selectors[__('Cost', 'wpdev-booking').'&nbsp;'.__('ASC', 'wpdev-booking')  ] ='cost';
-                                       $wpdevbk_selectors[__('Cost', 'wpdev-booking').'&nbsp;'.__('DESC', 'wpdev-booking') ] ='cost_asc';
+                                       $wpdevbk_selectors[__('Cost' ,'booking').'&nbsp;'.__('ASC' ,'booking')  ] ='cost';
+                                       $wpdevbk_selectors[__('Cost' ,'booking').'&nbsp;'.__('DESC' ,'booking') ] ='cost_asc';
                                     }
                                     ?>
                                     <select id="booking_sort_order" name="booking_sort_order">
@@ -839,7 +839,7 @@ function wpdev_bk_settings_general() {
                                         <option <?php if($booking_sort_order == strtolower($mm) ) echo "selected"; ?> value="<?php echo strtolower($mm); ?>"><?php echo ($kk) ; ?></option>
                                     <?php } ?>
                                     </select>
-                                    <span class="description"><?php _e('Select your default order of bookings in the booking listing', 'wpdev-booking');?></span>
+                                    <span class="description"><?php _e('Select your default order of bookings in the booking listing' ,'booking');?></span>
                                 </td>
                             </tr>
 
@@ -850,7 +850,7 @@ function wpdev_bk_settings_general() {
                             if (class_exists('wpdev_bk_personal')) { ?><tr valign="top"><td colspan="2"><div style="border-bottom:1px solid #cccccc;"></div></td></tr><?php } ?>
                             
                             <tr valign="top">
-                                <th scope="row"><label for="booking_date_format" ><?php _e('Date Format', 'wpdev-booking'); ?>:</label></th>
+                                <th scope="row"><label for="booking_date_format" ><?php _e('Date Format' ,'booking'); ?>:</label></th>
                                 <td>
                                 <fieldset>
                                     <?php
@@ -868,7 +868,7 @@ function wpdev_bk_settings_general() {
                                     echo '<div style="height:7px;"></div>';
                                     echo '<label><input type="radio" name="booking_date_format" id="date_format_custom_radio" value="'. $booking_date_format .'"';
                                     if ( $custom )  echo ' checked="checked"';
-                                    echo '/> ' . __('Custom', 'wpdev-booking') . ': </label>';?>
+                                    echo '/> ' . __('Custom' ,'booking') . ': </label>';?>
                                                                     <input id="booking_date_format_custom" class="regular-text" type="text" size="45" value="<?php echo $booking_date_format; ?>" name="booking_date_format_custom" style="line-height:35px;"
                                                                            onchange="javascript:document.getElementById('date_format_custom_radio').value = this.value;document.getElementById('date_format_custom_radio').checked=true;"
                                                                            />
@@ -876,7 +876,7 @@ function wpdev_bk_settings_general() {
                                     echo ' '. date_i18n( $booking_date_format ) . "\n";
                                     echo '&nbsp;&nbsp;';
                                     ?>
-                                    <p class="description"><?php printf(__('Type your date format for emails and the booking table. %sDocumentation on date formatting%s', 'wpdev-booking'),'<a href="http://codex.wordpress.org/Formatting_Date_and_Time" target="_blank">','</a>');?></p>
+                                    <p class="description"><?php printf(__('Type your date format for emails and the booking table. %sDocumentation on date formatting%s' ,'booking'),'<a href="http://codex.wordpress.org/Formatting_Date_and_Time" target="_blank">','</a>');?></p>
                                 </fieldset>
                                 </td>
                             </tr>
@@ -884,13 +884,13 @@ function wpdev_bk_settings_general() {
                             <?php do_action('settings_advanced_set_time_format'); ?>
 
                             <tr valign="top">
-                                <th scope="row"><label for="booking_date_view_type" ><?php _e('Dates view', 'wpdev-booking'); ?>:</label></th>
+                                <th scope="row"><label for="booking_date_view_type" ><?php _e('Dates view' ,'booking'); ?>:</label></th>
                                 <td>
                                     <select id="booking_date_view_type" name="booking_date_view_type">
-                                        <option <?php if($booking_date_view_type == 'short') echo "selected"; ?> value="short"><?php _e('Short days view', 'wpdev-booking'); ?></option>
-                                        <option <?php if($booking_date_view_type == 'wide') echo "selected"; ?> value="wide"><?php _e('Wide days view', 'wpdev-booking'); ?></option>
+                                        <option <?php if($booking_date_view_type == 'short') echo "selected"; ?> value="short"><?php _e('Short days view' ,'booking'); ?></option>
+                                        <option <?php if($booking_date_view_type == 'wide') echo "selected"; ?> value="wide"><?php _e('Wide days view' ,'booking'); ?></option>
                                     </select>
-                                    <span class="description"><?php _e('Select the default view for dates on the booking tables', 'wpdev-booking');?></span>
+                                    <span class="description"><?php _e('Select the default view for dates on the booking tables' ,'booking');?></span>
                                 </td>
                             </tr>
 
@@ -898,13 +898,13 @@ function wpdev_bk_settings_general() {
 
                             <tr valign="top">
                                 <th scope="row">
-                                    <?php _e('Show / hide hints', 'wpdev-booking'); ?>:
+                                    <?php _e('Show / hide hints' ,'booking'); ?>:
                                 </th>
                                 <td>
                                     <fieldset>
                                         <label for="is_use_hints_at_admin_panel" >
                                             <input id="is_use_hints_at_admin_panel" type="checkbox" <?php if ($is_use_hints_at_admin_panel == 'On') echo "checked"; ?>  value="<?php echo $is_use_hints_at_admin_panel; ?>" name="is_use_hints_at_admin_panel"/>
-                                            <?php _e('Check this box if you want to show help hints on the admin panel.', 'wpdev-booking');?>
+                                            <?php _e('Check this box if you want to show help hints on the admin panel.' ,'booking');?>
                                         </label>
                                     </fieldset>
                                 </td>
@@ -919,9 +919,9 @@ function wpdev_bk_settings_general() {
             <?php make_bk_action('wpdev_bk_general_settings_pending_auto_cancelation') ?>
             
             <div class='meta-box'>
-                <?php /*  // Closed by default ?><div <?php $my_close_open_win_id = 'bk_settings_resources_advanced_options'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '0' !== get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle','wpdev-booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div> <?php /**/ ?>
-                <div <?php $my_close_open_win_id = 'bk_settings_resources_advanced_options'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle','wpdev-booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
-                      <h3 class='hndle'><span><?php _e('Advanced', 'wpdev-booking'); ?></span></h3> <div class="inside">
+                <?php /*  // Closed by default ?><div <?php $my_close_open_win_id = 'bk_settings_resources_advanced_options'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '0' !== get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle' ,'booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div> <?php /**/ ?>
+                <div <?php $my_close_open_win_id = 'bk_settings_resources_advanced_options'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle' ,'booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
+                      <h3 class='hndle'><span><?php _e('Advanced' ,'booking'); ?></span></h3> <div class="inside">
                           <table class="form-table"><tbody>
                                   
                             <?php make_bk_action('wpdev_bk_general_settings_edit_booking_url'); ?>
@@ -934,24 +934,24 @@ function wpdev_bk_settings_general() {
                                   
                             <tr valign="top">
                                  <th scope="row"><?php 
-                                     $show_untill_version_update = '5.4';  $wpbc_settings_element = 'dismiss_new_booking_check_on_server_if_dates_free'; if ( ( version_compare(WP_BK_VERSION_NUM, $show_untill_version_update ) < 0 ) && ( '1' != get_user_option( 'booking_win_' . $wpbc_settings_element ) ) ) { ?><div id="<?php echo $wpbc_settings_element; ?>"  class="new-label clearfix-height new-label-settings"><a class="tooltip_bottom" data-original-title="<?php _e('Hide','wpdev-booking'); ?>" rel="tooltip" href="javascript:void(0)"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $wpbc_settings_element; ?>');jQuery('#<?php echo $wpbc_settings_element; ?>').hide();" ><img src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/label_new_blue.png" style="width:24px; height:24px;"></a></div><?php } /**/ ?> 
-                                     <?php _e('Checking to prevent double booking, during submitting booking', 'wpdev-booking'); ?>:</th>
+                                     $show_untill_version_update = '5.4';  $wpbc_settings_element = 'dismiss_new_booking_check_on_server_if_dates_free'; if ( ( version_compare(WP_BK_VERSION_NUM, $show_untill_version_update ) < 0 ) && ( '1' != get_user_option( 'booking_win_' . $wpbc_settings_element ) ) ) { ?><div id="<?php echo $wpbc_settings_element; ?>"  class="new-label clearfix-height new-label-settings"><a class="tooltip_bottom" data-original-title="<?php _e('Hide' ,'booking'); ?>" rel="tooltip" href="javascript:void(0)"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $wpbc_settings_element; ?>');jQuery('#<?php echo $wpbc_settings_element; ?>').hide();" ><img src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/label_new_blue.png" style="width:24px; height:24px;"></a></div><?php } /**/ ?> 
+                                     <?php _e('Checking to prevent double booking, during submitting booking' ,'booking'); ?>:</th>
                                  <td>
                                     <fieldset>
                                         <label for="booking_check_on_server_if_dates_free" >                     
                                             <input <?php if ($booking_check_on_server_if_dates_free == 'On') echo "checked"; ?>  
                                                 value="<?php echo $booking_check_on_server_if_dates_free; ?>"  type="checkbox" 
                                                 name="booking_check_on_server_if_dates_free" id="booking_check_on_server_if_dates_free"                             
-                                                onclick="javascript: if (this.checked) { var answer = confirm('<?php  _e('Warning','wpdev-booking'); echo '! '; _e("This feature can impact to speed of submitting booking. Do you really want to do this?", 'wpdev-booking'); ?>'); if ( answer){ this.checked = true; jQuery('#booking_is_days_always_available').prop('checked', false ); } else {this.checked = false;} }"                            
+                                                onclick="javascript: if (this.checked) { var answer = confirm('<?php  _e('Warning' ,'booking'); echo '! '; _e("This feature can impact to speed of submitting booking. Do you really want to do this?" ,'booking'); ?>'); if ( answer){ this.checked = true; jQuery('#booking_is_days_always_available').prop('checked', false ); } else {this.checked = false;} }"                            
                                               />
-                                            <?php printf(__('Check this box, if you want to %sre-check if the selected dates available during submitting booking%s.', 'wpdev-booking'), '<strong>', '</strong>' , '<strong>', '</strong>' );?>
+                                            <?php printf(__('Check this box, if you want to %sre-check if the selected dates available during submitting booking%s.' ,'booking'), '<strong>', '</strong>' , '<strong>', '</strong>' );?>
                                         </label>
                                     </fieldset>
-                                    <span class="description" style="padding:0;"><strong><?php _e('Note', 'wpdev-booking'); ?>!</strong> <?php 
-                                        _e('This feature useful to prevent double booking of the same date(s) or time(s), if several visitors try to book the same date(s) in same calendar during the same time.', 'wpdev-booking');
+                                    <span class="description" style="padding:0;"><strong><?php _e('Note' ,'booking'); ?>!</strong> <?php 
+                                        _e('This feature useful to prevent double booking of the same date(s) or time(s), if several visitors try to book the same date(s) in same calendar during the same time.' ,'booking');
                                         if ( class_exists('wpdev_bk_biz_l')) { 
                                             echo ' ';
-                                            _e('This feature does not work for booking resources with capacity higher than one.', 'wpdev-booking');
+                                            _e('This feature does not work for booking resources with capacity higher than one.' ,'booking');
                                         } ?>                                        
                                     </span>
                                  </td>
@@ -959,17 +959,17 @@ function wpdev_bk_settings_general() {
                                   
                             <tr valign="top">
                                  <th scope="row"><?php 
-                                        /* $show_untill_version_update = '5.3';  $wpbc_settings_element = 'dismiss_new_booking_is_days_always_available'; if ( ( version_compare(WP_BK_VERSION_NUM, $show_untill_version_update ) < 0 ) && ( '1' != get_user_option( 'booking_win_' . $wpbc_settings_element ) ) ) { ?><div id="<?php echo $wpbc_settings_element; ?>"  class="new-label clearfix-height new-label-settings"><a class="tooltip_bottom" data-original-title="<?php _e('Hide','wpdev-booking'); ?>" rel="tooltip" href="javascript:void(0)"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $wpbc_settings_element; ?>');jQuery('#<?php echo $wpbc_settings_element; ?>').hide();" ><img src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/label_new_blue.png" style="width:24px; height:24px;"></a></div><?php } */ ?> 
-                                     <?php _e('Allow unlimited bookings per same day(s)', 'wpdev-booking'); ?>:</th>
+                                        /* $show_untill_version_update = '5.3';  $wpbc_settings_element = 'dismiss_new_booking_is_days_always_available'; if ( ( version_compare(WP_BK_VERSION_NUM, $show_untill_version_update ) < 0 ) && ( '1' != get_user_option( 'booking_win_' . $wpbc_settings_element ) ) ) { ?><div id="<?php echo $wpbc_settings_element; ?>"  class="new-label clearfix-height new-label-settings"><a class="tooltip_bottom" data-original-title="<?php _e('Hide' ,'booking'); ?>" rel="tooltip" href="javascript:void(0)"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $wpbc_settings_element; ?>');jQuery('#<?php echo $wpbc_settings_element; ?>').hide();" ><img src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/label_new_blue.png" style="width:24px; height:24px;"></a></div><?php } */ ?> 
+                                     <?php _e('Allow unlimited bookings per same day(s)' ,'booking'); ?>:</th>
                                  <td>
                                     <fieldset>
                                         <label for="booking_is_days_always_available" >                     
                                             <input <?php if ($booking_is_days_always_available == 'On') echo "checked"; ?>  
                                                 value="<?php echo $booking_is_days_always_available; ?>"  type="checkbox" 
                                                 name="booking_is_days_always_available" id="booking_is_days_always_available"                             
-                                                onclick="javascript: if (this.checked) { var answer = confirm('<?php  _e('Warning','wpdev-booking'); echo '! '; _e("You allow unlimited number of bookings per same dates, its can be a reason of double bookings on the same date. Do you really want to do this?", 'wpdev-booking'); ?>'); if ( answer){ this.checked = true; jQuery('#booking_check_on_server_if_dates_free').prop('checked', false );jQuery('#booking_is_show_pending_days_as_available').prop('checked', false );jQuery('#togle_settings_show_pending_days_as_available').slideUp('normal'); } else {this.checked = false;} }"                            
+                                                onclick="javascript: if (this.checked) { var answer = confirm('<?php  _e('Warning' ,'booking'); echo '! '; _e("You allow unlimited number of bookings per same dates, its can be a reason of double bookings on the same date. Do you really want to do this?" ,'booking'); ?>'); if ( answer){ this.checked = true; jQuery('#booking_check_on_server_if_dates_free').prop('checked', false );jQuery('#booking_is_show_pending_days_as_available').prop('checked', false );jQuery('#togle_settings_show_pending_days_as_available').slideUp('normal'); } else {this.checked = false;} }"                            
                                               />
-                                            <?php printf(__('Check this box, if you want to %sset any days as available%s in calendar. Your visitors will be able to make %sunlimited bookings per same date(s) in calendar and do not see any booked date(s)%s of other visitors.', 'wpdev-booking'), '<strong>', '</strong>' , '<strong>', '</strong>' );?>
+                                            <?php printf(__('Check this box, if you want to %sset any days as available%s in calendar. Your visitors will be able to make %sunlimited bookings per same date(s) in calendar and do not see any booked date(s)%s of other visitors.' ,'booking'), '<strong>', '</strong>' , '<strong>', '</strong>' );?>
                                         </label>
                                     </fieldset>
                                  </td>
@@ -985,8 +985,8 @@ function wpdev_bk_settings_general() {
                                     <span style="color:#21759B;cursor: pointer;font-weight: bold;"
                                        onclick="javascript: jQuery('#togle_settings_javascriptloading').slideToggle('normal');jQuery('.bk_show_advanced_settings_js').toggle('normal');"
                                        style="text-decoration: none;font-weight: bold;font-size: 11px;">
-                                         <span class="bk_show_advanced_settings_js">+ <span style="border-bottom:1px dashed #21759B;"><?php _e('Show advanced settings of JavaScript loading', 'wpdev-booking'); ?></span></span>
-                                         <span class="bk_show_advanced_settings_js" style="display:none;">- <span style="border-bottom:1px dashed #21759B;"><?php _e('Hide advanced settings of JavaScript loading', 'wpdev-booking'); ?></span></span>
+                                         <span class="bk_show_advanced_settings_js">+ <span style="border-bottom:1px dashed #21759B;"><?php _e('Show advanced settings of JavaScript loading' ,'booking'); ?></span></span>
+                                         <span class="bk_show_advanced_settings_js" style="display:none;">- <span style="border-bottom:1px dashed #21759B;"><?php _e('Hide advanced settings of JavaScript loading' ,'booking'); ?></span></span>
 
                                     </span>
                                 </div>
@@ -995,30 +995,30 @@ function wpdev_bk_settings_general() {
 
                                     <tr valign="top">
                                         <th scope="row">
-                                            <?php _e('Disable Bootstrap loading on Front-End', 'wpdev-booking'); ?>:
+                                            <?php _e('Disable Bootstrap loading on Front-End' ,'booking'); ?>:
                                         </th>
                                         <td>
                                             <fieldset>
                                                 <label for="is_not_load_bs_script_in_client" >
                                                     <input id="is_not_load_bs_script_in_client" type="checkbox" <?php if ($is_not_load_bs_script_in_client == 'On') echo "checked"; ?>  value="<?php echo $is_not_load_bs_script_in_client; ?>" name="is_not_load_bs_script_in_client"
-                                                                                                        onclick="javascript: if (this.checked) { var answer = confirm('<?php  _e('Warning','wpdev-booking'); echo '! '; _e("You are need to be sure what you are doing. You are disable of loading some JavaScripts Do you really want to do this?", 'wpdev-booking'); ?>'); if ( answer){ this.checked = true; } else {this.checked = false;} }"
+                                                                                                        onclick="javascript: if (this.checked) { var answer = confirm('<?php  _e('Warning' ,'booking'); echo '! '; _e("You are need to be sure what you are doing. You are disable of loading some JavaScripts Do you really want to do this?" ,'booking'); ?>'); if ( answer){ this.checked = true; } else {this.checked = false;} }"
                                                            />
-                                                    <?php _e(' If your theme or some other plugin is load the BootStrap JavaScripts, you can disable  loading of this script by this plugin.', 'wpdev-booking');?>                                                                                                                
+                                                    <?php _e(' If your theme or some other plugin is load the BootStrap JavaScripts, you can disable  loading of this script by this plugin.' ,'booking');?>                                                                                                                
                                                 </label>
                                             </fieldset>
                                         </td>
                                     </tr>
                                     <tr valign="top">
                                         <th scope="row">
-                                            <?php _e('Disable Bootstrap loading on Back-End', 'wpdev-booking'); ?>:
+                                            <?php _e('Disable Bootstrap loading on Back-End' ,'booking'); ?>:
                                         </th>
                                         <td>
                                             <fieldset>
                                                 <label for="is_not_load_bs_script_in_admin" >
                                                     <input id="is_not_load_bs_script_in_admin" type="checkbox" <?php if ($is_not_load_bs_script_in_admin == 'On') echo "checked"; ?>  value="<?php echo $is_not_load_bs_script_in_admin; ?>" name="is_not_load_bs_script_in_admin"
-                                                    onclick="javascript: if (this.checked) { var answer = confirm('<?php  _e('Warning','wpdev-booking'); echo '! '; _e("You are need to be sure what you are doing. You are disable of loading some JavaScripts Do you really want to do this?", 'wpdev-booking'); ?>'); if ( answer){ this.checked = true; } else {this.checked = false;} }"
+                                                    onclick="javascript: if (this.checked) { var answer = confirm('<?php  _e('Warning' ,'booking'); echo '! '; _e("You are need to be sure what you are doing. You are disable of loading some JavaScripts Do you really want to do this?" ,'booking'); ?>'); if ( answer){ this.checked = true; } else {this.checked = false;} }"
                                                        />
-                                                    <?php _e(' If your theme or some other plugin is load the BootStrap JavaScripts, you can disable  loading of this script by this plugin.', 'wpdev-booking');?>
+                                                    <?php _e(' If your theme or some other plugin is load the BootStrap JavaScripts, you can disable  loading of this script by this plugin.' ,'booking');?>
                                                 </label>
                                             </fieldset>
                                         </td>
@@ -1026,16 +1026,16 @@ function wpdev_bk_settings_general() {
 
                                     <tr valign="top" style="border-top:1px solid #ccc;">
                                         <th scope="row">
-                                            <?php $show_untill_version_update = '5.5';  $wpbc_settings_element = 'dismiss_new_booking_is_load_js_css_on_specific_pages'; if ( ( version_compare(WP_BK_VERSION_NUM, $show_untill_version_update ) < 0 ) && ( '1' != get_user_option( 'booking_win_' . $wpbc_settings_element ) ) ) { ?><div id="<?php echo $wpbc_settings_element; ?>"  class="new-label clearfix-height new-label-settings"><a class="tooltip_bottom" data-original-title="<?php _e('Hide','wpdev-booking'); ?>" rel="tooltip" href="javascript:void(0)"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $wpbc_settings_element; ?>');jQuery('#<?php echo $wpbc_settings_element; ?>').hide();" ><img src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/label_new_blue.png" style="width:24px; height:24px;"></a></div><?php } /**/ ?> 
-                                            <?php _e('Load JS and CSS files only on specific pages', 'wpdev-booking'); ?>:
+                                            <?php $show_untill_version_update = '5.5';  $wpbc_settings_element = 'dismiss_new_booking_is_load_js_css_on_specific_pages'; if ( ( version_compare(WP_BK_VERSION_NUM, $show_untill_version_update ) < 0 ) && ( '1' != get_user_option( 'booking_win_' . $wpbc_settings_element ) ) ) { ?><div id="<?php echo $wpbc_settings_element; ?>"  class="new-label clearfix-height new-label-settings"><a class="tooltip_bottom" data-original-title="<?php _e('Hide' ,'booking'); ?>" rel="tooltip" href="javascript:void(0)"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $wpbc_settings_element; ?>');jQuery('#<?php echo $wpbc_settings_element; ?>').hide();" ><img src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/label_new_blue.png" style="width:24px; height:24px;"></a></div><?php } /**/ ?> 
+                                            <?php _e('Load JS and CSS files only on specific pages' ,'booking'); ?>:
                                         </th>
                                         <td>
                                             <fieldset>
                                                 <label for="is_load_js_css_on_specific_pages" >
                                                     <input id="is_load_js_css_on_specific_pages" type="checkbox" <?php if ($is_load_js_css_on_specific_pages == 'On') echo "checked"; ?>  value="<?php echo $is_load_js_css_on_specific_pages; ?>" name="is_load_js_css_on_specific_pages"
-                                                    onclick="javascript: if (this.checked) { var answer = confirm('<?php  _e('Warning','wpdev-booking'); echo '! '; _e("You are need to be sure what you are doing. You are disable of loading some JavaScripts Do you really want to do this?", 'wpdev-booking'); ?>'); if ( answer){ this.checked = true; jQuery('#togle_settings_load_js_css_on_specific_pages').slideDown('normal'); } else {this.checked = false; } } else { jQuery('#togle_settings_load_js_css_on_specific_pages').slideUp('normal'); }"
+                                                    onclick="javascript: if (this.checked) { var answer = confirm('<?php  _e('Warning' ,'booking'); echo '! '; _e("You are need to be sure what you are doing. You are disable of loading some JavaScripts Do you really want to do this?" ,'booking'); ?>'); if ( answer){ this.checked = true; jQuery('#togle_settings_load_js_css_on_specific_pages').slideDown('normal'); } else {this.checked = false; } } else { jQuery('#togle_settings_load_js_css_on_specific_pages').slideUp('normal'); }"
                                                        />
-                                                    <?php _e('Activate loading of CSS and JavaScript files of plugin only at specific pages.', 'wpdev-booking'); ?>
+                                                    <?php _e('Activate loading of CSS and JavaScript files of plugin only at specific pages.' ,'booking'); ?>
                                                 </label>
                                             </fieldset>
                                         </td>
@@ -1049,12 +1049,12 @@ function wpdev_bk_settings_general() {
                                         <table id="togle_settings_load_js_css_on_specific_pages" style="width:100%;<?php 
                                                if ($is_load_js_css_on_specific_pages != 'On') echo 'display:none;';/**/ ?>" class="hided_settings_table">
                                             <tr valign="top" colspan="2">
-                                                <th><label for="booking_pages_for_load_js_css"><?php _e('Relative URLs of pages, where to load plugin CSS and JS files', 'wpdev-booking'); ?>:</label></th>
+                                                <th><label for="booking_pages_for_load_js_css"><?php _e('Relative URLs of pages, where to load plugin CSS and JS files' ,'booking'); ?>:</label></th>
                                             </tr>
                                             <tr>
                                                 <td colspan="2">
                                                     <textarea id="booking_pages_for_load_js_css" name="booking_pages_for_load_js_css" style="width:100%;" rows="5" ><?php echo $booking_pages_for_load_js_css; ?></textarea>
-                                                    <p class="description"><?php printf(__('Enter relative URLs of pages, where you have Booking Calendar elements (booking forms or availability calendars). Please enter one URL per line. Example: %s', 'wpdev-booking'),'<code>/booking-form/</code>');?></p>                                                
+                                                    <p class="description"><?php printf(__('Enter relative URLs of pages, where you have Booking Calendar elements (booking forms or availability calendars). Please enter one URL per line. Example: %s' ,'booking'),'<code>/booking-form/</code>');?></p>                                                
                                                 </td>
                                             </tr>
                                         </table>
@@ -1072,8 +1072,8 @@ function wpdev_bk_settings_general() {
                                     <span style="color:#21759B;cursor: pointer;font-weight: bold;"
                                        onclick="javascript: jQuery('.bk_show_advanced_settings_powered').toggle('normal'); jQuery('#togle_settings_powered').slideToggle('normal');"
                                        style="text-decoration: none;font-weight: bold;font-size: 11px;">
-                                         <span class="bk_show_advanced_settings_powered">+ <span style="border-bottom:1px dashed #21759B;"><?php _e('Show settings of powered by notice', 'wpdev-booking'); ?></span></span>
-                                         <span class="bk_show_advanced_settings_powered" style="display:none;">- <span style="border-bottom:1px dashed #21759B;"><?php _e('Hide settings of powered by notice', 'wpdev-booking'); ?></span></span>
+                                         <span class="bk_show_advanced_settings_powered">+ <span style="border-bottom:1px dashed #21759B;"><?php _e('Show settings of powered by notice' ,'booking'); ?></span></span>
+                                         <span class="bk_show_advanced_settings_powered" style="display:none;">- <span style="border-bottom:1px dashed #21759B;"><?php _e('Hide settings of powered by notice' ,'booking'); ?></span></span>
                                     </span>
                                 </div>
 
@@ -1081,12 +1081,12 @@ function wpdev_bk_settings_general() {
 
                                         <tr valign="top">
                                             <th scope="row">
-                                                <?php _e('Powered by notice', 'wpdev-booking'); ?>:</th>
+                                                <?php _e('Powered by notice' ,'booking'); ?>:</th>
                                             <td>
                                                 <fieldset>
                                                     <label for="booking_is_show_powered_by_notice" >
                                                         <input id="booking_is_show_powered_by_notice" type="checkbox" <?php if ($booking_is_show_powered_by_notice == 'On') echo "checked"; ?>  value="<?php echo $booking_is_show_powered_by_notice; ?>" name="booking_is_show_powered_by_notice"/>
-                                                        <?php printf(__(' Turn On/Off powered by "Booking Calendar" notice under the calendar.', 'wpdev-booking'),'wpbookingcalendar.com');?>
+                                                        <?php printf(__(' Turn On/Off powered by "Booking Calendar" notice under the calendar.' ,'booking'),'wpbookingcalendar.com');?>
                                                     </label>
                                                 </fieldset>
 
@@ -1096,13 +1096,13 @@ function wpdev_bk_settings_general() {
 
                                         <tr valign="top">
                                             <th scope="row">
-                                                <?php _e('Help and info notices', 'wpdev-booking'); ?>:
+                                                <?php _e('Help and info notices' ,'booking'); ?>:
                                             </th>
                                             <td>
                                                 <fieldset>
                                                     <label for="wpdev_copyright_adminpanel" >
                                                         <input id="wpdev_copyright_adminpanel" type="checkbox" <?php if ($wpdev_copyright_adminpanel == 'On') echo "checked"; ?>  value="<?php echo $wpdev_copyright_adminpanel; ?>" name="wpdev_copyright_adminpanel"/>
-                                                        <?php printf(__(' Turn On/Off version notice and help info links at booking admin panel.', 'wpdev-booking'),'wpbookingcalendar.com');?>
+                                                        <?php printf(__(' Turn On/Off version notice and help info links at booking admin panel.' ,'booking'),'wpbookingcalendar.com');?>
                                                     </label>
                                                 </fieldset>
 
@@ -1130,8 +1130,8 @@ function wpdev_bk_settings_general() {
             //if ( ($version !== 'free') && ($version!== 'biz_l') ) { wpdev_bk_upgrade_window($version); } ?>
 
             <div class='meta-box'>
-                    <div <?php $my_close_open_win_id = 'bk_general_settings_info'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="gdrgrid postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle','wpdev-booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
-                    <h3 class='hndle'><span><?php _e('Information', 'wpdev-booking'); ?></span></h3>
+                    <div <?php $my_close_open_win_id = 'bk_general_settings_info'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="gdrgrid postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle' ,'booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
+                    <h3 class='hndle'><span><?php _e('Information' ,'booking'); ?></span></h3>
                     <div class="inside">
                         <?php make_bk_action('dashboard_bk_widget_show'); ?>
                     </div>
@@ -1140,13 +1140,13 @@ function wpdev_bk_settings_general() {
 
             <?php /* if ( (!class_exists('wpdev_crm')) &&  ($version != 'free') ){ ?>
                 <div class='meta-box'>
-                    <div <?php $my_close_open_win_id = 'bk_general_settings_recomended_plugins'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="gdrgrid postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle','wpdev-booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
-                        <h3 class='hndle'><span><?php _e('Recommended WordPress Plugins','wpdev-booking'); ?></span></h3>
+                    <div <?php $my_close_open_win_id = 'bk_general_settings_recomended_plugins'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="gdrgrid postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle' ,'booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
+                        <h3 class='hndle'><span><?php _e('Recommended WordPress Plugins' ,'booking'); ?></span></h3>
                         <div class="inside">
                             <h2 style="margin:10px;"><?php _e('Booking Manager - show all old bookings'); ?> </h2>                                
 
                             <p style="margin:0px;">
-                        <?php printf(__('This wordpress plugin is  %sshow all approved and pending bookings from past%s. Show how many each customer is made bookings. Paid versions support %sexport to CSV, print layout, advanced filter%s. ','wpdev-booking'),'<strong>','</strong>','<strong>','</strong>'); ?> <br/>
+                        <?php printf(__('This wordpress plugin is  %sshow all approved and pending bookings from past%s. Show how many each customer is made bookings. Paid versions support %sexport to CSV, print layout, advanced filter%s. ' ,'booking'),'<strong>','</strong>','<strong>','</strong>'); ?> <br/>
                             </p>
                             <p style="text-align:center;padding:10px 0px;">
                                 <a href="https://wordpress.org/plugins/booking-manager" class="button-primary" target="_blank">Download from wordpress</a>
@@ -1159,12 +1159,12 @@ function wpdev_bk_settings_general() {
 
 
             <div class='meta-box'>
-                <div <?php $my_close_open_win_id = 'bk_general_settings_users_permissions'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle','wpdev-booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
-                    <h3 class='hndle'><span><?php _e('User permissions for plugin menu pages', 'wpdev-booking'); ?></span></h3> <div class="inside">
+                <div <?php $my_close_open_win_id = 'bk_general_settings_users_permissions'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle' ,'booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
+                    <h3 class='hndle'><span><?php _e('User permissions for plugin menu pages' ,'booking'); ?></span></h3> <div class="inside">
                     <table class="form-table"><tbody>
 
                         <tr valign="top">
-                            <th scope="row"><label for="user_role_booking" ><?php _e('Bookings', 'wpdev-booking'); ?>:</label></th>
+                            <th scope="row"><label for="user_role_booking" ><?php _e('Bookings' ,'booking'); ?>:</label></th>
                             <td>
                                 <select id="user_role_booking" name="user_role_booking">
                                     <option <?php if($user_role_booking == 'subscriber') echo "selected"; ?> value="subscriber" ><?php echo translate_user_role('Subscriber'); ?></option>
@@ -1177,7 +1177,7 @@ function wpdev_bk_settings_general() {
                         </tr>
 
                         <tr valign="top">
-                            <th scope="row"><label for="user_role_addbooking" ><?php _e('Add booking', 'wpdev-booking'); ?>:</label></th>
+                            <th scope="row"><label for="user_role_addbooking" ><?php _e('Add booking' ,'booking'); ?>:</label></th>
                             <td>
                                 <select id="user_role_addbooking" name="user_role_addbooking">
                                     <option <?php if($user_role_addbooking == 'subscriber') echo "selected"; ?> value="subscriber" ><?php echo translate_user_role('Subscriber'); ?></option>
@@ -1191,7 +1191,7 @@ function wpdev_bk_settings_general() {
 
                         <?php if  ($version !== 'free') { ?>
                             <tr valign="top">
-                                <th scope="row"><label for="user_role_resources" ><?php _e('Resources', 'wpdev-booking'); ?>:</label></th>
+                                <th scope="row"><label for="user_role_resources" ><?php _e('Resources' ,'booking'); ?>:</label></th>
                                 <td>
                                     <select id="user_role_resources" name="user_role_resources">
                                         <option <?php if($user_role_resources == 'subscriber') echo "selected"; ?> value="subscriber" ><?php echo translate_user_role('Subscriber'); ?></option>
@@ -1205,7 +1205,7 @@ function wpdev_bk_settings_general() {
                         <?php } ?>
 
                         <tr valign="top">
-                            <th scope="row"><label for="user_role_settings" ><?php _e('Settings', 'wpdev-booking'); ?>:</label></th>
+                            <th scope="row"><label for="user_role_settings" ><?php _e('Settings' ,'booking'); ?>:</label></th>
                             <td>
                                 <select id="user_role_settings" name="user_role_settings">
                                     <option <?php if($booking_user_role_settings == 'subscriber') echo "selected"; ?> value="subscriber" ><?php echo translate_user_role('Subscriber'); ?></option>
@@ -1220,7 +1220,7 @@ function wpdev_bk_settings_general() {
                         <tr valign="top">
                             <td colspan="2">
                                 <?php if ( wpdev_bk_is_this_demo() ) { ?> <div class="wpbc-error-message" style="text-align:left;"> <span class="wpbc-demo-alert-not-allow"><strong>Warning!</strong> Demo test version does not allow changes to these items.</span></div> <?php } ?>
-                                <p class="description"><?php _e('Select user access level for the menu pages of plugin', 'wpdev-booking');?></p>
+                                <p class="description"><?php _e('Select user access level for the menu pages of plugin' ,'booking');?></p>
                             </td>
                         </tr>
 
@@ -1229,19 +1229,19 @@ function wpdev_bk_settings_general() {
 
 
             <div class='meta-box'>
-                <div <?php $my_close_open_win_id = 'bk_general_settings_uninstall'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle','wpdev-booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
-                    <h3 class='hndle'><span><?php _e('Uninstall / deactivation', 'wpdev-booking'); ?></span></h3> <div class="inside">
+                <div <?php $my_close_open_win_id = 'bk_general_settings_uninstall'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle' ,'booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
+                    <h3 class='hndle'><span><?php _e('Uninstall / deactivation' ,'booking'); ?></span></h3> <div class="inside">
                         <table class="form-table"><tbody>
 
                             <tr valign="top">
-                                <th scope="row"><?php _e('Delete booking data, when plugin deactivated', 'wpdev-booking'); ?>:</th>
+                                <th scope="row"><?php _e('Delete booking data, when plugin deactivated' ,'booking'); ?>:</th>
                                 <td>
                                     <fieldset>
                                         <label for="is_delete_if_deactive">
                                             <input id="is_delete_if_deactive" type="checkbox" <?php if ($is_delete_if_deactive == 'On') echo "checked"; ?>  value="<?php echo $is_delete_if_deactive; ?>" name="is_delete_if_deactive"
-                                                onclick="javascript: if (this.checked) { var answer = confirm('<?php  _e('Warning','wpdev-booking'); echo '! '; _e("If you check this option, all booking data will be deleted when you uninstall this plugin. Do you really want to do this?", 'wpdev-booking'); ?>'); if ( answer){ this.checked = true; } else {this.checked = false;} }"
+                                                onclick="javascript: if (this.checked) { var answer = confirm('<?php  _e('Warning' ,'booking'); echo '! '; _e("If you check this option, all booking data will be deleted when you uninstall this plugin. Do you really want to do this?" ,'booking'); ?>'); if ( answer){ this.checked = true; } else {this.checked = false;} }"
                                                    />
-                                            <?php _e('Check this box to delete all booking data when you uninstal this plugin.', 'wpdev-booking');?>
+                                            <?php _e('Check this box to delete all booking data when you uninstal this plugin.' ,'booking');?>
                                         </label>
                                     </fieldset>
                                 </td>
@@ -1255,7 +1255,7 @@ function wpdev_bk_settings_general() {
         </div>
 
         <div class="clear" style="height:10px;"></div>
-        <input class="button-primary button" style="float:right;" type="submit" value="<?php _e('Save Changes', 'wpdev-booking'); ?>" name="Submit"/>
+        <input class="button-primary button" style="float:right;" type="submit" value="<?php _e('Save Changes' ,'booking'); ?>" name="Submit"/>
         <div class="clear" style="height:10px;"></div>
     </form>
     </div>    
@@ -1267,7 +1267,7 @@ function wpdev_bk_upgrade_window($version) {
     if ( ! wpdev_bk_is_this_demo() ) {
     ?>
         <div class='meta-box'>
-            <div <?php $my_close_open_win_id = 'bk_general_settings_upgrade'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="gdrgrid postbox <?php //if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <?php /*<div title="<?php _e('Click to toggle','wpdev-booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>*/ ?>
+            <div <?php $my_close_open_win_id = 'bk_general_settings_upgrade'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="gdrgrid postbox <?php //if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <?php /*<div title="<?php _e('Click to toggle' ,'booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>*/ ?>
             <h3 class='hndle'><span><span><?php echo 'Upgrade to '; if ( ($version == 'personal') ) { echo 'Business Small /'; } if (in_array($version, array('personal','biz_s') )) { echo 'Business Medium /'; } if (in_array($version, array('personal','biz_s','biz_m') )) { echo 'Business Large /'; } echo ' MultiUser'; ?></span></span></h3>
             <div class="inside">
 
@@ -1303,7 +1303,7 @@ function wpdev_bk_upgrade_window($version) {
                         </script>                           
                 </div>
                 <p style="line-height:25px;text-align:center;padding-top:15px;" class="wpdevbk">                    
-                    <a class="button button-primary" style="font-size: 1.1em;font-weight: bold;height: 2.5em;line-height: 1.1em;padding: 8px 25px;"  href="<?php echo wpbc_up_link(); ?>" target="_blank"><?php if ( wpbc_get_ver_sufix() == '' ) { _e('Purchase', 'wpdev-booking'); } else { _e('Upgrade Now', 'wpdev-booking'); } ?></a>
+                    <a class="button button-primary" style="font-size: 1.1em;font-weight: bold;height: 2.5em;line-height: 1.1em;padding: 8px 25px;"  href="<?php echo wpbc_up_link(); ?>" target="_blank"><?php if ( wpbc_get_ver_sufix() == '' ) { _e('Purchase' ,'booking'); } else { _e('Upgrade Now' ,'booking'); } ?></a>
                 </p>    
 
             </div>
@@ -1361,7 +1361,7 @@ function wpdev_bk_settings_legend_section(){
      ?>
            <tr valign="top" class="ver_premium_plus">
                 <th scope="row">
-                    <?php _e('Show legend below calendar', 'wpdev-booking'); ?>:
+                    <?php _e('Show legend below calendar' ,'booking'); ?>:
                 </th>
                 <td>
                     <fieldset>
@@ -1369,7 +1369,7 @@ function wpdev_bk_settings_legend_section(){
                         <input <?php if ($booking_is_show_legend == 'On') echo "checked";/**/ ?>  value="<?php echo $booking_is_show_legend; ?>" name="booking_is_show_legend" id="booking_is_show_legend" type="checkbox"
                              onclick="javascript: if (this.checked) jQuery('#togle_settings_show_legend').slideDown('normal'); else  jQuery('#togle_settings_show_legend').slideUp('normal');"
                                                                                                       />
-                        <?php _e('Check this box to display a legend of dates below the booking calendar.', 'wpdev-booking');?>
+                        <?php _e('Check this box to display a legend of dates below the booking calendar.' ,'booking');?>
                     </label>
                     </fieldset>    
                 </td>
@@ -1379,50 +1379,50 @@ function wpdev_bk_settings_legend_section(){
                 <div style="margin: 0px 0 10px 50px;">
                 <table id="togle_settings_show_legend" style="<?php if ($booking_is_show_legend != 'On') echo "display:none;";/**/ ?>" class="hided_settings_table">
                     <tr>
-                        <th scope="row"><label for="booking_legend_is_show_item_available" ><?php _e('Available item', 'wpdev-booking'); ?>:</label></th>
+                        <th scope="row"><label for="booking_legend_is_show_item_available" ><?php _e('Available item' ,'booking'); ?>:</label></th>
                         <td>
                             <input <?php if ($booking_legend_is_show_item_available == 'On') echo "checked"; ?>  type="checkbox"
                                 value="<?php echo $booking_legend_is_show_item_available; ?>"
                                 name="booking_legend_is_show_item_available"  id="booking_legend_is_show_item_available"  />&nbsp;
                             <input value="<?php echo $booking_legend_text_for_item_available; ?>" name="booking_legend_text_for_item_available" id="booking_legend_text_for_item_available" type="text"    />
-                            <span class="description"><?php printf(__('Activate and type your %stitle of available%s item in legend', 'wpdev-booking'),'<b>','</b>');?></span>
+                            <span class="description"><?php printf(__('Activate and type your %stitle of available%s item in legend' ,'booking'),'<b>','</b>');?></span>
                             <?php //make_bk_action('show_additional_translation_shortcode_help'); ?>
                         </td>
                     </tr>
 
                     <tr>
-                        <th scope="row"><label for="booking_legend_is_show_item_pending" ><?php _e('Pending item', 'wpdev-booking'); ?>:</label></th>
+                        <th scope="row"><label for="booking_legend_is_show_item_pending" ><?php _e('Pending item' ,'booking'); ?>:</label></th>
                         <td>
                             <input <?php if ($booking_legend_is_show_item_pending == 'On') echo "checked"; ?>  type="checkbox"
                                 value="<?php echo $booking_legend_is_show_item_pending; ?>"
                                 name="booking_legend_is_show_item_pending"  id="booking_legend_is_show_item_pending"  />&nbsp;
                             <input value="<?php echo $booking_legend_text_for_item_pending; ?>" name="booking_legend_text_for_item_pending" id="booking_legend_text_for_item_pending" type="text"    />
-                            <span class="description"><?php printf(__('Activate and type your %stitle of pending%s item in legend', 'wpdev-booking'),'<b>','</b>');?></span>
+                            <span class="description"><?php printf(__('Activate and type your %stitle of pending%s item in legend' ,'booking'),'<b>','</b>');?></span>
                             <?php //make_bk_action('show_additional_translation_shortcode_help'); ?>
                         </td>
                     </tr>
 
                     <tr>
-                        <th scope="row"><label for="booking_legend_is_show_item_approved" ><?php _e('Approved item', 'wpdev-booking'); ?>:</label></th>
+                        <th scope="row"><label for="booking_legend_is_show_item_approved" ><?php _e('Approved item' ,'booking'); ?>:</label></th>
                         <td>
                             <input <?php if ($booking_legend_is_show_item_approved == 'On') echo "checked"; ?>  type="checkbox"
                                 value="<?php echo $booking_legend_is_show_item_approved; ?>"
                                 name="booking_legend_is_show_item_approved"  id="booking_legend_is_show_item_approved"  />&nbsp;
                             <input value="<?php echo $booking_legend_text_for_item_approved; ?>" name="booking_legend_text_for_item_approved" id="booking_legend_text_for_item_approved" type="text"    />
-                            <span class="description"><?php printf(__('Activate and type your %stitle of approved%s item in legend', 'wpdev-booking'),'<b>','</b>');?></span>
+                            <span class="description"><?php printf(__('Activate and type your %stitle of approved%s item in legend' ,'booking'),'<b>','</b>');?></span>
                             <?php //make_bk_action('show_additional_translation_shortcode_help'); ?>
                         </td>
                     </tr>
                     <?php if ( class_exists('wpdev_bk_biz_s') ) { ?>
                         <tr>
-                            <th scope="row"><label for="booking_legend_is_show_item_partially" ><?php _e('Partially booked item', 'wpdev-booking'); ?>:</label></th>
+                            <th scope="row"><label for="booking_legend_is_show_item_partially" ><?php _e('Partially booked item' ,'booking'); ?>:</label></th>
                             <td>
                                 <input <?php if ($booking_legend_is_show_item_partially == 'On') echo "checked"; ?>  type="checkbox"
                                     value="<?php echo $booking_legend_is_show_item_partially; ?>"
                                     name="booking_legend_is_show_item_partially"  id="booking_legend_is_show_item_partially"  />&nbsp;
                                 <input value="<?php echo $booking_legend_text_for_item_partially; ?>" name="booking_legend_text_for_item_partially" id="booking_legend_text_for_item_partially" type="text"    />
-                                <span class="description"><?php printf(__('Activate and type your %stitle of partially booked%s item in legend', 'wpdev-booking'),'<b>','</b>');?></span>
-                                <p class="description"><strong><?php _e('Note', 'wpdev-booking'); ?>:</strong> <?php printf(__('Partially booked item - day, which is booked for the specific time-slot(s).', 'wpdev-booking'),'<b>','</b>');?></p>
+                                <span class="description"><?php printf(__('Activate and type your %stitle of partially booked%s item in legend' ,'booking'),'<b>','</b>');?></span>
+                                <p class="description"><strong><?php _e('Note' ,'booking'); ?>:</strong> <?php printf(__('Partially booked item - day, which is booked for the specific time-slot(s).' ,'booking'),'<b>','</b>');?></p>
                                 <?php //make_bk_action('show_additional_translation_shortcode_help'); ?>
                             </td>
                         </tr>
@@ -1445,8 +1445,8 @@ function wpdev_bk_settings_form_labels(){
 
           <div id="visibility_container_form_fields" class="visibility_container wpdevbk wpbc_settings_form_fields_free" style="display:block;">
             <div class='meta-box'>
-                <div <?php $my_close_open_win_id = 'bk_settings_form_fields'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle','wpdev-booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
-                    <h3 class='hndle'><span><?php _e('Form fields labels', 'wpdev-booking'); ?></span></h3><div class="inside">
+                <div <?php $my_close_open_win_id = 'bk_settings_form_fields'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle' ,'booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
+                    <h3 class='hndle'><span><?php _e('Form fields labels' ,'booking'); ?></span></h3><div class="inside">
 
 
                         <?php // FIELD # 1 //////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -1470,7 +1470,7 @@ function wpdev_bk_settings_form_labels(){
                         
                         
                         <div class="control-group">
-                          <label for="name" class="control-label" style="font-weight:bold;"><?php _e('Field Label', 'wpdev-booking'); ?> #1:</label>
+                          <label for="name" class="control-label" style="font-weight:bold;"><?php _e('Field Label' ,'booking'); ?> #1:</label>
                           <div class="controls"> 
 
                             <input type="text" class="large-text" 
@@ -1480,17 +1480,17 @@ function wpdev_bk_settings_form_labels(){
                                 <input type="checkbox"  name="booking_form_field_active1"
                                     <?php if ($booking_form_field_active1 == 'On') {echo ' checked="checked" ';} ?>  
                                     value="<?php echo $booking_form_field_active1; ?>" >
-                                <?php _e('Active', 'wpdev-booking'); ?>
+                                <?php _e('Active' ,'booking'); ?>
                             </label> 
 
                             <label class="checkbox inline">
                                 <input type="checkbox"  name="booking_form_field_required1"
                                     <?php if ($booking_form_field_required1 == 'On') {echo ' checked="checked" ';} ?>  
                                     value="<?php echo $booking_form_field_required1; ?>" >
-                                <?php _e('Required', 'wpdev-booking'); ?>
+                                <?php _e('Required' ,'booking'); ?>
                             </label> 
 
-                            <p class="help-block"><?php _e('Activate or deactivate field and change the label title', 'wpdev-booking'); ?></p>
+                            <p class="help-block"><?php _e('Activate or deactivate field and change the label title' ,'booking'); ?></p>
                           </div>
                         </div>
 
@@ -1513,7 +1513,7 @@ function wpdev_bk_settings_form_labels(){
 
                         ?>
                         <div class="control-group">
-                          <label for="name" class="control-label" style="font-weight:bold;"><?php _e('Field Label', 'wpdev-booking'); ?> #2:</label>
+                          <label for="name" class="control-label" style="font-weight:bold;"><?php _e('Field Label' ,'booking'); ?> #2:</label>
                           <div class="controls"> 
 
                             <input type="text" class="large-text" 
@@ -1523,17 +1523,17 @@ function wpdev_bk_settings_form_labels(){
                                 <input type="checkbox"  name="booking_form_field_active2"
                                     <?php if ($booking_form_field_active2 == 'On') {echo ' checked="checked" ';} ?>  
                                     value="<?php echo $booking_form_field_active2; ?>" >
-                                <?php _e('Active', 'wpdev-booking'); ?>
+                                <?php _e('Active' ,'booking'); ?>
                             </label> 
 
                             <label class="checkbox inline">
                                 <input type="checkbox"  name="booking_form_field_required2"
                                     <?php if ($booking_form_field_required2 == 'On') {echo ' checked="checked" ';} ?>  
                                     value="<?php echo $booking_form_field_required2; ?>" >
-                                <?php _e('Required', 'wpdev-booking'); ?>
+                                <?php _e('Required' ,'booking'); ?>
                             </label> 
 
-                            <p class="help-block"><?php _e('Activate or deactivate field and change the label title', 'wpdev-booking'); ?></p>
+                            <p class="help-block"><?php _e('Activate or deactivate field and change the label title' ,'booking'); ?></p>
                           </div>
                         </div>
 
@@ -1558,7 +1558,7 @@ function wpdev_bk_settings_form_labels(){
 
                         ?>
                         <div class="control-group">
-                          <label for="name" class="control-label" style="font-weight:bold;"><?php _e('Email Label', 'wpdev-booking'); ?>:</label>
+                          <label for="name" class="control-label" style="font-weight:bold;"><?php _e('Email Label' ,'booking'); ?>:</label>
                           <div class="controls"> 
 
                             <input type="text" class="large-text" 
@@ -1568,17 +1568,17 @@ function wpdev_bk_settings_form_labels(){
                                 <input type="checkbox"  name="booking_form_field_active3" disabled=""
                                     <?php if (($booking_form_field_active3 == 'On') || (true)) {echo ' checked="checked" ';} ?>  
                                     value="<?php echo $booking_form_field_active3; ?>" >
-                                <?php _e('Active', 'wpdev-booking'); ?>
+                                <?php _e('Active' ,'booking'); ?>
                             </label> 
 
                             <label class="checkbox inline">
                                 <input type="checkbox"  name="booking_form_field_required3" disabled=""
                                     <?php if (($booking_form_field_required3 == 'On') || (true)) {echo ' checked="checked" ';} ?>  
                                     value="<?php echo $booking_form_field_required3; ?>" >
-                                <?php _e('Required', 'wpdev-booking'); ?>
+                                <?php _e('Required' ,'booking'); ?>
                             </label> 
 
-                            <p class="help-block"><?php _e('Change the label title of this field. Email is obligatory field in booking form.', 'wpdev-booking'); ?></p>
+                            <p class="help-block"><?php _e('Change the label title of this field. Email is obligatory field in booking form.' ,'booking'); ?></p>
                           </div>
                         </div>
 
@@ -1602,9 +1602,9 @@ function wpdev_bk_settings_form_labels(){
                         $booking_form_field_values6 = get_bk_option( 'booking_form_field_values6');
                         
                         
-                        $show_untill_version_update = '5.4';  $wpbc_settings_element = 'dismiss_new_selectbox_field_free'; if ( ( version_compare(WP_BK_VERSION_NUM, $show_untill_version_update ) < 0 ) && ( '1' != get_user_option( 'booking_win_' . $wpbc_settings_element ) ) ) { ?><div id="<?php echo $wpbc_settings_element; ?>"  class="new-label clearfix-height new-label-settings" style="margin-left: -31px;"><a class="tooltip_bottom" data-original-title="<?php _e('Hide','wpdev-booking'); ?>" rel="tooltip" href="javascript:void(0)"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $wpbc_settings_element; ?>');jQuery('#<?php echo $wpbc_settings_element; ?>').hide();" ><img src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/label_new_blue.png" style="width:24px; height:24px;"></a></div><?php } /**/ ?> 
+                        $show_untill_version_update = '5.4';  $wpbc_settings_element = 'dismiss_new_selectbox_field_free'; if ( ( version_compare(WP_BK_VERSION_NUM, $show_untill_version_update ) < 0 ) && ( '1' != get_user_option( 'booking_win_' . $wpbc_settings_element ) ) ) { ?><div id="<?php echo $wpbc_settings_element; ?>"  class="new-label clearfix-height new-label-settings" style="margin-left: -31px;"><a class="tooltip_bottom" data-original-title="<?php _e('Hide' ,'booking'); ?>" rel="tooltip" href="javascript:void(0)"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $wpbc_settings_element; ?>');jQuery('#<?php echo $wpbc_settings_element; ?>').hide();" ><img src="<?php echo WPDEV_BK_PLUGIN_URL; ?>/img/label_new_blue.png" style="width:24px; height:24px;"></a></div><?php } /**/ ?> 
                         <div class="control-group">
-                          <label for="booking_form_field_label6" class="control-label" style="font-weight:bold;"><?php _e('Selectbox Label', 'wpdev-booking'); ?> :</label>
+                          <label for="booking_form_field_label6" class="control-label" style="font-weight:bold;"><?php _e('Selectbox Label' ,'booking'); ?> :</label>
                           <div class="controls"> 
                             <div style="float:left;">  
                                 <input type="text" class="large-text" 
@@ -1614,27 +1614,27 @@ function wpdev_bk_settings_form_labels(){
                                     <input type="checkbox"  name="booking_form_field_active6"
                                         <?php if ($booking_form_field_active6 == 'On') {echo ' checked="checked" ';} ?>  
                                         value="<?php echo $booking_form_field_active6; ?>" >
-                                    <?php _e('Active', 'wpdev-booking'); ?>
+                                    <?php _e('Active' ,'booking'); ?>
                                 </label> 
 
                                 <label class="checkbox inline">
                                     <input type="checkbox"  name="booking_form_field_required6"
                                         <?php if ($booking_form_field_required6 == 'On') {echo ' checked="checked" ';} ?>  
                                         value="<?php echo $booking_form_field_required6; ?>" >
-                                    <?php _e('Required', 'wpdev-booking'); ?>
+                                    <?php _e('Required' ,'booking'); ?>
                                 </label> 
                                 
                             </div>    
                             <div style="float:left;margin-top:-23px;">  
                                 <label for="booking_form_field_values6" class="control-label" style="font-weight:bold;"><?php 
-                                    _e('Selectbox Values', 'wpdev-booking');  ?> :
+                                    _e('Selectbox Values' ,'booking');  ?> :
                                 </label>
                                 <textarea name="booking_form_field_values6" id="booking_form_field_values6" rows="3" ><?php echo $booking_form_field_values6; ?></textarea>
                                 
                             </div>
                             <div class="clear"></div>
-                            <p class="help-block"><?php _e('Activate or deactivate field and change the label title', 'wpdev-booking'); ?></p>
-                            <p class="help-block"><?php _e('Enter dropdown options. One option per line.', 'wpdev-booking'); ?></p>
+                            <p class="help-block"><?php _e('Activate or deactivate field and change the label title' ,'booking'); ?></p>
+                            <p class="help-block"><?php _e('Enter dropdown options. One option per line.' ,'booking'); ?></p>
                           </div>
                         </div>
                         
@@ -1658,7 +1658,7 @@ function wpdev_bk_settings_form_labels(){
 
                         ?>
                         <div class="control-group">
-                          <label for="name" class="control-label" style="font-weight:bold;"><?php _e('Field Label', 'wpdev-booking'); ?> #3:</label>
+                          <label for="name" class="control-label" style="font-weight:bold;"><?php _e('Field Label' ,'booking'); ?> #3:</label>
                           <div class="controls"> 
 
                             <input type="text" class="large-text" 
@@ -1668,17 +1668,17 @@ function wpdev_bk_settings_form_labels(){
                                 <input type="checkbox"  name="booking_form_field_active4"
                                     <?php if ($booking_form_field_active4 == 'On') {echo ' checked="checked" ';} ?>  
                                     value="<?php echo $booking_form_field_active4; ?>" >
-                                <?php _e('Active', 'wpdev-booking'); ?>
+                                <?php _e('Active' ,'booking'); ?>
                             </label> 
 
                             <label class="checkbox inline">
                                 <input type="checkbox"  name="booking_form_field_required4"
                                     <?php if ($booking_form_field_required4 == 'On') {echo ' checked="checked" ';} ?>  
                                     value="<?php echo $booking_form_field_required4; ?>" >
-                                <?php _e('Required', 'wpdev-booking'); ?>
+                                <?php _e('Required' ,'booking'); ?>
                             </label> 
 
-                            <p class="help-block"><?php _e('Activate or deactivate field and change the label title', 'wpdev-booking'); ?></p>
+                            <p class="help-block"><?php _e('Activate or deactivate field and change the label title' ,'booking'); ?></p>
                           </div>
                         </div>
 
@@ -1701,7 +1701,7 @@ function wpdev_bk_settings_form_labels(){
 
                         ?>
                         <div class="control-group">
-                          <label for="name" class="control-label" style="font-weight:bold;"><?php _e('Textarea Label', 'wpdev-booking'); ?>:</label>
+                          <label for="name" class="control-label" style="font-weight:bold;"><?php _e('Textarea Label' ,'booking'); ?>:</label>
                           <div class="controls"> 
 
                             <input type="text" class="large-text" 
@@ -1711,17 +1711,17 @@ function wpdev_bk_settings_form_labels(){
                                 <input type="checkbox"  name="booking_form_field_active5"
                                     <?php if ($booking_form_field_active5 == 'On') {echo ' checked="checked" ';} ?>  
                                     value="<?php echo $booking_form_field_active5; ?>" >
-                                <?php _e('Active', 'wpdev-booking'); ?>
+                                <?php _e('Active' ,'booking'); ?>
                             </label> 
 
                             <label class="checkbox inline">
                                 <input type="checkbox"  name="booking_form_field_required5"
                                     <?php if ($booking_form_field_required5 == 'On') {echo ' checked="checked" ';} ?>  
                                     value="<?php echo $booking_form_field_required5; ?>" >
-                                <?php _e('Required', 'wpdev-booking'); ?>
+                                <?php _e('Required' ,'booking'); ?>
                             </label> 
 
-                            <p class="help-block"><?php _e('Activate or deactivate field and change the label title', 'wpdev-booking'); ?></p>
+                            <p class="help-block"><?php _e('Activate or deactivate field and change the label title' ,'booking'); ?></p>
                           </div>
                         </div>
 
@@ -1740,7 +1740,7 @@ function wpdev_bk_settings_form_labels(){
 
           </div>
 
-          <input class="button-primary button" style="" type="submit" value="<?php _e('Save Changes', 'wpdev-booking'); ?>" name="Submit" />
+          <input class="button-primary button" style="" type="submit" value="<?php _e('Save Changes' ,'booking'); ?>" name="Submit" />
           <div class="clear" style="height:10px;"></div>                  
         </form>
     </div>
@@ -1929,13 +1929,13 @@ function wpbc_settings_emails(){
 
             <div id="visibility_container_email_new_to_admin" class="visibility_container" style="display:block;">
 
-                <div class='meta-box'> <div <?php $my_close_open_win_id = 'bk_settings_emails_to_admin'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle','wpdev-booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');" ><br></div>
-                      <h3 class='hndle'><span><?php _e('Email to "Admin" after a new booking', 'wpdev-booking'); ?></span></h3> <div class="inside">
+                <div class='meta-box'> <div <?php $my_close_open_win_id = 'bk_settings_emails_to_admin'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle' ,'booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');" ><br></div>
+                      <h3 class='hndle'><span><?php _e('Email to "Admin" after a new booking' ,'booking'); ?></span></h3> <div class="inside">
 
                     <table class="form-table email-table0" >
                         <tbody>
                             <tr>
-                                <th scope="row"><?php _e('Status', 'wpdev-booking'); ?>:</th>
+                                <th scope="row"><?php _e('Status' ,'booking'); ?>:</th>
                                 <td>
                                     <fieldset>
                                         <label for="is_email_reservation_adress">
@@ -1944,34 +1944,34 @@ function wpbc_settings_emails(){
                                                 value="<?php echo $is_email_reservation_adress; ?>" 
                                                 onchange="document.getElementById('booking_is_email_reservation_adress_dublicated').checked=this.checked;"
                                                 />
-                                            <?php _e('Active', 'wpdev-booking'); ?>
+                                            <?php _e('Active' ,'booking'); ?>
                                         </label>
                                     </fieldset>   
                                 </td>
                             </tr>
                             <tr valign="top">
-                                <th scope="row"><label for="email_reservation_adress" ><?php _e('To', 'wpdev-booking'); ?>:</label></th>
+                                <th scope="row"><label for="email_reservation_adress" ><?php _e('To' ,'booking'); ?>:</label></th>
                                 <td><input id="email_reservation_adress"  name="email_reservation_adress" class="regular-text code" type="text" size="45" value="<?php echo $email_reservation_adress; ?>" />
-                                    <span class="description"><?php printf(__('Type default %sadmin email%s for booking confirmation', 'wpdev-booking'),'<b>','</b>');?></span>
+                                    <span class="description"><?php printf(__('Type default %sadmin email%s for booking confirmation' ,'booking'),'<b>','</b>');?></span>
                                 </td>
                             </tr>
 
                             <tr valign="top">
-                                <th scope="row"><label for="email_reservation_from_adress" ><?php _e('From', 'wpdev-booking'); ?>:</label></th>
+                                <th scope="row"><label for="email_reservation_from_adress" ><?php _e('From' ,'booking'); ?>:</label></th>
                                 <td><input id="email_reservation_from_adress" name="email_reservation_from_adress" class="regular-text code" type="text" size="45" value="<?php echo $email_reservation_from_adress; ?>" />
-                                    <span class="description"><?php printf(__('Type the default %sadmin email%s sending the booking confimation. You can use this %s shortcode.', 'wpdev-booking'),'<b>','</b>', '<code>[visitoremail]</code>');?></span>
+                                    <span class="description"><?php printf(__('Type the default %sadmin email%s sending the booking confimation. You can use this %s shortcode.' ,'booking'),'<b>','</b>', '<code>[visitoremail]</code>');?></span>
                                 </td>
                             </tr>
 
                             <tr valign="top">
-                                    <th scope="row"><label for="email_reservation_subject" ><?php _e('Subject', 'wpdev-booking'); ?>:</label></th>
+                                    <th scope="row"><label for="email_reservation_subject" ><?php _e('Subject' ,'booking'); ?>:</label></th>
                                     <td><input id="email_reservation_subject" name="email_reservation_subject"  class="regular-text code" type="text" size="45" value="<?php echo $email_reservation_subject; ?>" />
-                                        <span class="description"><?php printf(__('Type your email %ssubject%s for the booking confimation message.', 'wpdev-booking'),'<b>','</b>');?></span>
+                                        <span class="description"><?php printf(__('Type your email %ssubject%s for the booking confimation message.' ,'booking'),'<b>','</b>');?></span>
                                     </td>
                             </tr>
 
                             <tr valign="top">
-                                <th scope="row"><label for="email_reservation_content" ><?php _e('Content', 'wpdev-booking'); ?>:</label></th>
+                                <th scope="row"><label for="email_reservation_content" ><?php _e('Content' ,'booking'); ?>:</label></th>
                                 <td>     <?php /**/
                                             wp_editor( $email_reservation_content, 
                                                'email_reservation_content',  
@@ -1986,7 +1986,7 @@ function wpbc_settings_emails(){
                                                    )
                                              ); /*
                                                   <textarea id="email_reservation_content" name="email_reservation_content" style="width:100%;" rows="10"><?php echo ($email_reservation_content); ?></textarea> /**/ ?>
-                                      <p class="description"><?php printf(__('Type your %semail message content for checking booking%s in. ', 'wpdev-booking'),'<b>','</b>');  ?></p>
+                                      <p class="description"><?php printf(__('Type your %semail message content for checking booking%s in. ' ,'booking'),'<b>','</b>');  ?></p>
                                 </td>
                             </tr>
                             <tr><td></td>
@@ -1995,7 +1995,7 @@ function wpbc_settings_emails(){
                                         $skip_shortcodes = array('denyreason', 'paymentreason','visitorbookingediturl' ,'visitorbookingcancelurl' , 'visitorbookingpayurl'
                                                                  , 'cost', 'bookingtype', 'check_in_date', 'check_out_date', 'dates_count'
                                                                  );                                        
-                                        email_help_section($skip_shortcodes, sprintf(__('For example: "You have a new reservation %s on the following date(s): %s Contact information: %s You can approve or cancel this booking at: %s Thank you, Reservation service."', 'wpdev-booking'),'','[dates]&lt;br/&gt;&lt;br/&gt;','&lt;br/&gt; [content]&lt;br/&gt;&lt;br/&gt;', htmlentities( ' <a href="[moderatelink]">'.__('here','wpdev-booking').'</a> ') . '&lt;br/&gt;&lt;br/&gt; ') );
+                                        email_help_section($skip_shortcodes, sprintf(__('For example: "You have a new reservation %s on the following date(s): %s Contact information: %s You can approve or cancel this booking at: %s Thank you, Reservation service."' ,'booking'),'','[dates]&lt;br/&gt;&lt;br/&gt;','&lt;br/&gt; [content]&lt;br/&gt;&lt;br/&gt;', htmlentities( ' <a href="[moderatelink]">'.__('here' ,'booking').'</a> ') . '&lt;br/&gt;&lt;br/&gt; ') );
                                       ?>                                                      
                                 </td>
                             </tr>
@@ -2009,14 +2009,14 @@ function wpbc_settings_emails(){
 
             <div id="visibility_container_email_new_to_visitor" class="visibility_container" style="display:none;">
 
-                <div class='meta-box'> <div <?php $my_close_open_win_id = 'bk_settings_emails_to_person_after_new'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle','wpdev-booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');" ><br></div>
-                      <h3 class='hndle'><span><?php _e('Email to "Person" after they make a new reservation', 'wpdev-booking'); ?></span></h3> <div class="inside">
+                <div class='meta-box'> <div <?php $my_close_open_win_id = 'bk_settings_emails_to_person_after_new'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle' ,'booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');" ><br></div>
+                      <h3 class='hndle'><span><?php _e('Email to "Person" after they make a new reservation' ,'booking'); ?></span></h3> <div class="inside">
 
 
                     <table class="form-table email-table0" >
                         <tbody>
                             <tr>
-                                <th scope="row"><?php _e('Status', 'wpdev-booking'); ?>:</th>
+                                <th scope="row"><?php _e('Status' ,'booking'); ?>:</th>
                                 <td>
                                     <fieldset>
                                         <label for="is_email_newbookingbyperson_adress">
@@ -2025,28 +2025,28 @@ function wpbc_settings_emails(){
                                                    value="<?php echo $is_email_newbookingbyperson_adress; ?>" 
                                                    onchange="document.getElementById('booking_is_email_newbookingbyperson_adress_dublicated').checked=this.checked;"  
                                                    />
-                                            <?php _e('Active', 'wpdev-booking'); ?>
+                                            <?php _e('Active' ,'booking'); ?>
                                         </label>
                                     </fieldset>   
                                 </td>
                             </tr>
                             <tr valign="top">
-                                <th scope="row"><label for="email_newbookingbyperson_adress" ><?php _e('From', 'wpdev-booking'); ?>:</label></th>
+                                <th scope="row"><label for="email_newbookingbyperson_adress" ><?php _e('From' ,'booking'); ?>:</label></th>
                                 <td><input id="email_newbookingbyperson_adress"  name="email_newbookingbyperson_adress" class="regular-text code" type="text" size="45" value="<?php echo $email_newbookingbyperson_adress; ?>" />
-                                    <span class="description"><?php printf(__('Type the default %sadmin email%s sending the booking confimation', 'wpdev-booking'),'<b>','</b>');?></span>
+                                    <span class="description"><?php printf(__('Type the default %sadmin email%s sending the booking confimation' ,'booking'),'<b>','</b>');?></span>
                                 </td>
                             </tr>
 
                             <tr valign="top">
-                                    <th scope="row"><label for="email_newbookingbyperson_subject" ><?php _e('Subject', 'wpdev-booking'); ?>:</label></th>
+                                    <th scope="row"><label for="email_newbookingbyperson_subject" ><?php _e('Subject' ,'booking'); ?>:</label></th>
                                     <td><input id="email_newbookingbyperson_subject"  name="email_newbookingbyperson_subject" class="regular-text code" type="text" size="45" value="<?php echo $email_newbookingbyperson_subject; ?>" />
-                                        <span class="description"><?php printf(__('Type email subject for %svisitor after creating a new reservation%s.', 'wpdev-booking'),'<b>','</b>');?></span>
+                                        <span class="description"><?php printf(__('Type email subject for %svisitor after creating a new reservation%s.' ,'booking'),'<b>','</b>');?></span>
                                     </td>
                             </tr>
 
                             <tr valign="top">
                                 <th scope="row">
-                                    <label for="email_newbookingbyperson_content" ><?php _e('Content', 'wpdev-booking'); ?>:</label></th>
+                                    <label for="email_newbookingbyperson_content" ><?php _e('Content' ,'booking'); ?>:</label></th>
                                 <td>     <?php /**/
                                             wp_editor( $email_newbookingbyperson_content, 
                                                'email_newbookingbyperson_content',  
@@ -2061,7 +2061,7 @@ function wpbc_settings_emails(){
                                                    )
                                              ); /*
                                                   <textarea id="email_newbookingbyperson_content" name="email_newbookingbyperson_content" style="width:100%;" rows="10"><?php echo ($email_newbookingbyperson_content); ?></textarea> /**/ ?>
-                                      <p class="description"><?php printf(__('Type your %semail message for visitor after creating a new reservation%s', 'wpdev-booking'),'<b>','</b>');?></p>
+                                      <p class="description"><?php printf(__('Type your %semail message for visitor after creating a new reservation%s' ,'booking'),'<b>','</b>');?></p>
                                 </td>
                             </tr>
                             <tr><td></td>
@@ -2069,7 +2069,7 @@ function wpbc_settings_emails(){
                                         $skip_shortcodes = array('moderatelink', 'denyreason', 'paymentreason', 'visitorbookingpayurl'
                                                                  , 'cost', 'bookingtype', 'check_in_date', 'check_out_date', 'dates_count'
                                                                  );                                        
-                                        email_help_section($skip_shortcodes, sprintf(__('For example: "Your reservation %s on these date(s): %s is processing now! We will send confirmation by email. %s Thank you, Reservation service."', 'wpdev-booking'),'', '[dates]','&lt;br/&gt;&lt;br/&gt;[content]&lt;br/&gt;&lt;br/&gt;' ) );
+                                        email_help_section($skip_shortcodes, sprintf(__('For example: "Your reservation %s on these date(s): %s is processing now! We will send confirmation by email. %s Thank you, Reservation service."' ,'booking'),'', '[dates]','&lt;br/&gt;&lt;br/&gt;[content]&lt;br/&gt;&lt;br/&gt;' ) );
                                       ?>
                             </td></tr>
                         </tbody>
@@ -2082,13 +2082,13 @@ function wpbc_settings_emails(){
 
             <div id="visibility_container_email_approved" class="visibility_container" style="display:none;">
 
-                <div class='meta-box'> <div <?php $my_close_open_win_id = 'bk_settings_emails_to_person_after_approval'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle','wpdev-booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');" ><br></div>
-                      <h3 class='hndle'><span><?php _e('Email to "Person" after booking is approved', 'wpdev-booking'); ?></span></h3> <div class="inside">
+                <div class='meta-box'> <div <?php $my_close_open_win_id = 'bk_settings_emails_to_person_after_approval'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle' ,'booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');" ><br></div>
+                      <h3 class='hndle'><span><?php _e('Email to "Person" after booking is approved' ,'booking'); ?></span></h3> <div class="inside">
 
                     <table class="form-table email-table0" >
                         <tbody>
                             <tr>    
-                                <th scope="row"><?php _e('Status', 'wpdev-booking'); ?>:</th>
+                                <th scope="row"><?php _e('Status' ,'booking'); ?>:</th>
                                 <td>
                                     <fieldset>
                                         <label for="is_email_approval_adress">
@@ -2097,13 +2097,13 @@ function wpbc_settings_emails(){
                                                    value="<?php echo $is_email_approval_adress; ?>" 
                                                    onchange="document.getElementById('booking_is_email_approval_adress_dublicated').checked=this.checked;" 
                                                    />
-                                            <?php _e('Active', 'wpdev-booking'); ?>
+                                            <?php _e('Active' ,'booking'); ?>
                                         </label>
                                     </fieldset>   
                                 </td>
                             </tr>
                             <tr>
-                                <th scope="row"><?php _e('Send to Admin', 'wpdev-booking'); ?>:</th>
+                                <th scope="row"><?php _e('Send to Admin' ,'booking'); ?>:</th>
                                 <td>
                                     <fieldset>
                                         <label for="is_email_approval_send_copy_to_admin">
@@ -2111,27 +2111,27 @@ function wpbc_settings_emails(){
                                                    type="checkbox" <?php if ($is_email_approval_send_copy_to_admin == 'On') echo "checked"; ?>  
                                                    value="<?php echo $is_email_approval_send_copy_to_admin; ?>"                                                                    
                                                    />
-                                            <?php _e('Check this box to send copy of this email to Admin', 'wpdev-booking'); ?>
+                                            <?php _e('Check this box to send copy of this email to Admin' ,'booking'); ?>
                                         </label>
                                     </fieldset>   
                                 </td>
                             </tr>                                            
                             <tr valign="top">
-                                <th scope="row"><label for="email_approval_adress" ><?php _e('From', 'wpdev-booking'); ?>:</label></th>
+                                <th scope="row"><label for="email_approval_adress" ><?php _e('From' ,'booking'); ?>:</label></th>
                                 <td><input id="email_approval_adress"  name="email_approval_adress" class="regular-text code" type="text" size="45" value="<?php echo $email_approval_adress; ?>" />
-                                    <span class="description"><?php printf(__('Type the default %sadmin email%s sending the booking confimation', 'wpdev-booking'),'<b>','</b>');?></span>
+                                    <span class="description"><?php printf(__('Type the default %sadmin email%s sending the booking confimation' ,'booking'),'<b>','</b>');?></span>
                                 </td>
                             </tr>
 
                             <tr valign="top">
-                                    <th scope="row"><label for="email_approval_subject" ><?php _e('Subject', 'wpdev-booking'); ?>:</label></th>
+                                    <th scope="row"><label for="email_approval_subject" ><?php _e('Subject' ,'booking'); ?>:</label></th>
                                     <td><input id="email_approval_subject"  name="email_approval_subject" class="regular-text code" type="text" size="45" value="<?php echo $email_approval_subject; ?>" />
-                                        <span class="description"><?php printf(__('Type your email subject for the %sapproved booking%s.', 'wpdev-booking'),'<b>','</b>');?></span>
+                                        <span class="description"><?php printf(__('Type your email subject for the %sapproved booking%s.' ,'booking'),'<b>','</b>');?></span>
                                     </td>
                             </tr>
 
                             <tr valign="top">
-                                    <th scope="row"><label for="email_approval_content" ><?php _e('Content', 'wpdev-booking'); ?>:</label></th>
+                                    <th scope="row"><label for="email_approval_content" ><?php _e('Content' ,'booking'); ?>:</label></th>
                                     <td>     <?php /**/
                                             wp_editor( $email_approval_content, 
                                                'email_approval_content',  
@@ -2146,7 +2146,7 @@ function wpbc_settings_emails(){
                                                    )
                                              ); /*
                                                   <textarea id="email_approval_content" name="email_approval_content" style="width:100%;" rows="10"><?php echo ($email_approval_content); ?></textarea> /**/ ?>
-                                      <p class="description"><?php printf(__('Type your %semail message for the approved booking%s from the website', 'wpdev-booking'),'<b>','</b>');?></p>
+                                      <p class="description"><?php printf(__('Type your %semail message for the approved booking%s from the website' ,'booking'),'<b>','</b>');?></p>
                                     </td>
                             </tr>
                             <tr valign="top"><td></td>
@@ -2155,7 +2155,7 @@ function wpbc_settings_emails(){
                                         $skip_shortcodes = array('moderatelink', 'denyreason', 'paymentreason', 'visitorbookingpayurl'
                                                                  , 'cost', 'bookingtype', 'check_in_date', 'check_out_date', 'dates_count'
                                                                  );                                        
-                                        email_help_section($skip_shortcodes, sprintf(__('For example: "Your reservation %s on these date(s): %s has been approved.%s Thank you, Reservation service."', 'wpdev-booking'),'', '[dates]','&lt;br/&gt;&lt;br/&gt;[content]&lt;br/&gt;&lt;br/&gt;') );
+                                        email_help_section($skip_shortcodes, sprintf(__('For example: "Your reservation %s on these date(s): %s has been approved.%s Thank you, Reservation service."' ,'booking'),'', '[dates]','&lt;br/&gt;&lt;br/&gt;[content]&lt;br/&gt;&lt;br/&gt;') );
                                       ?>
                                 </td>
                             </tr>
@@ -2169,15 +2169,15 @@ function wpbc_settings_emails(){
             
             <div id="visibility_container_email_declined" class="visibility_container" style="display:none;">
 
-                <div class='meta-box'> <div <?php $my_close_open_win_id = 'bk_settings_emails_to_person_after_deny'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle','wpdev-booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');" ><br></div>
-                      <h3 class='hndle'><span><?php _e('Email to "Person" after their booking has been denied', 'wpdev-booking'); ?></span></h3> <div class="inside">
+                <div class='meta-box'> <div <?php $my_close_open_win_id = 'bk_settings_emails_to_person_after_deny'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle' ,'booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');" ><br></div>
+                      <h3 class='hndle'><span><?php _e('Email to "Person" after their booking has been denied' ,'booking'); ?></span></h3> <div class="inside">
 
 
                     <table class="form-table email-table0" >
                         <tbody>
 
                             <tr>    
-                                <th scope="row"><?php _e('Status', 'wpdev-booking'); ?>:</th>
+                                <th scope="row"><?php _e('Status' ,'booking'); ?>:</th>
                                 <td>
                                     <fieldset>
                                         <label for="is_email_deny_adress">
@@ -2185,13 +2185,13 @@ function wpbc_settings_emails(){
                                                 <?php if ($is_email_deny_adress == 'On') echo "checked"; ?>  
                                                    value="<?php echo $is_email_deny_adress; ?>" 
                                                    onchange="document.getElementById('booking_is_email_declined_adress_dublicated').checked=this.checked;"  />
-                                            <?php _e('Active', 'wpdev-booking'); ?>
+                                            <?php _e('Active' ,'booking'); ?>
                                         </label>
                                     </fieldset>   
                                 </td>
                             </tr>
                             <tr>
-                                <th scope="row"><?php _e('Send to Admin', 'wpdev-booking'); ?>:</th>
+                                <th scope="row"><?php _e('Send to Admin' ,'booking'); ?>:</th>
                                 <td>
                                     <fieldset>
                                         <label for="is_email_deny_send_copy_to_admin">
@@ -2199,28 +2199,28 @@ function wpbc_settings_emails(){
                                                    type="checkbox" <?php if ($is_email_deny_send_copy_to_admin == 'On') echo "checked"; ?>  
                                                    value="<?php echo $is_email_deny_send_copy_to_admin; ?>" 
                                                    />
-                                            <?php _e('Check this box to send copy of this email to Admin', 'wpdev-booking'); ?>
+                                            <?php _e('Check this box to send copy of this email to Admin' ,'booking'); ?>
                                         </label>
                                     </fieldset>   
                                 </td>
                             </tr>                                            
 
                             <tr valign="top">
-                                <th scope="row"><label for="email_deny_adress" ><?php _e('From', 'wpdev-booking'); ?>:</label></th>
+                                <th scope="row"><label for="email_deny_adress" ><?php _e('From' ,'booking'); ?>:</label></th>
                                 <td><input id="email_deny_adress"  name="email_deny_adress" class="regular-text code" type="text" size="45" value="<?php echo $email_deny_adress; ?>" />
-                                    <span class="description"><?php printf(__('Type the default %sadmin email%s sending the booking confimation', 'wpdev-booking'),'<b>','</b>');?></span>
+                                    <span class="description"><?php printf(__('Type the default %sadmin email%s sending the booking confimation' ,'booking'),'<b>','</b>');?></span>
                                 </td>
                             </tr>
 
                             <tr valign="top">
-                                    <th scope="row"><label for="email_deny_subject" ><?php _e('Subject', 'wpdev-booking'); ?>:</label></th>
+                                    <th scope="row"><label for="email_deny_subject" ><?php _e('Subject' ,'booking'); ?>:</label></th>
                                     <td><input id="email_deny_subject"  name="email_deny_subject" class="regular-text code" type="text" size="45" value="<?php echo $email_deny_subject; ?>" />
-                                        <span class="description"><?php printf(__('Type your email subject for the %sdenied booking%s.', 'wpdev-booking'),'<b>','</b>');?></span>
+                                        <span class="description"><?php printf(__('Type your email subject for the %sdenied booking%s.' ,'booking'),'<b>','</b>');?></span>
                                     </td>
                             </tr>
 
                             <tr valign="top">
-                                    <th scope="row"><label for="email_deny_content" ><?php _e('Content', 'wpdev-booking'); ?>:</label></th>
+                                    <th scope="row"><label for="email_deny_content" ><?php _e('Content' ,'booking'); ?>:</label></th>
                                     <td>     <?php /**/
                                             wp_editor( $email_deny_content, 
                                                'email_deny_content',  
@@ -2235,7 +2235,7 @@ function wpbc_settings_emails(){
                                                    )
                                              ); /*
                                                   <textarea id="email_deny_content" name="email_deny_content" style="width:100%;" rows="10"><?php echo ($email_deny_content); ?></textarea> /**/ ?>
-                                        <p class="description"><?php printf(__('Type your %semail message for the denied booking%s from the website', 'wpdev-booking'),'<b>','</b>');?></p>
+                                        <p class="description"><?php printf(__('Type your %semail message for the denied booking%s from the website' ,'booking'),'<b>','</b>');?></p>
                                     </td>
                             </tr>
 
@@ -2245,7 +2245,7 @@ function wpbc_settings_emails(){
                                         $skip_shortcodes = array('moderatelink', 'paymentreason', 'visitorbookingpayurl', 'visitorbookingediturl', 'visitorbookingcancelurl'
                                                                  , 'cost', 'bookingtype', 'check_in_date', 'check_out_date', 'dates_count'
                                                                  );                                        
-                                        email_help_section($skip_shortcodes, sprintf(__('For example: "Your reservation %s on these date(s): %s has been canceled. Please contact us for more information. %s Thank you, Reservation service."', 'wpdev-booking'), '' ,'[dates]' , '&lt;br/&gt;&lt;br/&gt;[denyreason]&lt;br/&gt;&lt;br/&gt;[content]&lt;br/&gt;&lt;br/&gt;') );
+                                        email_help_section($skip_shortcodes, sprintf(__('For example: "Your reservation %s on these date(s): %s has been canceled. Please contact us for more information. %s Thank you, Reservation service."' ,'booking'), '' ,'[dates]' , '&lt;br/&gt;&lt;br/&gt;[denyreason]&lt;br/&gt;&lt;br/&gt;[content]&lt;br/&gt;&lt;br/&gt;') );
                                       ?>
 
                                 </td>
@@ -2267,7 +2267,7 @@ function wpbc_settings_emails(){
                       Check how in <a href="http://wpbookingcalendar.com/demo/" target="_blank" style="text-decoration:underline;">other versions of Booking Calendar</a> possible to customize email templates with new additional shortcodes</em>
                 </div>
             </span>        
-        <input class="button-primary button" style="float:right;" type="submit" value="<?php _e('Save Changes', 'wpdev-booking'); ?>" name="Submit"/>
+        <input class="button-primary button" style="float:right;" type="submit" value="<?php _e('Save Changes' ,'booking'); ?>" name="Submit"/>
         <div class="clear" style="height:10px;"></div>
 
         </form>
@@ -2281,68 +2281,68 @@ function email_help_section( $skip_shortcodes = array() , $email_example = '') {
         ?>
             <div class="wpbc-help-message" style="margin-top:10px;">
                 <?php if ( class_exists('wpdev_bk_personal') ) { ?>
-                <p class="description" style="font-weight:normal;"><?php printf(__('You can use (in subject and content of email template) any shortcodes, which you used in the booking form. Use the shortcodes in the same way as you used them in the content form at Settings Fields page.', 'wpdev-booking'));?></p>
+                <p class="description" style="font-weight:normal;"><?php printf(__('You can use (in subject and content of email template) any shortcodes, which you used in the booking form. Use the shortcodes in the same way as you used them in the content form at Settings Fields page.' ,'booking'));?></p>
                 <br/>
-                <p class="description"><strong><?php printf(__('You can use following shortcodes in content of this template', 'wpdev-booking'));?></strong>: </p>
+                <p class="description"><strong><?php printf(__('You can use following shortcodes in content of this template' ,'booking'));?></strong>: </p>
                 <?php } else { ?>
-                <p class="description"><strong><?php printf(__('You can use following shortcodes in content of this template', 'wpdev-booking'));?></strong>: </p>
+                <p class="description"><strong><?php printf(__('You can use following shortcodes in content of this template' ,'booking'));?></strong>: </p>
                 <?php }  ?>
                 <p class="description" style="font-weight:normal;"><?php 
                     if ( ! class_exists('wpdev_bk_personal') ) 
-                        printf(__('%s - inserting data info about the booking', 'wpdev-booking'),'<code>[content]</code>');
+                        printf(__('%s - inserting data info about the booking' ,'booking'),'<code>[content]</code>');
                     else
-                        printf(__('%s - inserting data info about the booking, which you configured in the content form at Settings Fields page', 'wpdev-booking'),'<code>[content]</code>');
+                        printf(__('%s - inserting data info about the booking, which you configured in the content form at Settings Fields page' ,'booking'),'<code>[content]</code>');
                 ?>, </p>
-                <p class="description"><?php printf(__('%s - inserting ID of booking ', 'wpdev-booking'),'<code>[id]</code>');?>, </p>
+                <p class="description"><?php printf(__('%s - inserting ID of booking ' ,'booking'),'<code>[id]</code>');?>, </p>
                 <?php if ( ! in_array('bookingtype', $skip_shortcodes)) { ?>
-                <p class="description"><?php printf(__('%s or %s - inserting the title of the booking resource ', 'wpdev-booking'),'<code>[resource_title]</code>','<code>[bookingtype]</code>');?>, </p>
+                <p class="description"><?php printf(__('%s or %s - inserting the title of the booking resource ' ,'booking'),'<code>[resource_title]</code>','<code>[bookingtype]</code>');?>, </p>
                 <?php } if ( ! in_array('cost', $skip_shortcodes)) { ?>
-                <p class="description"><?php printf(__('%s - inserting the cost of  booking ', 'wpdev-booking'),'<code>[cost]</code>');?>, </p>
+                <p class="description"><?php printf(__('%s - inserting the cost of  booking ' ,'booking'),'<code>[cost]</code>');?>, </p>
                 <?php } ?>
                                                                  
 
-                <p class="description"><?php printf(__('%s - inserting the dates of booking', 'wpdev-booking'),'<code>[dates]</code>');?>, </p>
+                <p class="description"><?php printf(__('%s - inserting the dates of booking' ,'booking'),'<code>[dates]</code>');?>, </p>
                 <?php if ( ! in_array('check_in_date', $skip_shortcodes)) { ?>
-                <p class="description"><?php printf(__('%s - inserting check-in date (first day of reservation),', 'wpdev-booking'),'<code>[check_in_date]</code>');?>, </p>
+                <p class="description"><?php printf(__('%s - inserting check-in date (first day of reservation),' ,'booking'),'<code>[check_in_date]</code>');?>, </p>
                 <?php } if ( ! in_array('check_out_date', $skip_shortcodes)) { ?>
-                <p class="description"><?php printf(__('%s - inserting check-out date (last day of reservation),', 'wpdev-booking'),'<code>[check_out_date]</code>');?>, </p>
+                <p class="description"><?php printf(__('%s - inserting check-out date (last day of reservation),' ,'booking'),'<code>[check_out_date]</code>');?>, </p>
                 <?php } if ( ! in_array('dates_count', $skip_shortcodes)) { ?>
-                <p class="description"><?php printf(__('%s - inserting the number of booking dates ', 'wpdev-booking'),'<code>[dates_count]</code>');?>, </p>
+                <p class="description"><?php printf(__('%s - inserting the number of booking dates ' ,'booking'),'<code>[dates_count]</code>');?>, </p>
                 <?php } ?>
                 <?php if ( class_exists('wpdev_bk_personal') ) { ?>
                 <hr />
-                <p class="description"><?php printf(__('%s - inserting your site URL ', 'wpdev-booking'),'<code>[siteurl]</code>');?>, </p>                    
-                <p class="description"><?php printf(__('%s - inserting IP address of the user who made this action ', 'wpdev-booking'),'<code>[remote_ip]</code>');?>, </p>                                    
-                <p class="description"><?php printf(__('%s - inserting contents of the User-Agent: header from the current request, if there is one ', 'wpdev-booking'),'<code>[user_agent]</code>');?>, </p>                    
-                <p class="description"><?php printf(__('%s - inserting address of the page (if any), where visitor make this action ', 'wpdev-booking'),'<code>[request_url]</code>');?>, </p>                    
-                <p class="description"><?php printf(__('%s - inserting date of this action ', 'wpdev-booking'),'<code>[current_date]</code>');?>, </p>                    
-                <p class="description"><?php printf(__('%s - inserting time of this action ', 'wpdev-booking'),'<code>[current_time]</code>');?>, </p>                    
+                <p class="description"><?php printf(__('%s - inserting your site URL ' ,'booking'),'<code>[siteurl]</code>');?>, </p>                    
+                <p class="description"><?php printf(__('%s - inserting IP address of the user who made this action ' ,'booking'),'<code>[remote_ip]</code>');?>, </p>                                    
+                <p class="description"><?php printf(__('%s - inserting contents of the User-Agent: header from the current request, if there is one ' ,'booking'),'<code>[user_agent]</code>');?>, </p>                    
+                <p class="description"><?php printf(__('%s - inserting address of the page (if any), where visitor make this action ' ,'booking'),'<code>[request_url]</code>');?>, </p>                    
+                <p class="description"><?php printf(__('%s - inserting date of this action ' ,'booking'),'<code>[current_date]</code>');?>, </p>                    
+                <p class="description"><?php printf(__('%s - inserting time of this action ' ,'booking'),'<code>[current_time]</code>');?>, </p>                    
                 <hr />
                 <?php } else { ?>
-                <p class="description"><?php printf(__('%s - inserting your site URL ', 'wpdev-booking'),'<code>[siteurl]</code>');?>, </p>                    
+                <p class="description"><?php printf(__('%s - inserting your site URL ' ,'booking'),'<code>[siteurl]</code>');?>, </p>                    
                 <?php } ?>
 
                 <?php if ( ! in_array('moderatelink', $skip_shortcodes)) { ?>
-                <p class="description"><?php printf(__('%s - inserting moderate link of new booking ', 'wpdev-booking'),'<code>[moderatelink]</code>');?>, </p>
+                <p class="description"><?php printf(__('%s - inserting moderate link of new booking ' ,'booking'),'<code>[moderatelink]</code>');?>, </p>
                 <?php } ?>
                 <?php if ( class_exists('wpdev_bk_personal') ) { ?>
                     <?php if ( ! in_array('visitorbookingediturl', $skip_shortcodes)) { ?>
-                    <p class="description"><?php printf(__('%s - inserting link to the page where visitor can edit the reservation,  (possible to use the %s parameter for setting different %s of this page. Example: %s )', 'wpdev-booking'),'<code>[visitorbookingediturl]</code>', '"url"', 'URL', '<em>[visitorbookingediturl url="http://www.server.com/custom-page/"]</em>');?>, </p>
+                    <p class="description"><?php printf(__('%s - inserting link to the page where visitor can edit the reservation,  (possible to use the %s parameter for setting different %s of this page. Example: %s )' ,'booking'),'<code>[visitorbookingediturl]</code>', '"url"', 'URL', '<em>[visitorbookingediturl url="http://www.server.com/custom-page/"]</em>');?>, </p>
                     <?php } if ( ! in_array('visitorbookingcancelurl', $skip_shortcodes)) { ?>
-                    <p class="description"><?php printf(__('%s - inserting link to the page where visitor can cancel the reservation, (possible to use the %s parameter for setting different %s of this page. Example: %s )', 'wpdev-booking'),'<code>[visitorbookingcancelurl]</code>', '"url"', 'URL', '<em>[visitorbookingcancelurl url="http://www.server.com/custom-page/"]</em>');?>, </p>
+                    <p class="description"><?php printf(__('%s - inserting link to the page where visitor can cancel the reservation, (possible to use the %s parameter for setting different %s of this page. Example: %s )' ,'booking'),'<code>[visitorbookingcancelurl]</code>', '"url"', 'URL', '<em>[visitorbookingcancelurl url="http://www.server.com/custom-page/"]</em>');?>, </p>
                     <?php } if ( ! in_array('visitorbookingpayurl', $skip_shortcodes)) { ?>
-                    <p class="description"><?php printf(__('%s - inserting link to payment page where visitor can pay for the reservation  (possible to use the %s parameter for setting different %s of this page. Example: %s )', 'wpdev-booking'),'<code>[visitorbookingpayurl]</code>', '"url"', 'URL', '<em>[visitorbookingpayurl url="http://www.server.com/custom-page/"]</em>');?>, </p>
+                    <p class="description"><?php printf(__('%s - inserting link to payment page where visitor can pay for the reservation  (possible to use the %s parameter for setting different %s of this page. Example: %s )' ,'booking'),'<code>[visitorbookingpayurl]</code>', '"url"', 'URL', '<em>[visitorbookingpayurl url="http://www.server.com/custom-page/"]</em>');?>, </p>
                     <?php } ?>
 
                     <?php if ( ! in_array('paymentreason', $skip_shortcodes)) { ?>
-                    <p class="description"><?php printf(__('%s - add the reason for booking payment, you can enter it before sending email, ', 'wpdev-booking'),'<code>[paymentreason]</code>');?>, </p>
+                    <p class="description"><?php printf(__('%s - add the reason for booking payment, you can enter it before sending email, ' ,'booking'),'<code>[paymentreason]</code>');?>, </p>
                     <?php } ?> 
                 <?php } ?>
                 <?php if ( ! in_array('denyreason', $skip_shortcodes)) { ?>
-                <p class="description"><?php printf(__('%s - add the reason booking was cancelled, you can enter it before sending email, ', 'wpdev-booking'),'<code>[denyreason]</code>');?>, </p>
+                <p class="description"><?php printf(__('%s - add the reason booking was cancelled, you can enter it before sending email, ' ,'booking'),'<code>[denyreason]</code>');?>, </p>
                 <?php } ?>
                 <br/>
-                <p class="description"><strong><?php _e('HTML tags is accepted.', 'wpdev-booking');?></strong></p>
+                <p class="description"><strong><?php _e('HTML tags is accepted.' ,'booking');?></strong></p>
                 <?php make_bk_action('show_additional_translation_shortcode_help'); ?>
                 <?php // echo ($email_example); ?>
             </div>
@@ -2360,8 +2360,8 @@ function wpbc_booking_settings_top_menu_submenu_line(){
 
                 <a href="javascript:void(0)" onclick="javascript:jQuery('.visibility_container').css('display','none');jQuery('#visibility_container_email_new_to_admin').css('display','block');jQuery('.nav-tab').removeClass('booking-submenu-tab-selected');jQuery(this).addClass('booking-submenu-tab-selected');"
                    rel="tooltip" class="tooltip_bottom nav-tab  booking-submenu-tab booking-submenu-tab-selected <?php if ( get_bk_option( 'booking_is_email_reservation_adress' ) != 'On' ) echo ' booking-submenu-tab-disabled '; ?>"
-                   original-title="<?php _e('Customization of email template, which is sending to Admin after new booking', 'wpdev-booking');?>" >
-                        <?php _e('New for Admin', 'wpdev-booking');?>
+                   original-title="<?php _e('Customization of email template, which is sending to Admin after new booking' ,'booking');?>" >
+                        <?php _e('New for Admin' ,'booking');?>
                     <input type="checkbox" <?php if ( get_bk_option( 'booking_is_email_reservation_adress' ) == 'On' ) echo ' checked="CHECKED" '; ?>  name="booking_is_email_reservation_adress_dublicated" id="booking_is_email_reservation_adress_dublicated"
                            onchange="document.getElementById('is_email_reservation_adress').checked=this.checked;"
                            >
@@ -2369,8 +2369,8 @@ function wpbc_booking_settings_top_menu_submenu_line(){
 
                 <a href="javascript:void(0)" onclick="javascript:jQuery('.visibility_container').css('display','none');jQuery('#visibility_container_email_new_to_visitor').css('display','block');jQuery('.nav-tab').removeClass('booking-submenu-tab-selected');jQuery(this).addClass('booking-submenu-tab-selected');"
                    rel="tooltip" class="tooltip_bottom nav-tab  booking-submenu-tab <?php if ( get_bk_option( 'booking_is_email_newbookingbyperson_adress' ) != 'On' ) echo ' booking-submenu-tab-disabled '; ?>"
-                   original-title="<?php _e('Customization of email template, which is sending to Visitor after new booking', 'wpdev-booking');?>" >
-                        <?php _e('New for Visitor', 'wpdev-booking');?>
+                   original-title="<?php _e('Customization of email template, which is sending to Visitor after new booking' ,'booking');?>" >
+                        <?php _e('New for Visitor' ,'booking');?>
                     <input type="checkbox" <?php if ( get_bk_option( 'booking_is_email_newbookingbyperson_adress' ) == 'On' ) echo ' checked="CHECKED" '; ?>  name="booking_is_email_newbookingbyperson_adress_dublicated" id="booking_is_email_newbookingbyperson_adress_dublicated"
                            onchange="document.getElementById('is_email_newbookingbyperson_adress').checked=this.checked;"
                            >
@@ -2378,8 +2378,8 @@ function wpbc_booking_settings_top_menu_submenu_line(){
 
                 <a href="javascript:void(0)" onclick="javascript:jQuery('.visibility_container').css('display','none');jQuery('#visibility_container_email_approved').css('display','block');jQuery('.nav-tab').removeClass('booking-submenu-tab-selected');jQuery(this).addClass('booking-submenu-tab-selected');"
                    rel="tooltip" class="tooltip_bottom nav-tab  booking-submenu-tab <?php if ( get_bk_option( 'booking_is_email_approval_adress' ) != 'On' ) echo ' booking-submenu-tab-disabled '; ?>"
-                   original-title="<?php _e('Customization of email template, which is sending to Visitor after approval of booking', 'wpdev-booking');?>" >
-                        <?php _e('Approved', 'wpdev-booking');?>
+                   original-title="<?php _e('Customization of email template, which is sending to Visitor after approval of booking' ,'booking');?>" >
+                        <?php _e('Approved' ,'booking');?>
                     <input type="checkbox" <?php if ( get_bk_option( 'booking_is_email_approval_adress' ) == 'On' ) echo ' checked="CHECKED" '; ?>  name="booking_is_email_approval_adress_dublicated" id="booking_is_email_approval_adress_dublicated"
                            onchange="document.getElementById('is_email_approval_adress').checked=this.checked;"
                            >
@@ -2387,14 +2387,14 @@ function wpbc_booking_settings_top_menu_submenu_line(){
 
                 <a href="javascript:void(0)" onclick="javascript:jQuery('.visibility_container').css('display','none');jQuery('#visibility_container_email_declined').css('display','block');jQuery('.nav-tab').removeClass('booking-submenu-tab-selected');jQuery(this).addClass('booking-submenu-tab-selected');"
                    rel="tooltip" class="tooltip_bottom nav-tab  booking-submenu-tab <?php if ( get_bk_option( 'booking_is_email_deny_adress' ) != 'On' ) echo ' booking-submenu-tab-disabled '; ?>"
-                   original-title="<?php _e('Customization of email template, which is sending to Visitor after Cancellation of booking', 'wpdev-booking');?>" >
-                        <?php _e('Declined', 'wpdev-booking');?>
+                   original-title="<?php _e('Customization of email template, which is sending to Visitor after Cancellation of booking' ,'booking');?>" >
+                        <?php _e('Declined' ,'booking');?>
                     <input type="checkbox" <?php if ( get_bk_option( 'booking_is_email_deny_adress' ) == 'On' ) echo ' checked="CHECKED" '; ?>  name="booking_is_email_declined_adress_dublicated" id="booking_is_email_declined_adress_dublicated"
                            onchange="document.getElementById('is_email_deny_adress').checked=this.checked;"
                            >
                 </a>
 
-                <input type="button" class="button-primary button" value="<?php _e('Save Changes','wpdev-booking'); ?>" 
+                <input type="button" class="button-primary button" value="<?php _e('Save Changes' ,'booking'); ?>" 
                        style="float:right;"
                        onclick="document.forms['post_settings_email_templates'].submit();">
                 <div class="clear" style="height:0px;"></div>

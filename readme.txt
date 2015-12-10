@@ -1,10 +1,10 @@
-=== Booking Calendar ===
+﻿=== Booking Calendar ===
 Contributors: wpdevelop
 Donate link: http://wpbookingcalendar.com/buy/
 Tags:  booking, booking calendar, accommodations, appointment, availability, availability calendar, bed and breakfast, booking form, booking system, bookings, calendar, contact form, event, event calendar, events, hotel, meeting, online booking calendar, online reservation, reservation, reservation plugin, rooms, schedule, scheduling
 Requires at least: 3.3
-Tested up to: 4.3
-Stable tag: 5.4.3
+Tested up to: 4.4
+Stable tag: 5.4.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -152,6 +152,23 @@ If you have any further questions, please fill free to <a href="mailto:support@w
 11. **Calendar Skins**. Select calendar skin for better fitting to your web-site design.
 
 == Changelog ==
+= 5.4.4 =
+- Features and issue fixings in All versions:
+ * **New** Set past bookings "darker", at the Calendar Overview page (timeline) in admin panel. More easy/fast to check past and actual  bookings.
+ * **New** filer at Booking Listing page. Showing bookings that **"check in" or "check out" during today**. 
+ * **Improvement** Replaced "wpdev-booking" language locale to "booking". Prepare for ability to use Language Packs functionality.
+ * **Translation** New Portugal translation [100% Completed] by Pedro Morgado  
+ * **Translation** New Ukrainian translation [100% Completed] by Ivanka from [Coupofy](http://www.coupofy.com/)
+ * **Translation** Updated French translation [100% Completed] by Charles Petitfour.
+ * Fix email format issue during sending emails. From this format '"\"John Smith\"" <email@some-server.com>' to this: 'John Smith <email@some-server.com>'
+ * Fix language file locale for the Finnish language. Renamed suffix of translation file from fi_Fl to fi.
+ * Remove constant WP_BK_USE_TITLES_IN_EMAILS from ../lib/wpbc-constants.php file.
+ * Trigger event "date_selected" after selection  of dates in calendar. To bind this event use this JS: jQuery( ".booking_form_div" ).on('date_selected', function(event, bk_type, date) { ... } );
+ * Support WordPress 4.4
+ * CSS improvements.
+- Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
+ * **Fix** set limitation in 30 symbols for the names of new custom forms. Otherwise possible issues with saving additional costs at the Resources Advanced cost page  *(Business Medium/Large, MultiUser)*
+
 = 5.4.3 =
 - Features and issue fixings in All versions:
  * **New** Hungarian translation [100% Completed] by István Vincze
@@ -427,66 +444,6 @@ If you have any further questions, please fill free to <a href="mailto:support@w
  * Improve managment of Check In/Out dates for the booking resources with  capacity higher then 1. **Show vertival line for change-over days** in calendar (Business Large, MultiUser)
  * Fix. Loading correct "default custom booking form" for specific booking resource in widget at sidebar (Business Medium/Large, MultiUser)
  
-= 5.1 =
-- Features and issue fixings in All versions:
- * **Responsive Booking Admin panel** that looks great on any device.
- * **Styles improvement on Booking Listing page** for best fit to WordPress 3.8 update and better look on mobile devices.
- * **Styles improvement on Calendar Overview** page for best fit to WordPress 3.8 update and better look on mobile devices.
- * **Styles improvement on Settings page** for best fit to WordPress 3.8 update and better look on mobile devices.
- * **Styles improvement on "Add booking" page** for best fit to WordPress 3.8 update and better look on mobile devices.
- * **New design of "Filter Tab" Fields on the Booking Listing page**, which take less space and show filter info inside for better understanding or requests.
- * Ability to **define the Form Fields Labels** at the Settings Fields page **in several languages**, if the wordpress blog is multilingual. Example: "First Name[lang=de_DE]Vorname[lang=fr_FR]Prénom"
- * New "Mark as Read All" button in the Filters tab on Booking Listing page.
- * Translation to **Norwegian** language by Håvard Hasli
- * Translation to **Brazilian Portuguese** by Roberto Negraes
- * Updated **Danish** translation by Carl Andersen
- * Updated **Dutch** translation by Gert Pepping
- * Repositioning popover and buttons inside of it on the Calendar Overview page for the better looking on mobile devices.
- * Saving into DB "relative" path to the selected Skin, instead of absolute. Its prevent from the security issue on some servers.
- * Show Booking Dashboard Widget only, if the current user have capability to open "Booking Listing" page.
- * Fixed issue of incorrect showing "checkboxes" on admin panel in Safari
- * Fixed issue with href="#" (scrolling to top of page) in some links.
- * Fixed position of the "Approve", "Cancel", "Delete" and "Edit" links in the mouse-over popover at Calendar Overview page in the IE10
- * Fix issue of sending some emails with "\n" character instead of new line, if inside of booking form was used the new lines in the text box(es) .
- * Fix declaration  of the wp-content and wp-plugins directories, using standard WP functions for that.
- * Fixed "Notice: Undefined index: booking_type"
- * Removed SSL declaration constant - WP_BK_SSL. Must to auto detect this.
- * Wordpress 3.8 support
-- Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
- * **Styles improvement on Resources page** for best fit to WordPress 3.8 update and better look on mobile devices. (Personal, Business Small/Medium/Large, MultiUser)
- * **Styles improvement on Settings Fields** page for best fit to WordPress 3.8 update and better look on mobile devices. (Personal, Business Small/Medium/Large, MultiUser)
- * **Styles improvement on Settings Emails** page for best fit to WordPress 3.8 update and better look on mobile devices. (Personal, Business Small/Medium/Large, MultiUser) 
- * **Styles improvement on Settings Payment** page for best fit to WordPress 3.8 update and better look on mobile devices. (Business Small/Medium/Large, MultiUser)
- * **Styles improvement on Cost and Rates page** for best fit to WordPress 3.8 update and better look on mobile devices. (Business Medium/Large, MultiUser)
- * **Styles improvement on Advanced Cost page** for best fit to WordPress 3.8 update and better look on mobile devices. (Business Medium/Large, MultiUser)
- * **Styles improvement on Availability page** for best fit to WordPress 3.8 update and better look on mobile devices. (Business Medium/Large, MultiUser)
- * **Styles improvement on Season Filters page** for best fit to WordPress 3.8 update and better look on mobile devices. (Business Medium/Large, MultiUser)
- * **Styles improvement on Discount Coupons page** for best fit to WordPress 3.8 update and better look on mobile devices. (Business Large, MultiUser)
- * **Styles improvement on Settings Search page** for best fit to WordPress 3.8 update and better look on mobile devices. (Business Large, MultiUser)
- * **Styles improvement on Settings Users page** for best fit to WordPress 3.8 update and better look on mobile devices. (MultiUser)
- * New. **Show deposit payment**, only if **difference between "Today" and "Check In"** dates higher then specific number of days. (Business Medium/Large, MultiUser)
- * Ability to set **"Valuation days"** cost for **"cost per night"** setting. (Business Medium/Large, MultiUser)
- * Calculation **"Valuation days" cost setting depend from Season Filter of "Check In" date**. Previous "Season filter for all days", which was worked in limited situations removed. (Business Medium/Large, MultiUser)
- * **Auto select Default Custom Form** for the specific resource, if use shortcode of "booking resource selection" and each booking resource have the default custom form. (Note, you must have no parameter "form_type" in the "bookingselect" shortcode). (Business Medium/Large, MultiUser)
- * Ability to **use "option" parameter in the [bookingselect ...] shortcode** in the same way, as it possible to use for [booking ...] shortcode (Personal, Business Small/Medium/Large, MultiUser)
- * Possibility to select default custom booking form during creation of the Booking Resources  (Business Large, MultiUser)
- * **Pagination of users** table at the Settings Users page (MultiUser)
- * Load the PayPal payment page depend from the locale of website  (Business Small/Medium/Large, MultiUser)
- * Show confirmation dialog for deletion of discount coupons. (Business Large, MultiUser)
- * Trick. Possibility to set TRUE of the constant WP_BK_CUSTOM_FORMS_FOR_REGULAR_USERS in wpdev-booking.php file for activation additional "custom forms" functionality for "regular users" (MultiUser)
- * Trick. Possibility to set TRUE of the constant WP_BK_SHOW_BOOKING_NOTES in wpdev-booking.php file for showing by default all comments for the specific bookings in booking listing page (Personal, Business Small/Medium/Large, MultiUser)
- * Sanitize title of new Custom forms. Sometimes using not standard symbols, can generate issues in loading such  form  (Business Medium/Large, MultiUser)
- * Fix. Possibility to use the same booking shortcode parameters (like several months setting or options parameter) in the other defined calendars in a booking form. If was used the several  calendars and one booking form, relative to  this instruction: http://wpbookingcalendar.com/faq/booking-many-different-items-via-one-booking-form/  (Business Medium/Large, MultiUser)
- * Fix. Changed the name of submit button at the Settings Payment page, which can  generate issue of saving on some servers (Business Small/Medium/Large, MultiUser)
- * Fix "403 Error" during saving Settings page on some servers. Saving only relative URLs of the "successfully paid" and "failed" URLs, which are saving in the Settings Payment page. Previously, absolute URLs saving can generate the "403 Error" during saving page on some servers. (Business Small/Medium/Large, MultiUser)
- * Fix issue of showing the HINTs (for example the [check_in_date_hint] and other...) in the booking form, only in default language, even  if the system  was turned to other language (Business Medium/Large, MultiUser)
- * Fix of auto showing HINTs for the selected dates and cost for the editing booking in admin panel  (Business Medium/Large, MultiUser)
- * Fix issue of not showing the Payment form, but instead of that redirection to the "Thank you" page for the booking form (without calendar) (Business Large, MultiUser)
- * Fix issue in MultiUser version of not correctly showing booking resources (hierarchy) in the Calendar Overview mode, while logged in as not super booking admin user. (MultiUser)
- * Fix issue of not possibility to scroll the months in Calendar Overview page,  if was saved the "Filter tab" set as default template. (Personal, Business Small/Medium/Large, MultiUser)
- * Fix issue with saving and configuring additional cost settings for the options, which  have the different titles and values (using @@ symbols in the options). (Business Medium/Large, MultiUser)
- * Fix issue of incorrect highlighting check in/out dates in the calendar, when visitor select "check in" date in calendar. Its only in case if the "range days selection using 2 mouse clicks" is activated. (Business Medium/Large, MultiUser)
- * Fix issue of Sage Pay integrations. Add the "Sate" billing form integration into the billing form. (Business Small/Medium/Large, MultiUser)
 
 For more information, see the [full release notes](http://wpbookingcalendar.com/changelog/).
 
@@ -499,24 +456,26 @@ Google Calendar Events importing. Many other improvements.
 Plugin supports following languages:
 
 - English
-- Spanish [100% Completed]
-- French [100% Completed]
-- Dutch [100% Completed]
-- Greece [100% Completed]
-- Polish [100% Completed] 
-- Bulgarian [100% Completed]
-- Russian [100% Completed]
-- Danish [100% Completed]
-- Czech [100% Completed]
-- Slovak [100% Completed]
-- Italian [100% Completed]
-- Croatian [100% Completed]    
-- German [100% Completed]
-- Swedish [100% Completed]   
-- Norwegian [100% Completed]
-- Hungarian [100% Completed]
-- Finnish [100% Completed]
-- Catalan [100% Completed]
+- Spanish [99% Completed]
+- French [99% Completed]
+- Dutch [99% Completed]
+- Greece [99% Completed]
+- Polish [99% Completed] 
+- Bulgarian [99% Completed]
+- Ukrainian [99% Completed]
+- Russian [99% Completed]
+- Danish [99% Completed]
+- Czech [99% Completed]
+- Slovak [99% Completed]
+- Italian [99% Completed]
+- Croatian [99% Completed]    
+- German [99% Completed]
+- Swedish [99% Completed]   
+- Norwegian [99% Completed]
+- Hungarian [99% Completed]
+- Finnish [99% Completed]
+- Catalan [99% Completed]
+- Portugal [99% Completed]
 - Brazilian Portuguese [95% Completed]    
 - Hebrew [17% Completed]
 - Belorussian [11% Completed]

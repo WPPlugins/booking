@@ -99,8 +99,8 @@ function wpbc_import_gcal_events(){ global $wpdb;
         }        
     }
     if ( (isset($import_result)) && ( $import_result!= false ) )
-        $wpbc_Google_Calendar->show_message( __('Done','wpdev-booking') );
-    else $wpbc_Google_Calendar->show_message( __('Imported 0 events.','wpdev-booking') );
+        $wpbc_Google_Calendar->show_message( __('Done' ,'booking') );
+    else $wpbc_Google_Calendar->show_message( __('Imported 0 events.' ,'booking') );
     ?> <script type="text/javascript">        
             jQuery('#ajax_message').animate({opacity:1},5000).fadeOut(1000);
        </script> <?php        
@@ -167,8 +167,8 @@ function wpbc_define_top_menu_settings_for_sync_gcal() {
     
     // Create New Menu Settings Page
     $wpbc_settings[50] = new WPBC_Settings( array( 'term'        => 'sync' 
-                                                 , 'title'       => __('Sync', 'wpdev-booking')
-                                                 , 'description' => __('Synchronization Bookings Settings', 'wpdev-booking')
+                                                 , 'title'       => __('Sync' ,'booking')
+                                                 , 'description' => __('Synchronization Bookings Settings' ,'booking')
                                                  , 'icon'        => 'icon-refresh'
                                                  , 'submit_form' => 'post_settings_sync'
                                                  , 'submit_in_toolbar' => true
@@ -181,8 +181,8 @@ function wpbc_define_top_menu_settings_for_sync_gcal() {
     // Add "TAB" section
     $wpbc_settings[50]->add_sub_menu( array(
                                             'selected' => true
-                                          , 'title' => __('Google Calendar', 'wpdev-booking')  .'  - ' . __('Events Import', 'wpdev-booking')   
-                                          , 'description' => __('Customization of synchronization with Google Calendar', 'wpdev-booking')
+                                          , 'title' => __('Google Calendar' ,'booking')  .'  - ' . __('Events Import' ,'booking')   
+                                          , 'description' => __('Customization of synchronization with Google Calendar' ,'booking')
                                           , 'visibility_container' => 'visibility_container_sync_google_calendar'
                                          // , 'active_status' => 'booking_gcal_is_active'          
                                           , 'settings_content' => 'wpbc_gcal_settings_content'          // Function for show settings content
@@ -308,8 +308,8 @@ function wpbc_gcal_settings_content() {
     ?>
        
      <div class='meta-box' style="">                
-        <div <?php $my_close_open_win_id = 'bk_settings_gcal_sync_form_fields'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle','wpdev-booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
-            <h3 class='hndle'><span><?php _e('Assign events fields to specific booking form field', 'wpdev-booking'); ?></span></h3>          
+        <div <?php $my_close_open_win_id = 'bk_settings_gcal_sync_form_fields'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle' ,'booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
+            <h3 class='hndle'><span><?php _e('Assign events fields to specific booking form field' ,'booking'); ?></span></h3>          
        <div class="inside" style="margin:0px;">
         
            <table class="visibility_gcal_feeds_settings form-table settings-table">
@@ -328,8 +328,8 @@ function wpbc_gcal_settings_content() {
      if ( $is_can ) { ?>  
        
      <div class='meta-box' style="">                
-        <div <?php $my_close_open_win_id = 'bk_settings_gcal_sync_auto_import'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle','wpdev-booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
-            <h3 class='hndle'><span><?php _e('Auto import events', 'wpdev-booking'); ?></span></h3>          
+        <div <?php $my_close_open_win_id = 'bk_settings_gcal_sync_auto_import'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle' ,'booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
+            <h3 class='hndle'><span><?php _e('Auto import events' ,'booking'); ?></span></h3>          
        <div class="inside" style="margin:0px;">
         
            <table class="visibility_gcal_feeds_settings form-table settings-table">
@@ -346,8 +346,8 @@ function wpbc_gcal_settings_content() {
      <?php } ?>       
        
      <div class='meta-box' style="">                
-        <div <?php $my_close_open_win_id = 'bk_settings_gcal_sync'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle','wpdev-booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
-            <h3 class='hndle'><span><?php _e('Google Calendar - General Settings', 'wpdev-booking'); ?></span></h3>          
+        <div <?php $my_close_open_win_id = 'bk_settings_gcal_sync'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle' ,'booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
+            <h3 class='hndle'><span><?php _e('Google Calendar - General Settings' ,'booking'); ?></span></h3>          
        <div class="inside" style="margin:0px;">
            
         <table class="visibility_gcal_feeds_settings form-table settings-table">
@@ -361,12 +361,12 @@ function wpbc_gcal_settings_content() {
                     /*
                 ?>
                 <tr valign="top">
-                    <th scope="row"><?php _e('Send emails', 'wpdev-booking'); ?>:</th>
+                    <th scope="row"><?php _e('Send emails' ,'booking'); ?>:</th>
                     <td>
                         <fieldset>
                             <label for="booking_gcal_is_send_email" >                                                                                                
                                 <input <?php if ($booking_gcal_is_send_email == 'On') echo "checked"; ?>  value="<?php echo $booking_gcal_is_send_email; ?>" name="booking_gcal_is_send_email" id="booking_gcal_is_send_email" type="checkbox"   />
-                                <?php printf(__('Check this box to %ssend emails about creation new bookings%s after events requesting.', 'wpdev-booking'),'<b>','</b>');?>
+                                <?php printf(__('Check this box to %ssend emails about creation new bookings%s after events requesting.' ,'booking'),'<b>','</b>');?>
                             </label>
                         </fieldset>                                                                                                        
                     </td>
@@ -374,7 +374,7 @@ function wpbc_gcal_settings_content() {
                 <?php /**/ ?>
                 <tr valign="top">
                     <td colspan="2"><hr/>
-                        <p class="description" style="text-align:right;"><strong><?php _e('Default settings for retrieving events','wpdev-booking'); ?></strong></p>
+                        <p class="description" style="text-align:right;"><strong><?php _e('Default settings for retrieving events' ,'booking'); ?></strong></p>
                     </td>
                 </tr>
 
@@ -388,7 +388,7 @@ function wpbc_gcal_settings_content() {
                 
                 <?php if ( ! class_exists('wpdev_bk_personal') ) { ?>
                 <tr valign="top">
-                    <th scope="row"><label for="booking_gcal_feed" ><?php _e('Google Calendar ID', 'wpdev-booking'); ?>:</label></th>
+                    <th scope="row"><label for="booking_gcal_feed" ><?php _e('Google Calendar ID' ,'booking'); ?>:</label></th>
                     <td class="wpdevbk">
                         <div class="control-group">
                         <div class="inline controls">
@@ -417,8 +417,8 @@ function wpbc_gcal_settings_content() {
        
        
      <div class='meta-box' style="">                
-        <div <?php $my_close_open_win_id = 'bk_settings_gcal_sync_help'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle','wpdev-booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
-            <h3 class='hndle'><span><?php _e('Google Calendar - Help Info', 'wpdev-booking'); ?></span></h3>          
+        <div <?php $my_close_open_win_id = 'bk_settings_gcal_sync_help'; ?>  id="<?php echo $my_close_open_win_id; ?>" class="postbox <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_win_id ) ) echo 'closed'; ?>" > <div title="<?php _e('Click to toggle' ,'booking'); ?>" class="handlediv"  onclick="javascript:verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_win_id; ?>');"><br></div>
+            <h3 class='hndle'><span><?php _e('Google Calendar - Help Info' ,'booking'); ?></span></h3>          
        <div class="inside" style="margin:0px;">
         
             <div class="wpbc-help-message" style="margin-top:10px;">                
@@ -427,34 +427,34 @@ function wpbc_gcal_settings_content() {
                     <tr>
                         <td style="vertical-align: top;border:none;">
                             
-                <h4>01. <?php _e('To get Google Calendar API key please follow this instruction', 'wpdev-booking');?>:</h4>                                
+                <h4>01. <?php _e('To get Google Calendar API key please follow this instruction' ,'booking');?>:</h4>                                
                 <ol style="list-style-type: decimal !important;margin-left: 20px;">
-                    <li><?php printf(__('Go to Google Developer Console: %s.', 'wpdev-booking'),'<a href="https://console.developers.google.com" target="_blank">https://console.developers.google.com</a>');?></li>
-                    <li><?php printf(__('Give your project a name and click "Create".', 'wpdev-booking'));?></li>
-                    <li><?php printf(__('In the sidebar click on "APIs & auth".', 'wpdev-booking'));?></li>
-                    <li><?php printf(__('Click APIs and make sure "Calendar API" is set to ON.', 'wpdev-booking'));?></li>
-                    <li><?php printf(__('Now click on "Credentials" in the sidebar.', 'wpdev-booking'));?></li>
-                    <li><?php printf(__('Under the section "Public API access" click the button "Create new Key".', 'wpdev-booking'));?></li>
-                    <li><?php printf(__('On the popup click the button "Server Key" and click "Create".', 'wpdev-booking'));?></li>
-                    <li><?php printf(__('You will now see a table loaded with the top item being the API Key. Copy this and paste it into %sGoogle API Key%s field at this page.', 'wpdev-booking'),'<strong>','</strong>');?></li>
+                    <li><?php printf(__('Go to Google Developer Console: %s.' ,'booking'),'<a href="https://console.developers.google.com" target="_blank">https://console.developers.google.com</a>');?></li>
+                    <li><?php printf(__('Give your project a name and click "Create".' ,'booking'));?></li>
+                    <li><?php printf(__('In the sidebar click on "APIs & auth".' ,'booking'));?></li>
+                    <li><?php printf(__('Click APIs and make sure "Calendar API" is set to ON.' ,'booking'));?></li>
+                    <li><?php printf(__('Now click on "Credentials" in the sidebar.' ,'booking'));?></li>
+                    <li><?php printf(__('Under the section "Public API access" click the button "Create new Key".' ,'booking'));?></li>
+                    <li><?php printf(__('On the popup click the button "Server Key" and click "Create".' ,'booking'));?></li>
+                    <li><?php printf(__('You will now see a table loaded with the top item being the API Key. Copy this and paste it into %sGoogle API Key%s field at this page.' ,'booking'),'<strong>','</strong>');?></li>
                 </ol>                    
                             
                         </td>
                         <td style="vertical-align: top;border:none;">
                             
-                <h4>02. <?php _e('Set Your Calendar to Public', 'wpdev-booking');?>:</h4>                                
+                <h4>02. <?php _e('Set Your Calendar to Public' ,'booking');?>:</h4>                                
                 <ol style="list-style-type: decimal !important;margin-left: 20px;">
-                    <li><?php printf(__('Navigate to your Google calendars.', 'wpdev-booking'),'<a href="https://console.developers.google.com" target="_blank">https://console.developers.google.com</a>');?></li>
-                    <li><?php printf(__('Open the settings for the calendar.', 'wpdev-booking'));?></li>
-                    <li><?php printf(__('Click the "Share this Calendar" link.', 'wpdev-booking'));?></li>
-                    <li><?php printf(__('Click the checkbox to make calendar public. Do not check the other option.', 'wpdev-booking'));?></li>
+                    <li><?php printf(__('Navigate to your Google calendars.' ,'booking'),'<a href="https://console.developers.google.com" target="_blank">https://console.developers.google.com</a>');?></li>
+                    <li><?php printf(__('Open the settings for the calendar.' ,'booking'));?></li>
+                    <li><?php printf(__('Click the "Share this Calendar" link.' ,'booking'));?></li>
+                    <li><?php printf(__('Click the checkbox to make calendar public. Do not check the other option.' ,'booking'));?></li>
                 </ol>                    
 
-                <h4>03. <?php _e('Find Your Calendar ID', 'wpdev-booking');?>:</h4>                                
+                <h4>03. <?php _e('Find Your Calendar ID' ,'booking');?>:</h4>                                
                 <ol style="list-style-type: decimal !important;margin-left: 20px;">
-                    <li><?php printf(__('Navigate to your Google calendars.', 'wpdev-booking'),'<a href="https://console.developers.google.com" target="_blank">https://console.developers.google.com</a>');?></li>
-                    <li><?php printf(__('Open the settings for the calendar.', 'wpdev-booking'));?></li>
-                    <li><?php printf(__('Now copy the Calendar ID to use in the plugin settings in your WordPress admin. Make sure to %suse the Calendar ID only, not the entire XML feed URL%s.', 'wpdev-booking'),'<strong>','</strong>');?></li>
+                    <li><?php printf(__('Navigate to your Google calendars.' ,'booking'),'<a href="https://console.developers.google.com" target="_blank">https://console.developers.google.com</a>');?></li>
+                    <li><?php printf(__('Open the settings for the calendar.' ,'booking'));?></li>
+                    <li><?php printf(__('Now copy the Calendar ID to use in the plugin settings in your WordPress admin. Make sure to %suse the Calendar ID only, not the entire XML feed URL%s.' ,'booking'),'<strong>','</strong>');?></li>
                 </ol>                    
                             
                         </td>
@@ -513,7 +513,7 @@ function wpbc_gcal_settings_content() {
                                 else $is_selected = '';
 
                                 $selectbox_options .= "<option value='text^' {$is_selected}>" ;        
-                                $selectbox_options .= __('None','wpdev-booking');
+                                $selectbox_options .= __('None' ,'booking');
                                 $selectbox_options .= "</option>" ;
                                 
                                 $booking_forms = apply_bk_filter('wpbc_get_fields_list_in_booking_form');
@@ -554,7 +554,7 @@ function wpbc_gcal_settings_content() {
                         echo $selectbox_options; ?>
                     </select>
                     <span class="description">
-                    <?php printf(__('Select field for assigning to %sevent property%s', 'wpdev-booking'),'<b>','</b>');?>
+                    <?php printf(__('Select field for assigning to %sevent property%s' ,'booking'),'<b>','</b>');?>
                     </span>
                 </td>
             </tr>
@@ -564,9 +564,9 @@ function wpbc_gcal_settings_content() {
 
         function wpbc_gcal_get_events_fields_parameters(){
             return array(
-                        'title' => __('Event Title', 'wpdev-booking')
-                        , 'description' => __('Event Description (optional field)', 'wpdev-booking')
-                        , 'where' => __('Location', 'wpdev-booking')
+                        'title' => __('Event Title' ,'booking')
+                        , 'description' => __('Event Description (optional field)' ,'booking')
+                        , 'where' => __('Location' ,'booking')
                     );
         }
     
@@ -578,7 +578,7 @@ function wpbc_gcal_settings_content() {
         }        
         ?>
         <tr valign="top">
-            <th scope="row"><label for="booking_gcal_events_from" ><?php _e('From', 'wpdev-booking'); ?>:</label></th>
+            <th scope="row"><label for="booking_gcal_events_from" ><?php _e('From' ,'booking'); ?>:</label></th>
             <td class="booking_gcal_events_from">                        
                 <select id="booking_gcal_events_from" name="booking_gcal_events_from"
                         onchange="javascript: if(this.value=='date') {
@@ -591,41 +591,41 @@ function wpbc_gcal_settings_content() {
                         jQuery('#booking_gcal_events_from_offset').val('');" >                        
                     <?php 
                     $wpbc_options = array(
-                                            "now" => __('Now', 'wpdev-booking')
-                                          , "today" => __('00:00 today', 'wpdev-booking')
-                                          , "week" => __('Start of current week', 'wpdev-booking')
-                                          , "month-start" => __('Start of current month', 'wpdev-booking')
-                                          , "month-end" => __('End of current month', 'wpdev-booking')
-                                          , "any" => __('The start of time', 'wpdev-booking')
-                                          , "date" => __('Specific date / time', 'wpdev-booking')
+                                            "now" => __('Now' ,'booking')
+                                          , "today" => __('00:00 today' ,'booking')
+                                          , "week" => __('Start of current week' ,'booking')
+                                          , "month-start" => __('Start of current month' ,'booking')
+                                          , "month-end" => __('End of current month' ,'booking')
+                                          , "any" => __('The start of time' ,'booking')
+                                          , "date" => __('Specific date / time' ,'booking')
                                     );
                     foreach ($wpbc_options as $key => $value) {
                         ?><option <?php if( $booking_gcal_events_from == $key ) echo "selected"; ?> value="<?php echo $key; ?>"><?php echo $value; ?></option><?php
                     }
                     ?>
                 </select>
-                <span class="description"><?php _e('Select option, when to start retrieving events.', 'wpdev-booking');?></span>                
+                <span class="description"><?php _e('Select option, when to start retrieving events.' ,'booking');?></span>                
                 <div class="booking_gcal_events_from_offset" style="margin:10px 0 0;">
-                    <label for="booking_gcal_events_from_offset"> <span class="wpbc_offset_value"><?php _e('Offset', 'wpdev-booking'); ?></span><span class="wpbc_offset_datetime" ><?php _e('Enter date / time', 'wpdev-booking'); ?></span>: </label>
+                    <label for="booking_gcal_events_from_offset"> <span class="wpbc_offset_value"><?php _e('Offset' ,'booking'); ?></span><span class="wpbc_offset_datetime" ><?php _e('Enter date / time' ,'booking'); ?></span>: </label>
                     <input type="text"  id="booking_gcal_events_from_offset" name="booking_gcal_events_from_offset" value="<?php echo $booking_gcal_events_from_offset; ?>" style="width:100px;text-align: right;" />
                     <span class="wpbc_offset_value">
                         <select id="booking_gcal_events_from_offset_type" name="booking_gcal_events_from_offset_type" style="margin-top: -2px;width: 99px;">
                             <?php 
                             $wpbc_options = array(
-                                                    "second" => __('seconds', 'wpdev-booking')
-                                                  , "minute" => __('minutes', 'wpdev-booking')
-                                                  , "hour" => __('hours', 'wpdev-booking')
-                                                  , "day" => __('days', 'wpdev-booking')
+                                                    "second" => __('seconds' ,'booking')
+                                                  , "minute" => __('minutes' ,'booking')
+                                                  , "hour" => __('hours' ,'booking')
+                                                  , "day" => __('days' ,'booking')
                                             );
                             foreach ($wpbc_options as $key => $value) {
                                 ?><option <?php if( $booking_gcal_events_from_offset_type == $key ) echo "selected"; ?> value="<?php echo $key; ?>"><?php echo $value; ?></option><?php
                             }
                             ?>
                         </select>
-                        <span class="description"><?php _e('You can specify an additional offset from you chosen start point. The offset can be negative.', 'wpdev-booking');?></span>
+                        <span class="description"><?php _e('You can specify an additional offset from you chosen start point. The offset can be negative.' ,'booking');?></span>
                     </span>
                     <span class="wpbc_offset_datetime">
-                        <em><?php printf(__('Type your date in format %s. Example: %s', 'wpdev-booking'),'Y-m-d','2014-08-01'); ?></em>
+                        <em><?php printf(__('Type your date in format %s. Example: %s' ,'booking'),'Y-m-d','2014-08-01'); ?></em>
                     </span>
                 </div>
             </td>
@@ -642,7 +642,7 @@ function wpbc_gcal_settings_content() {
         }
         ?>
         <tr valign="top">
-            <th scope="row"><label for="booking_gcal_events_until" ><?php _e('Until', 'wpdev-booking'); ?>:</label></th>
+            <th scope="row"><label for="booking_gcal_events_until" ><?php _e('Until' ,'booking'); ?>:</label></th>
             <td class="booking_gcal_events_until">                                
                 <select id="booking_gcal_events_until" name="booking_gcal_events_until"
                         onchange="javascript: if(this.value=='date') {
@@ -655,41 +655,41 @@ function wpbc_gcal_settings_content() {
                         jQuery('#booking_gcal_events_until_offset').val('');" >
                     <?php 
                     $wpbc_options = array(
-                                            "now" => __('Now', 'wpdev-booking')
-                                          , "today" => __('00:00 today', 'wpdev-booking')
-                                          , "week" => __('Start of current week', 'wpdev-booking')
-                                          , "month-start" => __('Start of current month', 'wpdev-booking')
-                                          , "month-end" => __('End of current month', 'wpdev-booking')
-                                          , "any" => __('The end of time', 'wpdev-booking')
-                                          , "date" => __('Specific date / time', 'wpdev-booking')
+                                            "now" => __('Now' ,'booking')
+                                          , "today" => __('00:00 today' ,'booking')
+                                          , "week" => __('Start of current week' ,'booking')
+                                          , "month-start" => __('Start of current month' ,'booking')
+                                          , "month-end" => __('End of current month' ,'booking')
+                                          , "any" => __('The end of time' ,'booking')
+                                          , "date" => __('Specific date / time' ,'booking')
                                     );
                     foreach ($wpbc_options as $key => $value) {
                         ?><option <?php if( $booking_gcal_events_until == $key ) echo "selected"; ?> value="<?php echo $key; ?>"><?php echo $value; ?></option><?php
                     }
                     ?>
                 </select>
-                <span class="description"><?php _e('Select option, when to stop retrieving events.', 'wpdev-booking');?></span>
+                <span class="description"><?php _e('Select option, when to stop retrieving events.' ,'booking');?></span>
                 <div class="booking_gcal_events_until_offset" style="margin:10px 0 0;">
-                    <label for="booking_gcal_events_until_offset" > <span class="wpbc_offset_value"><?php _e('Offset', 'wpdev-booking'); ?></span><span class="wpbc_offset_datetime" ><?php _e('Enter date / time', 'wpdev-booking'); ?></span>: </label>
+                    <label for="booking_gcal_events_until_offset" > <span class="wpbc_offset_value"><?php _e('Offset' ,'booking'); ?></span><span class="wpbc_offset_datetime" ><?php _e('Enter date / time' ,'booking'); ?></span>: </label>
                     <input type="text" id="booking_gcal_events_until_offset" name="booking_gcal_events_until_offset" value="<?php echo $booking_gcal_events_until_offset; ?>" style="width:100px;text-align: right;" />
                     <span class="wpbc_offset_value">
                         <select id="booking_gcal_events_until_offset_type" name="booking_gcal_events_until_offset_type" style="margin-top: -2px;width: 99px;">
                             <?php 
                             $wpbc_options = array(
-                                                    "second" => __('seconds', 'wpdev-booking')
-                                                  , "minute" => __('minutes', 'wpdev-booking')
-                                                  , "hour" => __('hours', 'wpdev-booking')
-                                                  , "day" => __('days', 'wpdev-booking')
+                                                    "second" => __('seconds' ,'booking')
+                                                  , "minute" => __('minutes' ,'booking')
+                                                  , "hour" => __('hours' ,'booking')
+                                                  , "day" => __('days' ,'booking')
                                             );
                             foreach ($wpbc_options as $key => $value) {
                                 ?><option <?php if( $booking_gcal_events_until_offset_type == $key ) echo "selected"; ?> value="<?php echo $key; ?>"><?php echo $value; ?></option><?php
                             }
                             ?>
                         </select>
-                        <span class="description"><?php _e('You can specify an additional offset from you chosen end point. The offset can be negative.', 'wpdev-booking');?></span>
+                        <span class="description"><?php _e('You can specify an additional offset from you chosen end point. The offset can be negative.' ,'booking');?></span>
                     </span>
                     <span class="wpbc_offset_datetime">
-                        <em><?php  printf(__('Type your date in format %s. Example: %s', 'wpdev-booking'),'Y-m-d','2014-08-30'); ?></em>
+                        <em><?php  printf(__('Type your date in format %s. Example: %s' ,'booking'),'Y-m-d','2014-08-30'); ?></em>
                     </span>
                     
                 </div>
@@ -702,10 +702,10 @@ function wpbc_gcal_settings_content() {
     function wpbc_gcal_settings_content_field_max_feeds($booking_gcal_events_max) {
         ?>
         <tr valign="top">
-            <th scope="row"><label for="booking_gcal_events_max" ><?php _e('Maximum number', 'wpdev-booking'); ?>:</label></th>
+            <th scope="row"><label for="booking_gcal_events_max" ><?php _e('Maximum number' ,'booking'); ?>:</label></th>
             <td><input id="booking_gcal_events_max"  name="booking_gcal_events_max" class="regular-text" type="text" value="<?php echo $booking_gcal_events_max; ?>" />
                 <span class="description"><?php 
-                    _e('You can specify the maximum number of events to import during one session.', 'wpdev-booking');
+                    _e('You can specify the maximum number of events to import during one session.' ,'booking');
               ?></span>
             </td>
         </tr>                
@@ -716,11 +716,11 @@ function wpbc_gcal_settings_content() {
     function wpbc_gcal_settings_content_api_key($booking_gcal_api_key) {
         ?>
         <tr valign="top">
-            <th scope="row"><label for="booking_gcal_api_key" ><?php _e('Google API Key', 'wpdev-booking'); ?>:</label></th>
+            <th scope="row"><label for="booking_gcal_api_key" ><?php _e('Google API Key' ,'booking'); ?>:</label></th>
             <td><input id="booking_gcal_api_key"  name="booking_gcal_api_key" class="regular-text" type="text" style="width:350px;" value="<?php echo $booking_gcal_api_key; ?>" />
-                <span class="description"><?php _e('Please enter your Google API key. This field required to import events.', 'wpdev-booking'); ?></span>  
+                <span class="description"><?php _e('Please enter your Google API key. This field required to import events.' ,'booking'); ?></span>  
                 <p class="description"><?php 
-                    printf(__('You can check in this %sinstruction how to generate and use your Google API key%s.', 'wpdev-booking')
+                    printf(__('You can check in this %sinstruction how to generate and use your Google API key%s.' ,'booking')
                             , '<a href="http://wpbookingcalendar.com/faq/import-gc-events/">'
                             ,'</a>'
                       );
@@ -734,12 +734,12 @@ function wpbc_gcal_settings_content() {
     function wpbc_gcal_settings_content_field_timezone($booking_gcal_timezone) {
         ?>
         <tr valign="top">
-            <th scope="row"><label for="booking_gcal_timezone" ><?php _e('Timezone', 'wpdev-booking'); ?>:</label></th>
+            <th scope="row"><label for="booking_gcal_timezone" ><?php _e('Timezone' ,'booking'); ?>:</label></th>
             <td>                                
                 <select id="booking_gcal_timezone" name="booking_gcal_timezone">
                     <?php 
                     $wpbc_options = array(
-                                            "" => __('Default', 'wpdev-booking')
+                                            "" => __('Default' ,'booking')
                                     );
                     foreach ($wpbc_options as $key => $value) {
                         ?><option <?php if( $booking_gcal_timezone == $key ) echo "selected"; ?> value="<?php echo $key; ?>"><?php echo $value; ?></option><?php
@@ -768,7 +768,7 @@ function wpbc_gcal_settings_content() {
                     
                     ?>
                 </select>
-                <span class="description"><?php _e('Select a city in your required timezone, if you are having problems with dates and times.', 'wpdev-booking');?></span>
+                <span class="description"><?php _e('Select a city in your required timezone, if you are having problems with dates and times.' ,'booking');?></span>
             </td>
         </tr>                        
         <?php
@@ -778,38 +778,38 @@ function wpbc_gcal_settings_content() {
     function wpbc_gcal_settings_content_field_auto_import( $booking_gcal_auto_import_is_active, $booking_gcal_auto_import_time) {
         ?>
         <tr valign="top">
-            <th scope="row"><?php _e('Activate auto import', 'wpdev-booking'); ?>:</th>
+            <th scope="row"><?php _e('Activate auto import' ,'booking'); ?>:</th>
             <td>
                 <fieldset>
                     <label for="booking_gcal_auto_import_is_active" >                                                
                         <input <?php if ($booking_gcal_auto_import_is_active == 'On') echo "checked";/**/ ?>  value="<?php echo $booking_gcal_auto_import_is_active; ?>" name="booking_gcal_auto_import_is_active" id="booking_gcal_auto_import_is_active" type="checkbox" 
                             onchange="javascript:  document.getElementById('booking_gcal_auto_import_time').disabled=! this.checked; "   />
-                        <?php printf(__('Check this box to %sactivate%s auto import events and creation bookings from them', 'wpdev-booking'),'<b>','</b>');?>
+                        <?php printf(__('Check this box to %sactivate%s auto import events and creation bookings from them' ,'booking'),'<b>','</b>');?>
                     </label>
                 </fieldset>                                                
             </td>
         </tr>
         <tr valign="top">
           <th scope="row">
-            <label for="booking_gcal_auto_import_time" ><?php _e('Import events every', 'wpdev-booking'); ?>:</label>
+            <label for="booking_gcal_auto_import_time" ><?php _e('Import events every' ,'booking'); ?>:</label>
           </th>
           <td>
               <select id="booking_gcal_auto_import_time" name="booking_gcal_auto_import_time" <?php if ($booking_gcal_auto_import_is_active != 'On') echo ' disabled="DISABLED" '; ?> >
 
-                  <option <?php if($booking_gcal_auto_import_time == '1') echo "selected"; ?> value="1"><?php echo '1 '; _e('hour','wpdev-booking'); ?></option>
+                  <option <?php if($booking_gcal_auto_import_time == '1') echo "selected"; ?> value="1"><?php echo '1 '; _e('hour' ,'booking'); ?></option>
                   <?php
                     for ($i = 2; $i < 24; $i++) {
-                      ?> <option <?php if($booking_gcal_auto_import_time == $i) echo "selected"; ?> value="<?php echo $i; ?>"><?php echo $i,' ';  _e('hours','wpdev-booking'); ?></option> <?php
+                      ?> <option <?php if($booking_gcal_auto_import_time == $i) echo "selected"; ?> value="<?php echo $i; ?>"><?php echo $i,' ';  _e('hours' ,'booking'); ?></option> <?php
                     }
                   ?>
-                  <option <?php if($booking_gcal_auto_import_time == '24') echo "selected"; ?> value="24"><?php echo '1 '; _e('day','wpdev-booking'); ?></option>
+                  <option <?php if($booking_gcal_auto_import_time == '24') echo "selected"; ?> value="24"><?php echo '1 '; _e('day' ,'booking'); ?></option>
                   <?php
                     for ($i = 2; $i < 32; $i++) {
-                      ?> <option <?php if($booking_gcal_auto_import_time == ($i*24) ) echo "selected"; ?> value="<?php echo ($i*24); ?>"><?php echo $i,' ';  _e('days','wpdev-booking'); ?></option> <?php
+                      ?> <option <?php if($booking_gcal_auto_import_time == ($i*24) ) echo "selected"; ?> value="<?php echo ($i*24); ?>"><?php echo $i,' ';  _e('days' ,'booking'); ?></option> <?php
                     }
                   ?>
              </select>
-             <span class="description"><?php _e('Select time duration of import requests.', 'wpdev-booking');?></span>
+             <span class="description"><?php _e('Select time duration of import requests.' ,'booking');?></span>
           </td>
         </tr>
         <?php
@@ -850,16 +850,16 @@ function wpbc_gcal_extend_buttons_in_action_toolbar_booking_listing() {
            <a class="close" data-dismiss="modal">&times;</a>
            <h3><?php 
            if ($is_this_btn_disabled) 
-                _e('Warning!','wpdev-booking'); 
+                _e('Warning!' ,'booking'); 
            else 
-               _e('Retrieve Google Calendar Events ','wpdev-booking'); 
+               _e('Retrieve Google Calendar Events ' ,'booking'); 
            ?></h3>
        </div>
        <div class="modal-body">
          <?php if ($is_this_btn_disabled) { ?>   
             <label class="help-block" style="display:block;">
-                <?php printf(__('Please configure settings for import Google Calendar events', 'wpdev-booking'),'<b>',',</b>'); ?> 
-                <a href="<?php echo $settigns_link; ?>"><?php _e('here', 'wpdev-booking');?></a>
+                <?php printf(__('Please configure settings for import Google Calendar events' ,'booking'),'<b>',',</b>'); ?> 
+                <a href="<?php echo $settigns_link; ?>"><?php _e('here' ,'booking');?></a>
             </label>
           <?php } else { ?>
 
@@ -886,7 +886,7 @@ function wpbc_gcal_extend_buttons_in_action_toolbar_booking_listing() {
          <?php if ($is_this_btn_disabled) { ?>   
          <a href="<?php  echo $settigns_link; ?>" 
             class="button button-primary"  style="float:none;" >
-             <?php _e('Configure','wpdev-booking'); ?>
+             <?php _e('Configure' ,'booking'); ?>
          </a>
          <?php } else { ?>
          <a href="javascript:void(0)" class="button button-primary"  style="float:none;"                                        
@@ -896,22 +896,22 @@ function wpbc_gcal_extend_buttons_in_action_toolbar_booking_listing() {
                                                         , jQuery('#booking_gcal_events_max').val()
                                                         , jQuery('#wpbc_booking_resource').val()
                  );jQuery('#wpbc_gcal_import_events').modal('hide');"
-            ><?php _e('Import Google Calendar Events','wpdev-booking'); ?></a>
+            ><?php _e('Import Google Calendar Events' ,'booking'); ?></a>
          <?php } ?>   
-         <a href="javascript:void(0)" class="button" style="float:none;" data-dismiss="modal"><?php _e('Close','wpdev-booking'); ?></a>
+         <a href="javascript:void(0)" class="button" style="float:none;" data-dismiss="modal"><?php _e('Close' ,'booking'); ?></a>
        </div>
     </div>
     <div class="btn-group">                            
-        <a  data-original-title="<?php _e('Import Google Calendar Events', 'wpdev-booking'); ?>"  rel="tooltip"
+        <a  data-original-title="<?php _e('Import Google Calendar Events' ,'booking'); ?>"  rel="tooltip"
             class="tooltip_top button button-secondary<?php if ($is_this_btn_disabled) {echo ' disabled';} ?>" 
             <?php if ( true ) { ?>
                 onclick='javascript:jQuery("#wpbc_gcal_import_events").modal("show");'
             <?php } else { ?>
                 onclick="javascript:wpbc_import_gcal_events('<?php echo get_bk_current_user_id(); ?>' );"
             <?php } ?>                            
-           /><?php _e('Import', 'wpdev-booking'); ?> <i class="icon-download"></i></a>
-        <!--a data-original-title="<?php _e('Export only current page of bookings to CSV format', 'wpdev-booking'); ?>"  rel="tooltip" 
-           class="tooltip_top  button button-secondary" onclick='javascript:export_booking_listing("page");'
+           /><?php _e('Import' ,'booking'); ?> <i class="icon-download"></i></a>
+        <!--a data-original-title="<?php _e('Export only current page of bookings to CSV format' ,'booking'); ?>"  rel="tooltip" 
+           class="tooltip_top  button button-secondary" onclick='javascript:export_booking_listing("page", "<?php echo getBookingLocale(); ?>");'
            /> <i class="icon-chevron-down"></i></a-->
     </div>
     <?php
@@ -926,7 +926,7 @@ function wpbc_get_fields_list_in_booking_form_free() {
         
         $booking_form_fields = array('num' => 1,  'listing' => array('labels'=>array(), 'fields'=>array() ) , 'name' => 'free' ); 
         
-        $booking_form_fields['listing']['labels'][] = __('None','wpdev-booking');
+        $booking_form_fields['listing']['labels'][] = __('None' ,'booking');
         $booking_form_fields['listing']['fields'][] = '';
         $booking_form_fields['listing']['fields_type'][] = 'text';
         

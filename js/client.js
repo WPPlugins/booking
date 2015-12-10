@@ -52,7 +52,7 @@ function init_datepick_cal(bk_type,  date_approved_par, my_num_month, start_day_
             }
             jQuery('#date_booking' + bk_type).val(date);              
             if(typeof( selectDayPro ) == 'function') {selectDayPro( date, bk_type);}
-
+            jQuery( ".booking_form_div" ).trigger( "date_selected" , [ bk_type, date ] );
         }
 
         function hoverDay(value, date){ 

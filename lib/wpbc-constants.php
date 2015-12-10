@@ -22,12 +22,12 @@ if (!defined('WP_BK_SHOW_BOOKING_NOTES'))               define('WP_BK_SHOW_BOOKI
 if (!defined('WP_BK_CUSTOM_FORMS_FOR_REGULAR_USERS'))   define('WP_BK_CUSTOM_FORMS_FOR_REGULAR_USERS',  false );
 if (!defined('WP_BK_SHOW_DEPOSIT_AND_TOTAL_PAYMENT'))   define('WP_BK_SHOW_DEPOSIT_AND_TOTAL_PAYMENT',  false ); // Show both deposit and total cost payment forms, after visitor submit booking. Important! Please note, in this case at admin panel for booking will be saved deposit cost and notes about deposit, do not depend from the visitor choise of this payment. So you need to check each such payment manually.
 if (!defined('WP_BK_STRICTLY_FROM_EMAILS'))             define('WP_BK_STRICTLY_FROM_EMAILS',  true );            // If true, plugin will send emails with "From" address that  defined in "From" field at Booking > Settings > Emails page. Otherwise (if false), when sending the copy of Confirmation email to admin, sends a "from" field of email not the email of server, but email from the person, who made reservation. Its useful for "reply to this emails", but when receiving such email, Yahoo mail for instance rejects it, and google mail puts a warning about fishing etc.
-if (!defined('WP_BK_USE_TITLES_IN_EMAILS'))             define('WP_BK_USE_TITLES_IN_EMAILS',  true );            // If true,  then system try to send emails in format "Jo Smith" <josmith@server.com>  If false,  then  system  try to send emails in format josmith@server.com Some servers does not support or generate issues for first email  format.
+// if (!defined('WP_BK_USE_TITLES_IN_EMAILS'))             define('WP_BK_USE_TITLES_IN_EMAILS',  true );            // If true,  then system try to send emails in format "Jo Smith" <josmith@server.com>  If false,  then  system  try to send emails in format josmith@server.com Some servers does not support or generate issues for first email  format.
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //   SYSTEM  CONSTANTS                        //////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-if (!defined('WP_BK_VERSION_NUM'))      define('WP_BK_VERSION_NUM',     '5.4.3' );
+if (!defined('WP_BK_VERSION_NUM'))      define('WP_BK_VERSION_NUM',     '5.4.4' );
 if (!defined('WP_BK_MINOR_UPDATE'))     define('WP_BK_MINOR_UPDATE',    true );    
 if (!defined('IS_USE_WPDEV_BK_CACHE'))  define('IS_USE_WPDEV_BK_CACHE', true );    
 if (!defined('WP_BK_DEBUG_MODE'))       define('WP_BK_DEBUG_MODE',      false );
