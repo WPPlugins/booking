@@ -167,9 +167,9 @@ function wpbc_define_top_menu_settings_for_sync_gcal() {
     
     // Create New Menu Settings Page
     $wpbc_settings[50] = new WPBC_Settings( array( 'term'        => 'sync' 
-                                                 , 'title'       => __('Sync' ,'booking')
+                                                 , 'title'       => __('Import' ,'booking')
                                                  , 'description' => __('Synchronization Bookings Settings' ,'booking')
-                                                 , 'icon'        => 'icon-refresh'
+                                                 , 'icon'        => 'icon-download'
                                                  , 'submit_form' => 'post_settings_sync'
                                                  , 'submit_in_toolbar' => true
         

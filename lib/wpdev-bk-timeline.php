@@ -872,8 +872,9 @@ function wpdev_bk_timeline( $dates_array, $bookings, $booking_types, $time_array
                             break;
 
                         default:  // 30
-                             $date_format = 'd / m / Y';
-                            echo __(date("D", $real_date)) . ', ' . date( $date_format , $real_date);
+                            //$date_format = 'd / m / Y';
+                            $date_format = get_bk_option( 'booking_date_format');                           //FixIn:5.4.5.13
+                            echo __( date_i18n( "D", $real_date ) ) . ', ' . date( $date_format, $real_date );
                             break;
                     }
                 }

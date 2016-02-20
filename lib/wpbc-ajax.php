@@ -236,6 +236,7 @@ function wpbc_ajax_SAVE_BK_COST() {
 function wpbc_ajax_SEND_PAYMENT_REQUEST() {
         
     wpdev_check_nonce_in_admin_panel();
+    make_bk_action('check_multiuser_params_for_client_side_by_user_id', $_POST['user_id'] );    //FixIn: 5.4.5.6
     make_bk_action('wpdev_send_payment_request');
 }
 
@@ -252,6 +253,16 @@ function wpbc_ajax_UPDATE_BK_RESOURCE_4_BOOKING() {
     wpdev_check_nonce_in_admin_panel();
     make_bk_action('wpdev_updating_bk_resource_of_booking');         
 }
+
+
+//FixIn:5.4.5.1
+function wpbc_ajax_DUPLICATE_BOOKING_TO_OTHER_RESOURCE() {
+        
+    wpdev_check_nonce_in_admin_panel();
+    make_bk_action('wpbc_duplicate_booking_to_other_resource');         
+}
+
+
 
 
 function wpbc_ajax_UPDATE_REMARK() {
@@ -349,6 +360,7 @@ if (  is_admin() && ( defined( 'DOING_AJAX' ) ) && ( DOING_AJAX )  ) {
                             ,'SEND_PAYMENT_REQUEST'         => 'admin'
                             ,'CHANGE_PAYMENT_STATUS'                => 'both'   // Only Admin for Ajax requests (also exist exectution  of the changing status for IPN)
                             ,'UPDATE_BK_RESOURCE_4_BOOKING' => 'admin'
+                            ,'DUPLICATE_BOOKING_TO_OTHER_RESOURCE' => 'admin'   //FixIn:5.4.5.1
                             ,'UPDATE_REMARK'                => 'admin'
                             ,'DELETE_BK_FORM'               => 'admin'
                             ,'USER_SAVE_WINDOW_STATE'       => 'admin'

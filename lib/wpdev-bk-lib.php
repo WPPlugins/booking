@@ -1492,7 +1492,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 
                         <form  name="booking_filters_form" action="" method="post" id="booking_filters_form"  class="form-inline">
                             <input type="hidden" name="page_num" id ="page_num" value="1" />
-                            <div class="btn-group" style="float: left; margin-right: 15px;">
+                            <div class="btn-group" style="float: left; margin-right: 15px;margin-bottom: 9px;">
                             <a class="tooltip_top button button-primary" style="float: left; "
                                data-original-title="<?php _e('Refresh booking listing' ,'booking'); ?>"  rel="tooltip" 
                                 href="javascript:void(0)"
@@ -1585,7 +1585,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                             $wpdevbk_help_block =      __('Creation' ,'booking');
                             $wpdevbk_width =           'span2 wpdevbk-filters-section-calendar';
                             $wpdevbk_icon =            '<i class="icon-calendar"></i>' ;
-                            $exclude_items = array(0, 2, 4, 7, 8);
+                            $exclude_items = array(0, 2, 4, 7, 8, 9);
                             $default_item = 3 ;
                             wpdevbk_dates_selection_for_filter($wpdevbk_id, $wpdevbk_id2, $wpdevbk_control_label,  $wpdevbk_help_block,  $wpdevbk_width, $wpdevbk_icon, $exclude_items, $default_item );
                             ?>
@@ -1824,6 +1824,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
         $is_alternative_color = true;
         $id_of_new_bookings = array();
 
+        $availbale_locales_in_system = get_available_languages();               //FixIn: 5.4.5
+        
         foreach ($bookings as $bk) {
             $is_selected_color = 0;//rand(0,1);
             $is_alternative_color = ! $is_alternative_color;
@@ -2012,7 +2014,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
               <div class="wpbc_column_5 booking-listing-collumn booking-actions<?php echo ($is_free?'0 span2 bktextcenter':' bktextleft '); ?> ">
 
                 <?php $is_can = true;//current_user_can( 'edit_posts' );
-                if ($is_can) { ?>                  
+                if ($is_can) { ?>  
                   
                   <?php make_bk_action('wpdev_bk_listing_show_cost_btn', $booking_id, $bk_cost );  ?>
                   
@@ -2043,7 +2045,29 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                          make_bk_action('wpdev_bk_listing_show_payment_status_btn', $booking_id );                           
                          
                         ?>                      
-                    <div class="field-date" style="<?php echo ($is_free?'margin-top:5px;float: none;white-space: normal;':''); ?>"><span ><?php _e('Created' ,'booking'); ?>:</span> <span><?php echo $cr_date, ' ', $cr_time; ?></span></div>
+                    
+                    <?php //FixIn: 5.4.5.1 ?>
+                    <?php if (class_exists('wpdev_bk_personal')) { ?>  
+                    <div class="locale-fields-group" style="float:right; margin:0 10px;">
+                      <select id="locale_for_booking<?php echo $booking_id; ?>" name="locale_for_booking<?php echo $booking_id; ?>" style="width:120px;">
+                          <option value=""><?php _e('Default Locale' ,'booking'); ?></option>
+                          <option value="en_US" lang="en" data-installed="1">English (United States)</option>
+                          <?php 
+                          foreach ( $availbale_locales_in_system as $locale ) {
+                                  printf(
+                                          '<option value="%s" lang="%s" data-installed="1">%s</option>',
+                                          esc_attr( $locale ),
+                                          esc_attr( substr( $locale, 0 , 2 ) ),			
+                                          esc_html( $locale )
+                                  );
+                          }
+                          ?>
+                      </select>
+                    </div>  
+                    <?php } ?>
+                      
+                    <div class="field-date" style="<?php echo ($is_free?'margin-top:5px;float: none;white-space: normal;':'margin:9px;'); ?>"><span ><?php _e('Created' ,'booking'); ?>:</span> <span><?php echo $cr_date, ' ', $cr_time; ?></span></div>
+
                   </div>
               <?php } ?>
               </div>

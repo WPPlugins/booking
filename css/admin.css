@@ -372,6 +372,7 @@ input[type="radio"] {
     
     box-shadow:0 0 1px 1px #d7d7d7 inset;
     color:#777;
+    transform: none;
 }
 /* Sticks */
 .wpbc_stick_left {
@@ -1752,7 +1753,10 @@ a.wpbc-season-filter-link {
     text-shadow: 0 1px 0 #F1F1F1;
     line-height: 18px;    
     padding: 4px 14px 6px;/* 34px; */
-    margin: 0;
+    margin: 0 5px 0 0;
+}
+#menu-wpdevplugin .pull-right .nav-tab {
+    margin: 0 0 0 5px;
 }
 #booking_listings_interface_header #menu-wpdevplugin .nav-tab {
    padding: 4px 14px 6px; 
@@ -1981,6 +1985,21 @@ a.wpbc-season-filter-link {
 .bookingpage .wpdevbk select {
     height: 28px;
     vertical-align: baseline;    
+    min-height: 25px;
+}
+.bookingpage .wpdevbk .wpdevbk-filters-section input[type=text] {                                        /* FixIn: 5.4.5.14 */
+    box-sizing: content-box;
+    height: 26px;
+    padding: 0 5px;
+}
+#denyreason {
+    
+    min-width: 160px;
+    box-shadow: 0 1px 0 #ddd;    
+}
+#wh_booking_id {
+    box-shadow: 0 1px 0 #ddd;
+    height: 28px;
 }
 .bookingpage .wpdevbk select {
     line-height: 22px;

@@ -18,20 +18,23 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                 $directory = $dir ;
             else
                 $directory = WPDEV_BK_PLUGIN_DIR . $dir ;
-            // create a handler for the directory
-            $handler = @opendir($directory);
-            if ($handler !== false) {
-                // keep going until all files in directory have been read
-                while ($file = readdir($handler)) {
+            
+            if ( file_exists( $directory ) ) {                                  //FixIn: 5.4.5
+                // create a handler for the directory
+                $handler = @opendir($directory);
+                if ($handler !== false) {
+                    // keep going until all files in directory have been read
+                    while ($file = readdir($handler)) {
 
-                    // if $file isn't this directory or its parent,
-                    // add it to the results array
-                    if ($file != '.' && $file != '..' && ( strpos($file, '.css' ) !== false ) )
-                        $results[] = array($file, /* WPDEV_BK_PLUGIN_URL .*/ $dir . $file,  ucfirst(strtolower( str_replace('.css', '', $file))) );
+                        // if $file isn't this directory or its parent,
+                        // add it to the results array
+                        if ($file != '.' && $file != '..' && ( strpos($file, '.css' ) !== false ) )
+                            $results[] = array($file, /* WPDEV_BK_PLUGIN_URL .*/ $dir . $file,  ucfirst(strtolower( str_replace('.css', '', $file))) );
+                    }
+
+                    // tidy up: close the handler
+                    closedir($handler);
                 }
-
-                // tidy up: close the handler
-                closedir($handler);
             }
         }
         // done!
@@ -128,9 +131,75 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 
         $return_text = wpdev_bk_check_qtranslate($return_text, $locale);
 
+        $return_text = wpbc_check_wpml_tags( $return_text, $locale );                        //FixIn: 5.4.5.8
+        
         return $return_text;
     }
 
+    
+    /**  Register and Translate everything in [wpml]Some Text to translate[/wpml] tags.
+    * 
+    * @param string $text
+    * @param string $locale
+    * @return string
+    */
+    function wpbc_check_wpml_tags( $text, $locale='' ) {                        //FixIn: 5.4.5.8
+
+        if ( $locale == '' ) {
+            $locale = getBookingLocale();
+        }
+        if ( strlen( $locale ) > 2 ) {
+            $locale = substr($locale, 0, 2 );
+        }
+
+        $is_tranlsation_exist_s = strpos( $text, '[wpml]' );
+        $is_tranlsation_exist_f = strpos( $text, '[/wpml]' );
+
+        if ( ( $is_tranlsation_exist_s !== false )  &&  ( $is_tranlsation_exist_f !== false ) )  {
+
+            $shortcode = 'wpml';
+
+            // Find anything between [wpml] and [/wpml] shortcodes. Magic here: [\s\S]*? - fit to any text
+            preg_match_all( '/\[' . $shortcode . '\]([\s\S]*?)\[\/' . $shortcode . '\]/i', $text, $wpml_translations, PREG_SET_ORDER );               
+//debuge( $wpml_translations );
+
+            foreach ( $wpml_translations as $translation ) {                
+                $text_to_replace      = $translation[0];
+                $translation_to_check = $translation[1];
+
+                if ( function_exists ( 'icl_register_string' ) ){
+                    
+                    if ( false ) {   // Depricated functions
+                    
+                      icl_register_string('Booking Calendar', 'wpbc-' . tag_escape( $translation_to_check ) , $translation_to_check );
+
+                      //TODO: Need to  execurte this after deactivation  of plugin  or after updating of some option...
+                      //icl_unregister_string ( 'Booking Calendar', 'wpbc-' . tag_escape( $translation_to_check ) );                      
+                      
+                      if ( function_exists ( 'icl_translate' ) ){
+                          $translation_to_check = icl_translate ( 'Booking Calendar', 'wpbc-' . tag_escape( $translation_to_check ) , $translation_to_check  );
+                      }
+                      
+                    } else { // WPML Version: 3.2
+                    
+                        // Help info:  do_action( 'wpml_register_single_string', string $context, string $name, string $value )
+                        do_action( 'wpml_register_single_string', 'Booking Calendar', 'wpbc-' . tag_escape( $translation_to_check ) , $translation_to_check );
+
+
+                        // Help info:  apply_filters( 'wpml_translate_single_string', string $original_value, string $context, string $name, string $$language_code )
+                        //$translation_to_check = apply_filters( 'wpml_translate_single_string', $translation_to_check, 'Booking Calendar',  'wpbc-' . tag_escape( $translation_to_check ) );
+                        $language_code = $locale;
+                        $translation_to_check = apply_filters( 'wpml_translate_single_string', $translation_to_check, 'Booking Calendar',  'wpbc-' . tag_escape( $translation_to_check ), $language_code );
+
+                    }
+                }                
+                $text = str_replace( $text_to_replace, $translation_to_check, $text );
+            }            
+        }  
+
+        return $text;
+    }
+    
     
     function wpdev_bk_check_qtranslate($text, $locale=''){
         if ($locale == '') {
@@ -2314,7 +2383,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 
 
     function wpdev_bk_is_this_demo(){
-        // return false;
+        //  return true;
         if  (
                 ( strpos($_SERVER['SCRIPT_FILENAME'],'wpbookingcalendar.com') !== FALSE ) ||
                 ( strpos($_SERVER['HTTP_HOST'],'wpbookingcalendar.com') !== FALSE )

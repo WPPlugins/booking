@@ -246,7 +246,12 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
     
     $auto_approve_new_bookings_is_active = trim( get_bk_option( 'booking_auto_approve_new_bookings_is_active' ) );
     $is_approved_dates = ( $auto_approve_new_bookings_is_active == 'On' ) ? '1' : '0';   
-    
+
+//    // Auto Approve booking from Booking > Add booking page for single booking resources 
+//    $admin_uri = ltrim( str_replace( get_site_url( null, '', 'admin' ), '', admin_url('admin.php?') ), '/' ) ;   
+//    if ( strpos( $_SERVER['HTTP_REFERER'], $admin_uri ) !== false )
+//        $is_approved_dates = '1';
+        
     $additional_fields = $additional_fields_vlaues = '';
     if ( isset( $params["sync_gid"] ) ) {
        $additional_fields = ", sync_gid" ;
@@ -371,6 +376,133 @@ make_bk_action('wpbc_add_new_booking' , array(
 ) ); /**/
 
 
+
+/** Check if dates intersect with  other dates array
+ * 
+ * @param array $dates_for_check                            - Dates Array of specific booking, which we checking            - date in SQL format: '2014-11-21 10:00:01'
+ * @param array $dates_exist                                - Other dates from booking resource(s),  that  already  exist   - date in SQL format: '2014-11-21 15:00:02'
+ * @return bool true - intersect, false - not intersect
+ */
+function wpbc_check_dates_intersections( $dates_for_check, $dates_exist  ) {    // FixIn: 5.4.5 
+    
+    $is_intersected = false;
+
+    $booked_dates        = array(); 
+    $what_dates_to_check = array();
+    
+//debuge($dates_for_check, $dates_exist);
+
+    foreach ( $dates_exist as $value ) {
+
+        if (  ( is_object( $value ) ) && ( isset( $value->booking_date ) )  ) 
+            $booking_date = $value->booking_date;                               // Its object  with date value
+        else 
+            $booking_date = $value;                                             // Its array of string dates
+                
+        
+        if ( intval( substr( $booking_date, -1 ) ) == 1 ) {                     // We require time shift  for situation,  when  previous booking end in the same time,  when  new booking start
+            $time_shift = 10;                                                   // Plus 10  seconds
+        } elseif ( intval( substr( $booking_date, -1 ) ) == 2 ) {
+            $time_shift = -10;                                                  // Minus 10  seconds
+        } else    
+            $time_shift = 0; 
+        
+        // Booked dates in destination resource,  that can intersect
+        $booked_dates[ $booking_date ] = strtotime( $booking_date ) + $time_shift;;
+
+        // Get here only  dates,  without times:                                [2015-11-09] => 1447027200
+        $what_dates_to_check[ substr($booking_date, 0, 10) ] = strtotime( substr($booking_date, 0, 10) );
+    }            
+
+    asort( $booked_dates );                                                     // Sort dates   
+    
+    
+    $keyi=0;
+    $dates_to_add = array();
+    foreach ( $booked_dates as $date_key => $date_value ) {
+        
+        if ( $keyi == 0 ) {                                                     // First element
+            if ( intval( substr( $date_key, -1 ) ) == 2 ) {
+                // We are having first  date as ending date, its means that  starting date exist somewhere before,  and we need to  set it at the begining 
+                $dates_to_add[ substr($date_key, 0, 10) . ' 00:00:11' ] = strtotime( substr($date_key, 0, 10) . ' 00:00:11' );
+            }
+        }                
+        
+        if ( $keyi == ( count($booked_dates) - 1 ) ) {                                                     // last  element
+            if ( intval( substr( $date_key, -1 ) ) == 1 ) {
+                // We are having last  date as ending date, its means that  ending  date exist somewhere after,  and we need to  set it at the end of array 
+                $dates_to_add[ substr($date_key, 0, 10) . ' 23:59:42' ] = strtotime( substr($date_key, 0, 10) . ' 23:59:42' );
+            }
+        }                
+        $keyi++;
+    }
+    $booked_dates = array_merge($booked_dates, $dates_to_add);
+    asort( $booked_dates );                                                     // Sort dates       
+    
+    
+    // Skip dates (in original booking) that does not exist in destination  resource at all
+    $check_dates = array();  
+    foreach ( $dates_for_check as $value ) {
+
+        if (  ( is_object( $value ) ) && ( isset( $value->booking_date ) )  ) 
+            $booking_date = $value->booking_date;                               // Its object  with date value
+        else 
+            $booking_date = $value;                                             // Its array of string dates
+        
+        // Check  dates only if these dates already  exist in $what_dates_to_check array
+        if ( isset( $what_dates_to_check[ substr($booking_date, 0, 10) ] ) ) 
+            $check_dates[] = $value;
+    }
+
+    
+    foreach ( $check_dates as $value ) {
+
+        if (  ( is_object( $value ) ) && ( isset( $value->booking_date ) )  ) 
+            $booking_date = $value->booking_date;                               // Its object  with date value
+        else
+            $booking_date = $value;                                             // Its array of string dates
+        
+        if ( isset( $booked_dates[ $booking_date ] ) ) {                        // Already have exactly  this date as booked
+            $is_intersected = true;
+            break;
+        }
+                
+        if ( intval( substr( $booking_date, -1 ) ) == 1 ) {                     // We require time shift  for situation,  when  previous booking end in the same time,  when  new booking start
+            $time_shift = 10;                                                   // Plus 10  seconds
+        } elseif ( intval( substr( $booking_date, -1 ) ) == 2 ) {
+            $time_shift = -10;                                                  // Minus 10  seconds
+        } else    
+            $time_shift = 0; 
+        
+        $booked_dates[ $booking_date ] = strtotime( $booking_date ) + $time_shift;
+    }   
+    
+    
+    asort( $booked_dates );                                                     // Sort dates   
+
+//debuge($booked_dates);    
+    if ( ! $is_intersected ) {
+        
+        // check  dates and times for intersections 
+        $previos_date_key = 0;
+        foreach ( $booked_dates as $date_key => $value ) {
+            
+            $date_key = intval( substr( $date_key, -1 ) );                      // Get last second
+
+            // Check  if the date fully booked (key = 0), or we are having 2 the same keys,  like 1 and 1 or 2 and 2 one under other. Its means that  we are having time intersection.
+            if ( ( $date_key !== 0 ) && ( $date_key != $previos_date_key ) )    
+                $previos_date_key = $date_key;
+            else {
+                $is_intersected = true;
+                break;
+            }
+        }
+    }
+
+    return  $is_intersected ;
+}
+
+
 /**
  * Checking for  bookings in the same session and prevention of the double booking 
  * 
@@ -399,7 +531,7 @@ function wpbc_check_if_dates_free($bktype, $formdata ,$dates_in_diff_formats, $s
              return true;
     }
     
-    $is_days_free =  true;                  
+//    $is_days_free =  true;                  
     
     ////////////////////////////////////////////////////////////////////////////
     // Get Selected Dates Array in full format - all possible dates and times //
@@ -496,64 +628,19 @@ function wpbc_check_if_dates_free($bktype, $formdata ,$dates_in_diff_formats, $s
                          
                         ORDER BY dt.booking_date" ;
                            
-    $dates_results = $wpdb->get_results( $sql_req );
+    $exist_dates_results = $wpdb->get_results( $sql_req );
     ////////////////////////////////////////////////////////////////////////////
     
-    if ( count($dates_results) == 0 )                                           // We do not have here booked dates at all,  so - TRUE
+    if ( count($exist_dates_results) == 0 )                                           // We do not have here booked dates at all,  so - TRUE
         return  true;
+
     
-    $dates_array = array();
-    foreach ($dates_results as $dates_obj) {
-        
-        if ( substr($dates_obj->booking_date, -1 ) == '0' ) {                   // This date fully booked, so not available - FALSE
-                $is_days_free = false;
-                break;                        
-        }
-        
-        // we need to cut on 10 seconds for ability to sort times,  if its close to each  other.
-        if ( substr($dates_obj->booking_date, -1 ) == '2' ) {
-            $date = date('Y-m-d H:i:s', strtotime( '-10 second', strtotime( $dates_obj->booking_date ) ) );
-        }
-        if ( substr($dates_obj->booking_date, -1 ) == '1' ) {
-            $date = date('Y-m-d H:i:s', strtotime( '+10 second', strtotime( $dates_obj->booking_date ) ) );
-        }
-        
-        $dates_array[] = $date;
-    }
+    //FixIn: 5.4.5
+    $is_dates_intersections = wpbc_check_dates_intersections( $selected_dates_array, $exist_dates_results );
     
-//debuge('Booked Dates:',$dates_results);
-//debuge('Transformed Dates:',$dates_array);
-//debuge('Selected Dates:', $selected_dates_array);    
-
-    if ( $is_days_free ) {
-
-        sort($dates_array);
-
-        $merged_array = array_merge($dates_array, $selected_dates_array);       // Merge selected and booked dates arrays
-        
-        sort($merged_array);
-
-// debuge('Merged Dates Array: ', $merged_array);    
-
-
-        // check all dates with  times must  be 1,2,1,2....,1,2
-        $previous_time = intval( substr( $merged_array[0], -1 ) );
-        
-        for ( $i = 1; $i < count( $merged_array ); $i++ ) {
-            $current_time = intval( substr( $merged_array[$i], -1 ) );
-            if ( ( $current_time * $previous_time ) != 2 ) {
-                $is_days_free = false;
-// debuge('Error near date:', $merged_array[$i]);                
-                break;                                        
-            }
-            $previous_time = $current_time;
-        }
-
-    }
- 
-    // Show Warning message and return FALSE ///////////////////////////////////
-    if ( ! $is_days_free ) {
-     ?> <script type="text/javascript">                 
+    if ( $is_dates_intersections ) {                                          
+        // Show Warning message and return FALSE ///////////////////////////////          
+        ?> <script type="text/javascript">                 
             if ( jQuery('#submiting<?php echo $bktype; ?>' ).length ) {
               // Disable spinning              
               document.getElementById('submiting<?php echo $bktype; ?>').innerHTML = '';
@@ -570,8 +657,7 @@ function wpbc_check_if_dates_free($bktype, $formdata ,$dates_in_diff_formats, $s
         </script> <?php
     
         return false;
-    } //////////////////////////////////////////////////////////////////////////
-
+    } 
 
     return true;
 }

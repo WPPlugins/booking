@@ -184,9 +184,14 @@ div.datepick-inline .datepick-title-row th{
 .datepick-inline .datepick-days-cell.timespartly.date_approved, 
 .datepick-inline .datepick-days-cell.timespartly.date2approve, 
 .datepick-inline .datepick-days-cell a, 
-.datepick-inline .datepick-days-cell a:hover{
+.datepick-inline .datepick-days-cell a:hover,                                   /* FixIn: 5.4.5.9 */                            
+.block_hints .block_free a, 
+.block_hints .block_free a:hover, 
+.block_hints .block_time a, 
+.block_hints .block_time a:hover {
     text-decoration: none;
     cursor: pointer;
+    box-shadow: none;                                                           /* FixIn: 5.4.5.9 */
 }
 .datepick-inline .datepick-days-cell.datepick-unselectable,        /* Default cursor for the unvailbale dates */
 .datepick-inline .datepick-days-cell.datepick-unselectable a, 

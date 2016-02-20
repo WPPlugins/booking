@@ -96,7 +96,7 @@ function init_datepick_cal(bk_type,  date_approved_par, my_num_month, start_day_
 
             if (typeof( is_this_day_available ) == 'function') {
                 var is_day_available = is_this_day_available( date, bk_type);
-                if (! is_day_available) {return [false, 'cal4date-' + class_day +' date_user_unavailable'];}
+                if (! is_day_available) {return [false, 'cal4date-' + class_day +' date_user_unavailable date_approved'];}
             }
 
             // Time availability
@@ -456,7 +456,11 @@ function setReservedSelectedDates( bk_type ){
                 if (type_of_thank_you_message == 'page') {      // Page
                     timeoutID_of_thank_you_page = setTimeout(function ( ) {location.href= thank_you_page_URL;} ,1000);
                 } else {                                        // Message
-                    document.getElementById('submiting'+bk_type).innerHTML = '<div class=\"submiting_content wpdev-help-message alert alert-success\" >'+new_booking_title+'</div>';
+                    document.getElementById('submiting'+bk_type).innerHTML = '<div class=\"submiting_content wpdev-help-message alert alert-success\" >'+new_booking_title+'</div>' ;
+//                    + '<center><a class=\"btn\" href=\"javascript:boid(0);\" onclick=\"javascript:location.reload(true);\">Reload</a></center>';                    
+//                    var my_summary = jQuery('.booking_summary').detach();
+//                    my_summary.appendTo('#booking_form_div'+bk_type);
+                                        
                     makeScroll('#submiting'+bk_type);
                     jQuery('.submiting_content').fadeOut( new_booking_title_time );
                 }
@@ -588,7 +592,8 @@ function mybooking_submit( submit_form , bk_type, wpdev_active_locale){
             }
 
             // Validation Check --- Email correct filling field
-            if ( element.className.indexOf('wpdev-validates-as-email') !== -1 ){                
+            if ( element.className.indexOf('wpdev-validates-as-email') !== -1 ){   
+                inp_value = inp_value.replace(/^\s+|\s+$/gm,'');                // Trim  white space //FixIn: 5.4.5
                 var reg = /^([A-Za-z0-9_\-\.\+])+\@([A-Za-z0-9_\-\.])+\.([A-Za-z]{2,})$/;
                 if ( inp_value != '' )
                     if(reg.test(inp_value) == false) {showErrorMessage( element , message_verif_emeil);return;}

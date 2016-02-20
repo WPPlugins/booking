@@ -89,12 +89,21 @@
         height: 36px !important;
         padding: 7px 10px !important;
     }
-    .bookingpage input[type="text"], 
-    #or_sort_selector,
+    .bookingpage input[type="text"],     
     #filter_name {
-        line-height: 16px !important;
+        line-height: 16px !important;                                           
         height: 36px !important;
+        height: 26px !important;                                                /* FixIn: 5.4.5.14 */        
+        line-height: 16px !important;
+        padding: 4px 5px !important;        
+
     }
+    #or_sort_selector {
+        line-height: 16px !important; 
+    }
+    .advanced_booking_filter .inline.controls {
+        height:37px;
+    }    
     .branch-3-3 .bookingpage .button, 
     .branch-3-3 .bookingpage .button-secondary, 
     .branch-3-3 .bookingpage #or_sort_selector, 
@@ -173,8 +182,9 @@
     .chzn-container-multi .chzn-choices {
         padding: 3px 0;
     }
-    #denyreason {
-        height: 34px !important;
+    #denyreason {                                                               /* FixIn: 5.4.5.14 */        
+        height: 33px !important;
+        padding: 1px 5px 1px !important;
     } 
     .bookingpage .wpdevbk input[type="text"], 
     .bookingpage .wpdevbk select{
@@ -190,7 +200,7 @@
         box-shadow:0 1px 0 #fff inset, 0 1px 0 rgba(0, 0, 0, 0.08)
     }    
     #booking_listings_interface_header .btn-group #start_date_selection_in_navigation_selector {
-        height: 34px;
+        height: 33px;
     }
     /* Listing */
     #booking_listings_interface_header .nav-tabs .dropdown.pull-right .caret{
@@ -285,7 +295,10 @@
     .wpbc-search-by-booking-id {
         position: absolute; 
         right: 5px;
-        top: 50px;
+        top: 10px;
+    }
+    .wpbc-search-by-booking-id button.button{
+        padding: 8px 14px;
     }
     .wpdevbk #bk_settings_form_fields label.checkbox.inline {
         line-height: 3em;            

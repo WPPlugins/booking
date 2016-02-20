@@ -48,8 +48,9 @@
 .booking-listing-row.row-fluid.row_unread_color {
     background: none repeat scroll 0 0 #FEA;
 }
+/* FixIn: 5.4.5.2 */
 .booking-listing-row.row-fluid.row_selected_color {
-    background: none repeat scroll 0 0 #9F5; 
+    background: none repeat scroll 0 0 #9d3; 
 }
 /* Columns */
 .booking-listing-collumn {
@@ -201,7 +202,8 @@
     float: left;
     margin: 0 0 10px 10px;
 }
-#hided_boking_modifications_elements {
+#hided_boking_modifications_elements, 
+.hided_boking_modifications_elements {    /* FixIn:5.4.5.1 */
     display: none;
 }
 #wh_booking_date_container fieldset label.check_in_out,

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: booking\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-09-06 14:22+0300\n"
+"POT-Creation-Date: 2015-10-21 11:17+0300\n"
 "PO-Revision-Date: \n"
 "Last-Translator: wpdevelop <info@wpdevelop.com>\n"
 "Language-Team: wpdevelop <info@wpbookingcalendar.com>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Poedit-SearchPath-0: .\n"
 
-#: inc/biz_l.php:123 inc/biz_m.php:241 inc/lib_p.php:254 inc/lib_p.php:258 inc/lib_p.php:375
+#: inc/biz_l.php:123 inc/biz_m.php:242 inc/lib_p.php:254 inc/lib_p.php:258 inc/lib_p.php:375
 #: inc/lib_s.php:302 inc/lib_s.php:307 lib/wpbc-gcal-class.php:579 lib/wpbc-gcal-class.php:610
 #: lib/wpdev-bk-lib.php:1553 lib/wpdev-bk-lib.php:1610 lib/wpdev-bk-lib.php:1613
 #: lib/wpdev-bk-timeline.php:765 lib/wpdev-settings-general.php:818
@@ -26,44 +26,44 @@ msgstr ""
 msgid "Dates"
 msgstr ""
 
-#: inc/biz_l.php:124 inc/biz_m.php:242
+#: inc/biz_l.php:124 inc/biz_m.php:243
 msgid "Full cost of the booking"
 msgstr ""
 
-#: inc/biz_l.php:126 inc/biz_m.php:244 inc/biz_s.php:109 inc/personal.php:4029
-#: inc/personal.php:4043 inc/personal.php:4061
+#: inc/biz_l.php:126 inc/biz_m.php:245 inc/biz_s.php:109 inc/personal.php:4173
+#: inc/personal.php:4187 inc/personal.php:4205
 msgid "First Name (required)"
 msgstr ""
 
-#: inc/biz_l.php:127 inc/biz_m.php:245 inc/biz_s.php:110 inc/personal.php:4030
-#: inc/personal.php:4044 inc/personal.php:4062
+#: inc/biz_l.php:127 inc/biz_m.php:246 inc/biz_s.php:110 inc/personal.php:4174
+#: inc/personal.php:4188 inc/personal.php:4206
 msgid "Last Name (required)"
 msgstr ""
 
-#: inc/biz_l.php:128 inc/biz_m.php:246 inc/biz_s.php:111 inc/personal.php:4031
-#: inc/personal.php:4045 inc/personal.php:4063
+#: inc/biz_l.php:128 inc/biz_m.php:247 inc/biz_s.php:111 inc/personal.php:4175
+#: inc/personal.php:4189 inc/personal.php:4207
 msgid "Email (required)"
 msgstr ""
 
-#: inc/biz_l.php:129 inc/biz_m.php:247 inc/biz_s.php:112 inc/biz_s.php:1414
-#: inc/payments/ipay88.php:316 inc/personal.php:4032 inc/personal.php:4046 inc/personal.php:4064
-#: inc/personal.php:4084 inc/personal.php:4095 inc/personal.php:4110
+#: inc/biz_l.php:129 inc/biz_m.php:248 inc/biz_s.php:112 inc/biz_s.php:1414
+#: inc/payments/ipay88.php:316 inc/personal.php:4176 inc/personal.php:4190 inc/personal.php:4208
+#: inc/personal.php:4228 inc/personal.php:4239 inc/personal.php:4254
 msgid "Phone"
 msgstr ""
 
-#: inc/biz_l.php:130 inc/biz_m.php:248 inc/biz_s.php:113 inc/personal.php:4065
+#: inc/biz_l.php:130 inc/biz_m.php:249 inc/biz_s.php:113 inc/personal.php:4209
 msgid "Address (required)"
 msgstr ""
 
-#: inc/biz_l.php:131 inc/biz_m.php:249 inc/biz_s.php:114 inc/personal.php:4066
+#: inc/biz_l.php:131 inc/biz_m.php:250 inc/biz_s.php:114 inc/personal.php:4210
 msgid "City (required)"
 msgstr ""
 
-#: inc/biz_l.php:132 inc/biz_m.php:250 inc/biz_s.php:115 inc/personal.php:4067
+#: inc/biz_l.php:132 inc/biz_m.php:251 inc/biz_s.php:115 inc/personal.php:4211
 msgid "Post code (required)"
 msgstr ""
 
-#: inc/biz_l.php:133 inc/biz_m.php:251 inc/biz_s.php:116 inc/personal.php:4068
+#: inc/biz_l.php:133 inc/biz_m.php:252 inc/biz_s.php:116 inc/personal.php:4212
 msgid "Country (required)"
 msgstr ""
 
@@ -71,9 +71,9 @@ msgstr ""
 msgid "Visitors"
 msgstr ""
 
-#: inc/biz_l.php:135 inc/biz_m.php:253 inc/biz_s.php:118 inc/personal.php:4034
-#: inc/personal.php:4048 inc/personal.php:4070 inc/personal.php:4087 inc/personal.php:4098
-#: inc/personal.php:4117
+#: inc/biz_l.php:135 inc/biz_m.php:254 inc/biz_s.php:118 inc/personal.php:4178
+#: inc/personal.php:4192 inc/personal.php:4214 inc/personal.php:4231 inc/personal.php:4242
+#: inc/personal.php:4261
 msgid "Details"
 msgstr ""
 
@@ -81,13 +81,13 @@ msgstr ""
 msgid "Coupon"
 msgstr ""
 
-#: inc/biz_l.php:137 inc/biz_m.php:254 inc/biz_s.php:119 inc/personal.php:4035
-#: inc/personal.php:4049 inc/personal.php:4071
+#: inc/biz_l.php:137 inc/biz_m.php:255 inc/biz_s.php:119 inc/personal.php:4179
+#: inc/personal.php:4193 inc/personal.php:4215
 msgid "I Accept term and conditions"
 msgstr ""
 
-#: inc/biz_l.php:139 inc/biz_m.php:256 inc/biz_s.php:121 inc/personal.php:2911
-#: inc/personal.php:4037 inc/personal.php:4051 inc/personal.php:4073
+#: inc/biz_l.php:139 inc/biz_m.php:257 inc/biz_s.php:121 inc/personal.php:2912
+#: inc/personal.php:4181 inc/personal.php:4195 inc/personal.php:4217
 #: lib/wpdev-booking-class.php:1674
 msgid "Send"
 msgstr ""
@@ -110,7 +110,7 @@ msgstr ""
 msgid "Nothing found"
 msgstr ""
 
-#: inc/biz_l.php:746 inc/personal.php:259
+#: inc/biz_l.php:746 inc/personal.php:260
 msgid "Search results"
 msgstr ""
 
@@ -118,11 +118,11 @@ msgstr ""
 msgid "Book now"
 msgstr ""
 
-#: inc/biz_l.php:1042
+#: inc/biz_l.php:1042 inc/lib_m.php:318
 msgid "Please select check-in and check-out days!"
 msgstr ""
 
-#: inc/biz_l.php:1242 inc/biz_l.php:1255 inc/personal.php:154 lib/wpdev-booking-class.php:1224
+#: inc/biz_l.php:1242 inc/biz_l.php:1255 inc/personal.php:155 lib/wpdev-booking-class.php:1224
 msgid "Search"
 msgstr ""
 
@@ -143,13 +143,13 @@ msgstr ""
 msgid "Maximum available booking resource items"
 msgstr ""
 
-#: inc/biz_l.php:2859 inc/biz_l.php:3753 inc/biz_l.php:4224 inc/biz_m.php:2572 inc/biz_m.php:3186
-#: inc/biz_m.php:4624 inc/biz_m.php:4801 inc/biz_m.php:4897 inc/biz_m.php:4960 inc/biz_s.php:1516
-#: inc/biz_s.php:2256 inc/multiuser.php:1353 inc/payments/authorizenet.php:346
+#: inc/biz_l.php:2859 inc/biz_l.php:3753 inc/biz_l.php:4224 inc/biz_m.php:2574 inc/biz_m.php:3188
+#: inc/biz_m.php:4626 inc/biz_m.php:4803 inc/biz_m.php:4899 inc/biz_m.php:4962 inc/biz_s.php:1516
+#: inc/biz_s.php:2256 inc/multiuser.php:1378 inc/payments/authorizenet.php:346
 #: inc/payments/bank-transfer.php:341 inc/payments/ipay88.php:320 inc/payments/pay-cash.php:126
 #: inc/payments/paypal.php:596 inc/payments/sage.php:337 inc/payments/sermepa.php:299
-#: inc/personal.php:1400 inc/personal.php:1459 inc/personal.php:1649 inc/personal.php:1744
-#: inc/personal.php:3856 inc/personal.php:3997 lib/wpbc-class-settings.php:46
+#: inc/personal.php:1401 inc/personal.php:1460 inc/personal.php:1650 inc/personal.php:1745
+#: inc/personal.php:4000 inc/personal.php:4141 lib/wpbc-class-settings.php:46
 #: lib/wpdev-settings-general.php:75 lib/wpdev-settings-general.php:1258
 #: lib/wpdev-settings-general.php:1743 lib/wpdev-settings-general.php:2270
 #: lib/wpdev-settings-general.php:2397
@@ -157,12 +157,12 @@ msgid "Save Changes"
 msgstr ""
 
 #: inc/biz_l.php:2961 inc/biz_l.php:3139 inc/biz_l.php:3627 inc/biz_l.php:3923 inc/biz_l.php:3979
-#: inc/biz_l.php:4032 inc/biz_l.php:4130 inc/biz_m.php:4630 inc/biz_s.php:841 inc/biz_s.php:1355
+#: inc/biz_l.php:4032 inc/biz_l.php:4130 inc/biz_m.php:4632 inc/biz_s.php:841 inc/biz_s.php:1355
 #: inc/biz_s.php:1997 inc/biz_s.php:2122 inc/payments/authorizenet.php:100
 #: inc/payments/bank-transfer.php:111 inc/payments/ipay88.php:104 inc/payments/pay-cash.php:56
 #: inc/payments/paypal.php:140 inc/payments/sage.php:96 inc/payments/sermepa.php:85
-#: inc/personal.php:1357 inc/personal.php:3435 inc/personal.php:3516 inc/personal.php:3588
-#: inc/personal.php:3673 inc/personal.php:3763 inc/personal.php:3920 inc/personal.php:3962
+#: inc/personal.php:1358 inc/personal.php:3579 inc/personal.php:3660 inc/personal.php:3732
+#: inc/personal.php:3817 inc/personal.php:3907 inc/personal.php:4064 inc/personal.php:4106
 #: inc/sync/wpbc-sync-gcal-api.php:74 lib/wpbc-gcal.php:311 lib/wpbc-gcal.php:331
 #: lib/wpbc-gcal.php:349 lib/wpbc-gcal.php:420 lib/wpdev-booking-class.php:3039
 #: lib/wpdev-settings-general.php:387 lib/wpdev-settings-general.php:573
@@ -178,19 +178,19 @@ msgstr ""
 msgid "Booking resources management"
 msgstr ""
 
-#: inc/biz_l.php:2967 inc/biz_l.php:3790 inc/biz_l.php:3831 inc/biz_m.php:4306 inc/biz_m.php:4327
-#: inc/biz_m.php:4911 inc/biz_m.php:4927 inc/form/class-wpbc-field-help-text.php:211
+#: inc/biz_l.php:2967 inc/biz_l.php:3790 inc/biz_l.php:3831 inc/biz_m.php:4308 inc/biz_m.php:4329
+#: inc/biz_m.php:4913 inc/biz_m.php:4929 inc/form/class-wpbc-field-help-text.php:211
 #: inc/lib_p.php:253 inc/lib_p.php:257 inc/lib_p.php:372 inc/lib_s.php:301 inc/lib_s.php:306
-#: inc/multiuser.php:1249 inc/personal.php:1413 inc/personal.php:1428
+#: inc/multiuser.php:1274 inc/personal.php:1414 inc/personal.php:1429
 #: inc/wpbc-br-table-for-settings.php:76 inc/wpbc-br-table-for-settings.php:93
 #: lib/wpbc-gcal-class.php:576 lib/wpbc-gcal-class.php:594 lib/wpdev-bk-lib.php:1609
-#: lib/wpdev-bk-lib.php:1612 lib/wpdev-bk-lib.php:1989 lib/wpdev-settings-general.php:816
+#: lib/wpdev-bk-lib.php:1612 lib/wpdev-bk-lib.php:1991 lib/wpdev-settings-general.php:816
 #: lib/wpdev-settings-general.php:817
 msgid "ID"
 msgstr ""
 
-#: inc/biz_l.php:2969 inc/biz_l.php:4303 inc/biz_m.php:4912 inc/personal.php:1414
-#: inc/personal.php:1430 inc/wpbc-br-table-for-settings.php:77
+#: inc/biz_l.php:2969 inc/biz_l.php:4303 inc/biz_m.php:4914 inc/personal.php:1415
+#: inc/personal.php:1431 inc/wpbc-br-table-for-settings.php:77
 msgid "Resource name"
 msgstr ""
 
@@ -222,9 +222,9 @@ msgstr ""
 msgid "visitors"
 msgstr ""
 
-#: inc/biz_l.php:2977 inc/biz_l.php:3797 inc/biz_l.php:4254 inc/biz_m.php:4309
-#: inc/multiuser.php:1253 lib/wpdev-bk-lib.php:1411 lib/wpdev-bk-lib.php:1798
-#: lib/wpdev-bk-lib.php:1813 lib/wpdev-bk-lib.php:2174
+#: inc/biz_l.php:2977 inc/biz_l.php:3797 inc/biz_l.php:4254 inc/biz_m.php:4311
+#: inc/multiuser.php:1278 lib/wpdev-bk-lib.php:1411 lib/wpdev-bk-lib.php:1798
+#: lib/wpdev-bk-lib.php:1813 lib/wpdev-bk-lib.php:2198
 msgid "Actions"
 msgstr ""
 
@@ -232,8 +232,8 @@ msgstr ""
 msgid "Add"
 msgstr ""
 
-#: inc/biz_l.php:3064 inc/biz_l.php:3864 inc/biz_m.php:893 inc/biz_m.php:4336 inc/biz_m.php:4339
-#: inc/biz_m.php:4895 inc/personal.php:1398 lib/wpdev-bk-lib.php:1734 lib/wpdev-bk-lib.php:2036
+#: inc/biz_l.php:3064 inc/biz_l.php:3864 inc/biz_m.php:894 inc/biz_m.php:4338 inc/biz_m.php:4341
+#: inc/biz_m.php:4897 inc/personal.php:1399 lib/wpdev-bk-lib.php:1734 lib/wpdev-bk-lib.php:2038
 msgid "Delete"
 msgstr ""
 
@@ -246,7 +246,7 @@ msgstr ""
 msgid "Add new resource"
 msgstr ""
 
-#: inc/biz_l.php:3098 inc/biz_l.php:3237 inc/biz_m.php:3751 inc/biz_m.php:3999 inc/lib_p.php:448
+#: inc/biz_l.php:3098 inc/biz_l.php:3237 inc/biz_m.php:3753 inc/biz_m.php:4001 inc/lib_p.php:464
 msgid "Save"
 msgstr ""
 
@@ -265,7 +265,7 @@ msgid ""
 "selected visitors %s."
 msgstr ""
 
-#: inc/biz_l.php:3162 inc/biz_l.php:3289 inc/personal.php:1541
+#: inc/biz_l.php:3162 inc/biz_l.php:3289 inc/personal.php:1542
 #, php-format
 msgid "Please read more info about configuration of this parameter %shere%s"
 msgstr ""
@@ -342,7 +342,7 @@ msgid ""
 "resource items remaining for each day."
 msgstr ""
 
-#: inc/biz_l.php:3306 inc/biz_l.php:3315 inc/biz_l.php:4054 inc/biz_m.php:2994 inc/biz_m.php:4766
+#: inc/biz_l.php:3306 inc/biz_l.php:3315 inc/biz_l.php:4054 inc/biz_m.php:2996 inc/biz_m.php:4768
 #: lib/wpdev-settings-general.php:614 lib/wpdev-settings-general.php:650
 #: lib/wpdev-settings-general.php:950 lib/wpdev-settings-general.php:1425
 msgid "Note"
@@ -432,7 +432,7 @@ msgstr ""
 msgid "Coupon created"
 msgstr ""
 
-#: inc/biz_l.php:3615 inc/personal.php:498
+#: inc/biz_l.php:3615 inc/personal.php:499
 msgid "Saved"
 msgstr ""
 
@@ -440,8 +440,8 @@ msgstr ""
 msgid "Add New Discount Coupon"
 msgstr ""
 
-#: inc/biz_l.php:3632 inc/biz_l.php:3861 inc/biz_m.php:4332 inc/biz_m.php:4334 inc/biz_m.php:4894
-#: inc/personal.php:1397
+#: inc/biz_l.php:3632 inc/biz_l.php:3861 inc/biz_m.php:4334 inc/biz_m.php:4336 inc/biz_m.php:4896
+#: inc/personal.php:1398
 msgid "Edit"
 msgstr ""
 
@@ -493,13 +493,13 @@ msgstr ""
 msgid "Enter maximum number of times, when coupon is applicable."
 msgstr ""
 
-#: inc/biz_l.php:3718 inc/biz_l.php:3796 inc/biz_l.php:3851 inc/biz_m.php:5003
-#: inc/multiuser.php:1252 lib/wpdev-bk-timeline.php:764 lib/wpdev-booking-class.php:654
+#: inc/biz_l.php:3718 inc/biz_l.php:3796 inc/biz_l.php:3851 inc/biz_m.php:5005
+#: inc/multiuser.php:1277 lib/wpdev-bk-timeline.php:764 lib/wpdev-booking-class.php:654
 #: lib/wpdev-settings-general.php:1194
 msgid "Resources"
 msgstr ""
 
-#: inc/biz_l.php:3730 inc/biz_l.php:3817 inc/personal.php:335 inc/sync/wpbc-sync-gcal-feed.php:100
+#: inc/biz_l.php:3730 inc/biz_l.php:3817 inc/personal.php:336 inc/sync/wpbc-sync-gcal-feed.php:100
 #: inc/wpbc-booking-select-widget.php:145
 msgid "All"
 msgstr ""
@@ -578,17 +578,17 @@ msgstr ""
 msgid "Standard Search Form Template"
 msgstr ""
 
-#: inc/biz_l.php:3933 inc/personal.php:1709
+#: inc/biz_l.php:3933 inc/personal.php:1710
 msgid "Reset current Form"
 msgstr ""
 
-#: inc/biz_l.php:3938 inc/biz_m.php:3755 inc/biz_m.php:4003 inc/personal.php:1716
+#: inc/biz_l.php:3938 inc/biz_m.php:3757 inc/biz_m.php:4005 inc/personal.php:1717
 msgid "Reset"
 msgstr ""
 
 #: inc/biz_l.php:3959 inc/biz_l.php:4004 inc/payments/authorizenet.php:225
 #: inc/payments/ipay88.php:252 inc/payments/sage.php:245 inc/payments/sermepa.php:207
-#: inc/personal.php:3984
+#: inc/personal.php:4128
 msgid "Use these shortcodes for customization: "
 msgstr ""
 
@@ -722,7 +722,7 @@ msgstr ""
 msgid "Guests"
 msgstr ""
 
-#: inc/biz_l.php:4104 inc/biz_m.php:2328 inc/biz_m.php:2389 inc/biz_m.php:5025
+#: inc/biz_l.php:4104 inc/biz_m.php:2330 inc/biz_m.php:2391 inc/biz_m.php:5027
 msgid "Availability"
 msgstr ""
 
@@ -746,7 +746,7 @@ msgstr ""
 msgid "hour(s)"
 msgstr ""
 
-#: inc/biz_l.php:4151 inc/biz_m.php:3238 inc/biz_m.php:3426
+#: inc/biz_l.php:4151 inc/biz_m.php:3240 inc/biz_m.php:3428
 msgid "day(s)"
 msgstr ""
 
@@ -795,12 +795,12 @@ msgstr ""
 msgid "Create several booking resources for one time"
 msgstr ""
 
-#: inc/biz_l.php:4424 inc/biz_m.php:2401 inc/wpbc-booking-select-widget.php:208
+#: inc/biz_l.php:4424 inc/biz_m.php:2403 inc/wpbc-booking-select-widget.php:208
 msgid "Default form"
 msgstr ""
 
-#: inc/biz_l.php:4429 inc/biz_l.php:4633 inc/biz_l.php:4639 inc/biz_l.php:4687 inc/biz_m.php:865
-#: inc/biz_m.php:1074 inc/biz_m.php:1118 inc/biz_m.php:2403 inc/biz_m.php:4600
+#: inc/biz_l.php:4429 inc/biz_l.php:4633 inc/biz_l.php:4639 inc/biz_l.php:4687 inc/biz_m.php:866
+#: inc/biz_m.php:1075 inc/biz_m.php:1119 inc/biz_m.php:2405 inc/biz_m.php:4602
 #: inc/wpbc-booking-select-widget.php:212
 msgid "Standard"
 msgstr ""
@@ -813,8 +813,8 @@ msgstr ""
 msgid "Available: "
 msgstr ""
 
-#: inc/biz_l.php:4633 inc/multiuser.php:654 inc/personal.php:4160 lib/wpbc-gcal.php:742
-#: lib/wpdev-bk-lib.php:1843
+#: inc/biz_l.php:4633 inc/multiuser.php:679 inc/personal.php:4304 lib/wpbc-gcal.php:742
+#: lib/wpdev-bk-lib.php:1845
 msgid "Default"
 msgstr ""
 
@@ -834,7 +834,7 @@ msgstr ""
 msgid "Resource #2"
 msgstr ""
 
-#: inc/biz_l.php:4636 inc/biz_l.php:4642 inc/multiuser.php:1433
+#: inc/biz_l.php:4636 inc/biz_l.php:4642 inc/multiuser.php:1458
 msgid "Royal Villa"
 msgstr ""
 
@@ -842,247 +842,248 @@ msgstr ""
 msgid "Resource #3"
 msgstr ""
 
-#: inc/biz_m.php:241
+#: inc/biz_m.php:242
 msgid "night(s)"
 msgstr ""
 
-#: inc/biz_m.php:252 inc/biz_s.php:117 inc/personal.php:4033 inc/personal.php:4047
-#: inc/personal.php:4069 inc/personal.php:4085 inc/personal.php:4096 inc/personal.php:4115
+#: inc/biz_m.php:253 inc/biz_s.php:117 inc/personal.php:4177 inc/personal.php:4191
+#: inc/personal.php:4213 inc/personal.php:4229 inc/personal.php:4240 inc/personal.php:4259
 msgid "Adults"
 msgstr ""
 
-#: inc/biz_m.php:252 inc/biz_s.php:117 inc/personal.php:4033 inc/personal.php:4047
-#: inc/personal.php:4069 inc/personal.php:4086 inc/personal.php:4097 inc/personal.php:4116
+#: inc/biz_m.php:253 inc/biz_s.php:117 inc/personal.php:4177 inc/personal.php:4191
+#: inc/personal.php:4213 inc/personal.php:4230 inc/personal.php:4241 inc/personal.php:4260
 msgid "Children"
 msgstr ""
 
-#: inc/biz_m.php:281 inc/biz_m.php:311 inc/biz_m.php:3057 inc/biz_m.php:3100 inc/biz_m.php:3142
+#: inc/biz_m.php:282 inc/biz_m.php:312 inc/biz_m.php:3059 inc/biz_m.php:3102 inc/biz_m.php:3144
 msgid "per 1 day"
 msgstr ""
 
-#: inc/biz_m.php:282 inc/biz_m.php:312 inc/biz_m.php:3101 inc/biz_m.php:3141
+#: inc/biz_m.php:283 inc/biz_m.php:313 inc/biz_m.php:3103 inc/biz_m.php:3143
 msgid "from the cost of 1 day "
 msgstr ""
 
-#: inc/biz_m.php:283 inc/biz_m.php:313 inc/biz_m.php:3102 inc/biz_m.php:3143
+#: inc/biz_m.php:284 inc/biz_m.php:314 inc/biz_m.php:3104 inc/biz_m.php:3145
 #, php-format
 msgid "Additional cost in %s per 1 day"
 msgstr ""
 
-#: inc/biz_m.php:284 inc/biz_m.php:314 inc/biz_m.php:315 inc/biz_m.php:3106 inc/biz_m.php:3107
-#: inc/biz_m.php:3149 inc/biz_m.php:3150
+#: inc/biz_m.php:285 inc/biz_m.php:315 inc/biz_m.php:316 inc/biz_m.php:3108 inc/biz_m.php:3109
+#: inc/biz_m.php:3151 inc/biz_m.php:3152
 msgid " for all days!"
 msgstr ""
 
-#: inc/biz_m.php:285
+#: inc/biz_m.php:286
 msgid "for all days!"
 msgstr ""
 
-#: inc/biz_m.php:862 inc/biz_m.php:867 inc/biz_m.php:4596 inc/biz_m.php:4602
+#: inc/biz_m.php:863 inc/biz_m.php:868 inc/biz_m.php:4598 inc/biz_m.php:4604
 msgid "Custom Form"
 msgstr ""
 
-#: inc/biz_m.php:877 inc/biz_m.php:4617
+#: inc/biz_m.php:878 inc/biz_m.php:4619
 msgid "Load selected booking form"
 msgstr ""
 
-#: inc/biz_m.php:879 inc/biz_m.php:4619
+#: inc/biz_m.php:880 inc/biz_m.php:4621
 msgid "Load"
 msgstr ""
 
-#: inc/biz_m.php:887
+#: inc/biz_m.php:888
 msgid "Delete selected booking form"
 msgstr ""
 
-#: inc/biz_m.php:890
+#: inc/biz_m.php:891
 msgid "Do you really want to delete selected booking form ?"
 msgstr ""
 
-#: inc/biz_m.php:897
+#: inc/biz_m.php:898
 msgid "Add new custom form"
 msgstr ""
 
-#: inc/biz_m.php:898
+#: inc/biz_m.php:899
 msgid "Add New Custom Form"
 msgstr ""
 
-#: inc/biz_m.php:903
+#: inc/biz_m.php:904
 msgid "Type the name of booking form"
 msgstr ""
 
-#: inc/biz_m.php:907
+#: inc/biz_m.php:908
 msgid "Create new form"
 msgstr ""
 
-#: inc/biz_m.php:910 inc/biz_m.php:3749 inc/biz_m.php:3997
+#: inc/biz_m.php:911 inc/biz_m.php:3751 inc/biz_m.php:3999
 msgid "Create"
 msgstr ""
 
-#: inc/biz_m.php:912
+#: inc/biz_m.php:913
 msgid "Delete form"
 msgstr ""
 
-#: inc/biz_m.php:916 inc/lib_p.php:451 inc/lib_p.php:491 lib/wpdev-bk-edit-toolbar-buttons.php:144
+#: inc/biz_m.php:917 inc/lib_p.php:467 inc/lib_p.php:507 inc/lib_p.php:540
+#: lib/wpdev-bk-edit-toolbar-buttons.php:144
 msgid "Cancel"
 msgstr ""
 
-#: inc/biz_m.php:946 inc/personal.php:511 lib/wpbc-ajax.php:213
+#: inc/biz_m.php:947 inc/personal.php:512 lib/wpbc-ajax.php:213
 msgid "Deleted"
 msgstr ""
 
-#: inc/biz_m.php:953
+#: inc/biz_m.php:954
 msgid "There are no extended booking forms"
 msgstr ""
 
-#: inc/biz_m.php:1072
+#: inc/biz_m.php:1073
 msgid "Booking form type:"
 msgstr ""
 
-#: inc/biz_m.php:1079
+#: inc/biz_m.php:1080
 msgid "Select type of booking form"
 msgstr ""
 
-#: inc/biz_m.php:1113
+#: inc/biz_m.php:1114
 msgid "Booking Form"
 msgstr ""
 
-#: inc/biz_m.php:1193
+#: inc/biz_m.php:1194
 msgid "Standard booking resource cost"
 msgstr ""
 
-#: inc/biz_m.php:1194
+#: inc/biz_m.php:1195
 msgid "Total booking resource cost"
 msgstr ""
 
-#: inc/biz_m.php:1560
+#: inc/biz_m.php:1561
 #, php-format
 msgid ""
 "%s - show cost hint for full booking in real time, depending on number of days selected and form "
 "elements."
 msgstr ""
 
-#: inc/biz_m.php:1561
+#: inc/biz_m.php:1562
 #, php-format
 msgid "Example: %sThe full cost of payment: %s"
 msgstr ""
 
-#: inc/biz_m.php:1562
+#: inc/biz_m.php:1563
 #, php-format
 msgid ""
 "%s - show hint of original booking cost without additional costs for full booking in real time, "
 "depends only from days selection."
 msgstr ""
 
-#: inc/biz_m.php:1563
+#: inc/biz_m.php:1564
 #, php-format
 msgid "Example: %sThe original cost for payment: %s "
 msgstr ""
 
-#: inc/biz_m.php:1564
+#: inc/biz_m.php:1565
 #, php-format
 msgid ""
 "%s - show cost hint of additional booking cost, which depends from selection of form elements."
 msgstr ""
 
-#: inc/biz_m.php:1565
+#: inc/biz_m.php:1566
 #, php-format
 msgid "Example: %sThe additional cost for payment: %s "
 msgstr ""
 
-#: inc/biz_m.php:1566
+#: inc/biz_m.php:1567
 #, php-format
 msgid "%s - enter direct cost at admin panel at page: "
 msgstr ""
 
-#: inc/biz_m.php:1566 lib/wpdev-booking-class.php:643 lib/wpdev-booking-class.php:710
+#: inc/biz_m.php:1567 lib/wpdev-booking-class.php:643 lib/wpdev-booking-class.php:710
 #: lib/wpdev-settings-general.php:1180
 msgid "Add booking"
 msgstr ""
 
-#: inc/biz_m.php:1567
+#: inc/biz_m.php:1568
 #, php-format
 msgid "Example: %s"
 msgstr ""
 
-#: inc/biz_m.php:2121 lib/wpdev-booking-functions.php:322
+#: inc/biz_m.php:2122 lib/wpdev-booking-functions.php:325
 msgid "yes"
 msgstr ""
 
-#: inc/biz_m.php:2323 inc/biz_m.php:2327
+#: inc/biz_m.php:2325 inc/biz_m.php:2329
 msgid "Setting rate or cost, which  is depend from number of selected days for the resource"
 msgstr ""
 
-#: inc/biz_m.php:2324 inc/biz_m.php:2361 inc/biz_m.php:2672
+#: inc/biz_m.php:2326 inc/biz_m.php:2363 inc/biz_m.php:2674
 msgid "Rates"
 msgstr ""
 
-#: inc/biz_m.php:2324 inc/biz_m.php:2366 inc/biz_m.php:2370
+#: inc/biz_m.php:2326 inc/biz_m.php:2368 inc/biz_m.php:2372
 msgid "Valuation days"
 msgstr ""
 
-#: inc/biz_m.php:2324 inc/payments/authorizenet.php:444 inc/payments/ipay88.php:454
+#: inc/biz_m.php:2326 inc/payments/authorizenet.php:444 inc/payments/ipay88.php:454
 #: inc/payments/paypal.php:766 inc/payments/sage.php:551
 msgid "Deposit"
 msgstr ""
 
-#: inc/biz_m.php:2332
+#: inc/biz_m.php:2334
 msgid "Setting the default form for the specific resource"
 msgstr ""
 
-#: inc/biz_m.php:2333
+#: inc/biz_m.php:2335
 msgid "Default Form"
 msgstr ""
 
-#: inc/biz_m.php:2369
+#: inc/biz_m.php:2371
 msgid "Set the cost based on the number of days selected for the reservation"
 msgstr ""
 
-#: inc/biz_m.php:2370
+#: inc/biz_m.php:2372
 msgid "Activation of this feature is require setting cost per day or cost per night"
 msgstr ""
 
-#: inc/biz_m.php:2377 inc/biz_m.php:3399
+#: inc/biz_m.php:2379 inc/biz_m.php:3401
 msgid "Deposit amount"
 msgstr ""
 
-#: inc/biz_m.php:2513 inc/biz_m.php:2524 inc/biz_m.php:2529
+#: inc/biz_m.php:2515 inc/biz_m.php:2526 inc/biz_m.php:2531
 msgid "unavailable"
 msgstr ""
 
-#: inc/biz_m.php:2514 inc/biz_m.php:2525 inc/biz_m.php:2528
+#: inc/biz_m.php:2516 inc/biz_m.php:2527 inc/biz_m.php:2530
 msgid "available"
 msgstr ""
 
-#: inc/biz_m.php:2516
+#: inc/biz_m.php:2518
 msgid "Availability booking type"
 msgstr ""
 
-#: inc/biz_m.php:2521
+#: inc/biz_m.php:2523
 #, php-format
 msgid "All days for %s"
 msgstr ""
 
-#: inc/biz_m.php:2531
+#: inc/biz_m.php:2533
 #, php-format
 msgid "Select %s days by activating specific season filter below or %sadd new season filter%s"
 msgstr ""
 
-#: inc/biz_m.php:2542 inc/biz_m.php:2564 inc/biz_m.php:4307 inc/biz_m.php:4328
+#: inc/biz_m.php:2544 inc/biz_m.php:2566 inc/biz_m.php:4309 inc/biz_m.php:4330
 msgid "Season Filter Name"
 msgstr ""
 
-#: inc/biz_m.php:2543 inc/biz_m.php:2565 inc/biz_m.php:2675 inc/biz_m.php:2746 inc/biz_m.php:4329
+#: inc/biz_m.php:2545 inc/biz_m.php:2567 inc/biz_m.php:2677 inc/biz_m.php:2748 inc/biz_m.php:4331
 #: inc/form/class-wpbc-form-help.php:418 inc/form/class-wpbc-form-help.php:564
 #: inc/payments/bank-transfer.php:302 inc/payments/pay-cash.php:90
 #: lib/wpdev-bk-edit-toolbar-buttons.php:485 lib/wpdev-bk-edit-toolbar-buttons.php:493
 msgid "Description"
 msgstr ""
 
-#: inc/biz_m.php:2561 inc/biz_m.php:2702 inc/biz_m.php:3030 inc/biz_m.php:3081 inc/biz_m.php:3211
-#: inc/biz_m.php:3392 inc/biz_s.php:856 inc/payments/authorizenet.php:107
+#: inc/biz_m.php:2563 inc/biz_m.php:2704 inc/biz_m.php:3032 inc/biz_m.php:3083 inc/biz_m.php:3213
+#: inc/biz_m.php:3394 inc/biz_s.php:856 inc/payments/authorizenet.php:107
 #: inc/payments/paypal.php:191 inc/payments/paypal.php:211 inc/payments/paypal.php:232
-#: inc/personal.php:3450 inc/personal.php:3532 inc/personal.php:3603 inc/personal.php:3689
-#: inc/personal.php:3779 inc/sync/wpbc-sync-gcal-api.php:91 lib/wpdev-settings-general.php:1483
+#: inc/personal.php:3594 inc/personal.php:3676 inc/personal.php:3747 inc/personal.php:3833
+#: inc/personal.php:3923 inc/sync/wpbc-sync-gcal-api.php:91 lib/wpdev-settings-general.php:1483
 #: lib/wpdev-settings-general.php:1526 lib/wpdev-settings-general.php:1571
 #: lib/wpdev-settings-general.php:1617 lib/wpdev-settings-general.php:1671
 #: lib/wpdev-settings-general.php:1714 lib/wpdev-settings-general.php:1947
@@ -1091,393 +1092,393 @@ msgstr ""
 msgid "Active"
 msgstr ""
 
-#: inc/biz_m.php:2564 inc/biz_m.php:2745
+#: inc/biz_m.php:2566 inc/biz_m.php:2747
 msgid "Edit season filter"
 msgstr ""
 
-#: inc/biz_m.php:2652
+#: inc/biz_m.php:2654
 msgid "Seasonal rates of booking resource"
 msgstr ""
 
-#: inc/biz_m.php:2658
+#: inc/biz_m.php:2660
 #, php-format
 msgid ""
 "Enter seasonal rate(s) (cost diference in %s from standard cost %s or a fixed cost) of the "
 "booking resource (%s) or %sAdd a new seasonal filter%s"
 msgstr ""
 
-#: inc/biz_m.php:2673 inc/biz_m.php:2726
+#: inc/biz_m.php:2675 inc/biz_m.php:2728
 msgid "Final cost"
 msgstr ""
 
-#: inc/biz_m.php:2674
+#: inc/biz_m.php:2676
 msgid "Season Filter"
 msgstr ""
 
-#: inc/biz_m.php:2707
+#: inc/biz_m.php:2709
 msgid "Rate"
 msgstr ""
 
-#: inc/biz_m.php:2716 inc/biz_m.php:2736 inc/biz_s.php:2006
+#: inc/biz_m.php:2718 inc/biz_m.php:2738 inc/biz_s.php:2006
 msgid "for 1 day"
 msgstr ""
 
-#: inc/biz_m.php:2717 inc/biz_m.php:2737 inc/biz_s.php:2007
+#: inc/biz_m.php:2719 inc/biz_m.php:2739 inc/biz_s.php:2007
 msgid "for 1 night"
 msgstr ""
 
-#: inc/biz_m.php:2718 inc/biz_m.php:2738
+#: inc/biz_m.php:2720 inc/biz_m.php:2740
 msgid "fixed deposit"
 msgstr ""
 
-#: inc/biz_m.php:2719 inc/biz_m.php:2739 inc/biz_s.php:2009
+#: inc/biz_m.php:2721 inc/biz_m.php:2741 inc/biz_s.php:2009
 msgid "for 1 hour"
 msgstr ""
 
-#: inc/biz_m.php:2745 inc/biz_m.php:3739 inc/biz_m.php:3987
+#: inc/biz_m.php:2747 inc/biz_m.php:3741 inc/biz_m.php:3989
 msgid "Filter Name"
 msgstr ""
 
-#: inc/biz_m.php:2753 inc/biz_m.php:2993 inc/biz_m.php:3488 inc/payments/authorizenet.php:340
+#: inc/biz_m.php:2755 inc/biz_m.php:2995 inc/biz_m.php:3490 inc/payments/authorizenet.php:340
 msgid "Note!"
 msgstr ""
 
-#: inc/biz_m.php:2753
+#: inc/biz_m.php:2755
 msgid "Check boxe(s) at left side if you want to activate specific cost."
 msgstr ""
 
-#: inc/biz_m.php:2757
+#: inc/biz_m.php:2759
 msgid "Update Rates"
 msgstr ""
 
-#: inc/biz_m.php:2992
+#: inc/biz_m.php:2994
 msgid "Set cost of booking resource based on the number of days selected"
 msgstr ""
 
-#: inc/biz_m.php:2993
+#: inc/biz_m.php:2995
 #, php-format
 msgid "If you add costs here, %srates%s for this booking resource will not take effect !!!"
 msgstr ""
 
-#: inc/biz_m.php:2997
+#: inc/biz_m.php:2999
 #, php-format
 msgid ""
 "Cost setings at %stop have higher priority%s than other costs of same type at the %sbottom%s of "
 "the list."
 msgstr ""
 
-#: inc/biz_m.php:2998
+#: inc/biz_m.php:3000
 #, php-format
 msgid ""
 "Please create all %s terms firstly %s(from higher priority to lower)%s, then terms %s and after "
 "terms %s"
 msgstr ""
 
-#: inc/biz_m.php:2998 inc/biz_m.php:3000 inc/biz_m.php:3113 inc/biz_m.php:3224
+#: inc/biz_m.php:3000 inc/biz_m.php:3002 inc/biz_m.php:3115 inc/biz_m.php:3226
 msgid "Together"
 msgstr ""
 
-#: inc/biz_m.php:2998 inc/biz_m.php:3000 inc/biz_m.php:3037 inc/biz_m.php:3111 inc/biz_m.php:3222
+#: inc/biz_m.php:3000 inc/biz_m.php:3002 inc/biz_m.php:3039 inc/biz_m.php:3113 inc/biz_m.php:3224
 msgid "For"
 msgstr ""
 
-#: inc/biz_m.php:2998 inc/biz_m.php:3000 inc/biz_m.php:3112 inc/biz_m.php:3223 inc/biz_m.php:3569
-#: inc/biz_s.php:877 inc/personal.php:3463 inc/personal.php:3538 inc/personal.php:3623
-#: inc/personal.php:3710 inc/personal.php:3800 lib/wpbc-gcal.php:581
+#: inc/biz_m.php:3000 inc/biz_m.php:3002 inc/biz_m.php:3114 inc/biz_m.php:3225 inc/biz_m.php:3571
+#: inc/biz_s.php:877 inc/personal.php:3607 inc/personal.php:3682 inc/personal.php:3767
+#: inc/personal.php:3854 inc/personal.php:3944 lib/wpbc-gcal.php:581
 #: lib/wpdev-settings-general.php:1960 lib/wpdev-settings-general.php:2034
 #: lib/wpdev-settings-general.php:2120 lib/wpdev-settings-general.php:2209
 msgid "From"
 msgstr ""
 
-#: inc/biz_m.php:2998 inc/biz_m.php:3000 inc/personal.php:3456 lib/wpdev-settings-general.php:1953
+#: inc/biz_m.php:3000 inc/biz_m.php:3002 inc/personal.php:3600 lib/wpdev-settings-general.php:1953
 msgid "To"
 msgstr ""
 
-#: inc/biz_m.php:3000
+#: inc/biz_m.php:3002
 #, php-format
 msgid "%s and %s terms have higher priority than a range %s days."
 msgstr ""
 
-#: inc/biz_m.php:3003 lib/wpbc-gcal.php:853 lib/wpbc-notices.php:25
+#: inc/biz_m.php:3005 lib/wpbc-gcal.php:853 lib/wpbc-notices.php:25
 msgid "Warning!"
 msgstr ""
 
-#: inc/biz_m.php:3004
+#: inc/biz_m.php:3006
 msgid ""
 "Specific cost will take affect, only if it active (the box at the left side is checked) and if "
 "\"Check In\" (start) date belong to selected season filter or if set \"Any days\"."
 msgstr ""
 
-#: inc/biz_m.php:3013
+#: inc/biz_m.php:3015
 msgid "Number of Days"
 msgstr ""
 
-#: inc/biz_m.php:3014
+#: inc/biz_m.php:3016
 msgid "Cost Settings"
 msgstr ""
 
-#: inc/biz_m.php:3015 inc/biz_m.php:3062 inc/biz_m.php:3159 inc/biz_m.php:3253
+#: inc/biz_m.php:3017 inc/biz_m.php:3064 inc/biz_m.php:3161 inc/biz_m.php:3255
 msgid "Season Filter of Check In date"
 msgstr ""
 
-#: inc/biz_m.php:3039 inc/biz_m.php:3115 inc/biz_m.php:3227
+#: inc/biz_m.php:3041 inc/biz_m.php:3117 inc/biz_m.php:3229
 msgid "Day Number(s)"
 msgstr ""
 
-#: inc/biz_m.php:3045 inc/biz_m.php:3121 inc/biz_m.php:3233 inc/biz_m.php:3569
+#: inc/biz_m.php:3047 inc/biz_m.php:3123 inc/biz_m.php:3235 inc/biz_m.php:3571
 msgid "to"
 msgstr ""
 
-#: inc/biz_m.php:3049 inc/biz_m.php:3127 inc/biz_s.php:2177 lib/wpbc-gcal.php:805
+#: inc/biz_m.php:3051 inc/biz_m.php:3129 inc/biz_s.php:2177 lib/wpbc-gcal.php:805
 #: lib/wpdev-bk-lib.php:292
 msgid "day"
 msgstr ""
 
-#: inc/biz_m.php:3053 inc/biz_m.php:3134 inc/biz_m.php:3243 inc/biz_s.php:345 inc/biz_s.php:379
+#: inc/biz_m.php:3055 inc/biz_m.php:3136 inc/biz_m.php:3245 inc/biz_s.php:345 inc/biz_s.php:379
 #: inc/lib_p.php:376 inc/lib_s.php:282 inc/lib_s.php:304 inc/lib_s.php:309
 #: inc/payments/authorizenet.php:445 inc/payments/ipay88.php:455 inc/payments/paypal.php:767
 #: inc/payments/sage.php:552 lib/wpdev-settings-general.php:833 lib/wpdev-settings-general.php:834
 msgid "Cost"
 msgstr ""
 
-#: inc/biz_m.php:3064 inc/biz_m.php:3161 inc/biz_m.php:3255 inc/biz_m.php:3442
+#: inc/biz_m.php:3066 inc/biz_m.php:3163 inc/biz_m.php:3257 inc/biz_m.php:3444
 msgid "Any days"
 msgstr ""
 
-#: inc/biz_m.php:3128 inc/biz_s.php:2180 lib/wpbc-gcal.php:618 lib/wpbc-gcal.php:682
+#: inc/biz_m.php:3130 inc/biz_s.php:2180 lib/wpbc-gcal.php:618 lib/wpbc-gcal.php:682
 #: lib/wpbc-gcal.php:808 lib/wpdev-bk-lib.php:293 lib/wpdev-bk-lib.php:294 lib/wpdev-bk-lib.php:295
 #: lib/wpdev-bk-lib.php:296 lib/wpdev-bk-lib.php:297
 msgid "days"
 msgstr ""
 
-#: inc/biz_m.php:3172 inc/biz_m.php:3266
+#: inc/biz_m.php:3174 inc/biz_m.php:3268
 msgid "Remove"
 msgstr ""
 
-#: inc/biz_m.php:3185
+#: inc/biz_m.php:3187
 msgid "Add new cost"
 msgstr ""
 
-#: inc/biz_m.php:3221
+#: inc/biz_m.php:3223
 msgid "for all days"
 msgstr ""
 
-#: inc/biz_m.php:3365
+#: inc/biz_m.php:3367
 msgid "Set amount of deposit payment"
 msgstr ""
 
-#: inc/biz_m.php:3374
+#: inc/biz_m.php:3376
 msgid "Deposit payment total"
 msgstr ""
 
-#: inc/biz_m.php:3377
+#: inc/biz_m.php:3379
 msgid "Deposit payment is not active for booking resource"
 msgstr ""
 
-#: inc/biz_m.php:3384 inc/biz_s.php:847 inc/personal.php:3441 inc/personal.php:3523
-#: inc/personal.php:3594 inc/personal.php:3681 inc/personal.php:3770
+#: inc/biz_m.php:3386 inc/biz_s.php:847 inc/personal.php:3585 inc/personal.php:3667
+#: inc/personal.php:3738 inc/personal.php:3825 inc/personal.php:3914
 #: inc/sync/wpbc-sync-gcal-api.php:82 lib/wpdev-bk-lib.php:1544 lib/wpdev-settings-general.php:1938
 #: lib/wpdev-settings-general.php:2019 lib/wpdev-settings-general.php:2091
 #: lib/wpdev-settings-general.php:2180
 msgid "Status"
 msgstr ""
 
-#: inc/biz_m.php:3393
+#: inc/biz_m.php:3395
 msgid "deposit payment for booking resource"
 msgstr ""
 
-#: inc/biz_m.php:3408
+#: inc/biz_m.php:3410
 msgid "fixed total in"
 msgstr ""
 
-#: inc/biz_m.php:3409
+#: inc/biz_m.php:3411
 msgid "of payment"
 msgstr ""
 
-#: inc/biz_m.php:3415
+#: inc/biz_m.php:3417
 msgid "Conditions"
 msgstr ""
 
-#: inc/biz_m.php:3418
+#: inc/biz_m.php:3420
 #, php-format
 msgid ""
 "Show deposit payment form, only if difference between %sToday%s and %sCheck In%s days more than"
 msgstr ""
 
-#: inc/biz_m.php:3439
+#: inc/biz_m.php:3441
 #, php-format
 msgid "Show deposit payment form, only if %sCheck In%s day inside of this %sSeason Filter%s"
 msgstr ""
 
-#: inc/biz_m.php:3458
+#: inc/biz_m.php:3460
 msgid "Update Deposit"
 msgstr ""
 
-#: inc/biz_m.php:3482
+#: inc/biz_m.php:3484
 msgid "Deposit payment"
 msgstr ""
 
-#: inc/biz_m.php:3487
+#: inc/biz_m.php:3489
 #, php-format
 msgid ""
 "Check this box if you want to use the %sdeposit%s total %spayment%s on the payment form, instead "
 "of the full total of the booking."
 msgstr ""
 
-#: inc/biz_m.php:3488
+#: inc/biz_m.php:3490
 #, php-format
 msgid " You can configure the deposit payment for your booking resources %shere%s."
 msgstr ""
 
-#: inc/biz_m.php:3506 inc/biz_m.php:3786 lib/wpdev-bk-timeline.php:116
+#: inc/biz_m.php:3508 inc/biz_m.php:3788 lib/wpdev-bk-timeline.php:116
 #: lib/wpdev-bk-timeline.php:153
 msgid "Su"
 msgstr ""
 
-#: inc/biz_m.php:3506 inc/biz_m.php:3786
+#: inc/biz_m.php:3508 inc/biz_m.php:3788
 msgid "Mo"
 msgstr ""
 
-#: inc/biz_m.php:3506 inc/biz_m.php:3786 lib/wpdev-bk-timeline.php:116
+#: inc/biz_m.php:3508 inc/biz_m.php:3788 lib/wpdev-bk-timeline.php:116
 #: lib/wpdev-bk-timeline.php:153
 msgid "Tu"
 msgstr ""
 
-#: inc/biz_m.php:3506 inc/biz_m.php:3786
+#: inc/biz_m.php:3508 inc/biz_m.php:3788
 msgid "We"
 msgstr ""
 
-#: inc/biz_m.php:3506 inc/biz_m.php:3786 lib/wpdev-bk-timeline.php:116
+#: inc/biz_m.php:3508 inc/biz_m.php:3788 lib/wpdev-bk-timeline.php:116
 #: lib/wpdev-bk-timeline.php:153
 msgid "Th"
 msgstr ""
 
-#: inc/biz_m.php:3506 inc/biz_m.php:3786
+#: inc/biz_m.php:3508 inc/biz_m.php:3788
 msgid "Fr"
 msgstr ""
 
-#: inc/biz_m.php:3506 inc/biz_m.php:3786 lib/wpdev-bk-timeline.php:116
+#: inc/biz_m.php:3508 inc/biz_m.php:3788 lib/wpdev-bk-timeline.php:116
 #: lib/wpdev-bk-timeline.php:153
 msgid "Sa"
 msgstr ""
 
-#: inc/biz_m.php:3507
+#: inc/biz_m.php:3509
 msgid "Jan"
 msgstr ""
 
-#: inc/biz_m.php:3507
+#: inc/biz_m.php:3509
 msgid "Feb"
 msgstr ""
 
-#: inc/biz_m.php:3507
+#: inc/biz_m.php:3509
 msgid "Mar"
 msgstr ""
 
-#: inc/biz_m.php:3507
+#: inc/biz_m.php:3509
 msgid "Apr"
 msgstr ""
 
-#: inc/biz_m.php:3507 inc/biz_m.php:4162
+#: inc/biz_m.php:3509 inc/biz_m.php:4164
 msgid "May"
 msgstr ""
 
-#: inc/biz_m.php:3507
+#: inc/biz_m.php:3509
 msgid "Jun"
 msgstr ""
 
-#: inc/biz_m.php:3507
+#: inc/biz_m.php:3509
 msgid "Jul"
 msgstr ""
 
-#: inc/biz_m.php:3507
+#: inc/biz_m.php:3509
 msgid "Aug"
 msgstr ""
 
-#: inc/biz_m.php:3507
+#: inc/biz_m.php:3509
 msgid "Sep"
 msgstr ""
 
-#: inc/biz_m.php:3507
+#: inc/biz_m.php:3509
 msgid "Oct"
 msgstr ""
 
-#: inc/biz_m.php:3507
+#: inc/biz_m.php:3509
 msgid "Nov"
 msgstr ""
 
-#: inc/biz_m.php:3507
+#: inc/biz_m.php:3509
 msgid "Dec"
 msgstr ""
 
-#: inc/biz_m.php:3566 inc/biz_m.php:3585 inc/biz_m.php:3605 inc/biz_m.php:3626 inc/biz_m.php:3643
+#: inc/biz_m.php:3568 inc/biz_m.php:3587 inc/biz_m.php:3607 inc/biz_m.php:3628 inc/biz_m.php:3645
 msgid "No days"
 msgstr ""
 
-#: inc/biz_m.php:3569
+#: inc/biz_m.php:3571
 msgid "time"
 msgstr ""
 
-#: inc/biz_m.php:3587
+#: inc/biz_m.php:3589
 msgid "Every"
 msgstr ""
 
-#: inc/biz_m.php:3602
+#: inc/biz_m.php:3604
 msgid "Each day "
 msgstr ""
 
-#: inc/biz_m.php:3603
+#: inc/biz_m.php:3605
 msgid "on each day "
 msgstr ""
 
-#: inc/biz_m.php:3607
+#: inc/biz_m.php:3609
 msgid "On each "
 msgstr ""
 
-#: inc/biz_m.php:3608
+#: inc/biz_m.php:3610
 msgid "on each "
 msgstr ""
 
-#: inc/biz_m.php:3624
+#: inc/biz_m.php:3626
 msgid "of every month "
 msgstr ""
 
-#: inc/biz_m.php:3628
+#: inc/biz_m.php:3630
 msgid "of"
 msgstr ""
 
-#: inc/biz_m.php:3697 inc/biz_m.php:3936
+#: inc/biz_m.php:3699 inc/biz_m.php:3938
 msgid "Filter saved"
 msgstr ""
 
-#: inc/biz_m.php:3733
+#: inc/biz_m.php:3735
 msgid "Specific Dates Filter"
 msgstr ""
 
-#: inc/biz_m.php:3742 inc/biz_m.php:3990
+#: inc/biz_m.php:3744 inc/biz_m.php:3992
 msgid "Type filter name"
 msgstr ""
 
-#: inc/biz_m.php:3747 inc/biz_m.php:3853 inc/biz_m.php:3995 inc/biz_m.php:4254
+#: inc/biz_m.php:3749 inc/biz_m.php:3855 inc/biz_m.php:3997 inc/biz_m.php:4256
 msgid "Create new season filter"
 msgstr ""
 
-#: inc/biz_m.php:3853 inc/biz_m.php:4254
+#: inc/biz_m.php:3855 inc/biz_m.php:4256
 msgid "Create New Season Filter"
 msgstr ""
 
-#: inc/biz_m.php:3853 inc/biz_m.php:4254
+#: inc/biz_m.php:3855 inc/biz_m.php:4256
 msgid "Save changes"
 msgstr ""
 
-#: inc/biz_m.php:3981
+#: inc/biz_m.php:3983
 msgid "Conditional Dates Filter"
 msgstr ""
 
-#: inc/biz_m.php:4015
+#: inc/biz_m.php:4017
 msgid "Days of week"
 msgstr ""
 
-#: inc/biz_m.php:4023 inc/biz_s.php:1754 inc/biz_s.php:1843 inc/form/class-wpbc-form-help.php:451
+#: inc/biz_m.php:4025 inc/biz_s.php:1754 inc/biz_s.php:1843 inc/form/class-wpbc-form-help.php:451
 #: inc/form/class-wpbc-form-help.php:597 lib/wpdev-bk-timeline.php:110
 #: lib/wpdev-bk-timeline.php:134 lib/wpdev-bk-timeline.php:135 lib/wpdev-bk-timeline.php:140
 #: lib/wpdev-bk-timeline.php:449 lib/wpdev-bk-timeline.php:484 lib/wpdev-settings-general.php:442
@@ -1485,7 +1486,7 @@ msgstr ""
 msgid "Sunday"
 msgstr ""
 
-#: inc/biz_m.php:4029 inc/biz_s.php:1756 inc/biz_s.php:1847 inc/form/class-wpbc-form-help.php:452
+#: inc/biz_m.php:4031 inc/biz_s.php:1756 inc/biz_s.php:1847 inc/form/class-wpbc-form-help.php:452
 #: inc/form/class-wpbc-form-help.php:598 lib/wpdev-bk-timeline.php:110
 #: lib/wpdev-bk-timeline.php:134 lib/wpdev-bk-timeline.php:135 lib/wpdev-bk-timeline.php:140
 #: lib/wpdev-bk-timeline.php:449 lib/wpdev-bk-timeline.php:484 lib/wpdev-settings-general.php:443
@@ -1493,7 +1494,7 @@ msgstr ""
 msgid "Monday"
 msgstr ""
 
-#: inc/biz_m.php:4035 inc/biz_s.php:1758 inc/biz_s.php:1851 inc/form/class-wpbc-form-help.php:453
+#: inc/biz_m.php:4037 inc/biz_s.php:1758 inc/biz_s.php:1851 inc/form/class-wpbc-form-help.php:453
 #: inc/form/class-wpbc-form-help.php:599 lib/wpdev-bk-timeline.php:110
 #: lib/wpdev-bk-timeline.php:134 lib/wpdev-bk-timeline.php:135 lib/wpdev-bk-timeline.php:140
 #: lib/wpdev-bk-timeline.php:449 lib/wpdev-bk-timeline.php:484 lib/wpdev-settings-general.php:444
@@ -1501,7 +1502,7 @@ msgstr ""
 msgid "Tuesday"
 msgstr ""
 
-#: inc/biz_m.php:4041 inc/biz_s.php:1760 inc/biz_s.php:1855 inc/form/class-wpbc-form-help.php:454
+#: inc/biz_m.php:4043 inc/biz_s.php:1760 inc/biz_s.php:1855 inc/form/class-wpbc-form-help.php:454
 #: inc/form/class-wpbc-form-help.php:600 lib/wpdev-bk-timeline.php:110
 #: lib/wpdev-bk-timeline.php:134 lib/wpdev-bk-timeline.php:135 lib/wpdev-bk-timeline.php:140
 #: lib/wpdev-bk-timeline.php:449 lib/wpdev-bk-timeline.php:484 lib/wpdev-settings-general.php:445
@@ -1509,7 +1510,7 @@ msgstr ""
 msgid "Wednesday"
 msgstr ""
 
-#: inc/biz_m.php:4047 inc/biz_s.php:1762 inc/biz_s.php:1859 inc/form/class-wpbc-form-help.php:455
+#: inc/biz_m.php:4049 inc/biz_s.php:1762 inc/biz_s.php:1859 inc/form/class-wpbc-form-help.php:455
 #: inc/form/class-wpbc-form-help.php:601 lib/wpdev-bk-timeline.php:110
 #: lib/wpdev-bk-timeline.php:134 lib/wpdev-bk-timeline.php:135 lib/wpdev-bk-timeline.php:140
 #: lib/wpdev-bk-timeline.php:449 lib/wpdev-bk-timeline.php:484 lib/wpdev-settings-general.php:446
@@ -1517,7 +1518,7 @@ msgstr ""
 msgid "Thursday"
 msgstr ""
 
-#: inc/biz_m.php:4053 inc/biz_s.php:1764 inc/biz_s.php:1863 inc/form/class-wpbc-form-help.php:456
+#: inc/biz_m.php:4055 inc/biz_s.php:1764 inc/biz_s.php:1863 inc/form/class-wpbc-form-help.php:456
 #: inc/form/class-wpbc-form-help.php:602 lib/wpdev-bk-timeline.php:110
 #: lib/wpdev-bk-timeline.php:134 lib/wpdev-bk-timeline.php:135 lib/wpdev-bk-timeline.php:140
 #: lib/wpdev-bk-timeline.php:449 lib/wpdev-bk-timeline.php:484 lib/wpdev-settings-general.php:447
@@ -1525,7 +1526,7 @@ msgstr ""
 msgid "Friday"
 msgstr ""
 
-#: inc/biz_m.php:4059 inc/biz_s.php:1766 inc/biz_s.php:1867 inc/form/class-wpbc-form-help.php:457
+#: inc/biz_m.php:4061 inc/biz_s.php:1766 inc/biz_s.php:1867 inc/form/class-wpbc-form-help.php:457
 #: inc/form/class-wpbc-form-help.php:603 lib/wpdev-bk-timeline.php:110
 #: lib/wpdev-bk-timeline.php:134 lib/wpdev-bk-timeline.php:135 lib/wpdev-bk-timeline.php:140
 #: lib/wpdev-bk-timeline.php:449 lib/wpdev-bk-timeline.php:484 lib/wpdev-settings-general.php:448
@@ -1533,325 +1534,324 @@ msgstr ""
 msgid "Saturday"
 msgstr ""
 
-#: inc/biz_m.php:4071
+#: inc/biz_m.php:4073
 msgid "Days of month"
 msgstr ""
 
-#: inc/biz_m.php:4151
+#: inc/biz_m.php:4153
 msgid "Months"
 msgstr ""
 
-#: inc/biz_m.php:4158
+#: inc/biz_m.php:4160
 msgid "January"
 msgstr ""
 
-#: inc/biz_m.php:4159
+#: inc/biz_m.php:4161
 msgid "February"
 msgstr ""
 
-#: inc/biz_m.php:4160
+#: inc/biz_m.php:4162
 msgid "March"
 msgstr ""
 
-#: inc/biz_m.php:4161
+#: inc/biz_m.php:4163
 msgid "April"
 msgstr ""
 
-#: inc/biz_m.php:4163
+#: inc/biz_m.php:4165
 msgid "June"
 msgstr ""
 
-#: inc/biz_m.php:4182
+#: inc/biz_m.php:4184
 msgid "July"
 msgstr ""
 
-#: inc/biz_m.php:4183
+#: inc/biz_m.php:4185
 msgid "August"
 msgstr ""
 
-#: inc/biz_m.php:4184
+#: inc/biz_m.php:4186
 msgid "September"
 msgstr ""
 
-#: inc/biz_m.php:4185
+#: inc/biz_m.php:4187
 msgid "October"
 msgstr ""
 
-#: inc/biz_m.php:4186
+#: inc/biz_m.php:4188
 msgid "November"
 msgstr ""
 
-#: inc/biz_m.php:4187
+#: inc/biz_m.php:4189
 msgid "December"
 msgstr ""
 
-#: inc/biz_m.php:4211
+#: inc/biz_m.php:4213
 msgid "Years"
 msgstr ""
 
-#: inc/biz_m.php:4281
+#: inc/biz_m.php:4283
 msgid "Filter deleted successfully"
 msgstr ""
 
-#: inc/biz_m.php:4289
+#: inc/biz_m.php:4291
 msgid "Create dates filter"
 msgstr ""
 
-#: inc/biz_m.php:4292
+#: inc/biz_m.php:4294
 msgid "Create conditional days filter"
 msgstr ""
 
-#: inc/biz_m.php:4301
+#: inc/biz_m.php:4303
 msgid "Listing of season filters"
 msgstr ""
 
-#: inc/biz_m.php:4308
+#: inc/biz_m.php:4310
 msgid "Filters"
 msgstr ""
 
-#: inc/biz_m.php:4337
+#: inc/biz_m.php:4339
 msgid "Do you really want to delete?"
 msgstr ""
 
-#: inc/biz_m.php:4365
+#: inc/biz_m.php:4367
 msgid "Limit available days from today"
 msgstr ""
 
-#: inc/biz_m.php:4376
+#: inc/biz_m.php:4378
 msgid "Select number of available days in calendar start from today."
 msgstr ""
 
-#: inc/biz_m.php:4405 lib/wpbc-gcal-class.php:634 lib/wpbc-notices.php:104
-#: lib/wpdev-settings-general.php:937 lib/wpdev-settings-general.php:1029
-#: lib/wpdev-settings-general.php:1605
+#: inc/biz_m.php:4407 lib/wpbc-gcal-class.php:634 lib/wpbc-notices.php:104
+#: lib/wpdev-settings-general.php:937 lib/wpdev-settings-general.php:1605
 msgid "Hide"
 msgstr ""
 
-#: inc/biz_m.php:4406
+#: inc/biz_m.php:4408
 msgid "Showing cost in date cell"
 msgstr ""
 
-#: inc/biz_m.php:4417
+#: inc/biz_m.php:4419
 #, php-format
 msgid " Check this box to display the %sdaily cost at the date cells%s in the calendar(s)."
 msgstr ""
 
-#: inc/biz_m.php:4425
+#: inc/biz_m.php:4427
 msgid "Currency symbol"
 msgstr ""
 
-#: inc/biz_m.php:4449 inc/biz_s.php:1600 lib/wpdev-bk-lib.php:555 lib/wpdev-bk-lib.php:605
+#: inc/biz_m.php:4451 inc/biz_s.php:1600 lib/wpdev-bk-lib.php:555 lib/wpdev-bk-lib.php:605
 #: lib/wpdev-settings-general.php:871
 msgid "Custom"
 msgstr ""
 
-#: inc/biz_m.php:4454
+#: inc/biz_m.php:4456
 #, php-format
 msgid ""
 "Type your %scurrency symbol%s to display near daily cost in date cells. %sDocumentation on "
 "currency symbols%s"
 msgstr ""
 
-#: inc/biz_m.php:4466
+#: inc/biz_m.php:4468
 msgid "Showing cost in tooltip"
 msgstr ""
 
-#: inc/biz_m.php:4477
+#: inc/biz_m.php:4479
 msgid ""
 " Check this box to display the daily cost with a tooltip when mouse hovers over each day on the "
 "calendar(s)."
 msgstr ""
 
-#: inc/biz_m.php:4485
+#: inc/biz_m.php:4487
 msgid "Cost Title"
 msgstr ""
 
-#: inc/biz_m.php:4487
+#: inc/biz_m.php:4489
 #, php-format
 msgid "Type your %scost%s description"
 msgstr ""
 
-#: inc/biz_m.php:4631
+#: inc/biz_m.php:4633
 msgid "Advanced cost management"
 msgstr ""
 
-#: inc/biz_m.php:4650
+#: inc/biz_m.php:4652
 msgid "Configure Additional cost for the form"
 msgstr ""
 
-#: inc/biz_m.php:4693
+#: inc/biz_m.php:4695
 msgid "Additional cost for"
 msgstr ""
 
-#: inc/biz_m.php:4762
+#: inc/biz_m.php:4764
 msgid ""
 "Check this box if you want that specific additional cost, which configured as percentage for "
 "some option, apply to other additional fixed costs and not only to original booking cost."
 msgstr ""
 
-#: inc/biz_m.php:4768
+#: inc/biz_m.php:4770
 msgid "Configure additional cost, which depend from selection of selectbox(es) and checkbox(es)."
 msgstr ""
 
-#: inc/biz_m.php:4771
+#: inc/biz_m.php:4773
 #, php-format
 msgid ""
 "Fields %s(selectbox(es) and checkbox(es))%s are shown here automatically if they exist in the "
 "%sbooking form%s."
 msgstr ""
 
-#: inc/biz_m.php:4778
+#: inc/biz_m.php:4780
 msgid "Enter additional cost in formats:"
 msgstr ""
 
-#: inc/biz_m.php:4779
+#: inc/biz_m.php:4781
 #, php-format
 msgid ""
 "For example, if the original cost of the booking is %s, then after applying additional costs the "
 "total cost will be folowing"
 msgstr ""
 
-#: inc/biz_m.php:4782
+#: inc/biz_m.php:4784
 msgid "Enter fixed cost"
 msgstr ""
 
-#: inc/biz_m.php:4782 inc/biz_m.php:4785 inc/biz_m.php:4791
+#: inc/biz_m.php:4784 inc/biz_m.php:4787 inc/biz_m.php:4793
 #, php-format
 msgid "%s, then total cost will be %s"
 msgstr ""
 
-#: inc/biz_m.php:4785
+#: inc/biz_m.php:4787
 msgid "Enter percentage of the entire booking"
 msgstr ""
 
-#: inc/biz_m.php:4788
+#: inc/biz_m.php:4790
 msgid "Enter fixed amount for each selected day"
 msgstr ""
 
-#: inc/biz_m.php:4788
+#: inc/biz_m.php:4790
 #, php-format
 msgid "%s, then total cost will be (if selected 3 days) %s"
 msgstr ""
 
-#: inc/biz_m.php:4788 inc/form/class-wpbc-form-help.php:279 inc/form/class-wpbc-form-help.php:292
+#: inc/biz_m.php:4790 inc/form/class-wpbc-form-help.php:279 inc/form/class-wpbc-form-help.php:292
 #: inc/form/class-wpbc-form-help.php:306 inc/form/class-wpbc-form-help.php:344
 msgid "or"
 msgstr ""
 
-#: inc/biz_m.php:4791
+#: inc/biz_m.php:4793
 msgid "Enter percentage as additional sum, which is based only on original cost and not full sum"
 msgstr ""
 
-#: inc/biz_m.php:4795
+#: inc/biz_m.php:4797
 #, php-format
 msgid "Please check more info about configuration of this cost settings on this %spage%s."
 msgstr ""
 
-#: inc/biz_m.php:4868 inc/personal.php:1339 inc/wpbc-br-table-for-settings.php:33
+#: inc/biz_m.php:4870 inc/personal.php:1340 inc/wpbc-br-table-for-settings.php:33
 msgid "Resource ID or Title"
 msgstr ""
 
-#: inc/biz_m.php:4870 inc/personal.php:1341 inc/wpbc-br-table-for-settings.php:35
+#: inc/biz_m.php:4872 inc/personal.php:1342 inc/wpbc-br-table-for-settings.php:35
 #: lib/wpdev-bk-lib.php:1489
 msgid "Go"
 msgstr ""
 
-#: inc/biz_m.php:4893 inc/personal.php:1396
+#: inc/biz_m.php:4895 inc/personal.php:1397
 msgid "Bulk Actions"
 msgstr ""
 
-#: inc/biz_m.php:4914 inc/biz_m.php:4940 inc/personal.php:1416 inc/personal.php:1441
+#: inc/biz_m.php:4916 inc/biz_m.php:4942 inc/personal.php:1417 inc/personal.php:1442
 #: inc/wpbc-br-table-for-settings.php:79 inc/wpbc-br-table-for-settings.php:105
 #: lib/wpbc-gcal-class.php:578 lib/wpbc-gcal-class.php:600
 msgid "Info"
 msgstr ""
 
-#: inc/biz_m.php:4926 inc/personal.php:1427 inc/wpbc-br-table-for-settings.php:92
+#: inc/biz_m.php:4928 inc/personal.php:1428 inc/wpbc-br-table-for-settings.php:92
 #: lib/wpbc-gcal-class.php:593
 msgid "Selection"
 msgstr ""
 
-#: inc/biz_m.php:4929 inc/wpbc-br-table-for-settings.php:95
+#: inc/biz_m.php:4931 inc/wpbc-br-table-for-settings.php:95
 msgid "Resource Name"
 msgstr ""
 
-#: inc/biz_m.php:5006
+#: inc/biz_m.php:5008
 msgid "Resources Settings"
 msgstr ""
 
-#: inc/biz_m.php:5006
+#: inc/biz_m.php:5008
 msgid "Resources management"
 msgstr ""
 
-#: inc/biz_m.php:5008
+#: inc/biz_m.php:5010
 msgid "Costs and Rates"
 msgstr ""
 
-#: inc/biz_m.php:5011
+#: inc/biz_m.php:5013
 msgid "Costs and Rates Settings"
 msgstr ""
 
-#: inc/biz_m.php:5011
+#: inc/biz_m.php:5013
 msgid "Customization of rates, valuation days cost and deposit amount "
 msgstr ""
 
-#: inc/biz_m.php:5013
+#: inc/biz_m.php:5015
 msgid "Advanced Cost"
 msgstr ""
 
-#: inc/biz_m.php:5016
+#: inc/biz_m.php:5018
 msgid "Advanced Cost Settings"
 msgstr ""
 
-#: inc/biz_m.php:5016
+#: inc/biz_m.php:5018
 msgid "Customization of additional cost, which depend from form fields"
 msgstr ""
 
-#: inc/biz_m.php:5019
+#: inc/biz_m.php:5021
 msgid "Coupons"
 msgstr ""
 
-#: inc/biz_m.php:5022
+#: inc/biz_m.php:5024
 msgid "Coupons Settings"
 msgstr ""
 
-#: inc/biz_m.php:5022
+#: inc/biz_m.php:5024
 msgid "Setting coupons for discount"
 msgstr ""
 
-#: inc/biz_m.php:5028
+#: inc/biz_m.php:5030
 msgid "Availability Settings"
 msgstr ""
 
-#: inc/biz_m.php:5028
+#: inc/biz_m.php:5030
 msgid "Customization of availability settings"
 msgstr ""
 
-#: inc/biz_m.php:5030
+#: inc/biz_m.php:5032
 msgid "Season Filters"
 msgstr ""
 
-#: inc/biz_m.php:5033
+#: inc/biz_m.php:5035
 msgid "Season Filters Settings"
 msgstr ""
 
-#: inc/biz_m.php:5033
+#: inc/biz_m.php:5035
 msgid "Customization of season filters settings"
 msgstr ""
 
-#: inc/biz_m.php:5078
+#: inc/biz_m.php:5080
 msgid "Cost: "
 msgstr ""
 
-#: inc/biz_m.php:5112 inc/multiuser.php:660
+#: inc/biz_m.php:5114 inc/multiuser.php:685
 msgid "Weekend"
 msgstr ""
 
-#: inc/biz_m.php:5159 inc/multiuser.php:662
+#: inc/biz_m.php:5161 inc/multiuser.php:687
 msgid "High season"
 msgstr ""
 
-#: inc/biz_s.php:108 inc/personal.php:4042 inc/personal.php:4060
+#: inc/biz_s.php:108 inc/personal.php:4186 inc/personal.php:4204
 msgid "Select Times"
 msgstr ""
 
@@ -1913,7 +1913,7 @@ msgstr ""
 msgid "Send Request"
 msgstr ""
 
-#: inc/biz_s.php:619 inc/personal.php:768 inc/personal.php:1143 lib/wpbc-gcal.php:901
+#: inc/biz_s.php:619 inc/personal.php:769 inc/personal.php:1144 lib/wpbc-gcal.php:901
 #: lib/wpdev-bk-lib.php:516 lib/wpdev-bk-lib.php:579 lib/wpdev-bk-lib.php:635
 msgid "Close"
 msgstr ""
@@ -1938,25 +1938,25 @@ msgstr ""
 msgid "Email to \"Person\" with payment request"
 msgstr ""
 
-#: inc/biz_s.php:862 inc/personal.php:3609 inc/personal.php:3695 inc/personal.php:3785
+#: inc/biz_s.php:862 inc/personal.php:3753 inc/personal.php:3839 inc/personal.php:3929
 #: lib/wpdev-settings-general.php:2106 lib/wpdev-settings-general.php:2194
 msgid "Send to Admin"
 msgstr ""
 
-#: inc/biz_s.php:870 inc/personal.php:3617 inc/personal.php:3703 inc/personal.php:3793
+#: inc/biz_s.php:870 inc/personal.php:3761 inc/personal.php:3847 inc/personal.php:3937
 #: lib/wpdev-settings-general.php:2114 lib/wpdev-settings-general.php:2202
 msgid "Check this box to send copy of this email to Admin"
 msgstr ""
 
-#: inc/biz_s.php:879 inc/personal.php:3540 inc/personal.php:3625 inc/personal.php:3712
-#: inc/personal.php:3802 lib/wpdev-settings-general.php:2036 lib/wpdev-settings-general.php:2122
+#: inc/biz_s.php:879 inc/personal.php:3684 inc/personal.php:3769 inc/personal.php:3856
+#: inc/personal.php:3946 lib/wpdev-settings-general.php:2036 lib/wpdev-settings-general.php:2122
 #: lib/wpdev-settings-general.php:2211
 #, php-format
 msgid "Type the default %sadmin email%s sending the booking confimation"
 msgstr ""
 
-#: inc/biz_s.php:884 inc/personal.php:3470 inc/personal.php:3545 inc/personal.php:3630
-#: inc/personal.php:3717 inc/personal.php:3807 lib/wpdev-settings-general.php:1967
+#: inc/biz_s.php:884 inc/personal.php:3614 inc/personal.php:3689 inc/personal.php:3774
+#: inc/personal.php:3861 inc/personal.php:3951 lib/wpdev-settings-general.php:1967
 #: lib/wpdev-settings-general.php:2041 lib/wpdev-settings-general.php:2127
 #: lib/wpdev-settings-general.php:2216
 msgid "Subject"
@@ -1967,8 +1967,8 @@ msgstr ""
 msgid "Type email subject for %spayment request%s."
 msgstr ""
 
-#: inc/biz_s.php:891 inc/personal.php:3477 inc/personal.php:3554 inc/personal.php:3637
-#: inc/personal.php:3724 inc/personal.php:3814 lib/wpdev-settings-general.php:1974
+#: inc/biz_s.php:891 inc/personal.php:3621 inc/personal.php:3698 inc/personal.php:3781
+#: inc/personal.php:3868 inc/personal.php:3958 lib/wpdev-settings-general.php:1974
 #: lib/wpdev-settings-general.php:2049 lib/wpdev-settings-general.php:2134
 #: lib/wpdev-settings-general.php:2223
 msgid "Content"
@@ -2040,7 +2040,7 @@ msgstr ""
 msgid "Post Code"
 msgstr ""
 
-#: inc/biz_s.php:1473 inc/personal.php:4114
+#: inc/biz_s.php:1473 inc/personal.php:4258
 msgid "Country"
 msgstr ""
 
@@ -2339,19 +2339,19 @@ msgid ""
 "Thank you, %s"
 msgstr ""
 
-#: inc/biz_s.php:2428 inc/multiuser.php:1435 inc/personal.php:4161
+#: inc/biz_s.php:2428 inc/multiuser.php:1460 inc/personal.php:4305
 msgid "Apartment#1"
 msgstr ""
 
-#: inc/biz_s.php:2429 inc/multiuser.php:1436 inc/personal.php:4162
+#: inc/biz_s.php:2429 inc/multiuser.php:1461 inc/personal.php:4306
 msgid "Apartment#2"
 msgstr ""
 
-#: inc/biz_s.php:2430 inc/personal.php:4163
+#: inc/biz_s.php:2430 inc/personal.php:4307
 msgid "Apartment#3"
 msgstr ""
 
-#: inc/form/class-wpbc-field-help-button.php:73 inc/personal.php:394
+#: inc/form/class-wpbc-field-help-button.php:73 inc/personal.php:395
 msgid "Label"
 msgstr ""
 
@@ -3036,7 +3036,7 @@ msgstr ""
 msgid "Number of selected nights."
 msgstr ""
 
-#: inc/form/class-wpbc-form-help.php:732 inc/personal.php:168 inc/personal.php:170
+#: inc/form/class-wpbc-form-help.php:732 inc/personal.php:169 inc/personal.php:171
 msgid "Other"
 msgstr ""
 
@@ -3096,7 +3096,7 @@ msgstr ""
 msgid "Print bookings listing"
 msgstr ""
 
-#: inc/lib_p.php:276 inc/lib_s.php:428 inc/personal.php:1141
+#: inc/lib_p.php:276 inc/lib_s.php:428 inc/personal.php:1142
 msgid "Print"
 msgstr ""
 
@@ -3116,7 +3116,7 @@ msgstr ""
 msgid "Export All"
 msgstr ""
 
-#: inc/lib_p.php:373 inc/multiuser.php:1251 lib/wpdev-bk-lib.php:1798
+#: inc/lib_p.php:373 inc/multiuser.php:1276 lib/wpdev-bk-lib.php:1798
 msgid "Labels"
 msgstr ""
 
@@ -3124,13 +3124,13 @@ msgstr ""
 msgid "Data"
 msgstr ""
 
-#: inc/lib_p.php:391 inc/personal.php:676 inc/personal.php:1614 lib/wpdev-bk-lib.php:1540
-#: lib/wpdev-bk-lib.php:1996 lib/wpdev-settings-general.php:2382
+#: inc/lib_p.php:391 inc/personal.php:677 inc/personal.php:1615 lib/wpdev-bk-lib.php:1540
+#: lib/wpdev-bk-lib.php:1998 lib/wpdev-settings-general.php:2382
 msgid "Approved"
 msgstr ""
 
-#: inc/lib_p.php:392 inc/lib_s.php:147 inc/personal.php:677 lib/wpdev-bk-lib.php:1539
-#: lib/wpdev-bk-lib.php:1995 lib/wpdev-booking-class.php:2292
+#: inc/lib_p.php:392 inc/lib_s.php:147 inc/personal.php:678 lib/wpdev-bk-lib.php:1539
+#: lib/wpdev-bk-lib.php:1997 lib/wpdev-booking-class.php:2292
 msgid "Pending"
 msgstr ""
 
@@ -3146,29 +3146,33 @@ msgstr ""
 msgid "Change Resource"
 msgstr ""
 
-#: inc/lib_p.php:483
+#: inc/lib_p.php:439 inc/lib_p.php:532
+msgid "Duplicate Booking"
+msgstr ""
+
+#: inc/lib_p.php:499
 msgid "Change"
 msgstr ""
 
-#: inc/lib_p.php:594
+#: inc/lib_p.php:644
 msgid "Clear booking resources selection"
 msgstr ""
 
-#: inc/lib_p.php:598
+#: inc/lib_p.php:648
 msgid "Apply booking resources selection"
 msgstr ""
 
-#: inc/lib_p.php:629
+#: inc/lib_p.php:679
 msgid ""
 "Please note, its not possible to add new resources, if \"All resources\" option is selected. "
 "Please clear the selection, then add new resources."
 msgstr ""
 
-#: inc/lib_p.php:709 inc/personal.php:1502
+#: inc/lib_p.php:759 inc/personal.php:1503
 msgid "All resources"
 msgstr ""
 
-#: inc/lib_p.php:723
+#: inc/lib_p.php:773
 msgid "Booking resources"
 msgstr ""
 
@@ -3180,7 +3184,7 @@ msgstr ""
 msgid "In-Progress"
 msgstr ""
 
-#: inc/lib_s.php:126 inc/lib_s.php:505 lib/wpdev-bk-lib.php:1945
+#: inc/lib_s.php:126 inc/lib_s.php:505 lib/wpdev-bk-lib.php:1947
 msgid "Unknown"
 msgstr ""
 
@@ -3244,7 +3248,7 @@ msgstr ""
 msgid "Voided"
 msgstr ""
 
-#: inc/lib_s.php:161 lib/wpdev-bk-lib.php:2046
+#: inc/lib_s.php:161 lib/wpdev-bk-lib.php:2069
 msgid "Created"
 msgstr ""
 
@@ -3280,7 +3284,7 @@ msgstr ""
 msgid "Any Status"
 msgstr ""
 
-#: inc/lib_s.php:228 inc/lib_s.php:502 lib/wpdev-bk-lib.php:1942
+#: inc/lib_s.php:228 inc/lib_s.php:502 lib/wpdev-bk-lib.php:1944
 msgid "Paid OK"
 msgstr ""
 
@@ -3324,143 +3328,143 @@ msgstr ""
 msgid "Change status"
 msgstr ""
 
-#: inc/multiuser.php:661
+#: inc/multiuser.php:686
 msgid "Work days"
 msgstr ""
 
-#: inc/multiuser.php:678 inc/multiuser.php:736 lib/wpbc-booking-new.php:124
+#: inc/multiuser.php:703 inc/multiuser.php:761 lib/wpbc-booking-new.php:124
 msgid "Updating..."
 msgstr ""
 
-#: inc/multiuser.php:683
+#: inc/multiuser.php:708
 msgid "User  is Activated"
 msgstr ""
 
-#: inc/multiuser.php:741
+#: inc/multiuser.php:766
 msgid "User  is Deactivated"
 msgstr ""
 
-#: inc/multiuser.php:853
+#: inc/multiuser.php:878
 #, php-format
 msgid ""
 "%sYou do not have permissions for this page.%s Your account is not active, please contact "
 "administrator.%s"
 msgstr ""
 
-#: inc/multiuser.php:888
+#: inc/multiuser.php:913
 #, php-format
 msgid "%sYou do not have permissions for this booking resources.%s"
 msgstr ""
 
-#: inc/multiuser.php:894
+#: inc/multiuser.php:919
 #, php-format
 msgid "%sNo this booking resources.%s"
 msgstr ""
 
-#: inc/multiuser.php:1034
+#: inc/multiuser.php:1059
 msgid "Show resources of user:"
 msgstr ""
 
-#: inc/multiuser.php:1046
+#: inc/multiuser.php:1071
 msgid "My"
 msgstr ""
 
-#: inc/multiuser.php:1065 inc/personal.php:333 lib/wpdev-bk-edit-toolbar-buttons.php:373
+#: inc/multiuser.php:1090 inc/personal.php:334 lib/wpdev-bk-edit-toolbar-buttons.php:373
 msgid "Booking resource:"
 msgstr ""
 
-#: inc/multiuser.php:1097 inc/multiuser.php:1149 lib/wpdev-booking-class.php:1229
+#: inc/multiuser.php:1122 inc/multiuser.php:1174 lib/wpdev-booking-class.php:1229
 msgid "Users"
 msgstr ""
 
-#: inc/multiuser.php:1117 inc/multiuser.php:1133 inc/multiuser.php:1250
+#: inc/multiuser.php:1142 inc/multiuser.php:1158 inc/multiuser.php:1275
 msgid "User"
 msgstr ""
 
-#: inc/multiuser.php:1151
+#: inc/multiuser.php:1176
 msgid "Management of"
 msgstr ""
 
-#: inc/multiuser.php:1254
+#: inc/multiuser.php:1279
 msgid "Set user as"
 msgstr ""
 
-#: inc/multiuser.php:1290
+#: inc/multiuser.php:1315
 #, php-format
 msgid "Active %sSuper Admin%s"
 msgstr ""
 
-#: inc/multiuser.php:1292
+#: inc/multiuser.php:1317
 #, php-format
 msgid "Active %sRegular User%s"
 msgstr ""
 
-#: inc/multiuser.php:1295
+#: inc/multiuser.php:1320
 msgid "Inactive User"
 msgstr ""
 
-#: inc/multiuser.php:1302
+#: inc/multiuser.php:1327
 msgid "Unlimited"
 msgstr ""
 
-#: inc/multiuser.php:1307
+#: inc/multiuser.php:1332
 msgid "Activate"
 msgstr ""
 
-#: inc/multiuser.php:1308 inc/multiuser.php:1317 inc/multiuser.php:1320 inc/multiuser.php:1323
-#: inc/multiuser.php:1334 inc/multiuser.php:1338
+#: inc/multiuser.php:1333 inc/multiuser.php:1342 inc/multiuser.php:1345 inc/multiuser.php:1348
+#: inc/multiuser.php:1359 inc/multiuser.php:1363
 msgid "Do you really want"
 msgstr ""
 
-#: inc/multiuser.php:1308
+#: inc/multiuser.php:1333
 msgid "make user active"
 msgstr ""
 
-#: inc/multiuser.php:1312
+#: inc/multiuser.php:1337
 msgid "Deactivate"
 msgstr ""
 
-#: inc/multiuser.php:1316
+#: inc/multiuser.php:1341
 msgid "Set as inactive"
 msgstr ""
 
-#: inc/multiuser.php:1317
+#: inc/multiuser.php:1342
 msgid "make user inactive"
 msgstr ""
 
-#: inc/multiuser.php:1319
+#: inc/multiuser.php:1344
 msgid "Delete settings"
 msgstr ""
 
-#: inc/multiuser.php:1320
+#: inc/multiuser.php:1345
 msgid "delete configuration"
 msgstr ""
 
-#: inc/multiuser.php:1322
+#: inc/multiuser.php:1347
 msgid "Delete data"
 msgstr ""
 
-#: inc/multiuser.php:1323
+#: inc/multiuser.php:1348
 msgid "delete all booking data"
 msgstr ""
 
-#: inc/multiuser.php:1333 inc/multiuser.php:1334
+#: inc/multiuser.php:1358 inc/multiuser.php:1359
 msgid "Super Admin"
 msgstr ""
 
-#: inc/multiuser.php:1334 inc/multiuser.php:1338
+#: inc/multiuser.php:1359 inc/multiuser.php:1363
 msgid "set user as"
 msgstr ""
 
-#: inc/multiuser.php:1337
+#: inc/multiuser.php:1362
 msgid "Regular User"
 msgstr ""
 
-#: inc/multiuser.php:1338
+#: inc/multiuser.php:1363
 msgid "Regular user"
 msgstr ""
 
-#: inc/multiuser.php:1434
+#: inc/multiuser.php:1459
 msgid "Suite"
 msgstr ""
 
@@ -4563,545 +4567,553 @@ msgstr ""
 msgid "Payment rejected"
 msgstr ""
 
-#: inc/personal.php:128
+#: inc/personal.php:129
 msgid "Form / Calendar"
 msgstr ""
 
-#: inc/personal.php:130
+#: inc/personal.php:131
 msgid "Insertion of booking form or availability calendar shortcodes"
 msgstr ""
 
-#: inc/personal.php:141
+#: inc/personal.php:142
 msgid "Selection of form"
 msgstr ""
 
-#: inc/personal.php:143
+#: inc/personal.php:144
 msgid "Insertion selection of booking form for specific booking resource"
 msgstr ""
 
-#: inc/personal.php:156
+#: inc/personal.php:157
 msgid "Insertion search form shortcode"
 msgstr ""
 
-#: inc/personal.php:181
+#: inc/personal.php:182
 msgid "Editing of booking"
 msgstr ""
 
-#: inc/personal.php:183
+#: inc/personal.php:184
 msgid "Insertion system shortcode for booking editing"
 msgstr ""
 
-#: inc/personal.php:202
+#: inc/personal.php:203
 #, php-format
 msgid ""
 "Please, read more about the shortcodes %shere%s or JavaScript customization of the specific "
 "shortcodes %shere%s"
 msgstr ""
 
-#: inc/personal.php:212
+#: inc/personal.php:213
 #, php-format
 msgid "You can use shortcode %s for showing title of booking resource "
 msgstr ""
 
-#: inc/personal.php:215
+#: inc/personal.php:216
 #, php-format
 msgid "or cost of booking resource %s"
 msgstr ""
 
-#: inc/personal.php:225
+#: inc/personal.php:226
 #, php-format
 msgid ""
 "This shortcode %s is used on a page, where visitors can %smodify%s their own booking(s), %scancel"
 "%s or make %spayment%s after receiving an admin email payment request"
 msgstr ""
 
-#: inc/personal.php:226
+#: inc/personal.php:227
 #, php-format
 msgid ""
 "The content of field %sURL to edit bookings%s on the %sgeneral booking settings page%s must link "
 "to this page"
 msgstr ""
 
-#: inc/personal.php:227
+#: inc/personal.php:228
 #, php-format
 msgid "Email templates, which use shortcodes: %s, will be linked to this page"
 msgstr ""
 
-#: inc/personal.php:246 inc/personal.php:248
+#: inc/personal.php:247 inc/personal.php:249
 msgid "Select shortcode to insert"
 msgstr ""
 
-#: inc/personal.php:253
+#: inc/personal.php:254
 msgid "Search form"
 msgstr ""
 
-#: inc/personal.php:268
+#: inc/personal.php:269
 #, php-format
 msgid ""
 "This shortcode %s is using for showing the search results at specific page, if the search form "
 "is submit showing the search results at different page"
 msgstr ""
 
-#: inc/personal.php:278
+#: inc/personal.php:279
 msgid "Check this box to show search results on other page"
 msgstr ""
 
-#: inc/personal.php:284
+#: inc/personal.php:285
 msgid "URL of search results:"
 msgstr ""
 
-#: inc/personal.php:286
+#: inc/personal.php:287
 msgid "Type the URL of search results page."
 msgstr ""
 
-#: inc/personal.php:292
+#: inc/personal.php:293
 msgid "Title of Search results:"
 msgstr ""
 
-#: inc/personal.php:294
+#: inc/personal.php:295
 msgid "Search results:"
 msgstr ""
 
-#: inc/personal.php:295
+#: inc/personal.php:296
 msgid "Type the title of Search results."
 msgstr ""
 
-#: inc/personal.php:301
+#: inc/personal.php:302
 msgid "Nothing Found Message:"
 msgstr ""
 
-#: inc/personal.php:303
+#: inc/personal.php:304
 msgid "Nothing Found."
 msgstr ""
 
-#: inc/personal.php:304
+#: inc/personal.php:305
 msgid "Type the message, when nothing found."
 msgstr ""
 
-#: inc/personal.php:311
+#: inc/personal.php:312
 msgid "Search only for users:"
 msgstr ""
 
-#: inc/personal.php:313
+#: inc/personal.php:314
 msgid ""
 "Type IDs of the users (separated by comma \",\") for searching availability  only for these "
 "users, or leave it blank for searching for all users."
 msgstr ""
 
-#: inc/personal.php:348 inc/wpbc-booking-select-widget.php:157
+#: inc/personal.php:349 inc/wpbc-booking-select-widget.php:157
 msgid ""
 "Select booking resources, for showing in selectbox. Please use CTRL to select multiple booking "
 "resources."
 msgstr ""
 
-#: inc/personal.php:354 inc/wpbc-booking-select-widget.php:163
+#: inc/personal.php:355 inc/wpbc-booking-select-widget.php:163
 msgid "Preselected resource"
 msgstr ""
 
-#: inc/personal.php:356 inc/wpbc-booking-select-widget.php:170 lib/wpbc-gcal.php:516
+#: inc/personal.php:357 inc/wpbc-booking-select-widget.php:170 lib/wpbc-gcal.php:516
 #: lib/wpbc-gcal.php:929
 msgid "None"
 msgstr ""
 
-#: inc/personal.php:363
+#: inc/personal.php:364
 msgid "Define preselected resource."
 msgstr ""
 
-#: inc/personal.php:371 lib/wpdev-bk-edit-toolbar-buttons.php:393
+#: inc/personal.php:372 lib/wpdev-bk-edit-toolbar-buttons.php:393
 msgid "Visible months:"
 msgstr ""
 
-#: inc/personal.php:386 lib/wpdev-bk-edit-toolbar-buttons.php:408
+#: inc/personal.php:387 lib/wpdev-bk-edit-toolbar-buttons.php:408
 msgid "Select number of month to show for calendar."
 msgstr ""
 
-#: inc/personal.php:395
+#: inc/personal.php:396
 msgid "Please select the resource:"
 msgstr ""
 
-#: inc/personal.php:396
+#: inc/personal.php:397
 msgid "Title near your select box."
 msgstr ""
 
-#: inc/personal.php:402 inc/wpbc-booking-select-widget.php:229
+#: inc/personal.php:403 inc/wpbc-booking-select-widget.php:229
 msgid "First option title"
 msgstr ""
 
-#: inc/personal.php:403 inc/personal.php:848
+#: inc/personal.php:404 inc/personal.php:849
 msgid "Please Select"
 msgstr ""
 
-#: inc/personal.php:404 inc/wpbc-booking-select-widget.php:236
+#: inc/personal.php:405 inc/wpbc-booking-select-widget.php:236
 msgid "First option in dropdown list."
 msgstr ""
 
-#: inc/personal.php:405 inc/wpbc-booking-select-widget.php:238
+#: inc/personal.php:406 inc/wpbc-booking-select-widget.php:238
 msgid "Please leave it empty if you want to skip it."
 msgstr ""
 
-#: inc/personal.php:412
+#: inc/personal.php:413
 #, php-format
 msgid ""
 "This shortcode %s is using for selection of the booking form of specific booking resources in "
 "selectbox"
 msgstr ""
 
-#: inc/personal.php:580
+#: inc/personal.php:581
 msgid "This booking resources does not exist"
 msgstr ""
 
-#: inc/personal.php:599
+#: inc/personal.php:600
 msgid "Processing"
 msgstr ""
 
-#: inc/personal.php:626
+#: inc/personal.php:627
 msgid "Generating columns"
 msgstr ""
 
-#: inc/personal.php:657
+#: inc/personal.php:658
 msgid "Exporting booking data"
 msgstr ""
 
-#: inc/personal.php:696
+#: inc/personal.php:697
 msgid "Generating content of file"
 msgstr ""
 
-#: inc/personal.php:738
+#: inc/personal.php:739
 msgid "Saving to file"
 msgstr ""
 
-#: inc/personal.php:755
+#: inc/personal.php:756
 msgid "Export bookings"
 msgstr ""
 
-#: inc/personal.php:758
+#: inc/personal.php:759
 msgid "Download the CSV file of exported booking data"
 msgstr ""
 
-#: inc/personal.php:766
+#: inc/personal.php:767
 msgid "Download"
 msgstr ""
 
-#: inc/personal.php:776 lib/wpbc-gcal-class.php:444 lib/wpbc-gcal.php:102
+#: inc/personal.php:777 lib/wpbc-gcal-class.php:444 lib/wpbc-gcal.php:102
 msgid "Done"
 msgstr ""
 
-#: inc/personal.php:1024
+#: inc/personal.php:1025
 msgid "link"
 msgstr ""
 
-#: inc/personal.php:1145
+#: inc/personal.php:1146
 msgid "Print bookings"
 msgstr ""
 
-#: inc/personal.php:1166
+#: inc/personal.php:1167
 msgid "The booking was canceled by the visitor."
 msgstr ""
 
-#: inc/personal.php:1180 inc/personal.php:1191 lib/wpdev-booking-class.php:1717
+#: inc/personal.php:1181 inc/personal.php:1192 lib/wpdev-booking-class.php:1717
 #: lib/wpdev-booking-class.php:1764
 msgid "Wrong booking hash in URL (probably expired)"
 msgstr ""
 
-#: inc/personal.php:1219
+#: inc/personal.php:1220
 msgid "The booking has been canceled successfully"
 msgstr ""
 
-#: inc/personal.php:1358
+#: inc/personal.php:1359
 msgid "Add New Booking Resource(s)"
 msgstr ""
 
-#: inc/personal.php:1363
+#: inc/personal.php:1364
 msgid "New Resource"
 msgstr ""
 
-#: inc/personal.php:1367
+#: inc/personal.php:1368
 msgid "Enter title here"
 msgstr ""
 
-#: inc/personal.php:1369
+#: inc/personal.php:1370
 msgid "Enter name of booking resource"
 msgstr ""
 
-#: inc/personal.php:1378
+#: inc/personal.php:1379
 msgid "Advanced Options"
 msgstr ""
 
-#: inc/personal.php:1379
+#: inc/personal.php:1380
 msgid "Add new resource(s)"
 msgstr ""
 
-#: inc/personal.php:1495
+#: inc/personal.php:1496
 msgid "Default booking resource"
 msgstr ""
 
-#: inc/personal.php:1511
+#: inc/personal.php:1512
 msgid "Select your default booking resource."
 msgstr ""
 
-#: inc/personal.php:1515
+#: inc/personal.php:1516
 msgid "Resources number per page"
 msgstr ""
 
-#: inc/personal.php:1524
+#: inc/personal.php:1525
 msgid "Select number of booking resources (single or parent) per page at Resource menu page"
 msgstr ""
 
-#: inc/personal.php:1538
+#: inc/personal.php:1539
 msgid "URL to edit bookings"
 msgstr ""
 
-#: inc/personal.php:1540
+#: inc/personal.php:1541
 #, php-format
 msgid "Type URL for %svisitors%s to edit bookings. You must insert %s shortcode into this page."
 msgstr ""
 
-#: inc/personal.php:1558
+#: inc/personal.php:1559
 msgid "Change hash after the booking is approved"
 msgstr ""
 
-#: inc/personal.php:1564
+#: inc/personal.php:1565
 msgid ""
 "Check this box if you want to change the booking hash after approval. When checked, visitor will "
 "not be able to edit or cancel the booking."
 msgstr ""
 
-#: inc/personal.php:1576
-msgid "Configuration in several languages"
-msgstr ""
-
 #: inc/personal.php:1577
-#, php-format
-msgid "%s - start new translation section, where %s - locale of translation"
+msgid "Configuration in several languages"
 msgstr ""
 
 #: inc/personal.php:1578
 #, php-format
-msgid "Example #1: %s - start French translation section"
+msgid "%s - start new translation section, where %s - locale of translation"
 msgstr ""
 
 #: inc/personal.php:1579
 #, php-format
+msgid "Example #1: %s - start French translation section"
+msgstr ""
+
+#: inc/personal.php:1580
+#, php-format
 msgid "Example #2: \"%s\" - English and French translation of some message"
 msgstr ""
 
-#: inc/personal.php:1595 lib/wpdev-settings-general.php:2363
+#: inc/personal.php:1596 lib/wpdev-settings-general.php:2363
 msgid "Customization of email template, which is sending to Admin after new booking"
 msgstr ""
 
-#: inc/personal.php:1596 lib/wpdev-settings-general.php:2364
+#: inc/personal.php:1597 lib/wpdev-settings-general.php:2364
 msgid "New for Admin"
 msgstr ""
 
-#: inc/personal.php:1604 lib/wpdev-settings-general.php:2372
+#: inc/personal.php:1605 lib/wpdev-settings-general.php:2372
 msgid "Customization of email template, which is sending to Visitor after new booking"
 msgstr ""
 
-#: inc/personal.php:1605 lib/wpdev-settings-general.php:2373
+#: inc/personal.php:1606 lib/wpdev-settings-general.php:2373
 msgid "New for Visitor"
 msgstr ""
 
-#: inc/personal.php:1613 lib/wpdev-settings-general.php:2381
+#: inc/personal.php:1614 lib/wpdev-settings-general.php:2381
 msgid "Customization of email template, which is sending to Visitor after approval of booking"
 msgstr ""
 
-#: inc/personal.php:1622 lib/wpdev-settings-general.php:2390
+#: inc/personal.php:1623 lib/wpdev-settings-general.php:2390
 msgid "Customization of email template, which is sending to Visitor after Cancellation of booking"
 msgstr ""
 
-#: inc/personal.php:1623 lib/wpdev-settings-general.php:2391
+#: inc/personal.php:1624 lib/wpdev-settings-general.php:2391
 msgid "Declined"
 msgstr ""
 
-#: inc/personal.php:1631
+#: inc/personal.php:1632
 msgid "Customization of email template, which is sending after modification of booking"
 msgstr ""
 
-#: inc/personal.php:1632
+#: inc/personal.php:1633
 msgid "Modified"
 msgstr ""
 
-#: inc/personal.php:1641
+#: inc/personal.php:1642
 msgid "Customization of email template, which is sending to Visitor after payment request"
 msgstr ""
 
-#: inc/personal.php:1642
+#: inc/personal.php:1643
 msgid "Payment request"
 msgstr ""
 
-#: inc/personal.php:1696
+#: inc/personal.php:1697
 msgid "Standard Form Template"
 msgstr ""
 
-#: inc/personal.php:1697
+#: inc/personal.php:1698
 msgid "2 Columns Form Template"
 msgstr ""
 
-#: inc/personal.php:1698
+#: inc/personal.php:1699
 msgid "Wizard Form Template(several steps)"
 msgstr ""
 
-#: inc/personal.php:1700
+#: inc/personal.php:1701
 msgid "Payment Form Template"
 msgstr ""
 
-#: inc/personal.php:1701
+#: inc/personal.php:1702
 msgid "Time Slots Form Template"
 msgstr ""
 
-#: inc/personal.php:1703
+#: inc/personal.php:1704
 msgid "Time slots for different weekends Form Template"
 msgstr ""
 
-#: inc/personal.php:1704
+#: inc/personal.php:1705
 msgid "Hints Form Template"
 msgstr ""
 
-#: inc/personal.php:1717
+#: inc/personal.php:1718
 msgid "Reset Booking Form and Content of Booking Fields Form"
 msgstr ""
 
-#: inc/personal.php:1721
+#: inc/personal.php:1722
 msgid "Both"
 msgstr ""
 
-#: inc/personal.php:1733 inc/personal.php:4004
+#: inc/personal.php:1734 inc/personal.php:4148
 msgid "Please configure the form for content of booking fields data!"
 msgstr ""
 
-#: inc/personal.php:1741 inc/personal.php:4012
+#: inc/personal.php:1742 inc/personal.php:4156
 msgid "Please configure the form fields!"
 msgstr ""
 
-#: inc/personal.php:1774
+#: inc/personal.php:1775
 msgid "Default title of bookings"
 msgstr ""
 
-#: inc/personal.php:1776
+#: inc/personal.php:1777
 #, php-format
 msgid ""
 "Type %sdefault title of bookings%s in calendar view mode at Booking Listing page (You can use "
 "the shortcodes from the bottom form of Settings Fields page)."
 msgstr ""
 
-#: inc/personal.php:1793
+#: inc/personal.php:1794
 msgid "CSV data separator"
 msgstr ""
 
-#: inc/personal.php:1798
+#: inc/personal.php:1799
 msgid "semicolon"
 msgstr ""
 
-#: inc/personal.php:1799
+#: inc/personal.php:1800
 msgid "comma"
 msgstr ""
 
-#: inc/personal.php:1805
+#: inc/personal.php:1806
 msgid "Select separator of data for export bookings to CSV."
 msgstr ""
 
-#: inc/personal.php:1818
+#: inc/personal.php:1819
 msgid "Incorrect date format"
 msgstr ""
 
-#: inc/personal.php:2074
+#: inc/personal.php:2075
 msgid "Booking Resource"
 msgstr ""
 
-#: inc/personal.php:2084 lib/wpdev-bk-lib.php:1569
+#: inc/personal.php:2085 lib/wpdev-bk-lib.php:1569
 msgid "All bookings"
 msgstr ""
 
-#: inc/personal.php:2088
+#: inc/personal.php:2089
 msgid "All incoming bookings"
 msgstr ""
 
-#: inc/personal.php:2093
+#: inc/personal.php:2094
 msgid "New reservations made today"
 msgstr ""
 
-#: inc/personal.php:2098
+#: inc/personal.php:2099
 msgid "Reservations for today"
 msgstr ""
 
-#: inc/personal.php:2120
+#: inc/personal.php:2121
 msgid "Add new booking resource"
 msgstr ""
 
-#: inc/personal.php:2923
+#: inc/personal.php:2924
 msgid "Change your Booking"
 msgstr ""
 
-#: inc/personal.php:2925
+#: inc/personal.php:2926
 msgid "Cancel Booking"
 msgstr ""
 
-#: inc/personal.php:3153 inc/personal.php:3201 lib/wpbc-booking-new.php:148
+#: inc/personal.php:3159 inc/personal.php:3345 lib/wpbc-booking-new.php:148
 #: lib/wpbc-booking-new.php:150
 msgid "Updated successfully"
 msgstr ""
 
-#: inc/personal.php:3167
+#: inc/personal.php:3173
 msgid "Warning! The resource was not changed. Current dates are already booked there."
 msgstr ""
 
-#: inc/personal.php:3436 lib/wpdev-settings-general.php:1933
+#: inc/personal.php:3302
+msgid "The booking has been duplicated successfully"
+msgstr ""
+
+#: inc/personal.php:3313
+msgid "Warning! Operation failed. Current dates are already booked there."
+msgstr ""
+
+#: inc/personal.php:3580 lib/wpdev-settings-general.php:1933
 msgid "Email to \"Admin\" after a new booking"
 msgstr ""
 
-#: inc/personal.php:3458 lib/wpdev-settings-general.php:1955
+#: inc/personal.php:3602 lib/wpdev-settings-general.php:1955
 #, php-format
 msgid "Type default %sadmin email%s for booking confirmation"
 msgstr ""
 
-#: inc/personal.php:3465 lib/wpdev-settings-general.php:1962
+#: inc/personal.php:3609 lib/wpdev-settings-general.php:1962
 #, php-format
 msgid ""
 "Type the default %sadmin email%s sending the booking confimation. You can use this %s shortcode."
 msgstr ""
 
-#: inc/personal.php:3472 lib/wpdev-settings-general.php:1969
+#: inc/personal.php:3616 lib/wpdev-settings-general.php:1969
 #, php-format
 msgid "Type your email %ssubject%s for the booking confimation message."
 msgstr ""
 
-#: inc/personal.php:3493 lib/wpdev-settings-general.php:1989
+#: inc/personal.php:3637 lib/wpdev-settings-general.php:1989
 #, php-format
 msgid "Type your %semail message content for checking booking%s in. "
 msgstr ""
 
-#: inc/personal.php:3502
+#: inc/personal.php:3646
 #, php-format
 msgid ""
 "For example: \"You have a new reservation %s on the following date(s): %s Contact information: "
 "%s You can approve or edit this booking at: %s Thank you, Reservation service.\""
 msgstr ""
 
-#: inc/personal.php:3502 inc/personal.php:3575 inc/personal.php:3660 inc/personal.php:3839
-#: lib/wpbc-gcal.php:862 lib/wpdev-booking-functions.php:1669 lib/wpdev-settings-general.php:1998
+#: inc/personal.php:3646 inc/personal.php:3719 inc/personal.php:3804 inc/personal.php:3983
+#: lib/wpbc-gcal.php:862 lib/wpdev-booking-functions.php:1677 lib/wpdev-settings-general.php:1998
 msgid "here"
 msgstr ""
 
-#: inc/personal.php:3517 lib/wpdev-settings-general.php:2013
+#: inc/personal.php:3661 lib/wpdev-settings-general.php:2013
 msgid "Email to \"Person\" after they make a new reservation"
 msgstr ""
 
-#: inc/personal.php:3547 lib/wpdev-settings-general.php:2043
+#: inc/personal.php:3691 lib/wpdev-settings-general.php:2043
 #, php-format
 msgid "Type email subject for %svisitor after creating a new reservation%s."
 msgstr ""
 
-#: inc/personal.php:3548
+#: inc/personal.php:3692
 #, php-format
 msgid "Use these %s shortcodes."
 msgstr ""
 
-#: inc/personal.php:3569 lib/wpdev-settings-general.php:2064
+#: inc/personal.php:3713 lib/wpdev-settings-general.php:2064
 #, php-format
 msgid "Type your %semail message for visitor after creating a new reservation%s"
 msgstr ""
 
-#: inc/personal.php:3575
+#: inc/personal.php:3719
 #, php-format
 msgid ""
 "For example: \"Your reservation %s on these date(s): %s is processing now! We will send "
@@ -5109,154 +5121,154 @@ msgid ""
 "service.\""
 msgstr ""
 
-#: inc/personal.php:3589 lib/wpdev-settings-general.php:2086
+#: inc/personal.php:3733 lib/wpdev-settings-general.php:2086
 msgid "Email to \"Person\" after booking is approved"
 msgstr ""
 
-#: inc/personal.php:3632 lib/wpdev-settings-general.php:2129
+#: inc/personal.php:3776 lib/wpdev-settings-general.php:2129
 #, php-format
 msgid "Type your email subject for the %sapproved booking%s."
 msgstr ""
 
-#: inc/personal.php:3652 lib/wpdev-settings-general.php:2149
+#: inc/personal.php:3796 lib/wpdev-settings-general.php:2149
 #, php-format
 msgid "Type your %semail message for the approved booking%s from the website"
 msgstr ""
 
-#: inc/personal.php:3660
+#: inc/personal.php:3804
 #, php-format
 msgid ""
 "For example: \"Your reservation %s on these date(s): %s has been approved.%s  You can edit this "
 "booking on this page: %s . Thank you, Reservation service.\""
 msgstr ""
 
-#: inc/personal.php:3674 lib/wpdev-settings-general.php:2173
+#: inc/personal.php:3818 lib/wpdev-settings-general.php:2173
 msgid "Email to \"Person\" after their booking has been denied"
 msgstr ""
 
-#: inc/personal.php:3719 lib/wpdev-settings-general.php:2218
+#: inc/personal.php:3863 lib/wpdev-settings-general.php:2218
 #, php-format
 msgid "Type your email subject for the %sdenied booking%s."
 msgstr ""
 
-#: inc/personal.php:3739 lib/wpdev-settings-general.php:2238
+#: inc/personal.php:3883 lib/wpdev-settings-general.php:2238
 #, php-format
 msgid "Type your %semail message for the denied booking%s from the website"
 msgstr ""
 
-#: inc/personal.php:3748 lib/wpdev-settings-general.php:2248
+#: inc/personal.php:3892 lib/wpdev-settings-general.php:2248
 #, php-format
 msgid ""
 "For example: \"Your reservation %s on these date(s): %s has been canceled. Please contact us for "
 "more information. %s Thank you, Reservation service.\""
 msgstr ""
 
-#: inc/personal.php:3764
+#: inc/personal.php:3908
 msgid "Email to \"Person\" after booking is modified"
 msgstr ""
 
-#: inc/personal.php:3809
+#: inc/personal.php:3953
 #, php-format
 msgid "Type your email subject for the %smodified booking%s. "
 msgstr ""
 
-#: inc/personal.php:3829
+#: inc/personal.php:3973
 #, php-format
 msgid "Type your %semail message for the modified booking%s from the website"
 msgstr ""
 
-#: inc/personal.php:3839
+#: inc/personal.php:3983
 #, php-format
 msgid ""
 "For example: \"The reservation %s on these date(s): %s has been modified. %s  You can edit this "
 "booking on this page: %s . Thank you, Reservation service.\""
 msgstr ""
 
-#: inc/personal.php:3921
+#: inc/personal.php:4065
 msgid "Form fields"
 msgstr ""
 
-#: inc/personal.php:3963
+#: inc/personal.php:4107
 #, php-format
 msgid "Content of booking fields data for email templates (%s-shortcode) and booking listing page"
 msgstr ""
 
-#: inc/personal.php:3985
+#: inc/personal.php:4129
 #, php-format
 msgid "%s - inserting data from fields of booking form"
 msgstr ""
 
-#: inc/personal.php:3986
+#: inc/personal.php:4130
 #, php-format
 msgid "%s - inserting new line"
 msgstr ""
 
-#: inc/personal.php:3987
+#: inc/personal.php:4131
 msgid "Use any other HTML tags (carefully)."
 msgstr ""
 
-#: inc/personal.php:4081 inc/personal.php:4092 inc/personal.php:4107
+#: inc/personal.php:4225 inc/personal.php:4236 inc/personal.php:4251
 msgid "First Name"
 msgstr ""
 
-#: inc/personal.php:4082 inc/personal.php:4093 inc/personal.php:4108
+#: inc/personal.php:4226 inc/personal.php:4237 inc/personal.php:4252
 msgid "Last Name"
 msgstr ""
 
-#: inc/personal.php:4083 inc/personal.php:4094 inc/personal.php:4109
+#: inc/personal.php:4227 inc/personal.php:4238 inc/personal.php:4253
 msgid "Email"
 msgstr ""
 
-#: inc/personal.php:4091 inc/personal.php:4106 lib/wpdev-bk-timeline.php:225
+#: inc/personal.php:4235 inc/personal.php:4250 lib/wpdev-bk-timeline.php:225
 #: lib/wpdev-bk-timeline.php:568
 msgid "Times"
 msgstr ""
 
-#: inc/personal.php:4111
+#: inc/personal.php:4255
 msgid "Address"
 msgstr ""
 
-#: inc/personal.php:4112
+#: inc/personal.php:4256
 msgid "City"
 msgstr ""
 
-#: inc/personal.php:4113
+#: inc/personal.php:4257
 msgid "Post code"
 msgstr ""
 
-#: inc/personal.php:4166
+#: inc/personal.php:4310
 msgid "Please, reserve an apartment with fresh flowers."
 msgstr ""
 
-#: inc/personal.php:4272
+#: inc/personal.php:4416
 msgid "The reservation has been modified"
 msgstr ""
 
-#: inc/personal.php:4273
+#: inc/personal.php:4417
 #, php-format
 msgid ""
 "The reservation %s for: %s has been modified. %sYou can edit this booking on this page: %s  "
 "Thank you, %s"
 msgstr ""
 
-#: inc/personal.php:4326
+#: inc/personal.php:4470
 msgid "Sending request..."
 msgstr ""
 
-#: inc/personal.php:4353
+#: inc/personal.php:4497
 msgid "Order number"
 msgstr ""
 
-#: inc/personal.php:4356
+#: inc/personal.php:4500
 msgid "Register"
 msgstr ""
 
-#: inc/personal.php:4358
+#: inc/personal.php:4502
 msgid ""
 "Please, enter order number of your purchased version, which you received to your billing email."
 msgstr ""
 
-#: inc/personal.php:4362
+#: inc/personal.php:4506
 #, php-format
 msgid "If you will get any difficulties or have a questions, please contact by email %s"
 msgstr ""
@@ -5411,17 +5423,17 @@ msgstr ""
 msgid "The code you entered is incorrect"
 msgstr ""
 
-#: lib/wpbc-booking-new.php:562
+#: lib/wpbc-booking-new.php:644
 msgid "Error!"
 msgstr ""
 
-#: lib/wpbc-booking-new.php:563
+#: lib/wpbc-booking-new.php:645
 msgid ""
 "Probably these date(s) just was booking by other visitor. Please reload this page and make "
 "booking again."
 msgstr ""
 
-#: lib/wpbc-class-dismiss.php:80 lib/wpbc-welcome.php:1355
+#: lib/wpbc-class-dismiss.php:80 lib/wpbc-welcome.php:1363
 msgid "Dismiss"
 msgstr ""
 
@@ -5770,88 +5782,88 @@ msgstr ""
 msgid "Please, select booking date(s) at Calendar."
 msgstr ""
 
-#: lib/wpbc-welcome.php:744 lib/wpbc-welcome.php:1193 lib/wpdev-booking-class.php:372
+#: lib/wpbc-welcome.php:752 lib/wpbc-welcome.php:1201 lib/wpdev-booking-class.php:372
 #: lib/wpdev-settings-general.php:1306
 msgid "Purchase"
 msgstr ""
 
-#: lib/wpbc-welcome.php:744 lib/wpbc-welcome.php:1193 lib/wpdev-bk-lib.php:687
+#: lib/wpbc-welcome.php:752 lib/wpbc-welcome.php:1201 lib/wpdev-bk-lib.php:687
 #: lib/wpdev-booking-class.php:372 lib/wpdev-settings-general.php:1306
 msgid "Upgrade Now"
 msgstr ""
 
-#: lib/wpbc-welcome.php:1371
+#: lib/wpbc-welcome.php:1379
 msgid "We&#8217;ve assembled some links to get you started:"
 msgstr ""
 
-#: lib/wpbc-welcome.php:1374
+#: lib/wpbc-welcome.php:1382
 msgid "Get Started"
-msgstr ""
-
-#: lib/wpbc-welcome.php:1377
-#, php-format
-msgid "Insert booking form %sshortcode%s into your %sPost%s or %sPage%s"
 msgstr ""
 
 #: lib/wpbc-welcome.php:1385
 #, php-format
+msgid "Insert booking form %sshortcode%s into your %sPost%s or %sPage%s"
+msgstr ""
+
+#: lib/wpbc-welcome.php:1393
+#, php-format
 msgid "or add booking calendar %sWidget%s to your sidebar."
 msgstr ""
 
-#: lib/wpbc-welcome.php:1391
+#: lib/wpbc-welcome.php:1399
 #, php-format
 msgid "Check %show todo%s that and what %sshortcodes%s are available."
 msgstr ""
 
-#: lib/wpbc-welcome.php:1397
+#: lib/wpbc-welcome.php:1405
 #, php-format
 msgid "Add new booking from your post/page or from %sAdmin Panel%s."
 msgstr ""
 
-#: lib/wpbc-welcome.php:1404
+#: lib/wpbc-welcome.php:1412
 msgid "Next Steps"
 msgstr ""
 
-#: lib/wpbc-welcome.php:1407
+#: lib/wpbc-welcome.php:1415
 #, php-format
 msgid "Check %sBooking Listing%s page for new bookings."
 msgstr ""
 
-#: lib/wpbc-welcome.php:1413
+#: lib/wpbc-welcome.php:1421
 #, php-format
 msgid "Configure booking %sSettings%s."
 msgstr ""
 
-#: lib/wpbc-welcome.php:1418
+#: lib/wpbc-welcome.php:1426
 #, php-format
 msgid "Configure predefined set of your %sForm Fields%s."
 msgstr ""
 
-#: lib/wpbc-welcome.php:1423
+#: lib/wpbc-welcome.php:1431
 #, php-format
 msgid "Configure your predefined %sEmail Templates%s."
 msgstr ""
 
-#: lib/wpbc-welcome.php:1430
+#: lib/wpbc-welcome.php:1438
 msgid "Have a questions?"
 msgstr ""
 
-#: lib/wpbc-welcome.php:1433
+#: lib/wpbc-welcome.php:1441
 #, php-format
 msgid "Check out our %sHelp%s"
 msgstr ""
 
-#: lib/wpbc-welcome.php:1438
+#: lib/wpbc-welcome.php:1446
 #, php-format
 msgid "See %sFAQ%s."
 msgstr ""
 
-#: lib/wpbc-welcome.php:1443
+#: lib/wpbc-welcome.php:1451
 #, php-format
 msgid "Still having questions? Contact %sSupport%s."
 msgstr ""
 
-#: lib/wpbc-welcome.php:1451
+#: lib/wpbc-welcome.php:1459
 #, php-format
 msgid "Need even more functionality? Check %s higher versions %s"
 msgstr ""
@@ -5972,7 +5984,7 @@ msgstr ""
 msgid "months"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:304 lib/wpdev-bk-lib.php:2251 lib/wpdev-settings-general.php:733
+#: lib/wpdev-bk-lib.php:304 lib/wpdev-bk-lib.php:2275 lib/wpdev-settings-general.php:733
 #: lib/wpdev-settings-general.php:739
 msgid "Year"
 msgstr ""
@@ -5993,7 +6005,7 @@ msgstr ""
 msgid "All dates"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:311 lib/wpdev-bk-lib.php:432 lib/wpdev-bk-lib.php:2109
+#: lib/wpdev-bk-lib.php:311 lib/wpdev-bk-lib.php:432 lib/wpdev-bk-lib.php:2133
 msgid "Next"
 msgstr ""
 
@@ -6132,7 +6144,7 @@ msgstr ""
 msgid "Approve selected bookings"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:1719 lib/wpdev-bk-lib.php:2026
+#: lib/wpdev-bk-lib.php:1719 lib/wpdev-bk-lib.php:2028
 msgid "Approve"
 msgstr ""
 
@@ -6140,11 +6152,11 @@ msgstr ""
 msgid "Set selected bookings as pending"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:1722 lib/wpdev-bk-lib.php:2030
+#: lib/wpdev-bk-lib.php:1722 lib/wpdev-bk-lib.php:2032
 msgid "Do you really want to set booking as pending ?"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:1725 lib/wpdev-bk-lib.php:2031
+#: lib/wpdev-bk-lib.php:1725 lib/wpdev-bk-lib.php:2033
 msgid "Reject"
 msgstr ""
 
@@ -6176,7 +6188,7 @@ msgstr ""
 msgid "Mark as Unread selected bookings"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:1754 lib/wpdev-bk-lib.php:1968
+#: lib/wpdev-bk-lib.php:1754 lib/wpdev-bk-lib.php:1970
 msgid "Unread"
 msgstr ""
 
@@ -6200,132 +6212,136 @@ msgstr ""
 msgid "Nothing found!"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:1851
+#: lib/wpdev-bk-lib.php:1853
 msgid "Resource not exist"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:1968
+#: lib/wpdev-bk-lib.php:1970
 msgid "Mark"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2035
+#: lib/wpdev-bk-lib.php:2037
 msgid "Do you really want to delete this booking ?"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2091
+#: lib/wpdev-bk-lib.php:2053
+msgid "Default Locale"
+msgstr ""
+
+#: lib/wpdev-bk-lib.php:2115
 msgid "Prev"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2240 lib/wpdev-bk-lib.php:2272
+#: lib/wpdev-bk-lib.php:2264 lib/wpdev-bk-lib.php:2296
 msgid "Show month"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2243 lib/wpdev-bk-lib.php:2275 lib/wpdev-settings-general.php:728
+#: lib/wpdev-bk-lib.php:2267 lib/wpdev-bk-lib.php:2299 lib/wpdev-settings-general.php:728
 #: lib/wpdev-settings-general.php:737
 msgid "Month"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2244
+#: lib/wpdev-bk-lib.php:2268
 msgid "Show 3 months"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2247 lib/wpdev-settings-general.php:732 lib/wpdev-settings-general.php:738
+#: lib/wpdev-bk-lib.php:2271 lib/wpdev-settings-general.php:732 lib/wpdev-settings-general.php:738
 msgid "3 Months"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2248
+#: lib/wpdev-bk-lib.php:2272
 msgid "Show year"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2257 lib/wpdev-bk-lib.php:2291
+#: lib/wpdev-bk-lib.php:2281 lib/wpdev-bk-lib.php:2315
 msgid "Calendar view mode"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2264
+#: lib/wpdev-bk-lib.php:2288
 msgid "Show day"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2267 lib/wpdev-settings-general.php:725
+#: lib/wpdev-bk-lib.php:2291 lib/wpdev-settings-general.php:725
 msgid "Day"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2268
+#: lib/wpdev-bk-lib.php:2292
 msgid "Show week"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2271 lib/wpdev-settings-general.php:726
+#: lib/wpdev-bk-lib.php:2295 lib/wpdev-settings-general.php:726
 msgid "Week"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2276
+#: lib/wpdev-bk-lib.php:2300
 msgid "Show 2 months"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2279 lib/wpdev-settings-general.php:730
+#: lib/wpdev-bk-lib.php:2303 lib/wpdev-settings-general.php:730
 msgid "2 Months"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2317 lib/wpdev-bk-lib.php:2331 lib/wpdev-bk-lib.php:2378
+#: lib/wpdev-bk-lib.php:2341 lib/wpdev-bk-lib.php:2355 lib/wpdev-bk-lib.php:2402
 msgid "Previous 4 weeks"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2318 lib/wpdev-bk-lib.php:2332 lib/wpdev-bk-lib.php:2379
+#: lib/wpdev-bk-lib.php:2342 lib/wpdev-bk-lib.php:2356 lib/wpdev-bk-lib.php:2403
 msgid "Previous week"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2319 lib/wpdev-bk-lib.php:2333 lib/wpdev-bk-lib.php:2380
+#: lib/wpdev-bk-lib.php:2343 lib/wpdev-bk-lib.php:2357 lib/wpdev-bk-lib.php:2404
 msgid "Current week"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2320 lib/wpdev-bk-lib.php:2334 lib/wpdev-bk-lib.php:2381
+#: lib/wpdev-bk-lib.php:2344 lib/wpdev-bk-lib.php:2358 lib/wpdev-bk-lib.php:2405
 msgid "Next week"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2321 lib/wpdev-bk-lib.php:2335 lib/wpdev-bk-lib.php:2382
+#: lib/wpdev-bk-lib.php:2345 lib/wpdev-bk-lib.php:2359 lib/wpdev-bk-lib.php:2406
 msgid "Next 4 weeks"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2345 lib/wpdev-bk-lib.php:2395 lib/wpdev-bk-lib.php:2410
+#: lib/wpdev-bk-lib.php:2369 lib/wpdev-bk-lib.php:2419 lib/wpdev-bk-lib.php:2434
 msgid "Previous 3 months"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2346 lib/wpdev-bk-lib.php:2396 lib/wpdev-bk-lib.php:2411
+#: lib/wpdev-bk-lib.php:2370 lib/wpdev-bk-lib.php:2420 lib/wpdev-bk-lib.php:2435
 msgid "Previous month"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2347 lib/wpdev-bk-lib.php:2397 lib/wpdev-bk-lib.php:2412
+#: lib/wpdev-bk-lib.php:2371 lib/wpdev-bk-lib.php:2421 lib/wpdev-bk-lib.php:2436
 msgid "Current month"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2348 lib/wpdev-bk-lib.php:2398 lib/wpdev-bk-lib.php:2413
+#: lib/wpdev-bk-lib.php:2372 lib/wpdev-bk-lib.php:2422 lib/wpdev-bk-lib.php:2437
 msgid "Next month"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2349 lib/wpdev-bk-lib.php:2399 lib/wpdev-bk-lib.php:2414
+#: lib/wpdev-bk-lib.php:2373 lib/wpdev-bk-lib.php:2423 lib/wpdev-bk-lib.php:2438
 msgid "Next 3 months"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2363
+#: lib/wpdev-bk-lib.php:2387
 msgid "Previous 7 days"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2364
+#: lib/wpdev-bk-lib.php:2388
 msgid "Previous day"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2365
+#: lib/wpdev-bk-lib.php:2389
 msgid "Current day"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2366
+#: lib/wpdev-bk-lib.php:2390
 msgid "Next day"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2367
+#: lib/wpdev-bk-lib.php:2391
 msgid "Next 7 days"
 msgstr ""
 
-#: lib/wpdev-bk-lib.php:2438
+#: lib/wpdev-bk-lib.php:2462
 msgid "Calendar Navigation"
 msgstr ""
 
@@ -6500,7 +6516,7 @@ msgid "settings page"
 msgstr ""
 
 #: lib/wpdev-booking-class.php:584 lib/wpdev-booking-class.php:663
-#: lib/wpdev-booking-functions.php:2374 lib/wpdev-settings-general.php:1208
+#: lib/wpdev-booking-functions.php:2385 lib/wpdev-settings-general.php:1208
 msgid "Settings"
 msgstr ""
 
@@ -6520,7 +6536,7 @@ msgstr ""
 msgid "Booking Calendar Settings"
 msgstr ""
 
-#: lib/wpdev-booking-class.php:673 lib/wpdev-booking-functions.php:2342
+#: lib/wpdev-booking-class.php:673 lib/wpdev-booking-functions.php:2353
 #: lib/wpdev-settings-general.php:1167
 msgid "Bookings"
 msgstr ""
@@ -6714,29 +6730,29 @@ msgstr ""
 msgid "Updated booking: %s"
 msgstr ""
 
-#: lib/wpdev-booking-functions.php:326
+#: lib/wpdev-booking-functions.php:329
 msgid "no"
 msgstr ""
 
-#: lib/wpdev-booking-functions.php:1265 lib/wpdev-booking-functions.php:1693
+#: lib/wpdev-booking-functions.php:1269 lib/wpdev-booking-functions.php:1701
 msgid "Booking system"
 msgstr ""
 
-#: lib/wpdev-booking-functions.php:2482
+#: lib/wpdev-booking-functions.php:2493
 msgid "Warning! Some error occur, during sending registration request."
 msgstr ""
 
-#: lib/wpdev-booking-functions.php:2487
+#: lib/wpdev-booking-functions.php:2498
 msgid ""
 "Please refresh this page and if the same error appear again contact support by email (with  info "
 "about order number and website) for finishing the registrations"
 msgstr ""
 
-#: lib/wpdev-booking-functions.php:2547
+#: lib/wpdev-booking-functions.php:2558
 msgid "version"
 msgstr ""
 
-#: lib/wpdev-booking-functions.php:2549
+#: lib/wpdev-booking-functions.php:2560
 #, php-format
 msgid "Add your %s on %swordpress.org%s, if you enjoyed by this plugin."
 msgstr ""
