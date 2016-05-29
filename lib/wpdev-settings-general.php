@@ -1336,6 +1336,10 @@ function wpdev_bk_settings_legend_section(){
             update_bk_option( 'booking_legend_is_show_item_approved' ,     $booking_legend_is_show_item_approved );
             update_bk_option( 'booking_legend_text_for_item_approved' ,  $_POST['booking_legend_text_for_item_approved'] );
 
+            
+            update_bk_option( 'booking_legend_is_show_numbers' ,    (isset( $_POST['booking_legend_is_show_numbers'] )) ? 'On' : 'Off' );   //FixIn:6.0.1.4
+            
+            
             if ( class_exists('wpdev_bk_biz_s') ) {
                 if (isset( $_POST['booking_legend_is_show_item_partially'] ))   $booking_legend_is_show_item_partially = 'On';
                 else                                                            $booking_legend_is_show_item_partially = 'Off';
@@ -1343,6 +1347,9 @@ function wpdev_bk_settings_legend_section(){
                 update_bk_option( 'booking_legend_text_for_item_partially' ,  $_POST['booking_legend_text_for_item_partially'] );
             }
         }
+        
+        $booking_legend_is_show_numbers = get_bk_option( 'booking_legend_is_show_numbers');                              //FixIn:6.0.1.4
+        
         $booking_is_show_legend   = get_bk_option( 'booking_is_show_legend');
 
         $booking_legend_is_show_item_available    = get_bk_option( 'booking_legend_is_show_item_available');
@@ -1428,6 +1435,16 @@ function wpdev_bk_settings_legend_section(){
                         </tr>
                     <?php } ?>
                     <tr><td colspan="2" style="padding:0px;"><div style="margin-top:-15px;"><?php make_bk_action('show_additional_translation_shortcode_help'); ?></div></td></tr>
+                    <tr><?php //FixIn:6.0.1.4 ?>
+                        <th scope="row"><label for="booking_legend_is_show_numbers" ><?php _e('Show date number in legend' ,'booking'); ?>:</label></th>
+                        <td>
+                            <input <?php if ($booking_legend_is_show_numbers != 'Off') echo "checked"; ?>  type="checkbox"
+                                value="<?php echo $booking_legend_is_show_numbers; ?>"
+                                name="booking_legend_is_show_numbers"  id="booking_legend_is_show_numbers"  />
+                            <span class="description"><?php printf(__('Check this box to display today date number in legend cells. ' ,'booking'),'<b>','</b>');?></span>
+                        </td>
+                    </tr>
+                    
                 </table>
                 </div>
             </td></tr>
@@ -2306,6 +2323,7 @@ function email_help_section( $skip_shortcodes = array() , $email_example = '') {
                 <p class="description"><?php printf(__('%s - inserting check-in date (first day of reservation),' ,'booking'),'<code>[check_in_date]</code>');?>, </p>
                 <?php } if ( ! in_array('check_out_date', $skip_shortcodes)) { ?>
                 <p class="description"><?php printf(__('%s - inserting check-out date (last day of reservation),' ,'booking'),'<code>[check_out_date]</code>');?>, </p>
+                <p class="description"><?php printf(__('%s - inserting check-out date (last day of reservation),' ,'booking'),'<code>[check_out_plus1day]</code>'); echo ' + 1 ' . __('day', 'booking'); ?>, </p>  <?php //FixIn: 6.0.1.11 ?>
                 <?php } if ( ! in_array('dates_count', $skip_shortcodes)) { ?>
                 <p class="description"><?php printf(__('%s - inserting the number of booking dates ' ,'booking'),'<code>[dates_count]</code>');?>, </p>
                 <?php } ?>

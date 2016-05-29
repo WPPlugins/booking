@@ -302,6 +302,10 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
     make_bk_action('wpbc_update_booking_hash', $booking_id, $bktype );
     make_bk_action('wpdev_booking_post_inserted', $booking_id, $bktype, $str_dates__dd_mm_yyyy,  array($start_time, $end_time ) , $formdata );
     
+//    $booking_cost = apply_bk_filter('get_booking_cost_from_db', '', $my_boooking_id);     // Auto approve booking if  cost = 0.
+//    if (empty($booking_cost)) {
+//        $is_approved_dates = '1';
+//    }
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
      
     $insert = wpbc_get_SQL_to_insert_dates( $dates_in_diff_formats , $is_approved_dates, $booking_id ); 
@@ -450,10 +454,11 @@ function wpbc_check_dates_intersections( $dates_for_check, $dates_exist  ) {    
             $booking_date = $value;                                             // Its array of string dates
         
         // Check  dates only if these dates already  exist in $what_dates_to_check array
-        if ( isset( $what_dates_to_check[ substr($booking_date, 0, 10) ] ) ) 
+        if ( ( isset( $what_dates_to_check[ substr($booking_date, 0, 10) ] ) ) ) //||  ( intval( substr( $booking_date, -1 ) ) != 0 ) )
             $check_dates[] = $value;
     }
 
+    if ( count( $check_dates ) == 0 ) return $is_intersected;                   // No intersected dates at all in exist bookings. Return.       //FixIn: 6.0.1.13
     
     foreach ( $check_dates as $value ) {
 
@@ -480,7 +485,7 @@ function wpbc_check_dates_intersections( $dates_for_check, $dates_exist  ) {    
     
     asort( $booked_dates );                                                     // Sort dates   
 
-//debuge($booked_dates);    
+//debuge('$booked_dates',$booked_dates);    
     if ( ! $is_intersected ) {
         
         // check  dates and times for intersections 

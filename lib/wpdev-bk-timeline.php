@@ -541,7 +541,8 @@ function wpdev_bk_timeline_header_row( $start_date = false ) {
                     if ($is_show_resources_matrix) {
                         if ($view_days_num==1) {
                           $day_title =  wpdevbk_get_date_in_correct_format( $yy.'-'.$mm.'-'.$dd.' 00:00:00');
-                          $day_title  = $day_week . '<br/>' .  $day_title[0];
+                          //$day_title  = $day_week . '<br/>' .  $day_title[0];
+                          $day_title  =   '(' . $day_week . ') &nbsp; ' . $day_title[0] ;                           //FixIn:6.0.1
                         }
                         if ($view_days_num==7) {
                           $day_title =  wpdevbk_get_date_in_correct_format( $yy.'-'.$mm.'-'.$dd.' 00:00:00');  

@@ -67,6 +67,7 @@ class wpdev_booking {
         add_filter('plugin_action_links', array(&$this, 'plugin_links'), 10, 2 );
         add_filter('plugin_row_meta', array(&$this, 'plugin_row_meta_bk'), 10, 4 );
 
+
         add_action('wp_dashboard_setup', array($this, 'dashboard_bk_widget_setup'));
         add_bk_action('wpdev_booking_technical_booking_section', array(&$this, 'wpdev_booking_technical_booking_section'));
 
@@ -123,6 +124,12 @@ class wpdev_booking {
 
      // Setup Booking widget for dashboard
     function dashboard_bk_widget_setup(){
+        
+        $is_user_activated = apply_bk_filter('multiuser_is_current_user_active',  true );           //FixIn: 6.0.1.17
+        if ( ! $is_user_activated  )
+            return false;
+        
+        
         $user_role = get_bk_option( 'booking_user_role_booking' );
         if ( $user_role == 'administrator' )  $user_role = 'activate_plugins';
         if ( $user_role == 'editor' )         $user_role = 'publish_pages';
@@ -625,7 +632,8 @@ class wpdev_booking {
 
         $title = __('Booking' ,'booking');
         $update_title = $title;
-        if ($update_count > 0) {
+        $is_user_activated = apply_bk_filter('multiuser_is_current_user_active',  true );           //FixIn: 6.0.1.17
+        if ( ( $update_count > 0 ) && ( $is_user_activated ) ) {
             $update_count_title = "<span class='update-plugins count-$update_count' title='$update_title'><span class='update-count bk-update-count'>" . number_format_i18n($update_count) . "</span></span>" ;
             $update_title .= $update_count_title;
         }
@@ -884,19 +892,26 @@ class wpdev_booking {
 
 
         // loop with all dates which is selected by someone
-//        $my_previous_date = false;
+        //$my_previous_date = false;
         if (! empty($dates_approve))
             foreach ($dates_approve as $my_date) {
             
                 ////////////////////////////////////////////////////////////////
                 // Extend unavailbale interval to extra hours; cleaning time, or any other service time
-                /*
-                $extra_hours_in  = 1;
-                $extra_hours_out = 1;
+                /**                            
+//                $extra_hours_in  = 1;
+//                $extra_hours_out = 1;
+//                if ( substr( $my_date->booking_date, -1 ) == '1' )
+//                    $my_date->booking_date = date( 'Y-m-d H:i:s', strtotime( '-' . $extra_hours_in  . ' hour', strtotime( $my_date->booking_date ) ) );
+//                if ( substr( $my_date->booking_date, -1 ) == '2' )
+//                    $my_date->booking_date = date( 'Y-m-d H:i:s', strtotime( '+' . $extra_hours_out . ' hour', strtotime( $my_date->booking_date ) ) );
+
+                $extra_minutes_in  = 0;
+                $extra_minutes_out = 30;
                 if ( substr( $my_date->booking_date, -1 ) == '1' )
-                    $my_date->booking_date = date( 'Y-m-d H:i:s', strtotime( '-' . $extra_hours_in  . ' hour', strtotime( $my_date->booking_date ) ) );
+                    $my_date->booking_date = date( 'Y-m-d H:i:s', strtotime( '-' . $extra_minutes_in  . ' minutes', strtotime( $my_date->booking_date ) ) );
                 if ( substr( $my_date->booking_date, -1 ) == '2' )
-                    $my_date->booking_date = date( 'Y-m-d H:i:s', strtotime( '+' . $extra_hours_out . ' hour', strtotime( $my_date->booking_date ) ) );
+                    $my_date->booking_date = date( 'Y-m-d H:i:s', strtotime( '+' . $extra_minutes_out . ' minutes', strtotime( $my_date->booking_date ) ) );
                 
                 // Fix overlap of previous times
                 if ( $my_previous_date !== false ) {
@@ -1111,7 +1126,8 @@ class wpdev_booking {
             $is_can = apply_bk_filter('multiuser_is_user_can_be_here', true, $_GET['booking_type'] ); if ( !$is_can) { return ; }
         }
         echo '<div style="width:100%;">';
-        do_action('wpdev_bk_add_form',$bk_type, get_bk_option( 'booking_client_cal_count'));
+        do_action('wpdev_bk_add_form',$bk_type, get_bk_option( 'booking_client_cal_count'));        
+        //make_bk_action( 'wpdevbk_add_form', $bk_type , 12, 1, 'standard' , '', false, '{calendar months_num_in_row=4 width=100% cell_height=35px}'  );    //FixIn:6.0.1.6
         ?>
         <div style="float:left;border:none;margin:0px 0 10px 1px; color:#777;">            
             <fieldset>
@@ -1458,7 +1474,15 @@ class wpdev_booking {
             $booking_legend_text_for_item_pending   = apply_bk_filter('wpdev_check_for_active_language',  $booking_legend_text_for_item_pending );
             $booking_legend_text_for_item_approved  =  apply_bk_filter('wpdev_check_for_active_language', $booking_legend_text_for_item_approved );
 
+                        
             $text_for_day_cell = ( (0)?'&nbsp;':date('d') );
+            
+            $booking_legend_is_show_numbers = get_bk_option( 'booking_legend_is_show_numbers');     //FixIn:6.0.1.4            
+            if ( $booking_legend_is_show_numbers == 'Off' )
+                $text_for_day_cell = '&nbsp;';
+            else
+                $text_for_day_cell = date('d');
+            
             $my_result .= '<div class="block_hints datepick">';
             if ($booking_legend_is_show_item_available  == 'On') // __('Available' ,'booking')
                 $my_result .= '<div class="wpdev_hint_with_text"><div class="block_free datepick-days-cell"><a>'.$text_for_day_cell.'</a></div><div class="block_text">- '. $booking_legend_text_for_item_available.'</div></div>';
@@ -1797,8 +1821,23 @@ class wpdev_booking {
 
 
         $form = '<a name="bklnk'.$my_boook_type.'"></a><div id="booking_form_div'.$my_boook_type.'" class="booking_form_div">';
+        
+        // FixIn:6.0.1.5
+        $custom_params = array();
+        if (! empty($bk_otions)) {
+            $param ='\s*([name|value]+)=[\'"]{1}([^\'"]+)[\'"]{1}\s*'; // Find all possible options
+            $pattern_to_search='%\s*{([^\s]+)' . $param . $param .'}\s*[,]?\s*%';
+            preg_match_all($pattern_to_search, $bk_otions, $matches, PREG_SET_ORDER);
+            //debuge($matches);  
+            foreach ( $matches as $matche_value ) {
+                if ( $matche_value[1] == 'parameter' ) {
+                    $custom_params[ $matche_value[3] ]= $matche_value[5];
+                }
+            }
+        }
+        // FixIn:6.0.1.5
 
-        if(  $this->wpdev_bk_personal !== false  )   $form .= $this->wpdev_bk_personal->get_booking_form($my_boook_type, $my_booking_form);         // Get booking form
+        if(  $this->wpdev_bk_personal !== false  )   $form .= $this->wpdev_bk_personal->get_booking_form($my_boook_type, $my_booking_form, $custom_params);  // FixIn:6.0.1.5       // Get booking form
         else                                    $form .= $this->get_booking_form($my_boook_type);
 
         // Insert calendar into form
@@ -2296,7 +2335,7 @@ class wpdev_booking {
             add_bk_option( 'booking_legend_is_show_item_partially', 'On' );
             add_bk_option( 'booking_legend_text_for_item_partially', __('Partially booked' ,'booking') );
         }
-
+        add_bk_option( 'booking_legend_is_show_numbers', 'On' );                //FixIn:6.0.1.4
 
 
         // Create here tables which is needed for using plugin
@@ -2485,7 +2524,7 @@ class wpdev_booking {
                 delete_bk_option( 'booking_legend_is_show_item_partially' );
                 delete_bk_option( 'booking_legend_text_for_item_partially' );
             }
-
+            delete_bk_option( 'booking_legend_is_show_numbers' );               //FixIn:6.0.1.4
 
 
 
@@ -3131,4 +3170,3 @@ class wpdev_booking {
 
 }
 
-?>

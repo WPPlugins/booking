@@ -484,7 +484,8 @@ class WPBC_Google_Calendar {
         }
         
         $dates_comma = createDateRangeArray( date_i18n("d.m.Y", $start_date ), date_i18n("d.m.Y", $end_date ) ) ;
-        //$dates = wpdevbkGetDaysBetween($start_date, $end_date );
+        //$dates = wpdevbkGetDaysBetween($start_date, $end_date );        
+
 
         //$dates_comma = implode(', ', $dates);
         

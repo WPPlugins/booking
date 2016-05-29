@@ -378,7 +378,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
             $type_name = str_replace('[]','',$type_name);
             if ($bktype == substr( $type_name,  -1*$count_pos ) ) $type_name = substr( $type_name, 0, -1*$count_pos ); // $type_name = str_replace($bktype,'',$elemnts[1]);
 
-            if ( ($type_name == 'email') || ($type == 'email')  )               $email_adress = $value;
+            //if ( ($type_name == 'email') || ($type == 'email')  )               $email_adress = $value;                       //FixIn: 6.0.1.9
+            if ( ( ($type_name == 'email') || ($type == 'email')  ) && ( empty($email_adress) )   )    $email_adress = $value;  //FixIn: 6.0.1.9
             if ( ($type_name == 'coupon') || ($type == 'coupon')  )             $coupon_code = $value;
             if ( ($type_name == 'name') || ($type == 'name')  )                 $name_of_person = $value;
             if ( ($type_name == 'secondname') || ($type == 'secondname')  )     $secondname_of_person = $value;
@@ -1411,7 +1412,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
             $my_dates4emeil_check_in_out = explode(',',get_dates_str($res->booking_id));
 
             $my_check_in_date  = change_date_format($my_dates4emeil_check_in_out[0] );
-            $my_check_out_date = change_date_format($my_dates4emeil_check_in_out[ count($my_dates4emeil_check_in_out)-1 ] );
+            $my_check_out_date = change_date_format($my_dates4emeil_check_in_out[ count($my_dates4emeil_check_in_out)-1 ] );            
+            $my_check_out_plus1day = change_date_format( date_i18n( 'Y-m-d H:i:s',  strtotime( $my_dates4emeil_check_in_out[ count($my_dates4emeil_check_in_out)-1 ] . " +1 day" ) ) ); //FixIn: 6.0.1.11
             
             if ( ( isset($res->sync_gid) ) && (! empty($res->sync_gid)) ) {
                 $res->form .= "~text^sync_gid{$res->booking_type}^{$res->sync_gid}";
@@ -1425,6 +1427,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                                                          'dates'=> $my_dates_4_send,
                                                          'check_in_date' => $my_check_in_date,
                                                          'check_out_date' => $my_check_out_date,
+                                                         'check_out_plus1day' => $my_check_out_plus1day,            //FixIn: 6.0.1.11
                                                          'dates_count' => count($my_dates4emeil_check_in_out),
                                                          'cost' => (isset($res->cost))?wpdev_bk_cost_number_format($res->cost):'',
                                                          'siteurl' => htmlspecialchars_decode( '<a href="'.home_url().'">' . home_url() . '</a>'),
@@ -1454,8 +1457,10 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
             $mail_headers = "From: $mail_sender\n";
             $mail_headers .= "Content-Type: text/html\n";
 
+            // Check  about  sending email  to several  emails from  booking form.
+            $mail_recipients = check_for_several_emails_in_form( $mail_recipients, $res->form, $res->booking_type );     //FixIn: 6.0.1.9
 
-            if (strpos($mail_recipients, ',')!==false) {        $mail_recipients= explode(';', $mail_recipients);
+            if (strpos($mail_recipients, ',')!==false) {        $mail_recipients= explode(';', $mail_recipients);        //FixIn: 6.0.1.9
             } else if (strpos($mail_recipients, ';')!==false) { $mail_recipients= explode(';', $mail_recipients);
             } else {                                            $mail_recipients= array($mail_recipients); }
 
@@ -1529,6 +1534,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 
             $my_check_in_date  = change_date_format($my_dates4emeil_check_in_out[0] );
             $my_check_out_date = change_date_format($my_dates4emeil_check_in_out[ count($my_dates4emeil_check_in_out)-1 ] );
+            $my_check_out_plus1day = change_date_format( date_i18n( 'Y-m-d H:i:s',  strtotime( $my_dates4emeil_check_in_out[ count($my_dates4emeil_check_in_out)-1 ] . " +1 day" ) ) ); //FixIn: 6.0.1.11
 
             if ( ( isset($res->sync_gid) ) && (! empty($res->sync_gid)) ) {
                 $res->form .= "~text^sync_gid{$res->booking_type}^{$res->sync_gid}";
@@ -1542,6 +1548,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                                                          'dates'=> $my_dates_4_send,
                                                          'check_in_date' => $my_check_in_date,
                                                          'check_out_date' => $my_check_out_date,
+                                                         'check_out_plus1day' => $my_check_out_plus1day,            //FixIn: 6.0.1.11
                                                          'dates_count' => count($my_dates4emeil_check_in_out),
                                                          'cost' => (isset($res->cost))?wpdev_bk_cost_number_format($res->cost):'',
                                                          'siteurl' => htmlspecialchars_decode( '<a href="'.home_url().'">' . home_url() . '</a>'),
@@ -1569,8 +1576,10 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
             $mail_headers = "From: $mail_sender\n";
             $mail_headers .= "Content-Type: text/html\n";
 
+            // Check  about  sending email  to several  emails from  booking form.
+            $mail_recipients = check_for_several_emails_in_form( $mail_recipients, $res->form, $res->booking_type );     //FixIn: 6.0.1.9   
 
-            if (strpos($mail_recipients, ',')!==false) {        $mail_recipients= explode(';', $mail_recipients);
+            if (strpos($mail_recipients, ',')!==false) {        $mail_recipients= explode(';', $mail_recipients);        //FixIn: 6.0.1.9
             } else if (strpos($mail_recipients, ';')!==false) { $mail_recipients= explode(';', $mail_recipients);
             } else {                                            $mail_recipients= array($mail_recipients); }
 
@@ -1626,6 +1635,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 
         $my_check_in_date  = change_date_format($my_dates4emeil_check_in_out[0] );
         $my_check_out_date = change_date_format($my_dates4emeil_check_in_out[ count($my_dates4emeil_check_in_out)-1 ] );
+        $my_check_out_plus1day = change_date_format( date_i18n( 'Y-m-d H:i:s',  strtotime( $my_dates4emeil_check_in_out[ count($my_dates4emeil_check_in_out)-1 ] . " +1 day" ) ) ); //FixIn: 6.0.1.11
 
         $my_cost = apply_bk_filter('get_booking_cost_from_db', '', $booking_id);
         $my_cost = wpdev_bk_cost_number_format( $my_cost );
@@ -1638,6 +1648,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                                                      'dates'=> $my_dates_4_send,
                                                      'check_in_date' => $my_check_in_date,
                                                      'check_out_date' => $my_check_out_date,
+                                                     'check_out_plus1day' => $my_check_out_plus1day,            //FixIn: 6.0.1.11
                                                      'dates_count' => count($my_dates4emeil_check_in_out),
                                                      'cost' => $my_cost,
                                                      'siteurl' => htmlspecialchars_decode( '<a href="'.home_url().'">' . home_url() . '</a>'),
@@ -1660,7 +1671,10 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
         $mail_recipients =  $booking_form_show['email'];
         $mail_headers = "From: $mail_sender\nContent-Type: text/html\n";
 
-        if (strpos($mail_recipients, ',')!==false) {        $mail_recipients= explode(';', $mail_recipients);
+        // Check  about  sending email  to several  emails from  booking form.
+        $mail_recipients = check_for_several_emails_in_form( $mail_recipients, $formdata, $bktype );     //FixIn: 6.0.1.9   
+        
+        if (strpos($mail_recipients, ',')!==false) {        $mail_recipients= explode(';', $mail_recipients);       //FixIn: 6.0.1.9
         } else if (strpos($mail_recipients, ';')!==false) { $mail_recipients= explode(';', $mail_recipients);
         } else {                                            $mail_recipients= array($mail_recipients); }
 
@@ -1713,6 +1727,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 
         $my_check_in_date  = change_date_format($my_dates4emeil_check_in_out[0] );
         $my_check_out_date = change_date_format($my_dates4emeil_check_in_out[ count($my_dates4emeil_check_in_out)-1 ] );
+        $my_check_out_plus1day = change_date_format( date_i18n( 'Y-m-d H:i:s',  strtotime( $my_dates4emeil_check_in_out[ count($my_dates4emeil_check_in_out)-1 ] . " +1 day" ) ) ); //FixIn: 6.0.1.11
 
         $my_cost = apply_bk_filter('get_booking_cost_from_db', '', $booking_id);
         $my_cost = wpdev_bk_cost_number_format( $my_cost );
@@ -1725,6 +1740,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                                                      'dates'=> $my_dates_4_send,
                                                      'check_in_date' => $my_check_in_date,
                                                      'check_out_date' => $my_check_out_date,
+                                                     'check_out_plus1day' => $my_check_out_plus1day,            //FixIn: 6.0.1.11
                                                      'dates_count' => count($my_dates4emeil_check_in_out),
                                                      'cost' => $my_cost,
                                                      'siteurl' => htmlspecialchars_decode( '<a href="'.home_url().'">' . home_url() . '</a>'),
@@ -1822,10 +1838,11 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
             if ( strpos($mail_recipients,'[visitoremail]') !== false ) 
                 $mail_recipients = str_replace( '[visitoremail]', $wpbc_mail, $mail_recipients );
             else 
-                $mail_recipients =  $wpbc_mail;
+                $mail_recipients =  $wpbc_mail;  
             
-            
-            $mail_recipients = replace_bk_shortcodes_in_form($mail_recipients, $booking_form_show['_all_fields_'], true);
+           $mail_recipients = check_for_several_emails_in_form( $mail_recipients, $formdata, $bktype );     //FixIn: 6.0.1.9   
+           
+           $mail_recipients = replace_bk_shortcodes_in_form($mail_recipients, $booking_form_show['_all_fields_'], true);
             
             if ( strpos($mail_sender,'[visitoremail]') !== false ) 
                 $mail_sender = str_replace( '[visitoremail]', $wpbc_mail, $mail_sender );
@@ -1884,6 +1901,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 
         $my_check_in_date  = change_date_format($my_dates4emeil_check_in_out[0] );
         $my_check_out_date = change_date_format($my_dates4emeil_check_in_out[ count($my_dates4emeil_check_in_out)-1 ] );
+        $my_check_out_plus1day = change_date_format( date_i18n( 'Y-m-d H:i:s',  strtotime( $my_dates4emeil_check_in_out[ count($my_dates4emeil_check_in_out)-1 ] . " +1 day" ) ) ); //FixIn: 6.0.1.11
 
         $my_cost = apply_bk_filter('get_booking_cost_from_db', '', $booking_id);
         $my_cost = wpdev_bk_cost_number_format( $my_cost );
@@ -1896,6 +1914,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                                                      'dates'=> $my_dates_4_send,
                                                      'check_in_date' => $my_check_in_date,
                                                      'check_out_date' => $my_check_out_date,
+                                                     'check_out_plus1day' => $my_check_out_plus1day,            //FixIn: 6.0.1.11
                                                      'dates_count' => count($my_dates4emeil_check_in_out),
                                                      'cost' => $my_cost,
                                                      'siteurl' => htmlspecialchars_decode( '<a href="'.home_url().'">' . home_url() . '</a>'),
@@ -1920,7 +1939,10 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
         $mail_recipients =  $booking_form_show['email'];
         $mail_headers = "From: $mail_sender\nContent-Type: text/html\n";
 
-        if (strpos($mail_recipients, ',')!==false) {        $mail_recipients= explode(';', $mail_recipients);
+        // Check  about  sending email  to several  emails from  booking form.
+        $mail_recipients = check_for_several_emails_in_form( $mail_recipients, $formdata, $bktype );     //FixIn: 6.0.1.9   
+        
+        if (strpos($mail_recipients, ',')!==false) {        $mail_recipients= explode(';', $mail_recipients);       //FixIn: 6.0.1.9
         } else if (strpos($mail_recipients, ';')!==false) { $mail_recipients= explode(';', $mail_recipients);
         } else {                                            $mail_recipients= array($mail_recipients); }
 
@@ -1954,7 +1976,24 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
     }
 
 
-    
+    function check_for_several_emails_in_form( $mail_recipients, $formdata, $bktype ) {  // FixIn: 6.0.1.9
+
+        $possible_other_emails = explode('~',$formdata);
+        $possible_other_emails = array_map("explode", array_fill(0,count($possible_other_emails),'^'), $possible_other_emails);
+        $other_emails = array();
+        foreach ( $possible_other_emails as $possible_emails ) {
+            if (       ( $possible_emails[0] == 'email' ) 
+                    //&& ( $possible_emails[1] != 'email' . $bktype ) 
+                    && ( ! empty($possible_emails[2]) ) 
+                )
+                    $other_emails[]=$possible_emails[2];
+        }
+        if ( count( $other_emails ) > 1 ) {
+            $other_emails = implode(',',$other_emails);
+            $mail_recipients =  $other_emails;
+        }
+        return $mail_recipients;
+    }
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     //  D e b u g    f u n c t i o n s       ///////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -2418,7 +2457,9 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 
         $title = __('Bookings' ,'booking');
         $update_title = $title;
-        if ($update_count > 0) {
+        $is_user_activated = apply_bk_filter('multiuser_is_current_user_active',  true );           //FixIn: 6.0.1.17
+
+        if ( ( $update_count > 0 ) && ( $is_user_activated ) ){
             $update_count_title = "&nbsp;<span id='ab-updates' class='booking-count bk-update-count' >" . number_format_i18n($update_count) . "</span>" ; //id='booking-count'
             $update_title .= $update_count_title;
         }

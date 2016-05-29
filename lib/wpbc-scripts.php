@@ -33,11 +33,12 @@ function wpbc_define_js_vars( $where_to_load = 'both' ) {
     wp_localize_script('wpbc-global-vars', 'wpbc_global1', array(
           'wpbc_ajaxurl'         => admin_url( 'admin-ajax.php' )
         , 'wpdev_bk_plugin_url'  => plugins_url( '' , WPDEV_BK_FILE )                                                     
-        , 'wpdev_bk_today'       => 'new Array( parseInt('. intval(date_i18n('Y')) 
-                                                .'), parseInt('. intval(date_i18n('m')) 
-                                                .'), parseInt('. intval(date_i18n('d'))
-                                                .'), parseInt('. intval(date_i18n('H'))
-                                                .'), parseInt('. intval(date_i18n('i')).') )'
+        , 'wpdev_bk_today'       => '['     . intval(date_i18n('Y'))            //FixIn:6.1
+                                        .','. intval(date_i18n('m')) 
+                                        .','. intval(date_i18n('d'))
+                                        .','. intval(date_i18n('H'))
+                                        .','. intval(date_i18n('i'))
+                                    .']'
         , 'visible_booking_id_on_page' => '[]'
         , 'booking_max_monthes_in_calendar' => get_bk_option( 'booking_max_monthes_in_calendar')
         , 'user_unavilable_days' => '['. ( ( get_bk_option( 'booking_unavailable_day0') == 'On' ) ? '0,' : '' )

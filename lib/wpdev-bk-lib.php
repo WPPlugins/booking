@@ -95,13 +95,20 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
         }
 
 
-        if ($wpdevbk_saved_filter !== false) {
+        if (     ($wpdevbk_saved_filter !== false) 
+              && ($_REQUEST['view_mode'] == 'vm_listing')                       //FixIn: 6.0.1.14
+            ){
 
             $wpdevbk_saved_filter = str_replace('admin.php?', '', $wpdevbk_saved_filter);
             $wpdevbk_saved_filter = explode('&',$wpdevbk_saved_filter);
             
             foreach ($wpdevbk_saved_filter as $bkfilter) {
                 $bkfilter_key_value = explode('=',$bkfilter);
+                if ( ! isset( $bkfilter_key_value[1] ) ) {                              //FixIn: 6.0.1.13
+                    $bkfilter_key_value[1] = '';
+                }           
+                
+                
                 if ( ! in_array($bkfilter_key_value[0], $exclude_options_from_saved_params) ) { // Exclude some parameters from the saved Default parameters - the values of these parameters are loading from General Booking Settings page or from the request.
                     $wpdevbk_filter_params[ $bkfilter_key_value[0] ] = trim($bkfilter_key_value[1]);
                 }
@@ -649,6 +656,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
     function wpdevbk_booking_view_mode_buttons() {        
         $selected_view_mode = $_REQUEST['view_mode'];
         $bk_admin_url = get_params_in_url( array('view_mode','wh_booking_id','page_num') );
+        $bk_admin_timeline_url = get_params_in_url( array(), array( 'page', 'tab', 'tab_cvm', 'wh_booking_type', 'scroll_start_date', 'scroll_month', 'view_days_num'  ) ); //FixIn: 6.0.1.14
 
         ?><div id="booking-listing-view-mode-buttons" class="btn-group btn-group-vertical" data-toggle="buttons-radio">
                 <a id="btn_vm_listing" rel="tooltip" data-original-title="<?php  _e('Booking Listing' ,'booking'); ?>"  
@@ -657,7 +665,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                    ><i class="icon-align-justify"></i></a>
                 <a id="btn_vm_calendar" rel="tooltip" data-original-title="<?php  _e('Calendar Overview' ,'booking'); ?>"  
                    class="tooltip_bottom  button button-secondary" <?php if ($selected_view_mode=='vm_calendar') { echo ' data-toggle="button" ' ; } ?>                    
-                   href="<?php echo $bk_admin_url . '&view_mode=vm_calendar'; ?>" onclick="javascript:;"  
+                   href="<?php echo $bk_admin_timeline_url . '&view_mode=vm_calendar'; ?>" onclick="javascript:;"  
                    ><i class="icon-calendar"></i></a>
             </div>
             <script type="text/javascript">
