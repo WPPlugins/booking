@@ -75,7 +75,7 @@ function init_datepick_cal(bk_type,  date_approved_par, my_num_month, start_day_
             if(typeof( prices_per_day  ) !== 'undefined')
                 if(typeof(  prices_per_day[bk_type] ) !== 'undefined')
                     if(typeof(  prices_per_day[bk_type][class_day] ) !== 'undefined') {
-                        additional_class += ' rate_'+prices_per_day[bk_type][class_day];
+                        additional_class += (' rate_'+prices_per_day[bk_type][class_day]).replace('.','_');
                     }
 
             // define season filter names as classes
@@ -582,7 +582,7 @@ function mybooking_submit( submit_form , bk_type, wpdev_active_locale){
             }
 
 
-            // Recheck for max num. available visitors selection
+            // Recheck for max num. available visitors selection          
             if ( element.name == ('visitors'+bk_type) )
                 if( typeof( is_max_visitors_selection_more_than_available ) == 'function' )
                     if ( is_max_visitors_selection_more_than_available( bk_type, inp_value, element ) )
@@ -668,30 +668,71 @@ function mybooking_submit( submit_form , bk_type, wpdev_active_locale){
     }  // End Fields Loop
 
 
-    // Recheck Times
-    if( typeof( is_this_time_selections_not_available ) == 'function' )
-        if ( is_this_time_selections_not_available( bk_type, submit_form.elements ) )
-            return;
+    //FixIn:6.1.1.3
+    if( typeof( is_this_time_selections_not_available ) == 'function' ) {
+        
+        if ( document.getElementById('date_booking' + bk_type).value == '' )  {         // Primary calendar not selected.    
 
+            if ( document.getElementById('additional_calendars' + bk_type ) != null ) { // Checking additional calendars.
 
-    if (document.getElementById('calendar_booking'+bk_type) != null ) {
-        var inst = jQuery.datepick._getInst(document.getElementById('calendar_booking'+bk_type));
-        if (bk_days_selection_mode == 'dynamic') 
-            if (bk_2clicks_mode_days_min != undefined) {
-                if(typeof( check_conditions_for_range_days_selection_for_check_in ) == 'function') { 
-                    var first_date  = get_first_day_of_selection(document.getElementById('date_booking' + bk_type).value);                  
-                    var date_sections = first_date.split("."); 
-                    var selceted_first_day = new Date;       
-                    selceted_first_day.setFullYear( parseInt(date_sections[2]-0) ,parseInt(date_sections[1]-1), parseInt(date_sections[0]-0) );
-                    check_conditions_for_range_days_selection_for_check_in(selceted_first_day, bk_type); 
-                } 
-                if (inst.dates.length < bk_2clicks_mode_days_min ) {
-                    alert(message_verif_selectdts);
-                    return;
+                var id_additional_str = document.getElementById('additional_calendars' + bk_type).value; //Loop have to be here based on , sign
+                var id_additional_arr = id_additional_str.split(',');
+                var is_times_dates_ok = false;
+                for ( var ia=0;ia<id_additional_arr.length;ia++ ) {
+                    if (
+                            ( document.getElementById('date_booking' + id_additional_arr[ia] ).value != '' ) 
+                         && ( ! is_this_time_selections_not_available( id_additional_arr[ia], submit_form.elements ) )
+                       ){
+                        is_times_dates_ok = true;
+                    }
+                }
+                if ( ! is_times_dates_ok ) return;
+            }
+        } else {                                                                        //Primary calendar selected.
+            if ( is_this_time_selections_not_available( bk_type, submit_form.elements ) )
+                return;            
+        }
+    }
+    if (bk_days_selection_mode == 'dynamic') {
+        // Get ID of calendars,  where selected dates.                              //FixIn:6.1.1.5
+        var selected_dates_cal_id = [];
+        if ( document.getElementById('date_booking' + bk_type).value != '' )  
+            selected_dates_cal_id[selected_dates_cal_id.length] = bk_type;    
+        if ( document.getElementById('additional_calendars' + bk_type) != null ) {  // Checking according additional calendars.
+
+            var id_additional_str = document.getElementById('additional_calendars' + bk_type).value; //Loop have to be here based on , sign
+            var id_additional_arr = id_additional_str.split(',');
+            var is_all_additional_days_unselected = true;
+            for (var ia=0;ia<id_additional_arr.length;ia++) {
+                if (document.getElementById('date_booking' + id_additional_arr[ia] ).value != '' ) {
+                    selected_dates_cal_id[selected_dates_cal_id.length] = id_additional_arr[ia];
                 }
             }
-    }
+        }     
+        for( var ci = 0; ci < selected_dates_cal_id.length; ci++) {
+            var abk_type = selected_dates_cal_id[selected_dates_cal_id.length]
+            if (document.getElementById('calendar_booking'+abk_type) != null ) {
+                var inst = jQuery.datepick._getInst(document.getElementById('calendar_booking'+abk_type));
 
+                    if (bk_2clicks_mode_days_min != undefined) {
+                        if(typeof( check_conditions_for_range_days_selection_for_check_in ) == 'function') { 
+                            var first_date  = get_first_day_of_selection(document.getElementById('date_booking' + abk_type).value);                  
+                            var date_sections = first_date.split("."); 
+                            var selceted_first_day = new Date;       
+                            selceted_first_day.setFullYear( parseInt(date_sections[2]-0) ,parseInt(date_sections[1]-1), parseInt(date_sections[0]-0) );
+                            check_conditions_for_range_days_selection_for_check_in(selceted_first_day, abk_type); 
+                        } 
+                        if (inst.dates.length < bk_2clicks_mode_days_min ) {
+
+                            showMessageUnderElement( '#date_booking' + abk_type, message_verif_selectdts, '');                             
+                            makeScroll('#calendar_booking' + abk_type);            // Scroll to the calendar    
+                            return;
+                        }
+                    }
+            }
+        }
+    }
+    
     // Cpatch  verify
     var captcha = document.getElementById('wpdev_captcha_challenge_' + bk_type);
 
@@ -724,8 +765,13 @@ function form_submit_send( bk_type, formdata, captcha_chalange, user_captcha ,wp
         if (is_send_emeils) is_send_emeils = 1;
         else                is_send_emeils = 0;
     }
-    send_ajax_submit(bk_type,formdata,captcha_chalange,user_captcha,is_send_emeils,my_booking_hash,my_booking_form,wpdev_active_locale   ); // Ajax sending request
-
+    if ( document.getElementById('date_booking' + bk_type).value != '' )        //FixIn:6.1.1.3
+        send_ajax_submit(bk_type,formdata,captcha_chalange,user_captcha,is_send_emeils,my_booking_hash,my_booking_form,wpdev_active_locale   ); // Ajax sending request
+    else {
+        jQuery('#booking_form_div' + bk_type ).hide();
+        jQuery('#submiting' + bk_type ).hide();        
+    }
+        
     var formdata_additional_arr;
     var formdata_additional;
     var my_form_field;

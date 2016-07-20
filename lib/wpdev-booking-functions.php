@@ -406,7 +406,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
                             //$checkbox_value[ str_replace('[]','',(string) $element_name) ] = 'checkbox';
                     }
 
-                $value = $value .' ' . '['. $type_name .']';
+                $value = '['. $type_name .']';                                  //FixIn: 6.1.1.14
+                //$value = $value .' ' . '['. $type_name .']';              
             }
 
             if ( ( $type == 'select-one') || ( $type == 'select-multiple' ) ) { // add all select box selected items to return array
@@ -433,9 +434,9 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
             $booking_form_show = str_replace( '['. $type_name .']', $value ,$booking_form_show);
         }
 
-
+//debuge($booking_form_show, $all_fields_array_without_types);
         // Remove all shortcodes, which is not replaced early.
-        $booking_form_show = preg_replace ('/[\s]{0,}\[[a-zA-Z0-9.,-_]{0,}\][\s]{0,}/', '', $booking_form_show);
+        // $booking_form_show = preg_replace ('/[\s]{0,}\[[a-zA-Z0-9.,-_]{0,}\][\s]{0,}/', '', $booking_form_show);  //FixIn: 6.1.1.4
 
         if (! isset($all_fields_array_without_types[ 'booking_resource_id'  ])) $all_fields_array_without_types[ 'booking_resource_id'  ] = $bktype;
         if (! isset($all_fields_array_without_types[ 'resource_id'  ]))         $all_fields_array_without_types[ 'resource_id'  ] = $bktype;
@@ -448,6 +449,15 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
             if (! isset($all_fields_array_without_types[  $key_param  ]))            $all_fields_array_without_types[ $key_param  ] = $value_param;
         }
 
+        
+        foreach ( $all_fields_array_without_types as $key_param=>$value_param) {                                  //FixIn: 6.1.1.4
+            if ( ! is_object( $value_param ) )
+                $booking_form_show = str_replace( '['. $key_param .']', $value_param ,$booking_form_show);
+        }
+        // Remove all shortcodes, which is not replaced early.
+        $booking_form_show = preg_replace ('/[\s]{0,}\[[a-zA-Z0-9.,-_]{0,}\][\s]{0,}/', '', $booking_form_show);  //FixIn: 6.1.1.4
+        
+        
         $return_array =   array('content' => $booking_form_show,
                                 'email' => $email_adress,
                                 'name' => $name_of_person,
@@ -1377,8 +1387,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
         $wpbc_email_return_path = new wpbc_email_return_path();
         
         // $mail_recipient = str_replace( '"', '', $mail_recipient );           //FixIn:5.4.3
-        
-        @wp_mail($mail_recipient, $mail_subject, $mail_body, $mail_headers);
+        if ( ! wpdev_bk_is_this_demo() )                                        //FixIn:6.1.1.19
+            @wp_mail($mail_recipient, $mail_subject, $mail_body, $mail_headers);
         
         unset( $wpbc_email_return_path );
     }
@@ -1782,19 +1792,25 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 
             $wpbc_mail = '"' . ((empty($wpbc_email_title))?__('Booking system' ,'booking'):$wpbc_email_title) . '" '    
                          . '<'.$booking_form_show['email'].'>';
+ 
+//            $wpbc_mail = '"' . ((empty($wpbc_email_title))?__('Booking system' ,'booking'):$wpbc_email_title) . '" '   
+//                         . '<your_email@server.com>';            
             
             $mail_sender = str_replace('[visitoremail]',$wpbc_mail,$mail_sender);
         }
         $mail_sender = replace_bk_shortcodes_in_form($mail_sender, $booking_form_show['_all_fields_'], true);
         
         $mail_headers = "From: $mail_sender\nContent-Type: text/html\n";
-//        $mail_headers = "From: $mail_sender\n";
-//        preg_match('/<(.*)>/', $mail_sender, $simple_email_matches );
-//        $reply_to_email = ( count( $simple_email_matches ) > 1 ) ? $simple_email_matches[1] : $mail_sender;
-//        $mail_headers .= 'Reply-To: ' . $reply_to_email . "\n";        
-//        $mail_headers .= 'X-Sender: ' . $reply_to_email . "\n";
-//        $mail_headers .= 'Return-Path: ' . $reply_to_email . "\n";
-//        $mail_headers .= 'Content-type: text/html; charset=' . get_option( 'blog_charset' ) . "\n";
+        
+//$mail_headers = "From: $mail_sender\n";
+//preg_match('/<(.*)>/', $mail_sender, $simple_email_matches );
+//$reply_to_email = ( count( $simple_email_matches ) > 1 ) ? $simple_email_matches[1] : $mail_sender;
+//$mail_headers .= 'Reply-To: ' . $booking_form_show['email'] . "\n"; 
+//$mail_headers .= 'Reply-To: ' . $booking_form_show['email'] . "\n";        
+//$mail_headers .= 'X-Sender: ' . $reply_to_email . "\n";
+//$mail_headers .= 'Return-Path: ' . $reply_to_email . "\n";
+//$mail_headers .= 'Content-type: text/html; charset=' . get_option( 'blog_charset' ) . "\n";
+//debuge(  htmlentities( $mail_headers ) );
 
         if (strpos($mail_recipients, ',')!==false) {        $mail_recipients= explode(',', $mail_recipients);
         } else if (strpos($mail_recipients, ';')!==false) { $mail_recipients= explode(';', $mail_recipients);
@@ -2382,7 +2398,9 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 
           if  (wpbc_is_field_in_table_exists('booking','is_new') == 0)  return 0;  // do not created this field, so return 0
 
-          $sql_req = "SELECT bk.booking_id FROM {$wpdb->prefix}booking as bk WHERE  bk.is_new = 1" ;
+          $trash_bookings = ' AND bk.trash != 1 ';                                //FixIn: 6.1.1.10  - check also  below usage of {$trash_bookings}
+          
+          $sql_req = "SELECT bk.booking_id FROM {$wpdb->prefix}booking as bk WHERE  bk.is_new = 1 {$trash_bookings} " ;
 
           $sql_req = apply_bk_filter('get_sql_for_checking_new_bookings', $sql_req );
           $sql_req = apply_bk_filter('get_sql_for_checking_new_bookings_multiuser', $sql_req );
@@ -2422,7 +2440,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 
 
     function wpdev_bk_is_this_demo(){
-        //  return true;
+//return true;
         if  (
                 ( strpos($_SERVER['SCRIPT_FILENAME'],'wpbookingcalendar.com') !== FALSE ) ||
                 ( strpos($_SERVER['HTTP_HOST'],'wpbookingcalendar.com') !== FALSE )

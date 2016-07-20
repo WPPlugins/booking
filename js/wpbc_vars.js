@@ -60,6 +60,7 @@ if (typeof wpbc_global3 !== 'undefined') {
     var bk_2clicks_mode_days_max        = parseInt( wpbc_global3.bk_2clicks_mode_days_max ); 
     var bk_2clicks_mode_days_specific   = wpbc_define_var( wpbc_global3.bk_2clicks_mode_days_specific ); 
     var bk_2clicks_mode_days_start      = wpbc_define_var( wpbc_global3.bk_2clicks_mode_days_start ); 
+    var message_checkinouttime_error    = wpbc_global3.message_checkinouttime_error;                            //FixIn:6.1.1.1
     var message_starttime_error         = wpbc_global3.message_starttime_error; 
     var message_endtime_error           = wpbc_global3.message_endtime_error; 
     var message_rangetime_error         = wpbc_global3.message_rangetime_error; 

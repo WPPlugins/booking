@@ -4,7 +4,7 @@ Donate link: http://wpbookingcalendar.com/buy/
 Tags: booking calendar, availability calendar, event calendar, booking system, booking form, reservation, events, appointment, availability, schedule, calendar, contact form
 Requires at least: 3.3
 Tested up to: 4.5
-Stable tag: 6.1
+Stable tag: 6.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -152,6 +152,22 @@ If you have any further questions, please fill free to <a href="mailto:support@w
 11. **Calendar Skins**. Select calendar skin for better fitting to your web-site design.
 
 == Changelog ==
+= 6.2 =
+- Features and issue fixings in All versions:
+ * **New** Moving bookings to trash instead of complete deleting.
+ * **New** Ability to restore bookings from Trash. 
+ * **Translation** Updated Croatian  translation [99% Completed] by Danijel Prebeg
+ * **Fix** showing warning during managing Booking Calendar widget in "Customizer". Issue was relative to  WordPress 4.5 update (fix:6.1.1.11)
+- Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
+ * **New** Extend booking dates/times interval to extra hours or days. Useful for adding cleaning time, or any other service time. *(Business Medium/Large, MultiUser)*
+ * **Improvement** ability to use [booking_id], [resource_title] shortcodes in the Content of booking fields data form  at Booking > Settings > Fields page,  for ability to  show booking ID and booking resources in payment summary.  *(Business Small/Medium/Large, MultiUser)*
+ * **Improvement** ability to book dates in additional calendar(s), without selection  date(s) in main calendar, if used several calendars of different booking resources and only  1 booking form. Restriction  in this case the "payment summary"  after booking is not showing.  *(Business Medium/Large, MultiUser)*
+ * **Improvement** resolve issue of not showing available day(s), if all start time (example of shortcode in booking form: [select starttime "11:00" "13:00" "15:00"]) have booked for this specific day(s) (fix:6.1.1.6). *(Business Small/Medium/Large, MultiUser)*
+ * **Improvement** Added search  users form  at the Settings Users page. (fix:6.1.1.6). *(MultiUser)*
+ * **Fix** Ability to edit bookings, that belong to the "child booking resources",  when activated option "visitors apply to capacity". If you will edit of booking, this booking editing is belonging to calendar of parent booking resources with  specific capacity. *(Business Large, MultiUser)*
+ * **Fix** issue of not ability to add "Valuation days" cost settings in some servers,  because of conflict.  *(Business Medium/Large, MultiUser)*
+ * **Fix** issue of not ability to submit booking form,  when using [bookingform ...] shortcode. (fix:6.1.1.16) *(Business Large, MultiUser)*
+
 = 6.1 =
 - Features and issue fixings in All versions:
  * **New** Display or hide **"Today date number"** in legend cells under calendar.
@@ -336,37 +352,37 @@ If you have any further questions, please fill free to <a href="mailto:support@w
 For more information, see the [full release notes](http://wpbookingcalendar.com/changelog/).
 
 == Upgrade Notice ==
-= 6.1 =
-Advanced legend items configuration. Smarter showing past bookings in time-line. Advanced search availability functionality (in paid versions).
+= 6.2 =
+Moving bookings to trash instead of complete deleting. Extend booking dates/times interval to extra hours or days (in paid versions).
 
 == Languages ==
 
 Plugin supports following languages:
 
 - English
-- German [100% Completed]
-- French [100% Completed]
-- Norwegian [100% Completed]
-- Swedish [100% Completed]
-- Spanish [100% Completed]
-- Dutch [100% Completed]
-- Greece [100% Completed]
-- Polish [100% Completed] 
-- Ukrainian [100% Completed]
-- Russian [100% Completed]
-- Danish [100% Completed]
-- Czech [100% Completed]
-- Slovak [100% Completed]
-- Italian [100% Completed]
-- Hungarian [100% Completed]
-- Finnish [100% Completed]
-- Turkish [100% Completed]
-- Catalan [99% Completed]
-- Portugal [99% Completed]
+- German [99% Completed]
+- French [99% Completed]
+- Norwegian [99% Completed]
+- Swedish [99% Completed]
+- Spanish [99% Completed]
+- Dutch [99% Completed]
+- Greece [99% Completed]
+- Polish [99% Completed] 
+- Ukrainian [99% Completed]
+- Russian [99% Completed]
+- Danish [99% Completed]
+- Czech [99% Completed]
+- Slovak [99% Completed]
+- Italian [99% Completed]
+- Hungarian [99% Completed]
+- Finnish [99% Completed]
+- Turkish [99% Completed]
 - Croatian [99% Completed]    
-- Bulgarian [99% Completed]
-- Brazilian Portuguese [94% Completed]    
-- Hebrew [17% Completed]
+- Catalan [98% Completed]
+- Portugal [98% Completed]
+- Bulgarian [98% Completed]
+- Brazilian Portuguese [93% Completed]    
+- Hebrew [16% Completed]
 - Belarusian [11% Completed]
 
 

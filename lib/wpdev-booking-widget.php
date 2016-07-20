@@ -50,6 +50,7 @@ class BookingWidget extends WP_Widget {
             make_bk_action('wpdevbk_add_form', $booking_widget_type , $booking_widget_calendar_count, true, $my_booking_form_name );
             
         } else {
+            echo "<div id='calendar_booking_unselectable" . $booking_widget_type . "'></div>";          //FixIn: 6.1.1.13
             do_action('wpdev_bk_add_calendar', $booking_widget_type , $booking_widget_calendar_count);
         }
 

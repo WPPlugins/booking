@@ -350,46 +350,44 @@ class WPBC_Welcome {
             <?php 
          
             $this->show_col_section( array( 
-                                          array( 'h4'   => 'Customization of legend items under calendar',
-                                                 'text' => 'Display or hide **"Today date number"** in legend cells under calendar.' ,
-                                              
-                                              'img'  => '6.1/booking-calendar-legend-items.png', 'img_style'=>'margin-top:20px;width: 99%;') 
+                                            array(        
+                                              'img'  => '6.2/trash-booking.png', 'img_style'=>'margin-top:20px;width: 99%;') 
+
+                                          , array( 'h4'   => 'Move bookings to trash instead of complete deleting.',
+                                                 'text' => 'From now you can **move** your bookings to **trash** instead of complete deleting. Its will **make booking dates as available** in calendar and you will not lose this booking info, if you will need it later. Also you can **restore** specific **booking** from trash or **complete delete** it.' ,
+                                          )
                 
-                                        , array( 'h4'   => 'Faster check actual bookings',
-                                                 'text' => 'Showing *past bookings "darker"*, than actual bookings at TimeLine' , 
-                                                  'img'  => '6.1/booking-calendar-timeline.png', 'img_style'=>'margin-top:20px;width: 99%;' ) 
                                               
                                         ) 
                                     );  
             
             $this->show_separator();
-            
+/*            
             $this->show_col_section( array( 'h3'   => 'Updated Translations', 
                                         array(  //'h4'   => 'Updated Translations', 
                                                 'text' =>  '<ul>
-                                                                <li style="margin-left: 0.5em;">New **Turkish** by EMİNA MESİNOVİC</li>
+                                                                <li style="margin-left: 0.5em;">**Croatian** by Danijel Prebeg</li>
+                                                                <li style="margin-left: 0.5em;">**Turkish** by EMİNA MESİNOVİC</li>
                                                                 <li style="margin-left: 0.5em;">**German** by Peter Wegmann and Christian</li>
                                                                 <li style="margin-left: 0.5em;">**French** by Laurent Thiry and Terry Atkinson</li>
                                                                 <li style="margin-left: 0.5em;">**Italian** by Fabrizio Pecorelli</li>
                                                                 <li style="margin-left: 0.5em;">**Spanish** by Juan C and Juan García Piosa</li>
-                                                                <li style="margin-left: 0.5em;">**Finnish** by Turo Numminen and Peter Grönberg</li>
-                                                                
-                                                                
+                                                                <li style="margin-left: 0.5em;">**Dutch** by Wim Bommerez</li>
                                                             </ul>'                                                     
                                               ), 
                                         array(  //'h4'  => '', 
                                                  'text' => '<ul>
-                                                                <li style="margin-left: 0.5em;">**Dutch** by Wim Bommerez</li>
+                                                                <li style="margin-left: 0.5em;">**Finnish** by Turo Numminen and Peter Grönberg</li>
                                                                 <li style="margin-left: 0.5em;">**Danish** by Ib H. Rasmussen</li>
                                                                 <li style="margin-left: 0.5em;">**Swedish** by Mikael Göransson and Jan Österling</li>
                                                                 <li style="margin-left: 0.5em;">**Norwegian** by Håvard Hasli</li>
                                                                 <li style="margin-left: 0.5em;">**Czech** by Ales Dlask</li> 
-                                                                <li style="margin-left: 0.5em;">**Hungarian** by István Vincze</li>
                                                                 
                                                             </ul>'                                                     
                                                ),
                                         array(  //'h4'   => '', 
                                                   'text' => '<ul>
+                                                                <li style="margin-left: 0.5em;">**Hungarian** by István Vincze</li>
                                                                 <li style="margin-left: 0.5em;">**Greece** by Dimitris Amanatiadis</li>
                                                                 <li style="margin-left: 0.5em;">**Ukrainian**</li>
                                                                 <li style="margin-left: 0.5em;">**Russian**</li>                                                                
@@ -435,6 +433,39 @@ class WPBC_Welcome {
             
             ?><h2 style='font-size: 1.8em;line-height: 1.3em;margin-top:40px;'>New features in Premium versions of Booking Calendar</h2><?php 
             
+         
+            $this->show_col_section( array( 
+                                          array( 'h4'   => 'Extend booking dates/times interval to extra hours or days.',
+                                                 'text' => 'You can define **extra minutes / hours** or even **dates before** and/or **after  bookings** to set as **unavailable time in calendar**. Its useful for adding **cleaning** time, or any other service time,  which  required before or after  the booking. <br>*(Business Medium/Large, MultiUser)*' ,
+                                          ),   array(     
+                                              'img'  => '6.2/cleaning-time.png', 'img_style'=>'margin-top:20px;width: 99%;') 
+                
+                                              
+                                        ) 
+                                    );  
+            
+            $this->show_separator();
+            
+            $this->show_col_section( array( 'h3'   => 'Under the Hood', 
+                                        array(  
+'text' => '<ul>'
+    . '<li style="margin-left: 0.5em;">' . '**Improvement** Ability to use <code>[booking_id]</code>, <code>[resource_title]</code> shortcodes in the Content of booking fields data form  at Booking &gt; Settings &gt; Fields page,  for ability to  show booking ID and booking resources in payment summary.  *(Business Small/Medium/Large, MultiUser)*' . '</li>'
+    . '<li style="margin-left: 0.5em;">' . '**Improvement** Resolved issue of not showing available day(s), if all start times have booked for this specific day(s). (Example of shortcode in booking form: <code>[select starttime "11:00" "13:00" "15:00"]</code>). *(Business Small/Medium/Large, MultiUser)*' . '</li>'    
+. '</ul>'
+                                               ), 
+                                        array(  
+'text' => '<ul>'
+    . '<li style="margin-left: 0.5em;">' . '**Improvement** Ability to book dates in additional calendar(s), without selection  date(s) in main calendar, if used several calendars of different booking resources and only  1 booking form. Restriction  in this case the "payment summary"  after booking is not showing.  *(Business Medium/Large, MultiUser)*' . '</li>'    
+    . '<li style="margin-left: 0.5em;">' . '**Improvement** Added search  users form  at the Settings Users page. *(MultiUser)*' . '</li>'
+. '</ul>'                                            
+                                               )   
+                                        ) 
+                                    );
+            
+            $this->show_separator();
+
+            ?><h2 style='font-size: 1.8em;line-height: 1.3em;margin-top:40px;'>Other</h2><?php 
+             
             $this->show_col_section( array( 
                                 array(  'img'  => '6.1/booking-calendar-search-availability.png', 'img_style'=>'margin-top:20px;width:99%;margin-left:1%;' ) 
                             ,   array(  'h4'   => 'Advanced search availability functionality',
@@ -451,7 +482,7 @@ class WPBC_Welcome {
                         ); 
  
             $this->show_separator();
-            
+/*            
             $this->show_col_section( array( 'h3'   => 'Under the Hood', 
                                         array(  
 'text' => '<ul>'
@@ -1482,4 +1513,3 @@ printf( __( 'Need even more functionality? Check %s higher versions %s','booking
 </div> 
 <?php
 }
-?>
