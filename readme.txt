@@ -1,10 +1,10 @@
 === Booking Calendar ===
 Contributors: wpdevelop
 Donate link: http://wpbookingcalendar.com/buy/
-Tags: booking calendar, availability calendar, event calendar, booking system, booking form, reservation, events, appointment, availability, schedule, calendar, contact form
-Requires at least: 3.3
-Tested up to: 4.6
-Stable tag: 6.2.2
+Tags: booking calendar, availability calendar, timeline, booking system, booking form, reservation, events, appointment, availability, schedule, calendar, contact form
+Requires at least: 4.0
+Tested up to: 4.7
+Stable tag: 7.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,7 @@ Booking Calendar plugin - is the ultimate booking system for online reservation 
 == Description ==
 Booking Calendar plugin will enable **online booking services** for your site.
 It's highly supported, *oldest ([since 2009](http://wpbookingcalendar.com/changelog/)) booking wordpress plugin* with **intuitive interface** and **flexible functionality**, which is possible to use in wide range of businesses.
->[Plugin Homepage](http://wpbookingcalendar.com/ "Booking Calendar Homepage") | [Overview](http://wpbookingcalendar.com/overview/ "Overview") | [Features](http://wpbookingcalendar.com/features/ "Features") | [Support Forum](http://wpbookingcalendar.com/support/ "Support") | [Premium Demos](http://wpbookingcalendar.com/demo/ "Live Demos of Premium versions")
+>[Plugin Homepage](http://wpbookingcalendar.com/ "Booking Calendar Homepage") | [Features](http://wpbookingcalendar.com/features/ "Features") | [Support Forum](http://wpbookingcalendar.com/support/ "Support") | [FAQ](http://wpbookingcalendar.com/faq/ "FAQ on Plugin site") | [Premium Demos](http://wpbookingcalendar.com/demo/ "Live Demos of Premium versions")
 
 Your website visitors can **check availability** of **property** *(like apartment, house, hotel room, etc.)* or any **service** you offer and **make a booking** in a minute.
 
@@ -45,8 +45,9 @@ Booking Calendar is built to work out of the box. Just activate it and insert bo
    
 **Make New Bookings on Client side.**  
 
-- Make bookings in **friendly booking interface** - select the date(s) and fill form fields.
+- Make bookings in **friendly booking interface** - select the date(s) and fill booking form fields.
 - **Prevent of double booking** for already reserved days (1 booking per 1 day) or **allow multiple (unlimited) bookings per same day** in same calendar.
+- **New**. **Timeline** - Glance booking checking for a year (3 months or month), at front-end side of your website.
 - Booking form and calendar support fully **responsive design** that looks great on any device.
 
 **Manage your Bookings in Admin Panel.**  
@@ -77,7 +78,8 @@ Booking Calendar is built to work out of the box. Just activate it and insert bo
 
 **Set different parameters.**  
 
-- Possibility to **change labels** near the each form field.
+- **New**. Manage **unlimited form fields** in your booking form.
+- **Change labels** near the each booking form field.
 - **Activate** or **deactivate** the specific form **fields**.
 - Set Specific **field(s) as required** in your booking form.
 - **Validations of required fields** and correct entering email.
@@ -86,7 +88,7 @@ Booking Calendar is built to work out of the box. Just activate it and insert bo
 
 **And a little more.**  
 
-- **Easy integration into posts/pages**, using new TinyMCE button in the edit toolbar.
+- **Easy integration into posts/pages**, of Booking Calendar shortcodes by using friendly insertion dialog.
 - Plugin is **widget ready** so you can easily add a calendar or booking form to site sidebar.
 - **Multi language** support. *(Check all available languages at this [page](http://wordpress.org/extend/plugins/booking/other_notes/ "Translations")).*
 
@@ -94,11 +96,11 @@ Booking Calendar is built to work out of the box. Just activate it and insert bo
 And **much, much more**... *Please check ton of features in [premium versions](http://wpbookingcalendar.com/features/ "Booking Calendar Features list") of plugin.*
 
    
-= BOOKING CALENDAR IS GREATE FOR: =
+= BOOKING CALENDAR IS GREAT FOR: =
 Booking Calendar is used by thousands of users. Whether you're operating a big hotel with hundreds of rooms, or you're a sole business owner, which need to automatize the bookings for your service, we have you in mind.  
 
 - Resource scheduling (bed & breakfast, cottages, hotel rooms, houses, apartments etc).
-- Equipment rentals (cars, bikes, computers, hi-fi technics, pools, etc).
+- Equipment rentals (cars, bikes, computers, technics, pools, etc).
 - Client scheduling (photographers, lawyers, beauty salons, spas, massage therapists).
 - Meeting scheduling (coaching, phone advice).
 - Event scheduling (conference, course, fitness center, yoga class, gym).
@@ -128,8 +130,12 @@ If you're unclear about the installation process, check out our [HELP](http://wp
 **Important notice:** Because of changes in CSS and JavaScript files, please clear browser cache, after you made this update.
 = Requirements =
 
-- PHP 5.2 or above
-- WordPress 3.3 or above
+- PHP 5.2.4 or newer,
+- MySQL version 5.0 or newer,
+- WordPress 4.0 or newer,
+- jQuery 1.7.1 or newer
+
+
 
 == Frequently Asked Questions ==
 
@@ -150,256 +156,244 @@ If you have any further questions, please fill free to <a href="mailto:support@w
 9. **Form fields**. Change fields Label, Activate or Deactivate or Set Required specific field.
 10. **Emails**. Configure email templates for different booking actions.
 11. **Calendar Skins**. Select calendar skin for better fitting to your web-site design.
+12. **Timeline**. Glance booking checking for a year (3 months or month), at front-end side of your website.
 
 == Changelog ==
-= 6.2.2 =
-- Features and issue fixings in All versions:
- * **Compatibility** Fix CSS for correctly showing fonts in new WordPress 4.6
- * **Fix** Improve security checking during saving settings.
-- Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
- * **Fix** Checking string parameter during payment request (fix:6.2.2.1) *(Business Small/Medium/Large, MultiUser)*
- * Ability to customize to open the "Payment page" with Payment Form(s) at actual website instead of showing payment form(s) at  same page after submit of booking. (fix:6.2.2.2) *(Business Small/Medium/Large, MultiUser)*
+= 7.0 =
+- Changes in **all** versions:
 
-= 6.2.1 =
-- Features and issue fixings in All versions:
- * **Fix** Improve security checking during saving settings and searching in booking listing pages.
-- Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
- * **Fix** showing of error message instead of stop working, during submitting new booking, if this booking possible only  in different booking resources for different days,  but system have not allow this.  This issue exist  in some situations for booking resources with  specific capacity, when  all payment options are deactivated. (fix:6.2.1.1) *(Business Large, MultiUser)*
- * **Fix** issue of incorrect  working with  required radio-button options. (fix:6.2.1.2)  *(Personal, Business Small/Medium/Large, MultiUser)*
- * **Fix** issue of not calculating "LAST" option in "Valuation days" if previously used "Together" term.  (fix:6.2.1.3) Description: the number of selected days in calendar = to  the number of days in settings "Together",  then Booking Calendar stop  any other interaction of checking cost  and just  return  cost  depend from  settings in this "Together" term. Thats why  the "LAST" row cost  settings was ignored. *(Business Medium/Large, MultiUser)*
+    * **New** **Timeline at front-end** side - show availability in fully new awesome way (old "Calendar Overview page from admin panel). Free version support showing booked dates with "blank pipelines". Paid versions have much more functionality here.
+       * Ability to show **Timeline at front-end** in **month format**. Shortcode: [bookingtimeline view_days_num=90 scroll_start_date="" scroll_day=-30]
+       * Ability to show **Timeline at front-end** in **year format**. Shortcode: [bookingtimeline view_days_num=365 scroll_start_date=""  scroll_month=-3]
+       * Ability to show **Timeline at front-end** in **day format**. Shortcode: [bookingtimeline view_days_num=30 scroll_start_date="" scroll_day=-15]
+       * Ajax updating info during scrolling months, without page reloading.
 
-= 6.2 =
-- Features and issue fixings in All versions:
- * **New** Moving bookings to trash instead of complete deleting.
- * **New** Ability to restore bookings from Trash. 
- * **Translation** Updated Croatian  translation [99% Completed] by Danijel Prebeg
- * **Fix** showing warning during managing Booking Calendar widget in "Customizer". Issue was relative to  WordPress 4.5 update (fix:6.1.1.11)
-- Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
- * **New** Extend booking dates/times interval to extra hours or days. Useful for adding cleaning time, or any other service time. *(Business Medium/Large, MultiUser)*
- * **Improvement** ability to use [booking_id], [resource_title] shortcodes in the Content of booking fields data form  at Booking > Settings > Fields page,  for ability to  show booking ID and booking resources in payment summary.  *(Business Small/Medium/Large, MultiUser)*
- * **Improvement** ability to book dates in additional calendar(s), without selection  date(s) in main calendar, if used several calendars of different booking resources and only  1 booking form. Restriction  in this case the "payment summary"  after booking is not showing.  *(Business Medium/Large, MultiUser)*
- * **Improvement** resolve issue of not showing available day(s), if all start time (example of shortcode in booking form: [select starttime "11:00" "13:00" "15:00"]) have booked for this specific day(s) (fix:6.1.1.6). *(Business Small/Medium/Large, MultiUser)*
- * **Improvement** Added search  users form  at the Settings Users page. (fix:6.1.1.6). *(MultiUser)*
- * **Fix** Ability to edit bookings, that belong to the "child booking resources",  when activated option "visitors apply to capacity". If you will edit of booking, this booking editing is belonging to calendar of parent booking resources with  specific capacity. *(Business Large, MultiUser)*
- * **Fix** issue of not ability to add "Valuation days" cost settings in some servers,  because of conflict.  *(Business Medium/Large, MultiUser)*
- * **Fix** issue of not ability to submit booking form,  when using [bookingform ...] shortcode. (fix:6.1.1.16) *(Business Large, MultiUser)*
+    * **Updated** **Timeline** (Calendar Overview page) in admin panel.
+       * Showing **popover** with booking details by **mouse click**, instead of mouse-over. Its help to show booking data at mobile devices.
+       * Link in popover to Booking Listing page with  this booking. 
+       * Approve or cancel exist booking from popover.
+       * **Improvement** Even better looking on mobile devices.
 
-= 6.1 =
-- Features and issue fixings in All versions:
- * **New** Display or hide **"Today date number"** in legend cells under calendar.
- * **New** Turkish translation [100% Completed] by EMİNA MESİNOVİC
- * **Translation** Updated German translation [100% Completed] by Peter Wegmann and Christian
- * **Translation** Updated Swedish translation [100% Completed] by Mikael Göransson and Jan Österling
- * **Translation** Updated Ukrainian translation [100% Completed]
- * **Translation** Updated Russian translation [100% Completed]
- * **Translation** Updated Finnish translation [100% Completed] by Turo Numminen and Peter Grönberg
- * **Translation** Updated Slovak translation [100% Completed] by Martin Ambruš and Martin Galdun
- * **Translation** Updated French translation [100% Completed] by Laurent Thiry and Terry Atkinson
- * **Translation** Updated Greece translation [100% Completed] by Dimitris Amanatiadis
- * **Translation** Updated Spanish translation [100% Completed] by Juan C and Juan García Piosa
- * **Translation** Updated Czech translation [100% Completed] by Ales Dlask
- * **Translation** Updated Polish translation [100% Completed] by Danek Szczepan
- * **Translation** Updated Danish translation [100% Completed] by Ib H. Rasmussen
- * **Translation** Updated Italian translation [100% Completed] by Fabrizio Pecorelli
- * **Translation** Updated Norwegian translation [100% Completed] by Håvard Hasli
- * **Translation** Updated Hungarian translation [100% Completed] by István Vincze
- * **Translation** Updated Dutch translation [100% Completed] by Wim Bommerez
- * **Fix** some warning notices, while website in debug mode. 
- * Tons of minor improvements and bug fixes. You should read the full changelog for all of them.
-- Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
- * **New** Ability to search for additional 2 days in search availability form. Use this shortcode in search  form: **[additional_search "2"]** +/- 2 days.  *(Business Large, MultiUser)*
- * **New** Ability to show how many search results found. To show use **{searchresults}** shortcode in search form  shortcode. Example: [bookingsearch searchresultstitle='{searchresults} Results Found' searchresults='http://dev/search-results/' noresultstitle='Nothing Found.'] *(Business Large, MultiUser)*
- * **New** Show Search Results Log at Booking > Settings > Search page in Search Cache section for more easy detect any  issues with search results *(Business Large, MultiUser)*
- * **New** Ability to transfer custom parameters from  booking form  shortcode into the content of booking form. Example of shortcode usage: *[booking type=1 form_type='standard' nummonths=3 options='{parameter name="my_param" value="value"},{parameter name="other_param" value="other value"}']* Example of booking form customization: [text some_field_name "my_param"] and [text other_field_name "other_param"] *(Personal, Business Small/Medium/Large, MultiUser)*
- * **Improvement** Ability to use check-boxes in the search form for additional parameters. *(Business Large, MultiUser)* 
- * **Improvement** Ability to use several times custom fields with  same name in posts for definition several additional parameters with  different values for the search form. *(Business Large, MultiUser)* 
- * **Improvement** Correctly  showing **change-over day**, as half booked day, that  have **pending** check-in/out and **approved** check-out/in **bookings in the same day**. *(Business Small/Medium/Large, MultiUser)*
- * **Improvement** Added ability to save "Advanced cost settings" only for selected custom or standard form. Its prevent issue of not saving some values, if exist too many custom forms and too many options for the additional cost. *(Business Medium/Large, MultiUser)*
- * **Improvement** Showing times in header of Time-Line,  when selected several  booking resources and one day Calendar Overview mode. *(Personal, Business Small/Medium/Large, MultiUser)*
- * **Improvement** Ability to set constant WP_BK_IS_SEND_EMAILS_ON_COST_CHANGE to true in ../lib/wpbc-constants.php file for sending modification email, if cost  was changed in admin panel *(Business Small/Medium/Large, MultiUser)*
- * **Improvement** Ability to  use in emails new shortcode: **[check_out_plus1day]** - inserting next day after last selected day in calendar  for specific booking. Its useful in some cases, if business workflow require to  show as checkout day the next  day after last  selected date.   *(Personal, Business Small/Medium/Large, MultiUser)*
- * **Improvement** Correct work of "Auto-fill" button at  Booking > Add booking page for bookings with change-over days. *(Business Small/Medium/Large, MultiUser)*
- * **Fix** issue of not showing booked dates in some specific situation (when are using check  in/out times) for booking resources with capacity higher than 1. *(Business Large, MultiUser)*
- * **Fix** issue of not ability to change booking resource for booking in some situations, while booking resources with capacity higher than 1. *(Business Large, MultiUser)*
- * **Fix** restriction of parameters during switching to Calendar Overview mode *(Personal, Business Small/Medium/Large, MultiUser)*
- * **Fix** not sending emails after changing booking resource for specific booking,  if "Emails sending" checkbox unchecked. *(Personal, Business Small/Medium/Large, MultiUser)*
- * **Fix** selecting correct non English language at PayPal checkout page, depend from website locale *(Business Small/Medium/Large, MultiUser)*
+    * **Updated** **Booking Listing** page.
+       * Updated Filters and Actions toolbars.
+       * **New** Ability to select range of bookings, like in gMail (Shift + Click) by clicking on first checkbox and Shift+Click on last checkbox.
+       * **Improvement** Showing new bookings with  new icon.
+       * **Improvement** Even better looking on mobile devices.
+       * **Improvement** Advanced checking during saving data.
 
-= 6.0 =
-- Features and issue fixings in All versions:
- * **New** Register and Translate everything in [wpml]Some Text to translate[/wpml] tags. Translation can be done at the WPML > "String translation" page. Required WPML 3.2 with String Translation plugin.
- * **Fix** additional  checking about  checking if some Calendar skin folders exist  or not.
- * **Fix** set additional  checking from preventing loop redirection to the "Whats New" page,  after activation  of the plugin.
- * **Fix** Correctly showing button icons. Remove conflicted "font-awesome-css" from Booking Calendar admin panel pages,  which loaded by WPML plugin.
- * **Translation** Updated French translation [100% Completed] by Fabien Groslambert.
- * **Translation** Updated Norwegian translation [100% Completed] by Håvard Hasli.
- * Support WordPress 4.4
-- Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
- * **New** Ability to **duplicate exist booking** into different booking resource  *(Personal, Business Small/Medium/Large, MultiUser)*
- * **New** Ability to **select language of email template** during operations like approving, cancellation or sending payment request for exist bookings. Of course you have to  support these additional languages in email  templates.  *(Personal, Business Small/Medium/Large, MultiUser)*
- * **New** shortcodes in the booking form at Booking > Settings > Fields page: [bookingresource show='id'] -  booking resource ID, [bookingresource show='title'] -  booking resource Title, [bookingresource show='cost'] -   booking resource Cost, [bookingresource show='capacity'] -  booking resource Capacity , [bookingresource show='maxvisitors'] -  maximum number of visitors per booking resource  *(Personal, Business Small/Medium/Large, MultiUser)*
- * **Improvement** During changing booking resource for exist  booking, set check intersections of time-slots for booking date and then allow or do not allow to change booking. *(Personal, Business Small/Medium/Large, MultiUser)*
- * **Fix** issue for blocking days in calendar, if all time-slots for this date booked,  and in booking form is using conditional WEEK sections for showing different time-slots for the different weekdays. *(Business Medium/Large, MultiUser)*
- * **Fix** issue for feature "Checking to prevent double booking, during submitting booking",  when booking was made with check in/out times. *(Business Small/Medium/Large, MultiUser)*
- * **Fix** saving of option "Auto approve all new bookings" to at  General Booking Settings page,  if user  click  on top "Save changes" button. *(Business Small/Medium/Large, MultiUser)*
- * **Fix** of not showing "Custom booking forms" of "Super booking admin user" at the Booking &gt; Resources &gt; Advanced cost page, while logged in as "Regular  user" *(MultiUser)*
- * **Fix** of sending correct Payment Request Email, while logged in as "Regular user" *(MultiUser)*
- * **Fix** issue of getting all posts with  booking forms into search availability cache, during clearing search cache at Booking > Settings > Search page. *(Business Large, MultiUser)* 
- * **Fix** issue of not loaded correctly advanced days selection parameters from  Booking Calendar "option" parameter shortcode at  some slow servers. *(Business Medium/Large, MultiUser)*
- * **Fix** issue of showing dates in correct format at the Calendar Overview page, while switching week view for one  booking resource *(Personal, Business Small/Medium/Large, MultiUser)*
- * **Fix** CSS issue of showing navigation tabs in new WordPress 4.4 *(Personal, Business Small/Medium/Large, MultiUser)*
+    * **Updated** popup help  info  for **Inserting Booking Calendar shortcodes**
+       * **New** [bookingtimeline] shortcode.
+       * **Improvement** Updated parameters for all exist shortcodes.
 
-= 5.4.4 =
-- Features and issue fixings in All versions:
- * **New** Set past bookings "darker", at the Calendar Overview page (timeline) in admin panel. More easy/fast to check past and actual  bookings.
- * **New** filer at Booking Listing page. Showing bookings that **"check in" or "check out" during today**. 
- * **Improvement** Replaced "wpdev-booking" language locale to "booking". Prepare for ability to use Language Packs functionality.
- * **Translation** New Portugal translation [100% Completed] by Pedro Morgado  
- * **Translation** New Ukrainian translation [100% Completed] by Ivanka
- * **Translation** Updated French translation [100% Completed] by Charles Petitfour.
- * Fix email format issue during sending emails. From this format '"\"John Smith\"" <email@some-server.com>' to this: 'John Smith <email@some-server.com>'
- * Fix language file locale for the Finnish language. Renamed suffix of translation file from fi_Fl to fi.
- * Remove constant WP_BK_USE_TITLES_IN_EMAILS from ../lib/wpbc-constants.php file.
- * Trigger event "date_selected" after selection  of dates in calendar. To bind this event use this JS: jQuery( ".booking_form_div" ).on('date_selected', function(event, bk_type, date) { ... } );
- * CSS improvements.
-- Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
- * **Fix** set limitation in 30 symbols for the names of new custom forms. Otherwise possible issues with saving additional costs at the Resources Advanced cost page  *(Business Medium/Large, MultiUser)*
+    * **Updated** **Add New Booking** page.
+       * **New** redesigned options toolbar.
+       * **New** configuration number of month to show and width/height of calendar at Add New Booking page and saving this info. In advanced options toolbar section.
 
-= 5.4.3 =
-- Features and issue fixings in All versions:
- * **New** Hungarian translation [100% Completed] by István Vincze
- * **New** Finnish translation [100% Completed] by Jukka Turunen
- * **New** Catalan translation [100% Completed] by Fiiiu - Gerard H. Serra
- * **Improvement** Plugin will send emails with "From" address, that  defined in "From" field at Booking > Settings > Emails page. If you define constant  WP_BK_STRICTLY_FROM_EMAILS to false at ../lib/wpbc-constants.php file, then sending the copy of Confirmation email to admin, sends a "from" field of email not the email of server, but email from the person, who made reservation. Its useful for "reply to this emails", but when receiving such email, Yahoo mail for instance rejects it, and google mail puts a warning about fishing etc. Check  more [here](http://wpbookingcalendar.com/support/comment-page-296/#comment-10881)
- * **Improvement** Removing PHP4 style constructors, for support WordPress 4.3 update.
- * Ability to define constant WP_BK_USE_TITLES_IN_EMAILS in wpbc-constants.php. If true, then system try to send emails in format "Jo Smith" <josmith@server.com>  If false,  then  system  try to send emails in format josmith@server.com . Some servers does not support or generate issues for first email format. 
- * Fix possible JavaScript Error: "SyntaxError: missing ; before statement" (and because of that do  not show calendar),  if some third party plugin override links incorrectly.  Please check  more [here](http://wpbookingcalendar.com/support/comment-page-297/#comment-10906)
- * Fix ability  to  use "+" sign in the email fields during booking process. Please read more [here](http://wpbookingcalendar.com/support/comment-page-299/#comment-10968)
- * Fix issue of showing "today" date in Calendar Overview page based on website timezone,  and not server timezone. 
- * CSS improvements.
-- Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
- * **New** Limit available days from today. Select number of available days in calendar start from today. *(Business Medium/Large, MultiUser)*
- * **New** Ability to define number times of usage coupon codes for discounts *(Business Large, MultiUser)*
- * **New** Ability to edit exist coupon codes for discounts *(Business Large, MultiUser)*
- * **Improvement** Do not highlight next date(s), when mouse-over on already selected date. Please check  more [here](http://wpbookingcalendar.com/support/comment-page-296/#comment-10859) *(Business Small/Medium/Large, MultiUser)*
- * **Improvement** Do not highlight date(s), when mouse outside of calendar. Please check  more [here](http://wpbookingcalendar.com/support/comment-page-296/#comment-10859) *(Business Small/Medium/Large, MultiUser)*
- * **Improvement** Do not update the cost in the *cost correction field*, if admin edit this booking. *(Business Medium/Large, MultiUser)* 
- * **Improvement** Prevent of showing any hints (costs, dates...), if selected only *Check In* day, while using range days selection mode using 2 mouse clicks *(Business Medium/Large, MultiUser)* 
- * **Improvement** Rollback to 1st step, if system will show warning and booking form is using customization of having several steps wizard form. *(Personal, Business Small/Medium/Large, MultiUser)*
- * **Improvement** Ability  to  show the title of booking resources in booking form (as hint). You can use this shortcode [resource_title_hint] to  show the title of current booking resource.  *(Business Medium/Large, MultiUser)*
- * **Improvement** showing booking details in payment form. *(Business Medium/Large, MultiUser)*
- * **Fix** issue for ability to activate users in MultiUser version, while active French translation  of Booking Calendar. *(Business Medium/Large, MultiUser)*  
- * **Fix** issue for ability to add new "Valuation days" cost settings in French version  of Booking Calendar. *(Business Medium/Large, MultiUser)*  
- * **Fix** issue of range days selection, when activated specific week days as start days and we have some booked days after our selected date. More [here](http://wpbookingcalendar.com/support/comment-page-290/#comment-10761) *(Business Small/Medium/Large, MultiUser)*
- * **Fix** issue of correct showing some special symbols during exporting bookings to CSV file. *(Personal, Business Small/Medium/Large, MultiUser)*
- * **Fix** issue relative to the old times season filters  that can exist  in some old versions *(Business Medium/Large, MultiUser)*
- * **Fix** issue of **showing cost in correct cost format** (using decimal and thousands separators) **in emails** *(Business Small/Medium/Large, MultiUser)*
- * **Fix** issue of too many redirects, if upgraded from free to paid version,  and use MySQL version older than 5.0
+    * Updated **General Settings** page. 
+       * **New** Ability to define position of Booking menu (top, middle, bottom section).
+       * **Improvement** Advanced checking during saving data.
 
-= 5.4.2 =
-- Features and issue fixings in All versions:
- * Updated Swedish translation [100% Completed] by Jan Österling
- * Updated Norwegian translation [100% Completed] by Patrick Schneider
- * CSS improvements.
-- Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
- * Updated **"Sage Pay"** payment gateway for using new protocol v3.00 instead of v2.23 *(Business Small/Medium/Large, MultiUser)*
- * **Fix** issue of correctly showing currency (GBP) symbol at the payment form. *(Business Small/Medium/Large, MultiUser)*
- * **Fix** issue of correctly showing additional cost of the booking, if visitor edit this booking (after  clicking on edit booking link from email), and this booking relative to  the booking resource,  that have as default some custom booking form (not standard booking form). *(Business Medium/Large, MultiUser)*
+    * Updated **Form Fields** Settings page.
+       * **New** ability to **create unlimited number of booking form fields**.
+       * **Support** **Text** fields, **Textarea** fields, **Dropdown** lists, and (new) **Checkboxes** fields.
+       * **New** Arrange **order of form  fields** in booking form by **drag and drop** sorting.
+       * **Improvement** Advanced checking during saving data.
+       * **Improvement** Ability to edit exist form fields settings.
+       * **Improvement** Ability to delete exist form fields.
 
-= 5.4.1 =
-- Features and issue fixings in All versions:
- * Updated Italian translation [100% Completed] by Fabrizio Pecorelli, Astolfo Vesci
- * Updated Russian translation [100% Completed] by Arm. 
- * Updated Croatian translation [100% Completed] by Borislav Bosnjak. 
- * Updated German translation [100% Completed] by Stefan Fritsche, Dirk Gabler, Andreas Dupp. 
- * Updated Swedish translation [100% Completed] by Jan Österling, Ruben Salas 
- * **Fix** CSS issue on welcome new update page.
-- Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
- * **Fix** ability to edit, cancel or send payment request for the booking by visitors, if was activating option **Load JS and CSS files only on specific pages** at general booking settings page. *(Personal, Business Small/Medium/Large, MultiUser)*
- * **Fix** issue of not showing calendar, if in availability settings was applying season filter, that do not have any days. *(Business Medium/Large, MultiUser)*
- * **Fix** issue of not apply conditional season filter, if this filter have only "Tuesday" day selected there. *(Business Medium/Large, MultiUser)*
- * **Fix** issue of showing bookings only from the specific regular user, when user try to open 2nd or higher page at Booking Listing page. *(MultiUser)*
+    * Updated **Emails** Settings page.
+       * **New** Configuration of sending emails in **text, html or multipart format**.
+       * **New** Selection **stylee of email templates** for HTML/multipart format.
+       * **New** Definition of **colors** for some email styles.
+       * **New** Configuration of **header and footer content** for emails.
+       * **New** Validation of saving email addresses in correct format,  and showing warnings otherwise. Its have to prevent of not sending emails issue in some cases.
+       * **New** **Pending** email template - send email, if booking set as pending.
+       * **New** **Trash** email template - send email, if booking has been declined - moved to trash.
+       * **New** **Deleted** email template - send email, if booking has been deleted - completely erased.
+       * **New** **Test sending email** button - for ability to  test  that emails are sending.
+       * **New** **Shortcodes** for using in email templates.
+       * **Improvement** Advanced checking during saving data.
 
-= 5.4 =
-- Features and issue fixings in All versions:
- * **New**. **Google Calendar Events importing**. Using new Google Calendar API v3. Activate and configure different parameters for the Google Calendar import.
- * **New**. Activate **auto-import of Google Calendar events** during specific times.
- * **New**. Ability to **save** own **calendar skin** to the **/wp-content/uploads/wpbc_skins/** folder, that do not overriding during plugin update. Its will save your custom calendar skin, if you will make upgrade of plugin to new plugin update.
- * **New**. Ability to **load JS and CSS files only on specific pages**. Its useful, if exist some conflict(s) or you want to optimize loading of website, and you need to load Booking Calendar JS and CSS files only at  the specific pages, where you are having booking forms or availability calendars. You can activate and configure this feature at the General Booking Settings page in Advanced section, by expanding "Advanced settings of JavaScript loading".
- * **Fix**. Additional checking in some situation, when happens "You do not have sufficient permissions to access this page" issue.
- * **Fix**. Warning of invalid emails, for the new DNS, like xxx@xxx.holiday OR xxx@xxx.technology OR xxx@xxx.solutions OR xxx@xxx.training, etc...
- * **Fix** of loading correct calendar language, if at the WordPress General Settings have selected "Site Language" as "English (Canada)".
- * New Bulgarian translation [100% Completed] by Nadejda Chotorova.
- * Updated Spanish translation [100% Completed] by Juan C
- * Updated French translation [100% Completed] by by Carlo Calamar, Terry Atkinson, Jean-Sébastien DANGLADE.
- * Updated Danish translation [100% Completed] by Ib H. Rasmussen.
- * Updated Dutch translation [100% Completed] by Wim Bommerez. 
- * Updated Polish translation [100% Completed] by Danek Szczepan
- * Updated Russian translation [100% Completed] by Arm. 
- * Updated Greece translation [100% Completed] by Dimitris Amanatiadis
- * Updated Slovak translation [100% Completed] by Lubomir Host, Martin Galdun, Martin Ambrus
- * Updated Czech translation [100% Completed] by Ales Dlask, Martin Ambrus
- * Updated Croatian translation [95% Completed] by Jirka Pitzmos. 
-- Personal / Business Small / Business Medium / Business Large / MultiUser versions features:
- * **New**. Advanced Google Calendar Events import. Configuration of import **Google Calendar Events** for the each specific booking resources (Personal, Business Small/Medium/Large, MultiUser) 
- * **New**. Allow payments by direct bank / wire transfer *(Business Small/Medium/Large, MultiUser)*
- * **New**. Allow payments in cash by visitors on check in.  *(Business Small/Medium/Large, MultiUser)*
- * **New**. Ability to print booking data for the each single specific booking *(Business Small/Medium/Large, MultiUser)*
- * **New**. Ability to show the **full cost of the booking** in **search  results**, depend from the check in/out dates and number of selected visitors. *Shortcode to  use in search  results - [cost_hint]* *(Business Large, MultiUser)*
- * **New**. Ability to show the **cost of the booking for the selected dates only** in **search  results**. *Shortcode to  use in search  results - [original_cost_hint]* *(Business Large, MultiUser)*
- * **New**. Ability to show the **additional cost, which depends on the fields selection in the form** in **search  results**. *Shortcode to  use in search  results - [additional_cost_hint]* *(Business Large, MultiUser)*
- * **New**. Ability to show the **deposit cost of the booking** in **search  results**. *Shortcode to  use in search  results - [deposit_hint]* *(Business Large, MultiUser)*
- * **New**. Ability to show the **balance cost of the booking - difference between deposit and full cost** in **search  results**. *Shortcode to  use in search  results - [balance_hint]* *(Business Large, MultiUser)*
- * **New**. Ability to  **show hints of additional cost for each separated options** (from the Booking > Resources > Advanced cost page). If you are having in booking form shortcode like this *Tax: [checkbox my_tax default:on ""]*, and also configured additional cost for the **my_tax** option, then in booking form you can use this shortcode **[my_tax_hint]** to  show additional cost of this otion. Just add *_hint* term to name of shortcode for creation hint shortcode in booking form. *(Business Medium/Large, MultiUser)*
- * **New**. Condition to show the "Deposit payment" form, if the "Check in" day is inside of the specific Season Filter *(Business Medium/Large, MultiUser)*
- * **New**. Show both deposit and total cost payment forms, after visitor submit booking. You can activate this feature at the ../{Booking Calendar Folder}/lib/wpbc-constants.php file by setting contstant WP_BK_SHOW_DEPOSIT_AND_TOTAL_PAYMENT to TRUE. Important! Please note, in this case at admin panel for booking will be saved deposit cost and notes about deposit, do not depend from the visitor choise of this payment. So you need to check each such payment manually. *(Business Medium/Large, MultiUser)*
- * **New**. Ability to show the standard cost or title of booking resource by using this shortcodes [bookingresource type=1 show='cost'] or [bookingresource type=1 show='title'] *Example: [bookingresource type=3 show='title']: [bookingresource type=3 show='cost'] per day.*  *(Personal, Business Small/Medium/Large, MultiUser)*
- * **New**. **Widget** for **selection of booking resources**. *(Personal, Business Small/Medium/Large, MultiUser)*
- * **Improvement**. Added **preselected booking resource** parameter to popup for insertion booking resource selection shortcode. *(Personal, Business Small/Medium/Large, MultiUser)*
- * **Improvement**. New **first_option_title** parameter for insertion booking resource selection shortcode. This parameter define text for the first option in dropdown list. Its can be empty for showing only booking resources list. *(Personal, Business Small/Medium/Large, MultiUser)* 
- * **Improvement**. Ability to print only selected booking(s) at the Booking Listing page instead of All bookings *(Personal, Business Small/Medium/Large, MultiUser)*
- * **Improvement**. Ability to export to CSV file (during clicking on "Export button") only selected booking(s) at the Booking Listing page instead of All bookings. *(Personal, Business Small/Medium/Large, MultiUser)*
- * **Improvement**. Removed "Deposit payment" option  from the General Booking Settings page in Cost section. Its possible to activate/deactivate and configure deposit payments for the specific booking resources at the Cost and rates page  *(Business Medium/Large, MultiUser)*
- * **Fix** issue of ability to  use parameter **"aggregate"** instead of "agregate" in the *[booking ...]* shortcode. *(Personal, Business Small/Medium/Large, MultiUser)*
- * **Fix** issue of not ability to select custom or standard booking form  during editing some booking,  if the booking resource of this booking have some custom form as default custom booking form. *(Business Medium/Large, MultiUser)*
- * **Fix** issue of not ability to save changes of Form Fields at Settings page in French version of Booking Calendar. *(Personal, Business Small/Medium/Large, MultiUser)*
- * **Fix** Warning: "preg_match(): Compilation failed: invalid range in character class at offset 24 in ../inc/personal.php on line 2347". Its possibly exist in some most recent versions of PCRE (the regular expression library PHP uses). *(Personal, Business Small/Medium/Large, MultiUser)*
+    * Updated **Import** Settings page.  
+       * **Improvement** Advanced checking during saving data. 
+
+    * **New** Booking Menu items in Top WordPress Admin Bar
+    * **Translation** Chinese translation [86% completed] by Soledad
+    * **Improvement** Full refactoring of source code.
+    * **Improvement** Updated of BS version. 
+    * **Improvement** Updated all **UI elements** - all buttons and UI elements looks even more sharp and nice. 
+    * **Improvement** New icons for UI  elements. Good looking on retina displays. Instead of images is using font icons.
+    * Updated showing info and warning messages.  
+    * Improved pagination.
+    * **Under the Hood** Added many new hooks in source code.
+    * **Under the Hood** New URL (parameters) for booking menu pages.
+    * **Under the Hood** Updated CSS files.
+    * **Under the Hood** Updated JS files.
+    * Fix showing only today (not yesterday) bookings, when  selected "Today" date parameter in Filter toolbar at Booking Listing page
+    * And many other improvements...
+
+- Changes in **Personal / Business Small / Business Medium / Business Large / MultiUser** versions:
+
+    * **New** **Timeline** at **front-end** side - show availability in fully new awesome way (old "Calendar Overview page from admin panel). Free version support showing booked dates with "blank pipelines". Paid versions have much more functionality here. *(Personal, Business Small/Medium/Large, MultiUser)*
+        * Show **Timeline** at **front-end** for **several** resources in **month format**. Shortcode: [bookingtimeline type="1,2,3,4" view_days_num=30 scroll_start_date="" scroll_month=0 header_title='All Bookings'] *(Personal, Business Small/Medium/Large, MultiUser)*
+        * Show **Timeline** at **front-end** for **several** resources in **2 months format**. Shortcode: [bookingtimeline type="4,2,1,3" view_days_num=60 scroll_start_date="" scroll_month=-1 header_title='All Bookings'] *(Personal, Business Small/Medium/Large, MultiUser)*
+        * Show **Timeline** at **front-end** for **several** resources in **week format**. Shortcode: [bookingtimeline type="3,4" view_days_num=7 scroll_start_date="" scroll_day=-7 header_title='All Bookings'] *(Personal, Business Small/Medium/Large, MultiUser)*
+        * Show **Timeline** at **front-end** for **several** resources in **day format**. Shortcode: [bookingtimeline type="3,4" view_days_num=1 scroll_start_date="" scroll_day=0 header_title='All Bookings'] *(Personal, Business Small/Medium/Large, MultiUser)*
+        * Show **Timeline** at **front-end** for **single** resource in **month format**. Shortcode: [bookingtimeline type="4" view_days_num=90 scroll_start_date="" scroll_day=-30] *(Personal, Business Small/Medium/Large, MultiUser)*
+        * Show **Timeline** at **front-end** for **single** resource in **year format**. Shortcode: [bookingtimeline type="4" view_days_num=365 scroll_start_date="" scroll_month=-3] *(Personal, Business Small/Medium/Large, MultiUser)*
+        * Show **Timeline** at **front-end** for **single** resource in **day format**. Shortcode: [bookingtimeline type="4" view_days_num=30 scroll_start_date="" scroll_day=-15] *(Personal, Business Small/Medium/Large, MultiUser)*
+        * **New** Ability to activate showing bookings detail in popover,  when  mouse click on specific booking "pipeline",  in the same way  as in admin panel. *(Personal, Business Small/Medium/Large, MultiUser)*
+        * **New** Ability to configure showing titles of booking,  like ID, Name or other fields,  in "pipeline of bookings". *(Personal, Business Small/Medium/Large, MultiUser)*
+        * **Support** responsive interface for showing on mobile devices. *(Personal, Business Small/Medium/Large, MultiUser)*
+
+    * **Updated** **Timeline** (Calendar Overview page) in admin panel. *(Personal, Business Small/Medium/Large, MultiUser)*
+        * **New** Show notes in booking popover at Timeline page.
+        * **New** Ability to print specific booking from Timeline page by  clicking on Print buttin  in popover. *(Personal, Business Small/Medium/Large, MultiUser)*
+        * **Improvement** Even more nice view at  mobile devices. *(Personal, Business Small/Medium/Large, MultiUser)*
+
+    * **Updated** **Booking Listing** page. *(Personal, Business Small/Medium/Large, MultiUser)*
+        * **Improvement** Showing notes button with  different color,  if booking have some notes. For more easy checking.  *(Personal, Business Small/Medium/Large, MultiUser)*
+        * **Improvement** Changing languages at Booking Listing page for specific action. *(Personal, Business Small/Medium/Large, MultiUser)*
+        * **Improvement** Updated Print modal window.  *(Personal, Business Small/Medium/Large, MultiUser)*
+        * **Improvement** Showing currency relative to each  specific user settings in MultiUser version.  *(MultiUser)*
+        * **Fix** Issue of not printing in Chrome browser. (6.2.3.8)  *(Personal, Business Small/Medium/Large, MultiUser)*
+
+    * **Updated** **Add New Booking** page. *(Personal, Business Small/Medium/Large, MultiUser)*
+
+    * Updated **Resources** settings page. *(Personal, Business Small/Medium/Large, MultiUser)*
+       * **New** Ability to select range of booking resources, like in gMail (Shift + Click) by clicking on first checkbox and Shift+Click on last checkbox. *(Personal, Business Small/Medium/Large, MultiUser)*
+       * Sort of booking resources in resources table by different parameters (ID, Name, Priority, Users). By clicking on column header title. *(Personal, Business Small/Medium/Large, MultiUser)*
+       * Creating several  booking resources during one process. *(Personal, Business Small/Medium/Large, MultiUser)*
+       * Ability to re-assign exist booking resource to other activated booking user  *(MultiUser)* 
+       * Showing additional info near each  booking resources (like "Capacity" or booking resource "Single", "Child" type of resource). *(Business Large, MultiUser)*
+       * *Shortcode* Ability to  use shortcode like: [bookingresource type=1 show='capacity' date='2016-09-13'] (fix:6.2.3.5.1) *(Business Large, MultiUser)*
+       * Ability to  hide children booking resources  *(Business Large, MultiUser)*
+
+    * Updated "**Cost and rates**" settings page - **Rates** section *(Business Medium/Large, MultiUser)*
+       * **New** Ability to select several rates (like in gMail {Shift + Click}) by clicking on first checkbox and Shift+Click on last checkbox. *(Business Medium/Large, MultiUser)*
+       * **Improvement** Direct  links to seasons for editing from each rate. *(Business Medium/Large, MultiUser)*
+       * **Improvement** When  logged in as super admin user ,  ability to show or hide seasons from all regular  users. *(MultiUser)*
+       * **Improvement** Advanced checking during saving data. *(Business Medium/Large, MultiUser)*
+       * **Improvement** Setting "Rates" to  several selected booking resources (by selecting bulk action option). *(Business Medium/Large, MultiUser)*
+
+    * Updated "**Cost and rates**" settings page - **Valuation days** section *(Business Medium/Large, MultiUser)*
+       * **New** **Sorting** "Valuation days" by drag and drop specific cost row. *(Business Medium/Large, MultiUser)*
+       * **New** Ability to select several costs (like in gMail {Shift + Click}) by clicking on first checkbox and Shift+Click on last checkbox. *(Business Medium/Large, MultiUser)*
+       * **Improvement** Advanced checking during saving data. *(Business Medium/Large, MultiUser)*
+       * **Improvement** When  logged in as super admin user,  ability to show or hide seasons from all regular  users. *(MultiUser)*
+       * **Improvement** Setting "Valuation days" to  several selected booking resources (by selecting bulk action option). *(Business Medium/Large, MultiUser)*
+
+    * Updated "**Cost and rates**" settings page - **Deposit** section *(Business Medium/Large, MultiUser)*
+       * **Improvement** When  logged in as super admin user,  ability to show or hide seasons from all regular  users. *(MultiUser)*
+       * **Improvement** Setting "Deposit" to  several selected booking resources (by selecting bulk action option). *(Business Medium/Large, MultiUser)*
+
+    * Updated **Advanced cost** settings page  *(Business Medium/Large, MultiUser)*
+       * **New** Support radio buttons for setting additional  cost. *(Business Medium/Large, MultiUser)*
+       * Updated interface of configuration advanced cost - more clear selection type of additional cost in drop down lists. *(Business Medium/Large, MultiUser)*
+       * Saving "Advanced costs" for each Custom  booking form separately. Its improve of searching issues during saving if some form  will  have wrong configuration. *(Business Medium/Large, MultiUser)*
+       * If having several fields with the same name in booking form (for example, if configured several languages),  showing specific field only once,  for correct saving additional cost. Please note,  in this case options in selectbox must be same withing any languages. *(Business Medium/Large, MultiUser)*
+       * Default value for new field,  right now 0 USD,  instead of previous 100%. For more easy  to  understand this logic. *(Business Medium/Large, MultiUser)*
+
+    * Updated **Availability** settings page  *(Business Medium/Large, MultiUser)*
+       * **New** Ability to select several seasons (like in gMail {Shift + Click}) by clicking on first checkbox and Shift+Click on last checkbox. *(Business Medium/Large, MultiUser)*
+       * **New** Sort of availability by different fields. (By clicking on column header title). *(Business Large, MultiUser)*
+       * **Improvement** Direct  links to seasons for editing from each rate. *(Business Medium/Large, MultiUser)*
+       * **Improvement** When  logged in as super admin user ,  ability to show or hide seasons from all regular  users. *(MultiUser)*
+       * **Improvement** Setting availability to  several selected booking resources (by selecting bulk action option). *(Business Medium/Large, MultiUser)*
+
+    * Updated **Season Filters** settings page  *(Business Medium/Large, MultiUser)*
+       * **New** Ability to select several seasons (like in gMail {Shift + Click}) by clicking on first checkbox and Shift+Click on last checkbox. *(Business Medium/Large, MultiUser)*
+       * **New** Ability to re-assign exist season filter to other activated booking user  *(MultiUser)* 
+       * **New** Sort of seasons by different fields. (By clicking on column header title). *(Business Large, MultiUser)*
+       * New more clear interface of selecting dates. *(Business Medium/Large, MultiUser)*
+
+    * Updated **Discount Coupons** settings page  *(Business Large, MultiUser)*
+        * **New** Ability to select several coupons (like in gMail {Shift + Click}) by clicking on first checkbox and Shift+Click on last checkbox. *(Business Large, MultiUser)*
+        * **New** Ability to re-assign exist coupons filter to other activated booking user  *(MultiUser)* 
+        * **New** Sort of coupons by different fields. (By clicking on column header title). *(Business Large, MultiUser)*
+        * **Improvement** Advanced checking during saving data. *(Business Large, MultiUser)*
+        * **Improvement** Editing fields of several coupons from one listing page,  like minimum cost, number of usage and expiration  date. *(Business Large, MultiUser)*
+
+    * Updated **General Settings** page. *(Personal, Business Small/Medium/Large, MultiUser)*
+       * **Improvement** Removed **Cost section** to Settings Payment page. *(Business Small/Medium/Large, MultiUser)*
+       * **New** Customization of booking title in timeline at front-end side for showing different info, like Name or Second Name of person who made the booking,  etc... *(Personal, Business Small/Medium/Large, MultiUser)*
+       * **New** Ability to enable showing popover with booking details in timeline at front-end side, in the same way as its showing in admin panel at Calendar Overview (timeline) page . *(Personal, Business Small/Medium/Large, MultiUser)*
+
+    * Updated **Fields** Settings page. *(Personal, Business Small/Medium/Large, MultiUser)*
+       * **Improvement** Advanced checking during saving data. 
+       * **New** shortcodes for showing hints in booking form: [resource_title_hint], [bookingresource show='id'], [bookingresource show='title'], [bookingresource show='cost'], [bookingresource show='capacity'], [bookingresource show='maxvisitors'] *(Business Medium/Large, MultiUser)*
+
+    * Updated **Emails** Settings page. *(Personal, Business Small/Medium/Large, MultiUser)*
+       * **Improvement** Advanced checking during saving data. 
+
+    * Updated **Import** Settings page. *(Personal, Business Small/Medium/Large, MultiUser)*
+       * **New** Ability to  search specific booking resource by ID and Title
+       * **Improvement** Advanced checking during saving data. 
+
+    * Updated **Payment Gateways** Settings page. *(Business Small/Medium/Large, MultiUser)*
+       * **New** payment **gateway files**. Important! If you was customized previously own payment gateway, in update 7.0 you need to customize your payment system  relative to  new payment gateway structure. In the same was as its done with  any  exist  payment system. For including loading o your payment gateway file,  you need to use this code and hook: function add_my_gateway( $gateway ){ return $gateway . ',gateway_ID'; } add_filters( 'wpbc_gateways_original_id_list', 'add_my_gateway' );
+       * **New** Sorting payment **gateways order** by  drug and dropt specific payment gateways rows *(Business Small/Medium/Large, MultiUser)*
+       * **Improvement** showing active currency and status for each payment gateways *(Business Small/Medium/Large, MultiUser)*
+       * **New** configuration  of **payment summary details**. Many new shortcodes for configuration payment summary info. *(Business Small/Medium/Large, MultiUser)*    
+       * **New** setting general currency for plugin interface *(Business Small/Medium/Large, MultiUser)*
+       * **New** setting currency position  and format *(Business Small/Medium/Large, MultiUser)*
+       * **Improvement** configuration  of cost  per period at Settings > Payment page *(Business Small/Medium/Large, MultiUser)*
+       * **Improvement** configuration  of options: "Time impact to cost", "Advanced cost option" at Settings > Payment page *(Business Small/Medium/Large, MultiUser)*
+       * **Improvement** configuration  of billing form fields assignment at Settings > Payment page *(Business Small/Medium/Large, MultiUser)*
+       * **Improvement** Advanced checking during saving data. 
+
+    * Updated **Search** Settings page. *(Business Large, MultiUser)*
+       * **Improvement** Advanced checking during saving data. 
+       * **Improvement** Updated help sections with  shortcodes that  possible to  use in search  forms.
+
+    * Updated **Users** Settings page. *(MultiUser)*
+       * **New** Ability to search specific user by ID and Title
+       * **New** Ability to sort users by ID, Name and Role
+       * **Improvement** Showing additional info near each  user,  like status and role. 
+       * **Improvement** Advanced checking during saving data. 
+
+    * Fix issue of correctly showing partially or fully booked dates, if used conditional logic for time-slots,  after page loading or days selections. Each day reflect to own "weekday" time-slot *(Business Medium/Large, MultiUser)*
+    * Underhood. New constant. 'WP_BK_LAST_CHECKOUT_DAY_AVAILABLE'  - Its will remove last selected day of booking during saving it as booking. 
+    * Underhood. New constant. 'WP_BK_PAYMENT_FORM_ONLY_IN_REQUEST' - Its will show payment form  only in payment request during sending from  Booking Listing page and do not show payment form  after  visitor made the booking.
+    * Underhood. New constant. 'WP_BK_AUTO_APPROVE_WHEN_ZERO_COST'  - Auto  approve booking,  if the cost of booking == 0
+    * Underhood. New constant. 'WP_BK_CHECK_LESS_THAN_PARAM_IN_SEARCH' - Check in search results custom fields parameters relative to  less than  in search  form,  and not only equal.
 
 For more information, see the [full release notes](http://wpbookingcalendar.com/changelog/).
 
 == Upgrade Notice ==
-= 6.2 =
-Moving bookings to trash instead of complete deleting. Extend booking dates/times interval to extra hours or days (in paid versions).
+= 7.0 =
+Huge update. New Timeline view (calendar overview) at front-end. Update of UI in admin panel. Full code refactoring.
 
 == Languages ==
 
 Plugin supports following languages:
 
 - English
-- German [99% Completed]
-- French [99% Completed]
-- Norwegian [99% Completed]
-- Swedish [99% Completed]
-- Spanish [99% Completed]
-- Dutch [99% Completed]
-- Greece [99% Completed]
-- Polish [99% Completed] 
-- Ukrainian [99% Completed]
-- Russian [99% Completed]
-- Danish [99% Completed]
-- Czech [99% Completed]
-- Slovak [99% Completed]
-- Italian [99% Completed]
-- Hungarian [99% Completed]
-- Finnish [99% Completed]
-- Turkish [99% Completed]
-- Croatian [99% Completed]    
-- Catalan [98% Completed]
-- Portugal [98% Completed]
-- Bulgarian [98% Completed]
-- Brazilian Portuguese [93% Completed]    
-- Hebrew [16% Completed]
-- Belarusian [11% Completed]
+- Swedish [100% Completed]
+- Norwegian [100% Completed]
+- Hungarian [100% Completed]
+- Ukrainian [100% Completed]
+- Russian [100% Completed]
+- Chinese [100% Completed]
+- Polish [98% Completed] 
+- Portugal [86% Completed]
+- German [85% Completed]
+- French [85% Completed]
+- Spanish [85% Completed]
+- Dutch [85% Completed]
+- Greece [85% Completed]
+- Danish [85% Completed]
+- Czech [85% Completed]
+- Slovak [85% Completed]
+- Italian [85% Completed]
+- Croatian [85% Completed]    
+- Finnish [85% Completed]
+- Turkish [85% Completed]
+- Catalan [84% Completed]
+- Bulgarian [84% Completed]
+- Brazilian Portuguese [80% Completed]    
+- Hebrew [15% Completed]
+- Belarussian [10% Completed]
 
 
 Please recheck the status of each translation, before using plugin. 

@@ -8,6 +8,7 @@
 /* WIDTH: of CALENDARs - its FULL width of Month(s) ROW (its NOT only one month)  */
 .datepick-inline { 
     width:100% !important;                                                      /* Overrride the width of the calendar, which  is set datepicker JS */
+    z-index: 10000;
 }
 /* HEIGHT: of    C E L L S   */
 .datepick-inline .datepick-title-row th,
@@ -265,7 +266,6 @@ td.timespartly.check_in_time.check_out_time div.check-out-div {
     display: none;
     visibility: hidden;
 }
-
 /* Check In Pending & Check Out Approved ||  Check Out Pending & Check In Approved || dates     //FixIn: 6.0.1.2   */ 
 td.timespartly.check_in_time.check_out_time.check_in_time_date_approved.check_out_time_date2approve div.check-in-div, 
 td.timespartly.check_in_time.check_out_time.check_out_time_date_approved.check_in_time_date2approve div.check-out-div, 
@@ -325,9 +325,9 @@ td.timespartly.check_in_time.check_out_time.check_out_time_date_approved.check_i
 .widget_wpdev_booking input,
 .widget_wpdev_booking select,
 .widget_wpdev_booking textarea,
-.widget_wpdev_booking .wpdevbk input,
-.widget_wpdev_booking .wpdevbk select,
-.widget_wpdev_booking .wpdevbk textarea,
+.widget_wpdev_booking .wpdevelop input,
+.widget_wpdev_booking .wpdevelop select,
+.widget_wpdev_booking .wpdevelop textarea,
 div#datepick-div input,
 div#datepick-div select,
 div#datepick-div textarea {
@@ -407,12 +407,13 @@ div#datepick-div textarea {
 /* Day Rates. Additional info at  the top  and bottom  of the day cell. */
 .datepick-inline .datepick-days-cell div.date-content-bottom,
 .datepick-inline .datepick-days-cell div.date-content-top {
-    font-size:0.75em;
+    font-size:0.7em;
     font-style: italic;
-    line-height: 1em;
+    line-height: 0.72em;
     text-align: center;
     padding:0;
     width:100%;
+    text-shadow:none;
 }
 /*******************************************************************************/
 /* Respondive Design For Mobile Devices ****************************************/
@@ -427,13 +428,12 @@ div#datepick-div textarea {
         width:100%;
         float:left;
     }
-    .booking_form_div input,
+    .booking_form_div input[type="text"],
     .booking_form_div select,
     .booking_form_div textarea {
         width: 96% !important;
         margin: auto !important;
     }
-    .booking_form_div input[type=checkbox],
     .booking_form_div input[type=button]{
         width:auto !important;
     }

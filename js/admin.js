@@ -11,42 +11,6 @@
  * @modified 2014.09.10
  */
 
-////////////////////////////////////////////////////////////////////////////////
-
-/**  Show Yes/No dialog
- * 
- * @param {type} message_question
- * @returns {Boolean}
- */
-function bk_are_you_sure( message_question ){
-    var answer = confirm( message_question );
-    if ( answer) { return true; }
-    else         { return false;}
-}
-
-/** Show Alert Messages
- * 
- * @param {type} message
- * @param {type} m_type
- * @param {type} m_delay
- * @returns {undefined}
- */
-function bk_admin_show_message( message, m_type, m_delay ){
-
-    document.getElementById('ajax_working').innerHTML = '<div id="bk_alert_message" class="bk_alert_message"></div>';
-
-    var alert_class = 'alert ';
-    if (m_type == 'error')      alert_class += 'alert-error '; 
-    if (m_type == 'info')       alert_class += 'alert-info '; 
-    if (m_type == 'success')    alert_class += 'alert-success '; 
-
-    document.getElementById('bk_alert_message').innerHTML =   '<div class="'+alert_class+'"> ' +
-                                                                    '<a class="close" data-dismiss="alert">&times;</a> ' + 
-                                                                    message + 
-                                                                 '</div>';
-    jQuery('#bk_alert_message').animate( {opacity: 1}, m_delay ).fadeOut(500);        
-}
-
 
 /** Set Booking listing row as   R e a d
  * 
@@ -164,26 +128,20 @@ function set_booking_row_resource_name(booking_id, resourcename){
 }
 
 // Set in Booking listing   R O W   new Remark in hint
-function set_booking_row_remark_in_hint(booking_id, new_remark){
-    jQuery('#booking_row_'+booking_id + ' .booking-actions .remark_bk_link').attr('data-original-title', new_remark);
+function set_booking_row_remark_in_hint( booking_id, new_remark ){
+    
+    jQuery('#booking_row_' + booking_id + ' .booking-actions .remark_bk_link').attr( 'data-original-title', new_remark );
 
-    var my_img = jQuery('#booking_row_'+booking_id + ' .booking-actions .remark_bk_link img').attr('src');
-    var check_my_img = my_img.substr( my_img.length - 7);
-    if (check_my_img !== '_rd.png') {
-        my_img = my_img.substr(0, my_img.length - 4);
-        jQuery('#booking_row_'+booking_id + ' .booking-actions .remark_bk_link img').attr('src', my_img+'_rd.png');
-    } else {
-        my_img = my_img.substr(0, my_img.length - 7);
-        jQuery('#booking_row_'+booking_id + ' .booking-actions .remark_bk_link img').attr('src', my_img+'.png');
-    }
-
-
+    if ( new_remark != '' )
+        jQuery('#booking_row_' + booking_id + ' .booking-actions .remark_bk_link i.glyphicon-comment').addClass('red_icon_color');
+    else
+        jQuery('#booking_row_' + booking_id + ' .booking-actions .remark_bk_link i.glyphicon-comment').removeClass('red_icon_color');
 }
 
 // Set in Booking listing   R O W   new Remark in hint
 function set_booking_row_payment_status(booking_id, payment_status, payment_status_show){
 
-    jQuery('#booking_row_'+booking_id + ' .booking-labels .label-payment-status').removeClass('label-important');
+    jQuery('#booking_row_'+booking_id + ' .booking-labels .label-payment-status').removeClass('label-danger');
     jQuery('#booking_row_'+booking_id + ' .booking-labels .label-payment-status').removeClass('label-success');
 
     jQuery('#booking_row_'+booking_id + ' .booking-labels .label-payment-status').html(payment_status_show);
@@ -191,9 +149,9 @@ function set_booking_row_payment_status(booking_id, payment_status, payment_stat
     if (payment_status == 'OK') {
         jQuery('#booking_row_'+booking_id + ' .booking-labels .label-payment-status').addClass('label-success');
     } else if (payment_status == '') {
-        jQuery('#booking_row_'+booking_id + ' .booking-labels .label-payment-status').addClass('label-important');
+        jQuery('#booking_row_'+booking_id + ' .booking-labels .label-payment-status').addClass('label-danger');
     } else {
-        jQuery('#booking_row_'+booking_id + ' .booking-labels .label-payment-status').addClass('label-important');
+        jQuery('#booking_row_'+booking_id + ' .booking-labels .label-payment-status').addClass('label-danger');
     }
 }
 
@@ -222,12 +180,6 @@ function setCheckBoxInTable(el_stutus, el_class){
 function wpbc_get_selected_locale( booking_id, wpdev_active_locale ) {
     
     var id_to_check = "" + booking_id;
-    
-    if ( id_to_check.indexOf('|') == -1 ) {                                     //FixIn:6.2.2.3
-        id_to_check = id_to_check.split('|');
-        id_to_check = id_to_check[0];
-    }
-    
     if ( id_to_check.indexOf('|') == -1 ) {
         var selected_locale = jQuery('#locale_for_booking' + booking_id).val();
 
@@ -238,20 +190,18 @@ function wpbc_get_selected_locale( booking_id, wpdev_active_locale ) {
     return wpdev_active_locale;
 }
 
+
 // Approve or set Pending  booking
 function approve_unapprove_booking(booking_id, is_approve_or_pending, user_id, wpdev_active_locale, is_send_emeils ) {
 
     // FixIn: 5.4.5
     wpdev_active_locale = wpbc_get_selected_locale(booking_id,  wpdev_active_locale );
-    
+
     if ( booking_id !='' ) {
 
-        var wpdev_ajax_path     = wpdev_bk_plugin_url+'/'+wpdev_bk_plugin_filename;
         var ajax_type_action    = 'UPDATE_APPROVE';
-        var ajax_bk_message     = 'Updating...';
-        //var is_send_emeils      = 1;
         var denyreason          = '';
-        if (is_send_emeils == 1) {
+        if ( is_send_emeils == 1 ) {
             if ( jQuery('#is_send_email_for_pending').length ) {
                 is_send_emeils = jQuery('#is_send_email_for_pending').attr('checked');
                 if (is_send_emeils == undefined) {is_send_emeils = 0 ;}
@@ -263,17 +213,9 @@ function approve_unapprove_booking(booking_id, is_approve_or_pending, user_id, w
             is_send_emeils = 0;
         }
 
-
-        document.getElementById('ajax_working').innerHTML =
-        '<div class="updated ajax_message" id="ajax_message">\n\
-            <div style="float:left;">'+ajax_bk_message+'</div> \n\
-            <div class="wpbc_spin_loader">\n\
-                   <img src="'+wpdev_bk_plugin_url+'/img/ajax-loader.gif">\n\
-            </div>\n\
-        </div>';
+        wpbc_admin_show_message_processing( '' ); 
 
         jQuery.ajax({                                           // Start Ajax Sending
-            // url: wpdev_ajax_path,
             url: wpbc_ajaxurl, 
             type:'POST',
             success: function (data, textStatus){if( textStatus == 'success')   jQuery('#ajax_respond').html( data );},
@@ -297,46 +239,52 @@ function approve_unapprove_booking(booking_id, is_approve_or_pending, user_id, w
     return true;
 }
 
+ 
 //FixIn: 6.1.1.10 
 // Set Booking listing   R O W   Trash
 function set_booking_row_trash( booking_id ){
     jQuery('#booking_row_'+booking_id + ' .booking-labels .label-trash').removeClass('hidden_items');    
-
     jQuery('#booking_row_'+booking_id + ' .booking-actions .trash_bk_link').addClass('hidden_items');
     jQuery('#booking_row_'+booking_id + ' .booking-actions .restore_bk_link').removeClass('hidden_items');
     jQuery('#booking_row_'+booking_id + ' .booking-actions .delete_bk_link').removeClass('hidden_items');
-
-    //Timeline    
+    
+    // TimeLine    
     jQuery('.cell_bk_id_'+booking_id).addClass('booking_trash');
+    jQuery('.timeline_info_bk_actionsbar_'+booking_id + ' .trash_bk_link').addClass('hidden_items');
+    jQuery('.timeline_info_bk_actionsbar_'+booking_id + ' .restore_bk_link').removeClass('hidden_items');
+    jQuery('.timeline_info_bk_actionsbar_'+booking_id + ' .delete_bk_link').removeClass('hidden_items');
+    
+    jQuery('#wpbc-booking-id-'+booking_id + ' .label-trash').removeClass('hidden_items');
 }
 
 //FixIn: 6.1.1.10 
 // Set Booking listing   R O W   Restore
 function set_booking_row_restore( booking_id ){    
-    jQuery('#booking_row_'+booking_id + ' .booking-labels .label-trash').addClass('hidden_items');
-    
-
+    jQuery('#booking_row_'+booking_id + ' .booking-labels .label-trash').addClass('hidden_items');    
     jQuery('#booking_row_'+booking_id + ' .booking-actions .trash_bk_link').removeClass('hidden_items');
     jQuery('#booking_row_'+booking_id + ' .booking-actions .restore_bk_link').addClass('hidden_items');
     jQuery('#booking_row_'+booking_id + ' .booking-actions .delete_bk_link').addClass('hidden_items');
 
-    //Timeline    
+    // TimeLine    
     jQuery('.cell_bk_id_'+booking_id).removeClass('booking_trash');
-}
+    jQuery('.timeline_info_bk_actionsbar_'+booking_id + ' .trash_bk_link').removeClass('hidden_items');
+    jQuery('.timeline_info_bk_actionsbar_'+booking_id + ' .restore_bk_link').addClass('hidden_items');
+    jQuery('.timeline_info_bk_actionsbar_'+booking_id + ' .delete_bk_link').addClass('hidden_items');
 
+    jQuery('#wpbc-booking-id-'+booking_id + ' .label-trash').addClass('hidden_items');
+}
+   
 //FixIn: 6.1.1.10 
 // Trash or restore booking 
 function trash__restore_booking( is_trash, booking_id, user_id, wpdev_active_locale, is_send_emeils ) {
 
+    /////////////////////////////////////////////////////////////////////
     // FixIn: 5.4.5
     wpdev_active_locale = wpbc_get_selected_locale(booking_id,  wpdev_active_locale );
 
     if ( booking_id !='' ) {
 
-        var wpdev_ajax_path     = wpdev_bk_plugin_url+'/' + wpdev_bk_plugin_filename;
         var ajax_type_action    = 'TRASH_RESTORE';
-        var ajax_bk_message     = 'Updating...';
-        //var is_send_emeils      = 1;
         var denyreason          = '';
         if (is_send_emeils == 1) {
             if ( jQuery('#is_send_email_for_pending').length ) {
@@ -350,16 +298,9 @@ function trash__restore_booking( is_trash, booking_id, user_id, wpdev_active_loc
             is_send_emeils = 0;
         }
 
-        document.getElementById('ajax_working').innerHTML =
-        '<div class="updated ajax_message" id="ajax_message">\n\
-            <div style="float:left;">'+ajax_bk_message+'</div> \n\
-            <div class="wpbc_spin_loader">\n\
-                   <img src="'+wpdev_bk_plugin_url+'/img/ajax-loader.gif">\n\
-            </div>\n\
-        </div>';
+        wpbc_admin_show_message_processing( '' ); 
 
         jQuery.ajax({                                           // Start Ajax Sending
-            // url: wpdev_ajax_path,
             url: wpbc_ajaxurl, 
             type:'POST',
             success: function (data, textStatus){if( textStatus == 'success')   jQuery('#ajax_respond').html( data );},
@@ -381,8 +322,11 @@ function trash__restore_booking( is_trash, booking_id, user_id, wpdev_active_loc
     }
 
     return true;
+    
 }
-
+ 
+ 
+ 
 // Delete booking
 function delete_booking(booking_id, user_id, wpdev_active_locale, is_send_emeils ) {
 
@@ -391,10 +335,7 @@ function delete_booking(booking_id, user_id, wpdev_active_locale, is_send_emeils
 
     if ( booking_id !='' ) {
 
-        var wpdev_ajax_path     = wpdev_bk_plugin_url+'/' + wpdev_bk_plugin_filename;
         var ajax_type_action    = 'DELETE_APPROVE';
-        var ajax_bk_message     = 'Updating...';
-        //var is_send_emeils      = 1;
         var denyreason          = '';
         if (is_send_emeils == 1) {
             if ( jQuery('#is_send_email_for_pending').length ) {
@@ -408,16 +349,9 @@ function delete_booking(booking_id, user_id, wpdev_active_locale, is_send_emeils
             is_send_emeils = 0;
         }
 
-        document.getElementById('ajax_working').innerHTML =
-        '<div class="updated ajax_message" id="ajax_message">\n\
-            <div style="float:left;">'+ajax_bk_message+'</div> \n\
-            <div class="wpbc_spin_loader">\n\
-                   <img src="'+wpdev_bk_plugin_url+'/img/ajax-loader.gif">\n\
-            </div>\n\
-        </div>';
+        wpbc_admin_show_message_processing( '' ); 
 
         jQuery.ajax({                                           // Start Ajax Sending
-            // url: wpdev_ajax_path,
             url: wpbc_ajaxurl, 
             type:'POST',
             success: function (data, textStatus){if( textStatus == 'success')   jQuery('#ajax_respond').html( data );},
@@ -449,20 +383,11 @@ function mark_read_booking(booking_id, is_read_or_unread, user_id, wpdev_active_
 
     if ( booking_id !='' ) {
 
-        var wpdev_ajax_path     = wpdev_bk_plugin_url+'/' + wpdev_bk_plugin_filename;
         var ajax_type_action    = 'UPDATE_READ_UNREAD';
-        var ajax_bk_message     = 'Updating...';
-
-        document.getElementById('ajax_working').innerHTML =
-        '<div class="updated ajax_message" id="ajax_message">\n\
-            <div style="float:left;">'+ajax_bk_message+'</div> \n\
-            <div class="wpbc_spin_loader">\n\
-                   <img src="'+wpdev_bk_plugin_url+'/img/ajax-loader.gif">\n\
-            </div>\n\
-        </div>';
-
+        
+        wpbc_admin_show_message_processing( '' ); 
+        
         jQuery.ajax({                                           // Start Ajax Sending
-            //url: wpdev_ajax_path,
             url: wpbc_ajaxurl, 
             type:'POST',
             success: function (data, textStatus){if( textStatus == 'success')   jQuery('#ajax_respond').html( data );},
@@ -525,84 +450,19 @@ function get_selected_bookings_id_in_booking_listing(){
 }
 
 
-function showwidedates_at_admin_side(){
-    jQuery('.short_dates_view').addClass('hide_dates_view');
-    jQuery('.short_dates_view').removeClass('show_dates_view');
-    jQuery('.wide_dates_view').addClass('show_dates_view');
-    jQuery('.wide_dates_view').removeClass('hide_dates_view');
-    jQuery('#showwidedates').addClass('hide_dates_view');
-
-    jQuery('.showwidedates').addClass('hide_dates_view');
-    jQuery('.showshortdates').addClass('show_dates_view');
-    jQuery('.showshortdates').removeClass('hide_dates_view');
-    jQuery('.showwidedates').removeClass('show_dates_view');
-}
-
-function showshortdates_at_admin_side(){
-    jQuery('.wide_dates_view').addClass('hide_dates_view');
-    jQuery('.wide_dates_view').removeClass('show_dates_view');
-    jQuery('.short_dates_view').addClass('show_dates_view');
-    jQuery('.short_dates_view').removeClass('hide_dates_view');
-
-    jQuery('.showshortdates').addClass('hide_dates_view');
-    jQuery('.showwidedates').addClass('show_dates_view');
-    jQuery('.showwidedates').removeClass('hide_dates_view');
-    jQuery('.showshortdates').removeClass('show_dates_view');
-}
 
 
-
-//<![CDATA[
-function verify_window_opening(us_id,  window_id ){
-
-        var is_closed = 0;
-
-        if (jQuery('#' + window_id ).hasClass('closed') == true){
-            jQuery('#' + window_id ).removeClass('closed');
-        } else {
-            jQuery('#' + window_id ).addClass('closed');
-            is_closed = 1;
-        }
-
-
-        jQuery.ajax({                                           // Start Ajax Sending
-                // url: wpdev_bk_plugin_url+ '/' + wpdev_bk_plugin_filename,
-                url: wpbc_ajaxurl,
-                type:'POST',
-                success: function (data, textStatus){if( textStatus == 'success')   jQuery('#ajax_respond').html( data );},
-                error:function (XMLHttpRequest, textStatus, errorThrown){window.status = 'Ajax sending Error status:'+ textStatus;alert(XMLHttpRequest.status + ' ' + XMLHttpRequest.statusText);if (XMLHttpRequest.status == 500) {alert('Please check at this page according this error:' + ' http://wpbookingcalendar.com/faq/#ajax-sending-error');}},
-                // beforeSend: someFunction,
-                data:{
-                    //ajax_action : 'USER_SAVE_WINDOW_STATE',
-                    action : 'USER_SAVE_WINDOW_STATE',
-                    user_id: us_id ,
-                    window: window_id,
-                    is_closed: is_closed,
-                    wpbc_nonce: document.getElementById('wpbc_admin_panel_nonce').value 
-                }
-        });
-
-}
-//]]>
 
 
 //<![CDATA[
 function save_bk_listing_filter(us_id,  filter_name, filter_value ){
 
-        var wpdev_ajax_path     = wpdev_bk_plugin_url+'/' + wpdev_bk_plugin_filename;
         var ajax_type_action    = 'SAVE_BK_LISTING_FILTER';
-        var ajax_bk_message     = 'Saving...';
-
-        document.getElementById('ajax_working').innerHTML =
-        '<div class="updated ajax_message" id="ajax_message">\n\
-            <div style="float:left;">'+ajax_bk_message+'</div> \n\
-            <div class="wpbc_spin_loader">\n\
-                   <img src="'+wpdev_bk_plugin_url+'/img/ajax-loader.gif">\n\
-            </div>\n\
-        </div>';
+        
+        wpbc_admin_show_message_processing( 'saving' ); 
 
         jQuery.ajax({
-                // url: wpdev_ajax_path,
+
                 url: wpbc_ajaxurl,
                 type:'POST',
                 success: function (data, textStatus){if( textStatus == 'success')   jQuery('#ajax_respond').html( data );},
@@ -624,20 +484,11 @@ function save_bk_listing_filter(us_id,  filter_name, filter_value ){
 //<![CDATA[
 function delete_bk_listing_filter(us_id,  filter_name ){
 
-        var wpdev_ajax_path     = wpdev_bk_plugin_url+'/' + wpdev_bk_plugin_filename;
         var ajax_type_action    = 'DELETE_BK_LISTING_FILTER';
-        var ajax_bk_message     = 'Deleting...';
 
-        document.getElementById('ajax_working').innerHTML =
-        '<div class="updated ajax_message" id="ajax_message">\n\
-            <div style="float:left;">'+ajax_bk_message+'</div> \n\
-            <div class="wpbc_spin_loader">\n\
-                   <img src="'+wpdev_bk_plugin_url+'/img/ajax-loader.gif">\n\
-            </div>\n\
-        </div>';
-
+        wpbc_admin_show_message_processing( 'deleting' ); 
+        
         jQuery.ajax({
-                // url: wpdev_ajax_path,
                 url: wpbc_ajaxurl,
                 type:'POST',
                 success: function (data, textStatus){if( textStatus == 'success')   jQuery('#ajax_respond').html( data );},
@@ -662,16 +513,9 @@ function wpbc_import_gcal_events( us_id
                                 ){
             
         var ajax_type_action    = 'WPBC_IMPORT_GCAL_EVENTS';
-        var ajax_bk_message     = 'Importing...';
-            
-        document.getElementById('ajax_working').innerHTML =
-        '<div class="updated ajax_message" id="ajax_message">\n\
-            <div style="float:left;">'+ajax_bk_message+'</div> \n\
-            <div class="wpbc_spin_loader">\n\
-                   <img src="'+wpdev_bk_plugin_url+'/img/ajax-loader.gif">\n\
-            </div>\n\
-        </div>';
-
+        
+        wpbc_admin_show_message_processing( '' ); 
+        
         jQuery.ajax({
                 url: wpbc_ajaxurl,
                 type:'POST',
@@ -692,36 +536,93 @@ function wpbc_import_gcal_events( us_id
 //]]>
 
 
-////////////////////////////////////////////////////////////////////////////
-// Support Functions
-////////////////////////////////////////////////////////////////////////////
 
-// Scroll to script
-function makeScrollInAdminPanel(object_name) {
-     var targetOffset = jQuery( object_name ).offset().top;
-     //targetOffset = targetOffset - 50;
-     if (targetOffset<0) targetOffset = 0;
-     if ( jQuery('#wpadminbar').length > 0 ) targetOffset = targetOffset - 50;
-     else  targetOffset = targetOffset - 20;
-     jQuery('html,body').animate({scrollTop: targetOffset}, 500);
-}
-
-
-/**
- * Reset of WP Editor or TextArea Content
- * @param {string} editor_textarea_id - ID of element
- * @param {string} editor_textarea_content - Content
+/** Selections of several  checkboxes like in gMail with shift :)
+ * Need to  have this structure: 
+ * .wpbc_selectable_table
+ *      .wpbc_selectable_head
+ *              .check-column
+ *                  :checkbox
+ *      .wpbc_selectable_body
+ *          .wpbc_row
+ *              .check-column
+ *                  :checkbox
+ *      .wpbc_selectable_foot             
+ *              .check-column
+ *                  :checkbox
  */
-function reset_wp_editor_content( editor_textarea_id, editor_textarea_content ) {
-    if( typeof tinymce != "undefined" ) {
-        var editor = tinymce.get( editor_textarea_id );
-        if( editor && editor instanceof tinymce.Editor ) {
-            editor.setContent( editor_textarea_content );
-            editor.save( { no_events: true } );
-        } else {
-            jQuery( '#' + editor_textarea_id ).val( editor_textarea_content );
-        }
-    } else {
-        jQuery( '#' + editor_textarea_id ).val( editor_textarea_content );
-    }
-}
+( function( $ ){            
+    $( document ).ready(function(){
+            
+	var checks, first, last, checked, sliced, lastClicked = false;
+
+	// check all checkboxes
+        $('.wpbc_selectable_body').find('.check-column').find(':checkbox').click( function(e) {
+	//$('.wpbc_selectable_body').children().children('.check-column').find(':checkbox').click( function(e) {
+		if ( 'undefined' == e.shiftKey ) { return true; }
+		if ( e.shiftKey ) {
+			if ( !lastClicked ) { return true; }
+			//checks = $( lastClicked ).closest( 'form' ).find( ':checkbox' ).filter( ':visible:enabled' );
+                        checks = $( lastClicked ).closest( '.wpbc_selectable_body' ).find( ':checkbox' ).filter( ':visible:enabled' );
+			first = checks.index( lastClicked );
+			last = checks.index( this );
+			checked = $(this).prop('checked');
+			if ( 0 < first && 0 < last && first != last ) {
+				sliced = ( last > first ) ? checks.slice( first, last ) : checks.slice( last, first );
+				sliced.prop( 'checked', function() {
+					if ( $(this).closest('.wpbc_row').is(':visible') )
+						return checked;
+
+					return false;
+				});
+			}
+		}
+		lastClicked = this;
+
+		// toggle "check all" checkboxes
+		var unchecked = $(this).closest('.wpbc_selectable_body').find(':checkbox').filter(':visible:enabled').not(':checked');
+		$(this).closest('.wpbc_selectable_table').children('.wpbc_selectable_head, .wpbc_selectable_foot').find(':checkbox').prop('checked', function() {
+			return ( 0 === unchecked.length );
+		});
+
+		return true;
+	});
+
+	$('.wpbc_selectable_head, .wpbc_selectable_foot').find('.check-column :checkbox').on( 'click.wp-toggle-checkboxes', function( event ) {
+		var $this = $(this),
+			$table = $this.closest( '.wpbc_selectable_table' ),
+			controlChecked = $this.prop('checked'),
+			toggle = event.shiftKey || $this.data('wp-toggle');
+
+		$table.children( '.wpbc_selectable_body' ).filter(':visible')
+                        .find('.check-column').find(':checkbox')
+			//.children().children('.check-column').find(':checkbox')
+			.prop('checked', function() {
+				if ( $(this).is(':hidden,:disabled') ) {
+					return false;
+				}
+
+				if ( toggle ) {
+					return ! $(this).prop( 'checked' );
+				} else if ( controlChecked ) {
+					return true;
+				}
+
+				return false;
+			});
+
+		$table.children('.wpbc_selectable_head,  .wpbc_selectable_foot').filter(':visible')
+                        .find('.check-column').find(':checkbox')
+			//.children().children('.check-column').find(':checkbox')
+			.prop('checked', function() {
+				if ( toggle ) {
+					return false;
+				} else if ( controlChecked ) {
+					return true;
+				}
+
+				return false;
+			});
+	});
+    });    
+}( jQuery ) );    

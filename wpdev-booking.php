@@ -7,7 +7,7 @@ Author: wpdevelop
 Author URI: http://wpbookingcalendar.com/
 Text Domain: booking 
 Domain Path: /languages/
-Version: 6.2.2
+Version: 7.0
 */
 
 /*  Copyright 2009 - 2016  www.wpbookingcalendar.com  (email: info@wpbookingcalendar.com),
@@ -25,45 +25,26 @@ Version: 6.2.2
     You should have received a copy of the GNU General Public License
     along with this program.  If not, see <http://www.gnu.org/licenses/>
 */
-
-/*
------------------------------------------------
-Change Log and Features for Future Releases :
------------------------------------------------
- * Updated Files:
- * ====================================
- * ====================================
- * New Files:
- * ====================================
- *
- * ====================================
- * 
- * Removed Files:
- * ====================================
- * 
- * ====================================
-*/
     
-// Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) die('<h3>Direct access to this file do not allow!</h3>');
+if ( ! defined( 'ABSPATH' ) ) die( '<h3>Direct access to this file do not allow!</h3>' );       // Exit if accessed directly
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// PRIMARY URL CONSTANTS                        //////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////    
+////////////////////////////////////////////////////////////////////////////////
+// PRIMARY URL CONSTANTS                        
+////////////////////////////////////////////////////////////////////////////////
 
 // ..\home\siteurl\www\wp-content\plugins\plugin-name\wpdev-booking.php
-if ( ! defined( 'WPDEV_BK_FILE' ) )             define( 'WPDEV_BK_FILE', __FILE__ ); 
+if ( ! defined( 'WPBC_FILE' ) )             define( 'WPBC_FILE', __FILE__ ); 
 
 // wpdev-booking.php
-if ( ! defined('WPDEV_BK_PLUGIN_FILENAME' ) )   define('WPDEV_BK_PLUGIN_FILENAME', basename( __FILE__ ) );                     
+if ( ! defined('WPBC_PLUGIN_FILENAME' ) )   define('WPBC_PLUGIN_FILENAME', basename( __FILE__ ) );                     
 
 // plugin-name    
-if ( ! defined('WPDEV_BK_PLUGIN_DIRNAME' ) )    define('WPDEV_BK_PLUGIN_DIRNAME',  plugin_basename( dirname( __FILE__ ) )  );  
+if ( ! defined('WPBC_PLUGIN_DIRNAME' ) )    define('WPBC_PLUGIN_DIRNAME',  plugin_basename( dirname( __FILE__ ) )  );  
 
 // ..\home\siteurl\www\wp-content\plugins\plugin-name
-if ( ! defined('WPDEV_BK_PLUGIN_DIR' ) )        define('WPDEV_BK_PLUGIN_DIR', untrailingslashit( plugin_dir_path( WPDEV_BK_FILE ) )  );
+if ( ! defined('WPBC_PLUGIN_DIR' ) )        define('WPBC_PLUGIN_DIR', untrailingslashit( plugin_dir_path( WPBC_FILE ) )  );
 
 // http: //website.com/wp-content/plugins/plugin-name
-if ( ! defined('WPDEV_BK_PLUGIN_URL' ) )        define('WPDEV_BK_PLUGIN_URL', untrailingslashit( plugins_url( '', WPDEV_BK_FILE ) )  );     
+if ( ! defined('WPBC_PLUGIN_URL' ) )        define('WPBC_PLUGIN_URL', untrailingslashit( plugins_url( '', WPBC_FILE ) )  );     
 
-require_once WPDEV_BK_PLUGIN_DIR . '/lib/wpbc.php'; 
+require_once WPBC_PLUGIN_DIR . '/core/wpbc.php'; 

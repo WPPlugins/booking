@@ -17,10 +17,9 @@
 
 function wpbc_define_var( wpbc_global_var ) {
     if (wpbc_global_var === undefined) { return null; }
-    else { return  jQuery.parseJSON(wpbc_global_var); }
+    else { return jQuery.parseJSON(wpbc_global_var); }                          //FixIn:6.1
 }
 
-//FixIn:6.1
 ////////////////////////////////////////////////////////////////////////////////
 // Define global Booking Calendar Varibales based on Localization
 ////////////////////////////////////////////////////////////////////////////////
@@ -49,6 +48,10 @@ var thank_you_page_URL                  = wpbc_global1.thank_you_page_URL;
 var is_am_pm_inside_time                = ( wpbc_global1.is_am_pm_inside_time == "true" );
 var is_booking_used_check_in_out_time   = ( wpbc_global1.is_booking_used_check_in_out_time == "true" );
 var wpbc_active_locale                  = wpbc_global1.wpbc_active_locale;
+var wpbc_message_processing             = wpbc_global1.wpbc_message_processing;
+var wpbc_message_deleting               = wpbc_global1.wpbc_message_deleting;
+var wpbc_message_updating               = wpbc_global1.wpbc_message_updating;
+var wpbc_message_saving                 = wpbc_global1.wpbc_message_saving;
 
 if (typeof wpbc_global2 !== 'undefined') {
     var message_time_error              = wpbc_global2.message_time_error;

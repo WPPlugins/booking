@@ -102,7 +102,7 @@ div.datepick-inline .datepick-title-row th{
 /* T I M E   S L O T S */
 .block_hints .block_time, 
 .datepick-inline .timespartly{
-  background-image: url("../../img/clock_fill.png");
+  background-image: url("../../assets/img/clock_fill.png");
   background-repeat: no-repeat;
   background-position:100% 100%; 
 }
