@@ -17,7 +17,12 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 /** Activation  & Deactivation  of Booking Calendar  */
 class WPBC_BookingInstall extends WPBC_Install {
 
-    /** Overload Booking Calendar option names and some other parameters */
+    /** Overload Booking Calendar option names and some other parameters 
+     * 
+     * //FixIn: 7.0.1.12 
+     * Important! for correct loading of trasnaltions later, we must  do not use here loacale of plugin. So here will be untranslated strings!!!
+     *      
+     */    
     public function get_init_option_names() {
         
         add_bk_action( 'wpdev_booking_activate_user', array( $this, 'wpbc_activate') );        // Hook  for MU User activation 
@@ -27,19 +32,19 @@ class WPBC_BookingInstall extends WPBC_Install {
                 , 'option-is_delete_if_deactive'        => 'booking_is_delete_if_deactive'
                 , 'option-activation_process'           => 'booking_activation_process'
                 , 'transient-wpbc_activation_redirect'  => '_booking_activation_redirect'
-                , 'message-delete_data'                 =>  '<strong>' . __('Warning!', 'booking') . '</strong> '
-                                                            . __('All booking data will be deleted when the plugin is deactivated.', 'booking') 
+                , 'message-delete_data'                 =>  '<strong>' . 'Warning!' . '</strong> '
+                                                            . 'All booking data will be deleted when the plugin is deactivated.' 
                                                             . '<br />'
-                                                            . sprintf( __('If you want to save your booking data, please uncheck the %s"Delete booking data"%s at the' ,'booking')
+                                                            . sprintf( 'If you want to save your booking data, please uncheck the %s"Delete booking data"%s at the' 
                                                                        , '<strong>', '</strong>') 
                                                             . '<a href="' . esc_url( admin_url( add_query_arg( array( 'page' => 'wpbc-settings' ), 'admin.php' ) ) ) 
-                                                                     . '#wpbc_general_settings_uninstall_metabox"> ' .  __('settings page', 'booking') . '.' 
+                                                                     . '#wpbc_general_settings_uninstall_metabox"> ' . 'settings page' . '.' 
                                                             . ' </a>'
                 , 'link_settings'                       => '<a href="' . esc_url( admin_url( add_query_arg( array( 'page' => 'wpbc-settings' ), 'admin.php' ) ) ) 
-                                                                       . '">'.__("Settings", 'booking').'</a>'
-                , 'link_whats_new'                      => '<a title="'.__("Check new functionality in this plugin update.", 'booking').'" href="' 
+                                                                       . '">'. "Settings" .'</a>'
+                , 'link_whats_new'                      => '<a title="'. "Check new functionality in this plugin update." .'" href="' 
                                                                        . esc_url( admin_url( add_query_arg( array( 'page' => 'wpbc-about'  ), 'index.php' ) ) ) 
-                                                                       .'">'.__("What's New", 'booking').'</a>'
+                                                                       .'">'. "What's New".'</a>'
         );                
         
     }
@@ -71,7 +76,6 @@ class WPBC_BookingInstall extends WPBC_Install {
 }
 
 
-
 // <editor-fold     defaultstate="collapsed"                        desc=" Examples Data for Demos "  >
 
 function wpbc_create_examples_4_demo( $my_bk_types = array() ){ global $wpdb;
@@ -98,6 +102,12 @@ function wpbc_create_examples_4_demo( $my_bk_types = array() ){ global $wpdb;
                 $evry_one = $max_days+rand(1,5);                                                  // Multiplier of interval between 2 dates of different bookings
                 $days_start_shift =  rand($max_days,(3*$max_days));//(ceil($max_num_bookings/2)) * $max_days;           // How long far ago we are start bookings    
 
+                // Fill Development server by initial bookings
+                if (  ( ( defined( 'WP_BK_BETA_DATA_FILL' ) ) && (  WP_BK_BETA_DATA_FILL > 0 ) ) && ( (  $_SERVER['HTTP_HOST'] === 'beta'  ) || (  $_SERVER['HTTP_HOST'] === 'dev'  ) )  ) { 
+                    $evry_one = 3*$max_days+rand(1,7);                                                  // Multiplier of interval between 2 dates of different bookings
+                    $days_start_shift =  rand(2*$max_days,(5*$max_days));//(ceil($max_num_bookings/2)) * $max_days;           // How long far ago we are start bookings    
+                }
+                
             for ($i = 0; $i < $max_num_bookings; $i++) {               
 
                 $is_appr  = rand(0,1);                                                  // Pending | Approved
@@ -593,7 +603,7 @@ function wpbc_reindex_booking_db(){ global $wpdb;
 ////////////////////////////////////////////////////////////////////////////////
 
 /** Activation */
-function wpbc_booking_activate() {
+function wpbc_booking_activate() {        
     
     make_bk_action( 'wpbc_before_activation' );
     
@@ -737,17 +747,22 @@ function wpbc_booking_activate() {
     ////////////////////////////////////////////////////////////////////////////
     if ( $is_demo ) {  wpbc_create_examples_4_demo(); }
 
-    /**
+    
     // Fill Development server by initial bookings
-    if ( (  $_SERVER['HTTP_HOST'] === 'beta'  ) || (  $_SERVER['HTTP_HOST'] === 'dev'  ) ) {  
-        for ( $i = 0; $i < 5; $i++) {
-            //if (!class_exists('wpdev_bk_personal')) 
-            //wpbc_create_examples_4_demo( array(4) ); 
-            wpbc_create_examples_4_demo( array(1,2,3,4,5,6,7,8,9,10,11,12) ); 
+    if (       ( defined( 'WP_BK_BETA_DATA_FILL' ) ) 
+            && (  WP_BK_BETA_DATA_FILL > 0 )  
+        ) {        
+        if ( (  $_SERVER['HTTP_HOST'] === 'beta'  ) || (  $_SERVER['HTTP_HOST'] === 'dev'  ) ) {  
+            $types_array = array();
+            for ( $i = 0; $i < WP_BK_BETA_DATA_FILL; $i++) {
+                foreach ( range(1, 12) as $types_el) {
+                    $types_array[] = $types_el;
+                }
+            }
+            wpbc_create_examples_4_demo( $types_array ); 
         }
     }
     //wpbc_set_default_initial_values();
-    /**/
 
     ////////////////////////////////////////////////////////////////////////////
     
@@ -1110,6 +1125,8 @@ function wpbc_get_default_options( $option_name = '', $is_get_multiuser_general_
      $mu_option4delete[]='booking_range_selection_start_time';
         $default_options['booking_range_selection_end_time'] = '10:00';
      $mu_option4delete[]='booking_range_selection_end_time';
+        $default_options['booking_change_over_days_triangles'] = 'Off';         //FixIn: 7.0.1.24
+     $mu_option4delete[]='booking_change_over_days_triangles';     
         $default_options['booking_time_format'] = 'H:i';
      $mu_option4delete[]='booking_time_format';
         $default_options['booking_email_payment_request_adress'] = htmlspecialchars( '"Booking system" <' . get_option( 'admin_email' ) . '>' );

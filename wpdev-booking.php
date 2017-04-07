@@ -7,7 +7,7 @@ Author: wpdevelop
 Author URI: http://wpbookingcalendar.com/
 Text Domain: booking 
 Domain Path: /languages/
-Version: 7.0
+Version: 7.1
 */
 
 /*  Copyright 2009 - 2016  www.wpbookingcalendar.com  (email: info@wpbookingcalendar.com),
@@ -46,5 +46,7 @@ if ( ! defined('WPBC_PLUGIN_DIR' ) )        define('WPBC_PLUGIN_DIR', untrailing
 
 // http: //website.com/wp-content/plugins/plugin-name
 if ( ! defined('WPBC_PLUGIN_URL' ) )        define('WPBC_PLUGIN_URL', untrailingslashit( plugins_url( '', WPBC_FILE ) )  );     
+
+if ( ! defined('WP_BK_MIN_WP_VERSION' ) )   define('WP_BK_MIN_WP_VERSION',  '4.0');    //Minimum required WP version        //FixIn: 7.0.1.6
 
 require_once WPBC_PLUGIN_DIR . '/core/wpbc.php'; 

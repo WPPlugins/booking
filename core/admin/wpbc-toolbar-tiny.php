@@ -574,6 +574,59 @@ class WPBC_TinyMCE_Buttons {
                         ?><span class="description"> <?php _e('Select start date' ,'booking'); ?></span></fieldset></td>
                 </tr><?php 
                 
+                
+                //FixIn: 7.0.1.17
+                
+                ////////////////////////////////////////////////////////////////////
+                // Select Limit Times
+                ////////////////////////////////////////////////////////////////////                
+                ?><tr valign="top" class="<?php echo $shortcode_section_key . '_view_times'; ?>">
+                    <th scope="row" style="vertical-align: middle;"><label for="wpbc_bookingtimeline_limit_hours" class="wpbc-form-text"><?php  _e( 'Show', 'booking' ); ?></label></th>                
+                    <td class=""><fieldset><?php 
+                
+                        ?><span style="font-weight:400;"> <?php echo strtolower(__('From', 'booking') ); ?> </span><?php
+                    
+                        WPBC_Settings_API::field_select_row_static(  'wpbc_bookingtimeline_limit_hours_start_time'
+                                                                    , array(  
+                                                                              'type'              => 'select'
+                                                                            , 'title'             => ''
+                                                                            , 'description'       => ''
+                                                                            , 'description_tag'   => 'span'
+                                                                            , 'label'             => ''
+                                                                            , 'multiple'          => false
+                                                                            , 'group'             => $shortcode_section_key                                                                        
+                                                                            , 'class'             => ''
+                                                                            , 'css'               => 'width:4em;'
+                                                                            , 'only_field'        => true
+                                                                            , 'attr'              => array()                                                    
+                                                                            , 'value'             => 0
+                                                                            , 'options'           => array_combine( range( 0, 23 ), range( 0, 23 ) )
+                                                                        )
+                                        );   
+
+                        ?><span style="font-weight:400;"> <?php echo strtolower(__('Until', 'booking') ); ?> </span><?php
+
+                        WPBC_Settings_API::field_select_row_static(  'wpbc_bookingtimeline_limit_hours_end_time'
+                                                                    , array(  
+                                                                              'type'              => 'select'
+                                                                            , 'title'             => ''
+                                                                            , 'description'       => ''
+                                                                            , 'description_tag'   => 'span'
+                                                                            , 'label'             => ''
+                                                                            , 'multiple'          => false
+                                                                            , 'group'             => $shortcode_section_key                                                                        
+                                                                            , 'class'             => ''
+                                                                            , 'css'               => 'width:4em;'
+                                                                            , 'only_field'        => true
+                                                                            , 'attr'              => array()                                                    
+                                                                            , 'value'             => 24
+                                                                            , 'options'           => array_combine( range( 1, 24 ), range( 1, 24 ) )
+                                                                        )
+                                        );   
+                    
+                        ?><span class="description"> <?php _e( 'hours', 'booking' ); ?></span></fieldset></td>
+                </tr><?php 
+                
             ?></tbody></table><?php              
             
 echo "<pre style='display:none;'>
@@ -1778,8 +1831,9 @@ Parameters for possible usage of shortcode:
 //                                jQuery('#bookingtimeline_show_link').animate( {opacity: 1}, 200 ).slideToggle(200);                        
 //                                jQuery('.<?php echo $shortcode_section_key; ?>_advanced_section').slideToggle(200);
 //                                jQuery('.<?php echo $shortcode_section_key; ?>_standard_section').animate( {opacity: 1}, 200 ).slideToggle(200);
-//                            } );   
-                jQuery( '#wpbc_bookingtimeline_type,#wpbc_bookingtimeline_view_days_num,#wpbc_bookingtimeline_header_title,#wpbc_bookingtimeline_scroll_start_date_active,#wpbc_bookingtimeline_scroll_month,#wpbc_bookingtimeline_scroll_day').on( 'change', function(){      // Booking Resource Selectbox Change value
+//                            } );  
+//FixIn: 7.0.1.17
+                jQuery( '#wpbc_bookingtimeline_type,#wpbc_bookingtimeline_view_days_num,#wpbc_bookingtimeline_header_title,#wpbc_bookingtimeline_scroll_start_date_active,#wpbc_bookingtimeline_scroll_month,#wpbc_bookingtimeline_scroll_day,#wpbc_bookingtimeline_limit_hours_start_time,#wpbc_bookingtimeline_limit_hours_end_time').on( 'change', function(){      // Booking Resource Selectbox Change value
                     wpbc_set_shortcode();
                 });                     
                 jQuery( '#wpbc_bookingtimeline_scroll_start_date_year,#wpbc_bookingtimeline_scroll_start_date_month,#wpbc_bookingtimeline_scroll_start_date_day').on( 'change', function(){          // Start Year number Selectbox Change value
@@ -1948,12 +2002,29 @@ Parameters for possible usage of shortcode:
                             wpbc_shortcode += ' type=\'' + wpbc_bookingtimeline_type_temp + '\'';
                         }
                     }
+                    
+                    
+                    
                     if ( jQuery( '#wpbc_bookingtimeline_view_days_num' ).length > 0 ) { 
                         
                         var view_days_num_temp = parseInt( jQuery( '#wpbc_bookingtimeline_view_days_num' ).val().trim() );
                         if ( view_days_num_temp != 30 )
                             wpbc_shortcode += ' view_days_num=' + view_days_num_temp;
                         
+          
+                        //FixIn: 7.0.1.17
+                        jQuery( '.bookingtimeline_view_times' ).hide();
+                        if (
+                               ( ( wpbc_is_matrix ) && ( view_days_num_temp == 1 ) )  
+                            || ( ( ! wpbc_is_matrix ) && ( view_days_num_temp == 30 ) )
+                        ) {
+                            jQuery( '.bookingtimeline_view_times' ).show();
+                            var view_times_start_temp = parseInt( jQuery( '#wpbc_bookingtimeline_limit_hours_start_time' ).val().trim() );
+                            var view_times_end_temp = parseInt( jQuery( '#wpbc_bookingtimeline_limit_hours_end_time' ).val().trim() );
+                            if ( (view_times_start_temp != 0 ) || ( view_times_end_temp !=24 ) ) {
+                                wpbc_shortcode += ' limit_hours=\'' + view_times_start_temp + ',' + view_times_end_temp + '\'';
+                            }
+                        }
           
                         ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
                         // Hide or Show Scrolling Days and Months, depend from type of view and number of booking resources 
@@ -1978,7 +2049,7 @@ Parameters for possible usage of shortcode:
                               ( ! wpbc_is_matrix ) && ( ( view_days_num_temp == 30 ) || ( view_days_num_temp == 90 ) )  // Month | 3 Months view (like week view)
                             ) {
                                 jQuery( "#wpbc_bookingtimeline_scroll_month" ).prop( "disabled", true );                                        // Scroll Month NOT working
-                                jQuery( '.wpbc_bookingtimeline_scroll_month' ).hide();
+                                jQuery( '.wpbc_bookingtimeline_scroll_month' ).hide();                               
                             }
                         if ( 
                               ( ! wpbc_is_matrix )&& ( ( view_days_num_temp == 365 ) )                              // Year view

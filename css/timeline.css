@@ -374,6 +374,7 @@
     word-wrap: break-word;
     z-index: 0;
     font-style: normal;
+    position: absolute;     /* FixIn: 7.0.1.16 */
 }
 
 /******************************************************************************/

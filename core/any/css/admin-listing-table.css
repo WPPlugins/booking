@@ -125,6 +125,9 @@
     white-space: nowrap;
     line-height: 2.4em;
 }
+.wpbc-listing-collumn .label.label-resource {                                   /* FixIn: 7.0.1.66 */
+    white-space: pre-wrap;
+} 
 .wpbc-listing-collumn .label span, 
 .wpbc-listing-collumn .label a,
 .wpbc-listing-collumn .label a:hover{

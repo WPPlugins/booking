@@ -246,6 +246,67 @@ td.timespartly.check_out_time div.check-out-div {
     width: 20%;
     z-index: 0;
 }
+/*FixIn: 7.0.1.19  Beta Feature not tested enough! Support: Chrome 36.0+, MS IE 10.0+, Firefox 16.0+, Safari 9.0+, Opera 23.0+ */
+.block_hints .block_check_in_out.check_in_time a,                               /* Item  for the LEGEND */
+.block_hints .block_check_in_out.check_out_time a,                              /* Item  for the LEGEND */
+td.timespartly.check_in_time a,                                                 /* Define the check in/out time BACKGRUND */
+td.timespartly.check_out_time a {
+    text-shadow:none;                                                     
+}
+.block_hints .block_check_in_out.check_in_time em {                             /* FixIn: 7.0.1.37 Correct positioning of text in legend */
+    position: relative;
+    font-style: normal;
+    text-shadow: none;
+}
+/* Shift days numbers to  the left | right for showing them in triangles */
+/*
+.block_hints .block_check_in_out.check_out_time a,
+td.timespartly.check_out_time a {
+    margin-left: -50%;
+}
+.block_hints .block_check_in_out.check_in_time a,  
+td.timespartly.check_in_time a{                    
+    margin-right: -50%;
+}*/
+.wpbc_change_over_triangle .block_hints .block_check_in_out.check_in_time div.check-in-div,                              /* Item  for the LEGEND */
+.wpbc_change_over_triangle td.timespartly.check_in_time div.check-in-div {                                /* Define the check in/out time BACKGRUND */
+    height: 300%;
+    margin-bottom: -400%;    
+    top: -50%;    
+    width: 100% !important;   
+    transform: rotate(45deg) translate(-100%,-10%)
+}
+.wpbc_change_over_triangle .block_hints .block_check_in_out.check_in_time div.check-in-div {
+    transform: rotate(45deg) translate(-85%,-10%)
+}
+.wpbc_change_over_triangle .block_hints .block_check_in_out.check_out_time div.check-out-div,                            /* Item  for the LEGEND */
+.wpbc_change_over_triangle td.timespartly.check_out_time div.check-out-div { 
+    height: 300%;
+    margin-bottom: -400%;    
+    top: -50%;    
+    width: 100% !important;   
+    transform: rotate(-135deg) translate(0,10%);
+}
+.wpbc_change_over_triangle2 .block_hints .block_check_in_out.check_in_time div.check-in-div,                              /* Item  for the LEGEND */
+.wpbc_change_over_triangle2 td.timespartly.check_in_time div.check-in-div {                                /* Define the check in/out time BACKGRUND */
+    height: 300%;
+    margin-bottom: -400%;    
+    top: -50%;    
+    width: 100% !important;   
+    transform: rotate(-45deg) translate(0,-10%);
+}
+.wpbc_change_over_triangle2 .block_hints .block_check_in_out.check_in_time div.check-in-div {
+    transform: rotate(-45deg) translate(-15%,-10%);
+}
+.wpbc_change_over_triangle2 .block_hints .block_check_in_out.check_out_time div.check-out-div,                            /* Item  for the LEGEND */
+.wpbc_change_over_triangle2 td.timespartly.check_out_time div.check-out-div { 
+    height: 300%;
+    margin-bottom: -400%;    
+    top: -50%;    
+    width: 100% !important;   
+    transform: rotate(135deg) translate(-100%,10%);
+}
+/*FixIn: 7.0.1.19 */
 .block_hints .block_check_in_out.check_out_time div.check-out-div,                            /* Item  for the LEGEND */
 td.timespartly.check_out_time div.check-out-div {                               /* Define the check out position */
     float: right;
@@ -257,8 +318,8 @@ td.timespartly.check_in_time.check_out_time div.check-out-div {
 }
 
 /* HIDE check  in/out elements, when: CELL OVER | DATE SELECTED | CHECK IN Date Selected */
-.datepick-inline .datepick .datepick-unselectable.check_in_time div.check-in-div,
-.datepick-inline .datepick .datepick-unselectable.check_out_time div.check-out-div,
+/*.datepick-inline .datepick .datepick-unselectable.check_in_time div.check-in-div,
+.datepick-inline .datepick .datepick-unselectable.check_out_time div.check-out-div,*/       /*FixIn: 7.0.1.19 */
 .datepick-inline .datepick .datepick-days-cell-over.check_in_time div.check-in-div,
 .datepick-inline .datepick .datepick-days-cell-over.check_out_time div.check-out-div,
 .datepick-inline .datepick .datepick-current-day.check_in_time div.check-in-div,
@@ -296,7 +357,7 @@ td.timespartly.check_in_time.check_out_time.check_out_time_date_approved.check_i
 .datepick-inline .datepick .datepick-unselectable.check_out_time.date_approved, 
 .datepick-inline .datepick .datepick-unselectable.check_in_time.date2approve,
 .datepick-inline .datepick .datepick-unselectable.check_out_time.date2approve {
-    background-color: transparent;
+/*    background-color: transparent;*/                                          /*FixIn: 7.0.1.19 */
     font-weight: 400;
 }
 /*******************************************************************************/

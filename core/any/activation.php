@@ -55,6 +55,9 @@ abstract class WPBC_Install {
 
     
     /** Must be overloaded in child CLASS
+     * 
+     * * Important! for correct loading of trasnaltions later, we must  do not use here loacale of plugin. So here will be untranslated strings!!!
+     * 
      *  Exmaple:
      *         return  array(
                   'option-version_num'                   => 'booking_version_num'
@@ -180,7 +183,7 @@ abstract class WPBC_Install {
             
             // Add hook  for initial activation.
             if ( $is_make_activation ) {
-                add_action( 'plugins_loaded', array( $this, 'wpbc_activate_initial' ) );
+                add_action( 'plugins_loaded', array( $this, 'wpbc_activate_initial' ) , 1030 );
             }                        
         } 
     }
@@ -238,6 +241,7 @@ abstract class WPBC_Install {
             ) set_time_limit( 900 );
         
         ini_set('memory_limit','256M');                                         //FixIn:6.1.1.15
+        ini_set('max_execution_time', 300);                                     //FixIn: 7.0.1.57
         
         update_bk_option( $this->init_option['option-activation_process'], 'On' );        
 
@@ -256,6 +260,8 @@ abstract class WPBC_Install {
              ( ! in_array( ini_get( 'safe_mode' ), array( '1', 'On' ) ) )           // It's doesn't work, if PHP have SAFE MODE ON
             ) set_time_limit( 900 );
 
+        ini_set('memory_limit','256M');                                         //FixIn:6.1.1.15
+        ini_set('max_execution_time', 300);                                     //FixIn: 7.0.1.57
 
         $is_delete_if_deactive =  get_bk_option( $this->init_option['option-is_delete_if_deactive'] ); // check
 

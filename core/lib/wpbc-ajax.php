@@ -86,8 +86,7 @@ function wpbc_ajax_WPBC_TIMELINE_NAV() {
 function wpbc_ajax_CALCULATE_THE_COST() {
     
         wpdev_check_nonce_in_admin_panel( $_POST['action'] );            
-        make_bk_action('wpdev_ajax_show_cost');
-        
+        make_bk_action('wpdev_ajax_show_cost');        
 }
 
 
@@ -153,7 +152,7 @@ function wpbc_ajax_UPDATE_APPROVE() {
     $approved_id        = explode('|',$booking_id);
     if (! isset($_POST["denyreason"])) 
         $_POST["denyreason"] = '';
-    $denyreason     = $_POST["denyreason"];
+    $denyreason     = stripslashes( $_POST["denyreason"] );                     //FixIn: 7.0.1.46       - trasnalte words like don\'t to don't
     $is_send_emeils = $_POST["is_send_emeils"];
 
 
@@ -173,10 +172,13 @@ function wpbc_ajax_UPDATE_APPROVE() {
         wpbc_update_number_new_bookings( explode(',', $approved_id_str) );
 
         if ($is_approve_or_pending == '1') {
-            wpbc_send_email_approved($approved_id_str, $is_send_emeils,$denyreason);
+            if ( ! empty($is_send_emeils ) )                                    //FixIn: 7.0.1.5
+                wpbc_send_email_approved($approved_id_str, $is_send_emeils,$denyreason);
             $all_bk_id_what_canceled = apply_bk_filter('cancel_pending_same_resource_bookings_for_specific_dates', false, $approved_id_str );         
-        } else
-            wpbc_send_email_deny($approved_id_str, $is_send_emeils,$denyreason);
+        } else {
+            if ( ! empty($is_send_emeils ) )
+                wpbc_send_email_deny($approved_id_str, $is_send_emeils,$denyreason);
+        }
 
         ?>  <script type="text/javascript">
                 <?php foreach ($approved_id as $bk_id) {
@@ -210,7 +212,7 @@ function wpbc_ajax_TRASH_RESTORE() {
     $booking_id = $_POST[ "booking_id" ];         // Booking ID
     if ( ! isset($_POST["denyreason"] ) ) 
         $_POST["denyreason"] = '';
-    $denyreason = $_POST["denyreason"];
+    $denyreason = stripslashes( $_POST["denyreason"] );                     //FixIn: 7.0.1.46       - trasnalte words like don\'t to don't
     if (       ( $denyreason == __('Reason for cancellation here' ,'booking')) 
             || ( $denyreason == __('Reason of cancellation here' ,'booking')) 
             || ( $denyreason == 'Reason of cancel here') 
@@ -280,7 +282,7 @@ function wpbc_ajax_DELETE_APPROVE() {
     $booking_id = $_POST[ "booking_id" ];         // Booking ID
     if ( ! isset($_POST["denyreason"] ) ) 
         $_POST["denyreason"] = '';
-    $denyreason = $_POST["denyreason"];
+    $denyreason = stripslashes( $_POST["denyreason"] );                     //FixIn: 7.0.1.46       - trasnalte words like don\'t to don't
     if (       ( $denyreason == __('Reason for cancellation here' ,'booking')) 
             || ( $denyreason == __('Reason of cancellation here' ,'booking')) 
             || ( $denyreason == 'Reason of cancel here') 
@@ -524,7 +526,9 @@ if (  is_admin() && ( defined( 'DOING_AJAX' ) ) && ( DOING_AJAX )  ) {
                             ,'EXPORT_BOOKINGS_TO_CSV'       => 'admin'
                             ,'WPBC_IMPORT_GCAL_EVENTS'      => 'admin'          // Version:5.2
                          );
-    
+          
+    $actions_list = apply_filters( 'wpbc_ajax_action_list', $actions_list );
+
     foreach ($actions_list as $action_name => $action_where) {
         
         if ( ( isset($_POST['action']) ) && ( $_POST['action'] == $action_name ) ){
@@ -537,4 +541,3 @@ if (  is_admin() && ( defined( 'DOING_AJAX' ) ) && ( DOING_AJAX )  ) {
         }
     }    
 } 
-?>

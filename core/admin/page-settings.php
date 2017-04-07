@@ -303,7 +303,8 @@ class WPBC_Page_SettingsGeneral extends WPBC_Page_Structure {
 //debuge($validated_fields);
         // Skip saving specific option, for example in Demo mode.
         // unset($validated_fields['booking_start_day_weeek']);
-
+//debuge('$_POST',$_POST)        ;
+//debuge('$validated_fields',$validated_fields);
         $this->settings_api()->save_to_db( $validated_fields );                 // Save fields to DB
         wpbc_show_changes_saved_message();
         

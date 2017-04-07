@@ -206,7 +206,7 @@ class WPBC_Booking_Listing_Table {
                     
                     $row_data['resource_name'] = $this->booking_types[$row_data['resource']]->title;
                     $row_data['resource_name'] = apply_bk_filter('wpdev_check_for_active_language', $row_data['resource_name'] );
-                    if ( strlen( $row_data['resource_name'] ) > 19 ) {
+                    if ( (0) && ( strlen( $row_data['resource_name'] ) > 19 ) ) {       //FixIn: 7.0.1.66
                         $row_data['resource_name'] = '<span style="cursor:pointer;" class="tooltip_top" title="' . $row_data['resource_name'] . '">' 
                                                     . substr( $row_data['resource_name'], 0, 13 ) 
                                                     . ' ... ' . substr( $row_data['resource_name'], -3 ) 

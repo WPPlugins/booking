@@ -505,7 +505,7 @@ class  WPBC_Settings_API_General extends WPBC_Settings_API {
                                                             WPBC_Settings_API::label_static( 'set_gen_booking_thank_you_page_URL'
                                                                 , array(   'title'=> __('URL of "thank you" page' ,'booking'), 'label_css' => '' ) )
                                                         .'</th>
-                                                        <td><fieldset>' . '<code style="font-size:14px;">' .  get_option('siteurl') . '</code>'
+                                                        <td><fieldset>' . '<code style="font-size:14px;">' . home_url() . '</code>'         //FixIn: 7.0.1.20
                         );                
         $this->fields['booking_thank_you_page_URL'] = array(   
                                 'type'          => 'text'

@@ -465,7 +465,12 @@ function wpbc_toolbar_action_import_buttons( $is_this_btn_disabled ) {
                                             , 'title' => __('Import', 'booking') . '&nbsp;&nbsp;'    // Title of the button
                                             , 'hint' => array( 'title' => __('Import Google Calendar Events' ,'booking') , 'position' => 'top' ) // Hint
                                             , 'link' => 'javascript:void(0)'        // Direct link or skip  it
-                                            , 'action' => "jQuery('#wpbc_gcal_import_events_modal').modal('show');"                // Some JavaScript to execure, for example run  the function
+                                            , 'action' => " if ( jQuery.isFunction( jQuery('#wpbc_gcal_import_events_modal').modal ) ) {
+                                                                jQuery('#wpbc_gcal_import_events_modal').modal('show');
+                                                            } else {
+                                                                alert('Warning! Booking Calendar. Its seems that  you have deactivated loading of Bootstrap JS files at Booking Settings General page in Advanced section.')
+                                                            }"
+                                                                                // Some JavaScript to execure, for example run  the function        //FixIn: 7.0.1.10
                                             , 'class' => ( $is_this_btn_disabled ? ' disabled' : '' )                        // button-secondary  | button-primary
                                             , 'icon' => ''
                                             , 'font_icon' => 'glyphicon glyphicon-import'

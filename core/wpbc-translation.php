@@ -164,8 +164,30 @@ function wpbc_load_translation(){
 }
 
 
+/**  Overload loading of plugin transaltion  files from    "wp-content/plugins/languages" -> "wp-content/plugins/plugin_name/languages"
+ * 
+ * W:\home\beta\www/wp-content/languages/plugins/booking-it_IT.mo   ->   W:\home\beta\www\wp-content\plugins\booking/languages/booking-it_IT.mo
+ * 
+ * @param string $mofile
+ * @param type $domain
+ * @return string
+ */
+function wpbc_load_custom_plugin_translation_file( $mofile, $domain ) {
+
+    if ( $domain == 'booking' ) {
+        
+// debuge( $mofile, basename( $mofile ) , WPBC_PLUGIN_DIR );        
+        
+        $mofile =  WPBC_PLUGIN_DIR . '/languages/' . basename( $mofile );         
+    }
+
+    return $mofile;
+}
+add_filter( 'load_textdomain_mofile', 'wpbc_load_custom_plugin_translation_file' , 10, 2 );
+
+
 function wpbc_load_locale( $locale = '' ) { 
-    
+               
     if ( empty( $locale ) ) 
         $locale = wpbc_get_booking_locale();
     

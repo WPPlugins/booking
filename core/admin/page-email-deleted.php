@@ -553,7 +553,9 @@ class WPBC_Settings_Page_Email_Deleted extends WPBC_Page_Structure {
         $init_fields_values = wpbc_import6_email__deleted__get_fields_array_for_activation();
         
         // Get Value of first element - array of default or imported OLD data,  because need only  array  of values without key - name of options for wp_options table
-        $init_fields_values = array_shift( array_values( $init_fields_values ) );               
+        $init_fields_values_temp = array_values( $init_fields_values );             // FixIn: 7.0.1.32
+        $init_fields_values = array_shift( $init_fields_values_temp );
+
         
         $this->mail_api( WPBC_EMAIL_DELETED_ID, $init_fields_values );
         
@@ -732,7 +734,7 @@ class WPBC_Settings_Page_Email_Deleted extends WPBC_Page_Structure {
             $replace[ 'siteurl' ]       = htmlspecialchars_decode( '<a href="' . home_url() . '">' . home_url() . '</a>' );
             $replace[ 'remote_ip'     ] = $_SERVER['REMOTE_ADDR'];                      // The IP address from which the user is viewing the current page. 
             $replace[ 'user_agent'    ] = $_SERVER['HTTP_USER_AGENT'];                  // Contents of the User-Agent: header from the current request, if there is one. 
-            $replace[ 'request_url'   ] = $_SERVER['HTTP_REFERER'];                     // The address of the page (if any) where action was occured. Because we are sending it in Ajax request, we need to use the REFERER HTTP
+            $replace[ 'request_url'   ] = ( isset( $_SERVER['HTTP_REFERER'] ) ? $_SERVER['HTTP_REFERER'] : '' );                     // The address of the page (if any) where action was occured. Because we are sending it in Ajax request, we need to use the REFERER HTTP
             $replace[ 'current_date' ]  = date_i18n( get_bk_option( 'booking_date_format' ) );
             $replace[ 'current_time' ]  = date_i18n( get_bk_option( 'booking_time_format' ) );                                                    
             $replace['resource_title'] = 'Standard';
@@ -929,7 +931,7 @@ function wpbc__get_replace_shortcodes__email_deleted( $booking_id, $bktype, $for
     $replace[ 'bookingtype' ]   = $replace[ 'resource_title'];
     $replace[ 'remote_ip'     ] = $_SERVER['REMOTE_ADDR'];                      // The IP address from which the user is viewing the current page. 
     $replace[ 'user_agent'    ] = $_SERVER['HTTP_USER_AGENT'];                  // Contents of the User-Agent: header from the current request, if there is one. 
-    $replace[ 'request_url'   ] = $_SERVER['HTTP_REFERER'];                     // The address of the page (if any) where action was occured. Because we are sending it in Ajax request, we need to use the REFERER HTTP
+    $replace[ 'request_url'   ] = ( isset( $_SERVER['HTTP_REFERER'] ) ? $_SERVER['HTTP_REFERER'] : '' );                     // The address of the page (if any) where action was occured. Because we are sending it in Ajax request, we need to use the REFERER HTTP
     $replace[ 'current_date' ]  = date_i18n( get_bk_option( 'booking_date_format' ) );
     $replace[ 'current_time' ]  = date_i18n( get_bk_option( 'booking_time_format' ) );                                                    
     
@@ -1002,7 +1004,9 @@ function wpbc_send_email_deleted( $deleted_id_str, $is_send_emeils, $deletedreas
         $init_fields_values = wpbc_import6_email__deleted__get_fields_array_for_activation();
 
         // Get Value of first element - array of default or imported OLD data,  because need only  array  of values without key - name of options for wp_options table
-        $init_fields_values = array_shift( array_values( $init_fields_values ) );               
+        $init_fields_values_temp = array_values( $init_fields_values );             // FixIn: 7.0.1.32
+        $init_fields_values = array_shift( $init_fields_values_temp );
+
 
         $mail_api = new WPBC_Emails_API_Deleted( WPBC_EMAIL_DELETED_ID, $init_fields_values );
 
@@ -1012,7 +1016,38 @@ function wpbc_send_email_deleted( $deleted_id_str, $is_send_emeils, $deletedreas
 
 
         $replace = wpbc__get_replace_shortcodes__email_deleted( $booking_id, $bktype, $formdata );
+        $replace[ 'denyreason' ] = $deletedreason;                              //FixIn: 7.0.1.1
 
+        // Replace shortcodes with  custom URL parameter,  like: 'visitorbookingediturl', 'visitorbookingcancelurl', 'visitorbookingpayurl' 
+        foreach ( array( 'visitorbookingediturl', 'visitorbookingcancelurl', 'visitorbookingpayurl' ) as $url_shortcode ) {                     //FixIn: 7.0.1.8
+            
+            // Loop to  search  if we are having several such  shortcodes in our $mail_api->fields_values['content']  (For example,  if we have several  languges ).
+            $pos = 0;                                                               // FixIn: 7.0.1.52        
+            do {
+                $shortcode_params = wpbc_get_params_of_shortcode_in_string( $url_shortcode, $mail_api->fields_values['content'] , $pos );
+
+                if (  ( ! empty( $shortcode_params ) ) && ( isset( $shortcode_params['url'] ) )  ){
+
+                    $pos = $shortcode_params['end'];
+
+                    $exist_replace =  substr( $mail_api->fields_values['content'], $shortcode_params['start'], ( $shortcode_params['end'] - $shortcode_params['start'] ) );
+
+                    $new_replace = $url_shortcode . rand(1000,9000);
+
+                    $mail_api->fields_values['content'] = str_replace( $exist_replace,  $new_replace ,$mail_api->fields_values['content'] );
+
+                    $replace[ $new_replace ] = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '['.$exist_replace.']', $booking_id );
+                } else {
+                    $shortcode_params = false;                                      // FixIn: 7.0.1.58                           
+                } 
+
+            } while ( ! empty( $shortcode_params ) );                               // FixIn: 7.0.1.52
+            
+        }
+        
+        $mail_api->set_replace( $replace );
+        $mail_api->fields_values['from_name'] = $mail_api->replace_shortcodes( $mail_api->fields_values['from_name'] );                         //FixIn: 7.0.1.29
+        
 //        // Get To field
 //        if ( isset( $replace['email'] ) ) { 
 //            $to = $replace['email'];
@@ -1068,8 +1103,11 @@ function wpbc_send_email_deleted( $deleted_id_str, $is_send_emeils, $deletedreas
         make_bk_action( 'wpbc_mu_set_environment_for_user', $previous_active_user );     // MU
         
     //debuge( (int) $email_result, $to , $replace);
-    }    
-    return $email_result;    
+    }   
+    if ( isset($email_result ) )
+        return $email_result;    
+    else 
+        return false;
 }
 
 // </editor-fold>

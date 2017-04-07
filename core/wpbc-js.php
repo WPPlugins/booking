@@ -139,19 +139,24 @@ function wpbc_js_load_libs( $where_to_load ) {
 
     if ( $version !== false ) {
         
-        if ( version_compare( $version, '1.7.1', '<' ) ) {                      // load jQuery 1.7.1, if "Theme" load older jQuery
+        if ( version_compare( $version, '1.9.1', '<' ) ) {                      // load jQuery 1.7.1, if "Theme" load older jQuery      //FixIn: 7.0.1.3 
             wp_deregister_script('jquery');
-            wp_register_script( 'jquery', 'http://code.jquery.com/jquery-1.7.1.min.js', false, '1.7.1' );   
+            wp_register_script( 'jquery', 'http://code.jquery.com/jquery-1.9.1.min.js', false, '1.9.1' );                   //FixIn: 7.0.1.3 
             // wp_register_script('jquery', 'http://code.jquery.com/jquery-latest.min.js', false, false);                
             wp_enqueue_script('jquery');
+            
+            wp_register_script('jquery-migrate', 'http://code.jquery.com/jquery-migrate-1.0.0.js', false, '1.0.0' );       //FixIn: 7.0.1.3  
+            wp_enqueue_script( 'jquery-migrate' );                                                                         //FixIn: 7.0.1.3  
         }
 
         ////////////////////////////////////////////////////////////////////////
         // jQuery Migrate 
-        if ( version_compare( $version, '1.9', '>=' ) ) {                       // if the jQuery newer then 1.9
+        if ( version_compare( $version, '1.9', '>=' ) ) {                       // if the jQuery newer then 1.9,  then  need to  load this jquery-migrate-1.0.0 and NOT the jquery-migrate-3.0.0.min.js
             wp_register_script('jquery-migrate', 'http://code.jquery.com/jquery-migrate-1.0.0.js', false, '1.0.0' );
             wp_enqueue_script( 'jquery-migrate' );
         }
+    } else {
+          do_action( 'wpbc_jquery_unknown' );                                   //FixIn: 7.0.1.33 - new hook  for sitation,  when we can  not identificate version of jQuery,  sometimes,  need manually to  load  jquery-migrate             
     }
     
     
@@ -250,8 +255,8 @@ function wpbc_get_calendar_localization_url() {
     
     if ( ! empty( $locale ) ) {
 
-        $locale_lang    = substr( $locale, 0, 2 ); 
-        $locale_country = substr( $locale, 3 );
+        $locale_lang    = strtolower( substr( $locale, 0, 2 ) );                // 7.0.1.51
+        $locale_country = strtolower( substr( $locale, 3 ) );
 
         if (   ( $locale_lang !== 'en') && ( wpbc_is_file_exist( '/js/datepick/jquery.datepick-' . $locale_lang . '.js' ) )   ) { 
             

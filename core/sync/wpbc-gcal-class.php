@@ -536,7 +536,18 @@ class WPBC_Google_Calendar {
                 $booking_id = apply_bk_filter('wpbc_add_new_booking_filter' , $submit_array ); 
                 
                 $this->events[$key]['id'] = $booking_id;
-                
+
+                if (  ( defined( 'WP_BK_AUTO_APPROVE_WHEN_IMPORT_GCAL' ) ) && ( WP_BK_AUTO_APPROVE_WHEN_IMPORT_GCAL )  ){   // Auto  approve booking if imported
+                    // Auto  approve booking,  when  imported.                                      //FixIn:7.0.1.59
+                    global $wpdb;
+                    if ( false === $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->prefix}bookingdates SET approved = %s WHERE booking_id IN ({$booking_id})", '1' ) ) ){                
+                        ?> <script type="text/javascript">
+                            var my_message = '<?php echo html_entity_decode( esc_js( get_debuge_error('Error during updating to DB' ,__FILE__,__LINE__) ),ENT_QUOTES) ; ?>';
+                            wpbc_admin_show_message( my_message, 'error', 30000 );                                                                                                                                                                                                 
+                           </script> <?php
+                        die();
+                    }                
+                }
             } else {
                 unset($this->events[$key]);
             }
@@ -658,7 +669,7 @@ class WPBC_Google_Calendar {
                     <a href="javascript:void(0)" class="button"  style="float:none;margin:10px;"                                        
                        onclick="javascript: if ( wpbc_are_you_sure('<?php echo esc_js(__('Do you really want to delete selected booking(s) ?' ,'booking')); ?>') ) {
                                                     //delete_booking( 
-                                                    trash_restore( 1,         <?php //FixIn: 6.1.1.10  ?>
+                                                    trash__restore_booking( 1,         <?php //FixIn: 7.0.1  ?>
                                                                     get_selected_bookings_id_in_this_list('#gcal_imported_events<?php echo $this->getResource(); ?> .events_items', 13) 
                                                                     , <?php echo $this->getUserID(); ?>
                                                                     , '<?php echo wpbc_get_booking_locale(); ?>' 

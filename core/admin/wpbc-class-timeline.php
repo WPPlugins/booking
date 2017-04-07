@@ -32,8 +32,11 @@ class WPBC_Timeline {
     private $current_user_id;
     
     private $html_client_id;        // ID of border element at  client side.
+    public $options;                                                            // FixIn:7.0.1.50
     
     public function __construct(){// $bookings, $booking_types ) {
+        
+        $this->options = array();                                               // FixIn:7.0.1.50
         
         $this->html_client_id = false;
         
@@ -49,12 +52,14 @@ class WPBC_Timeline {
                                     , 'scroll_day' => 0
                                     , 'scroll_month' => 0
                                     , 'wh_trash' => ''    
+                                    , 'limit_hours' => WP_BK_TIMILINE_LIMIT_HOURS       // '0,24'      // FixIn: 7.0.1.14  if ( ! ( ( $tt >= $start_hour_for_1day_view ) && ( $tt <= $end_hour_for_1day_view ) ) ) continue;
+                                    , 'only_booked_resources' => ( isset( $_REQUEST['only_booked_resources'] ) ) ? 1 : 0              //FixIn: 7.0.1.51
         ); 
         
         $this->timeline_titles = array( 
-                                        'header_column1' => __('Resources', 'booking')
-                                      , 'header_column2' => __('Dates', 'booking')
-                                      , 'header_title' => __('Bookings', 'booking')
+                                    'header_column1' => __('Resources', 'booking')
+                                    , 'header_column2' => __('Dates', 'booking')
+                                    , 'header_title' => __('Bookings', 'booking')
                                 );
         
         
@@ -68,16 +73,16 @@ class WPBC_Timeline {
                                             , 6 => __( 'Saturday', 'booking' )
                                             , 7 => __( 'Sunday', 'booking' ) 
                                             )
-                                        , '3' => array( 
-                                              1 => __( 'Mon', 'booking' )
-                                            , 2 => __( 'Tue', 'booking' )
-                                            , 3 => __( 'Wed', 'booking' ) 
-                                            , 4 => __( 'Thu', 'booking' )
-                                            , 5 => __( 'Fri', 'booking' ) 
-                                            , 6 => __( 'Sat', 'booking' )
-                                            , 7 => __( 'Sun', 'booking' ) 
+                                        , '3' => array(                         // FixIn: 7.0.1.11
+                                              1 =>  __( 'Mon', 'booking' )
+                                            , 2 =>  __( 'Tue', 'booking' )
+                                            , 3 =>  __( 'Wed', 'booking' )
+                                            , 4 =>  __( 'Thu', 'booking' )
+                                            , 5 =>  __( 'Fri', 'booking' )
+                                            , 6 =>  __( 'Sat', 'booking' )
+                                            , 7 =>  __( 'Sun', 'booking' )
                                             )
-                                        , '1' => array( 
+                                        , '1' => array(                         // FixIn: 7.0.1.11
                                               1 => substr( __( 'Mon', 'booking' ), 0, -1 )
                                             , 2 => substr( __( 'Tue', 'booking' ), 0, -1 )
                                             , 3 => substr( __( 'Wed', 'booking' ), 0, -1 )
@@ -108,6 +113,36 @@ class WPBC_Timeline {
         
         $this->is_frontend = true;
         
+        // FixIn:7.0.1.50
+        if ( isset( $attr['options'] ) ) {
+            
+            $bk_otions = $attr['options'];
+            $custom_params = array();
+            if (! empty($bk_otions)) {
+                $param ='\s*([^\s]+)=[\'"]{1}([^\'"]+)[\'"]{1}\s*';      // Find all possible options
+                $pattern_to_search='%\s*{([^\s]+)' . $param .'}\s*[,]?\s*%';
+                preg_match_all($pattern_to_search, $bk_otions, $matches, PREG_SET_ORDER);
+                //debuge($matches);  
+                /** [bookingtimeline  ... options='{resource_link 3="http://beta/resource-apartment3-id3/"},{resource_link 4="http://beta/resource-3-id4/"}' ... ]
+                    [0] => {resource_link 3="http://beta/resource-apartment3-id3/"},
+                    [1] => resource_link                                        // Name
+                    [2] => 3                                                    // ID
+                    [3] => http://beta/resource-apartment3-id3/                 // Value
+                 */
+                foreach ( $matches as $matche_value ) {
+                    
+                    if ( ! isset( $this->options[ $matche_value[1] ] ) ) {
+                        $this->options[ $matche_value[1] ] = array();
+                    }
+                    $this->options[ $matche_value[1] ][ $matche_value[2] ] = $matche_value[3];
+                }
+            }            
+
+//debuge($this->options);
+        }
+        // FixIn:7.0.1.50
+        
+        
         //Ovverride some parameters
         if ( isset( $attr['type'] ) ) {
             $attr['wh_booking_type'] = $attr['type'];                           //Instead of 'wh_booking_type' paramter  in shortcode is used 'type' parameter
@@ -131,10 +166,11 @@ class WPBC_Timeline {
         $this->booking_types = $bk_listing['resources'];
 
         //Get Dates and Times for Timeline format
+//debuge($this->bookings[84]);        
         $bookings_date_time = $this->wpbc_get_dates_and_times_for_timeline( $this->bookings );
         $this->dates_array = $bookings_date_time[0];
         $this->time_array_new = $bookings_date_time[1];
-
+//debuge($this->time_array_new['2017-01-13']);
 
 
         //$milliseconds = round(microtime(true) * 1000);                       // FixIn: 7.0.Beta.18
@@ -308,7 +344,7 @@ class WPBC_Timeline {
         $this->bookings = $bk_listing['bookings'];
         $this->booking_types = $bk_listing['resources'];
 
-        //Get Dates and Times for Timeline format
+        //Get Dates and Times for Timeline format        
         $bookings_date_time = $this->wpbc_get_dates_and_times_for_timeline( $this->bookings );
         $this->dates_array = $bookings_date_time[0];
         $this->time_array_new = $bookings_date_time[1];
@@ -368,7 +404,8 @@ class WPBC_Timeline {
                                       , 'header_column2': "<?php    echo esc_js( $this->timeline_titles['header_column2'] ); ?>"
                                       , 'header_title': "<?php      echo esc_js( $this->timeline_titles['header_title'] ); ?>"
                                       , 'wh_trash': "<?php          echo esc_js( $this->request_args['wh_trash'] ); ?>"
-                                        
+                                      , 'limit_hours': "<?php           echo esc_js( $this->request_args['limit_hours'] ); ?>"                // FixIn: 7.0.1.14
+                                      , 'only_booked_resources': "<?php echo esc_js( $this->request_args['only_booked_resources'] ); ?>"      // FixIn: 7.0.1.51
                                     };
         </script>
         <div class="wpbc_tl_nav">
@@ -389,9 +426,9 @@ class WPBC_Timeline {
      */
     public function wpbc_get_clean_paramas_from_request_for_timeline() {
 
-        
-        $start_year  = intval( date( "Y" ) ); 
-        $start_month = intval( date( "m" ) );
+        //FixIn: 7.0.1.15       -   replacing in this file from date( to  date_i18n(
+        $start_year  = intval( date_i18n( "Y" ) ); 
+        $start_month = intval( date_i18n( "m" ) );
         $start_day = 1;
 //debuge( '1.( $start_year, $start_month, $start_day , $this->request_args ',  $start_year, $start_month, $start_day , $this->request_args );        
         if ( ! empty( $this->request_args['scroll_start_date'] ) ) {            // scroll_start_date=2013-07-01
@@ -422,31 +459,31 @@ class WPBC_Timeline {
 
                 case '1':
                     if ( empty( $this->request_args['scroll_start_date'] ) )
-                        $start_day = intval( date( "d" ) );                               // Today date
+                        $start_day = intval( date_i18n( "d" ) );                               // Today date
 
                     if ( isset( $this->request_args['scroll_day'] ) )
                         $scroll_day = intval( $this->request_args['scroll_day'] );
 
                     $real_date = mktime( 0, 0, 0, $start_month, ($start_day + $scroll_day ), $start_year );
-                    $wh_booking_date = date( "Y-m-d", $real_date );
+                    $wh_booking_date = date_i18n( "Y-m-d", $real_date );
 
                     $real_date = mktime( 0, 0, 0, $start_month, ($start_day + 0 + $scroll_day ), $start_year );
-                    $wh_booking_date2 = date( "Y-m-d", $real_date );
+                    $wh_booking_date2 = date_i18n( "Y-m-d", $real_date );
                     break;
 
                 case '7':
                     if ( empty( $this->request_args['scroll_start_date'] ) )
-                        $start_day = intval( date( "d" ) );   //Today  date
-                    $start_week_day_num = intval( date( "w" ) );
+                        $start_day = intval( date_i18n( "d" ) );   //Today  date
+                    $start_week_day_num = intval( date_i18n( "w" ) );
                     $start_day_weeek = intval( get_bk_option( 'booking_start_day_weeek' ) ); //[0]:Sun .. [6]:Sut
                     if ( $start_week_day_num != $start_day_weeek ) {
                         for ( $d_inc = 1; $d_inc < 8; $d_inc++ ) {              // Just get week  back
                             $real_date = mktime( 0, 0, 0, $start_month, ($start_day - $d_inc ), $start_year );
-                            $start_week_day_num = intval( date( "w", $real_date ) );
+                            $start_week_day_num = intval( date_i18n( "w", $real_date ) );
                             if ( $start_week_day_num == $start_day_weeek ) {
-                                $start_day   = intval( date( "d", $real_date ) );
-                                $start_year  = intval( date( "Y", $real_date ) );
-                                $start_month = intval( date( "m", $real_date ) );
+                                $start_day   = intval( date_i18n( "d", $real_date ) );
+                                $start_year  = intval( date_i18n( "Y", $real_date ) );
+                                $start_month = intval( date_i18n( "m", $real_date ) );
                                 $d_inc = 9;
                             }
                         }
@@ -456,10 +493,10 @@ class WPBC_Timeline {
                         $scroll_day = intval( $this->request_args['scroll_day'] );
 
                     $real_date = mktime( 0, 0, 0, $start_month, ( $start_day + $scroll_day ), $start_year );
-                    $wh_booking_date = date( "Y-m-d", $real_date );
+                    $wh_booking_date = date_i18n( "Y-m-d", $real_date );
 
                     $real_date = mktime( 0, 0, 0, $start_month, ($start_day + 7 + $scroll_day ), $start_year );
-                    $wh_booking_date2 = date( "Y-m-d", $real_date );
+                    $wh_booking_date2 = date_i18n( "Y-m-d", $real_date );
                     break;
 
                 case '30':
@@ -469,11 +506,11 @@ class WPBC_Timeline {
 //debuge('3.$scroll_month, $start_month, $start_day, $start_year', $scroll_month, $start_month, $start_day, $start_year );
                     $real_date = mktime( 0, 0, 0, ($start_month + $scroll_month ), ( $start_day ), $start_year );
 //debuge('4.$real_date',$real_date);
-                    $wh_booking_date = date( "Y-m-d", $real_date );
+                    $wh_booking_date = date_i18n( "Y-m-d", $real_date );
 //debuge('5.$wh_booking_date',$wh_booking_date);                    
                     $real_date = mktime( 0, 0, 0, ($start_month + 1 + $scroll_month ), ($start_day - 1 ), $start_year );
 //debuge('6.$real_date',$real_date);         
-                    $wh_booking_date2 = date( "Y-m-d", $real_date );
+                    $wh_booking_date2 = date_i18n( "Y-m-d", $real_date );
 //debuge('7.$wh_booking_date2', $wh_booking_date2);                    
                     break;
 
@@ -482,10 +519,10 @@ class WPBC_Timeline {
                         $scroll_month = intval( $this->request_args['scroll_month'] );
 
                     $real_date = mktime( 0, 0, 0, ($start_month + $scroll_month ), ( $start_day ), $start_year );
-                    $wh_booking_date = date( "Y-m-d", $real_date );                          // '2012-12-01';
+                    $wh_booking_date = date_i18n( "Y-m-d", $real_date );                          // '2012-12-01';
 
                     $real_date = mktime( 0, 0, 0, ($start_month + 2 + $scroll_month ), ($start_day - 1 ), $start_year );
-                    $wh_booking_date2 = date( "Y-m-d", $real_date );                          // '2013-02-31';                    
+                    $wh_booking_date2 = date_i18n( "Y-m-d", $real_date );                          // '2013-02-31';                    
                     break;
 
                 ////////////////////////////////////////////////////////////////////////////////
@@ -494,10 +531,10 @@ class WPBC_Timeline {
                         $scroll_month = intval( $this->request_args['scroll_month'] );
 
                     $real_date = mktime( 0, 0, 0, ($start_month + $scroll_month ), ( $start_day ), $start_year );
-                    $wh_booking_date = date( "Y-m-d", $real_date );                          // '2012-12-01';
+                    $wh_booking_date = date_i18n( "Y-m-d", $real_date );                          // '2012-12-01';
 
                     $real_date = mktime( 0, 0, 0, ($start_month + 1 + $scroll_month ), ($start_day - 1 ), $start_year );
-                    $wh_booking_date2 = date( "Y-m-d", $real_date );                          // '2012-12-31';
+                    $wh_booking_date2 = date_i18n( "Y-m-d", $real_date );                          // '2012-12-31';
                     break;
             }
             
@@ -508,18 +545,18 @@ class WPBC_Timeline {
                 case '90':
 
                     if ( empty( $this->request_args['scroll_start_date'] ) )
-                        $start_day = intval( date( "d" ) );    //Today Date
-                    $start_week_day_num = intval( date( "w" ) );
+                        $start_day = intval( date_i18n( "d" ) );    //Today Date
+                    $start_week_day_num = intval( date_i18n( "w" ) );
                     $start_day_weeek = intval( get_bk_option( 'booking_start_day_weeek' ) ); //[0]:Sun .. [6]:Sut
 
                     if ( $start_week_day_num != $start_day_weeek ) {
                         for ( $d_inc = 1; $d_inc < 8; $d_inc++ ) {              // Just get week  back
                             $real_date = mktime( 0, 0, 0, $start_month, ($start_day - $d_inc ), $start_year );
-                            $start_week_day_num = intval( date( "w", $real_date ) );
+                            $start_week_day_num = intval( date_i18n( "w", $real_date ) );
                             if ( $start_week_day_num == $start_day_weeek ) {
-                                $start_day   = intval( date( "d", $real_date ) );
-                                $start_year  = intval( date( "Y", $real_date ) );
-                                $start_month = intval( date( "m", $real_date ) );
+                                $start_day   = intval( date_i18n( "d", $real_date ) );
+                                $start_year  = intval( date_i18n( "Y", $real_date ) );
+                                $start_month = intval( date_i18n( "m", $real_date ) );
                                 $d_inc = 9;
                             }
                         }
@@ -529,24 +566,24 @@ class WPBC_Timeline {
                         $scroll_day = intval( $this->request_args['scroll_day'] );
 
                     $real_date = mktime( 0, 0, 0, $start_month, ( $start_day + $scroll_day ), $start_year );
-                    $wh_booking_date = date( "Y-m-d", $real_date );                          // '2012-12-01';
+                    $wh_booking_date = date_i18n( "Y-m-d", $real_date );                          // '2012-12-01';
 
                     $real_date = mktime( 0, 0, 0, $start_month, ($start_day + 7 * 12 + 7 + $scroll_day ), $start_year );
-                    $wh_booking_date2 = date( "Y-m-d", $real_date );                          // '2013-12-31';
+                    $wh_booking_date2 = date_i18n( "Y-m-d", $real_date );                          // '2013-12-31';
                     break;
 
                 case '30':
                     if ( empty( $this->request_args['scroll_start_date'] ) )
-                        $start_day = intval( date( "d" ) );    //Today Date
+                        $start_day = intval( date_i18n( "d" ) );    //Today Date
 
                     if ( isset( $this->request_args['scroll_day'] ) )
                         $scroll_day = intval( $this->request_args['scroll_day'] );
 
                     $real_date = mktime( 0, 0, 0, $start_month, ( $start_day + $scroll_day ), $start_year );
-                    $wh_booking_date = date( "Y-m-d", $real_date );                          // '2012-12-01';
+                    $wh_booking_date = date_i18n( "Y-m-d", $real_date );                          // '2012-12-01';
 
                     $real_date = mktime( 0, 0, 0, $start_month, ($start_day + 31 + $scroll_day ), $start_year );
-                    $wh_booking_date2 = date( "Y-m-d", $real_date );                          // '2013-12-31';
+                    $wh_booking_date2 = date_i18n( "Y-m-d", $real_date );                          // '2013-12-31';
                     break;
 
                 default:  // 365
@@ -557,10 +594,10 @@ class WPBC_Timeline {
                         $scroll_month = 0;
 
                     $real_date = mktime( 0, 0, 0, ($start_month + $scroll_month ), $start_day, $start_year );
-                    $wh_booking_date = date( "Y-m-d", $real_date );                          // '2012-12-01';
+                    $wh_booking_date = date_i18n( "Y-m-d", $real_date );                          // '2012-12-01';
 
                     $real_date = mktime( 0, 0, 0, ($start_month + $scroll_month + 13 ), ($start_day - 1 ), $start_year );
-                    $wh_booking_date2 = date( "Y-m-d", $real_date );                          // '2013-12-31';
+                    $wh_booking_date2 = date_i18n( "Y-m-d", $real_date );                          // '2013-12-31';
 
                     break;
             }
@@ -584,6 +621,8 @@ class WPBC_Timeline {
             'or_sort' => $or_sort,
             'page_num' => '1',
             'wh_trash' => $this->request_args['wh_trash'], 
+            'limit_hours' => $this->request_args['limit_hours'], 
+            'only_booked_resources' => $this->request_args['only_booked_resources'],    //FixIn: 7.0.1.51
             'page_items_count' => '100000'
         );
 //debuge('8.',$args);
@@ -607,6 +646,8 @@ class WPBC_Timeline {
         if ( isset( $_REQUEST['scroll_month'] ) )       $this->request_args['scroll_month'] = $_REQUEST['scroll_month'];        
         if ( isset( $_REQUEST['wh_trash'] ) )           $this->request_args['wh_trash'] = $_REQUEST['wh_trash'];
         
+        if ( isset( $_REQUEST['limit_hours'] ) )            $this->request_args['limit_hours'] = $_REQUEST['limit_hours'];                      // FixIn: 7.0.1.14        
+        if ( isset( $_REQUEST['only_booked_resources'] ) )  $this->request_args['only_booked_resources'] = 1;//$_REQUEST['only_booked_resources'];  // FixIn: 7.0.1.51
     }
      
     
@@ -632,6 +673,10 @@ class WPBC_Timeline {
         if ( isset( $param['scroll_day'] ) )         $this->request_args['scroll_day'] = $param['scroll_day'];        
         if ( isset( $param['scroll_month'] ) )       $this->request_args['scroll_month'] = $param['scroll_month'];        
         if ( isset( $param['wh_trash'] ) )           $this->request_args['wh_trash'] = $param['wh_trash'];
+        if ( isset( $param['limit_hours'] ) )        $this->request_args['limit_hours'] = $param['limit_hours'];                                // FixIn: 7.0.1.14
+        if ( isset( $param['only_booked_resources'] ) )  $this->request_args['only_booked_resources'] = $param['only_booked_resources'];        // FixIn: 7.0.1.14        
+        
+                
     }
     
 
@@ -668,14 +713,14 @@ class WPBC_Timeline {
                     $date_bk_res_id = $bk->booking_type;
 
 
-                $my_date = date( "Y-m-d", $php_dt );                                // '2012-12-01';
+                $my_date = date_i18n( "Y-m-d", $php_dt );                                // '2012-12-01';
                 if ( !isset( $dates_array[$my_date] ) ) {
                     $dates_array[$my_date] = array( array( 'id' => $bk->booking_id, 'resource' => $date_bk_res_id ) );
                 } else {
                     $dates_array[$my_date][] = array( 'id' => $bk->booking_id, 'resource' => $date_bk_res_id );
                 }
 
-                $my_time = date( "H:i:s", $php_dt );                                // '21:55:01';
+                $my_time = date_i18n( "H:i:s", $php_dt );                                // '21:55:01';
 
                 $my_time_index = explode( ':', $my_time );
                 $my_time_index = (int) ($my_time_index[0] * 60 * 60 + $my_time_index[1] * 60 + $my_time_index[2]);
@@ -787,10 +832,12 @@ class WPBC_Timeline {
 
           ) */
         $fill_this_date = array();
-//debuge($time_array_new);
+//debuge($time_array_new['2017-01-13']);
         
+
+        // Fil specific times based on start  and end times
         foreach ( $time_array_new as $ddate => $ttime_round_array ) {
-            foreach ( $ttime_round_array as $ttime_round => $bk_id_array ) {
+            foreach ( $ttime_round_array as $ttime_round => $bk_id_array ) {    // [3600] => Array( [0] => Array ( [id] => 214 [resource] => 9 ), [1] => Array ( [id] => 154 [resource] => 7    
 
                 if ( isset( $time_array[$ddate] ) ) {
 
@@ -801,11 +848,41 @@ class WPBC_Timeline {
 
 //debuge($ddate, $ttime_round, $time_array_new[$ddate][$ttime_round]);
 
+                    //FixIn: 7.0.1.16 - advanced checking about delettion  of times in $time_array[$ddate]['end']
+                    
+                    // End array checking for deleting.
                     if ( isset( $time_array[$ddate]['end'][$ttime_round] ) )    // array
                         foreach ( $time_array[$ddate]['end'][$ttime_round] as $toDelete ) {
+//if ( $ddate == '2017-01-13' ) {
+//    debuge('$toDelete, $fill_this_date',$toDelete, $fill_this_date);
+//}
+                            $fill_this_date_keys_to_delete = array();
+                            foreach ( $fill_this_date as $fill_this_date_key => $check_element_array ) {        // [0] => Array ( [id] => 54 [resource] => 5 )
+                                  
+                                if (                                            // Check  if arrays equals - identical
+                                           ( is_array( $toDelete ) && is_array( $check_element_array ) )
+                                        && ( count( $toDelete ) == count( $check_element_array ) )
+                                        && ( array_diff( $toDelete, $check_element_array ) === array_diff( $check_element_array, $toDelete ) )
+                                    )  {       
+                                      $fill_this_date_keys_to_delete[] = $fill_this_date_key;               // $toDelete element exist so  save key in original  array 
+                                }
+                            }
 
+                            $fill_this_date_new = array();
+                            foreach ( $fill_this_date as $fill_this_date_key => $fill_this_date_value ) {
+                                if (  ! in_array( $fill_this_date_key, $fill_this_date_keys_to_delete ) ) {
+                                    $fill_this_date_new[] = $fill_this_date_value;
+                                }
+                            }
+                            $fill_this_date = $fill_this_date_new;              // Reassign cleared array (with  deleted values)
+                            
+                            
                             if ( !empty( $fill_this_date ) ) {
-                                $fill_this_date = array_diff( $fill_this_date, array( $toDelete ) );
+//                                $fill_this_date = array_diff( $fill_this_date, array( $toDelete ) );
+                                
+//if ( $ddate == '2017-01-13' ) {
+//    debuge('AFTER:: $toDelete, $fill_this_date',$toDelete, $fill_this_date);
+//}                                
                             }
                         }
                 }
@@ -900,6 +977,11 @@ class WPBC_Timeline {
                 
         $view_days_num = $this->request_args['view_days_num'];
 
+        
+        $start_hour_for_1day_view = 0;                                          // FixIn: 7.0.1.14 
+        $end_hour_for_1day_view   = 24;
+        $limit_hours = 24;
+        
         if ( $is_matrix ) {
             
             // MATRIX VIEW
@@ -909,6 +991,12 @@ class WPBC_Timeline {
                     $cell_width = '99%';
                     $dwa = $this->week_days_titles['full'];
                     $time_selles_num = 24;
+                    if ( isset( $this->request_args[ 'limit_hours' ] ) ) {     // FixIn: 7.0.1.14 
+                        $limit_hours = explode(',',$this->request_args[ 'limit_hours' ]);
+                        $start_hour_for_1day_view = intval( $limit_hours[0] );
+                        $end_hour_for_1day_view   = intval( $limit_hours[1] );
+                        $limit_hours = $limit_hours[1] - $limit_hours[0];
+                    }
                     break;
                 case '7':
                     $days_num = 7;
@@ -918,6 +1006,7 @@ class WPBC_Timeline {
                     break;
                 case '30':
                     $days_num = 31;
+                    $days_num = intval( date_i18n('t',$start_date) );           // num of days in the specific  month,  wchih  relative to $real_date from  header        //FixIn: 7.0.1.47                    
                     $cell_width = '3%';
                     $dwa = $this->week_days_titles['3'];
                     $time_selles_num = 1;
@@ -947,6 +1036,7 @@ class WPBC_Timeline {
                     break;
                 case '365':
                     $days_num = 32;
+                    $days_num = intval( date_i18n('t',$start_date) );           // num of days in the specific  month,  wchih  relative to $real_date from  header        //FixIn: 7.0.1.47                    
                     $cell_width = '3%';
                     $dwa = $this->week_days_titles['3'];
                     $time_selles_num = 1;
@@ -956,6 +1046,12 @@ class WPBC_Timeline {
                     $cell_width = '99%';
                     $dwa = $this->week_days_titles['3'];
                     $time_selles_num = 24;
+                    if ( isset( $this->request_args[ 'limit_hours' ] ) ) {     // FixIn: 7.0.1.14 
+                        $limit_hours = explode(',',$this->request_args[ 'limit_hours' ]);
+                        $start_hour_for_1day_view = intval( $limit_hours[0] );
+                        $end_hour_for_1day_view   = intval( $limit_hours[1] );
+                        $limit_hours = $limit_hours[1] - $limit_hours[0];    
+                    }                    
                     break;
             }
         }
@@ -965,10 +1061,10 @@ class WPBC_Timeline {
             if ( ! empty( $this->request_args['scroll_start_date'] ) )           
                 list( $start_year, $start_month, $start_day ) = explode( '-', $this->request_args['scroll_start_date'] );   // scroll_start_date=2013-07-01
             else 
-                list( $start_year, $start_month, $start_day ) = explode( '-', date( 'Y-n-j' ) );
+                list( $start_year, $start_month, $start_day ) = explode( '-', date_i18n( 'Y-n-j' ) );
             
         } else {
-                list( $start_year, $start_month, $start_day ) = explode( '-', date( 'Y-m-d', $start_date ) );
+                list( $start_year, $start_month, $start_day ) = explode( '-', date_i18n( 'Y-m-d', $start_date ) );
         }
         
         ?>
@@ -989,10 +1085,10 @@ class WPBC_Timeline {
                         else
                             $is_today = '';
 
-                        $yy = date( "Y", $real_date );    //2012
-                        $mm = date( "m", $real_date );    //09
-                        $dd = date( "d", $real_date );    //31
-                        $ww = date( "N", $real_date );    //7
+                        $yy = date_i18n( "Y", $real_date );    //2012
+                        $mm = date_i18n( "m", $real_date );    //09
+                        $dd = date_i18n( "d", $real_date );    //31
+                        $ww = date_i18n( "N", $real_date );    //7
                         $day_week = $dwa[$ww];          //Su
 
                         $day_title = $dd . ' ' . $day_week;
@@ -1066,8 +1162,16 @@ class WPBC_Timeline {
                                 $tm = floor( 24 / $time_selles_num );
                                 for ( $tt = 0; $tt < $time_selles_num; $tt++ ) { ?>
                                     
+                                    <?php  if ( ( $tt < $start_hour_for_1day_view ) || ( $tt > $end_hour_for_1day_view ) ) { continue; } // FixIn: 7.0.1.14 ?>
+                                    
                                     <div class="wpbc_time_section_in_day wpbc_time_section_in_day_header time_hour<?php echo ($tt*$tm); 
-                                             ?> wpbc_time_in_days_num_<?php echo $view_days_num;?>"><?php 
+                                             ?> wpbc_time_in_days_num_<?php echo $view_days_num;?>" style="<?php 
+                                             
+                                    if ( $limit_hours < 24 ) {     // FixIn: 7.0.1.14          
+                                       $style_width = 'width:' . floatval( floor( round( 100 / $limit_hours , 2 ) * 10 ) / 10 - 0.2 ) . '%;';
+                                       echo $style_width;
+                                    }
+                                    ?>" ><?php 
                                                 echo ( ( $view_days_num < 31 ) ? ( ( ($tt*$tm) < 10?'0':'') . ($tt*$tm) . '<sup>:00</sup>' ) : '' ); ?>
                                     </div><?php                                 
                                 }
@@ -1088,6 +1192,10 @@ class WPBC_Timeline {
     public function wpbc_show_timeline_booking_row( $current_resource_id, $start_date, $booking_data = array() ) {
 
         $is_matrix = $this->request_args['is_matrix'];
+
+        $start_hour_for_1day_view = 0;                                          // FixIn: 7.0.1.14 
+        $end_hour_for_1day_view   = 24;
+        $limit_hours = 24;
         
         $booked_dates_array = $booking_data[0];
         $bookings           = $booking_data[1];
@@ -1102,7 +1210,7 @@ class WPBC_Timeline {
 
         $booked_dates_array = $this->wpbc_dates_only_of_specific_resource( $booked_dates_array, $current_resource_id, $bookings );
         $time_array_new     = $this->wpbc_times_only_of_specific_resource( $time_array_new, $current_resource_id, $bookings );
-
+//debuge($time_array_new);
         $current_date = $start_date;
 
         $bk_url_listing = wpbc_get_bookings_url( true, false );
@@ -1110,6 +1218,8 @@ class WPBC_Timeline {
         // Initial  params
         $view_days_num = $this->request_args['view_days_num'];
 
+//$max_rows_number =  
+//debuge( date_i18n('Y-m-d',$start_date)) ;        
         if ( ! $is_matrix ) {                                             // Single booking resource
 
             switch ($view_days_num) {
@@ -1121,6 +1231,7 @@ class WPBC_Timeline {
                     break;
                 case '365':
                     $days_num = 32;
+                    $days_num = intval( date_i18n('t',$start_date) );           // num of days in the specific  month,  wchih  relative to $real_date from  header        //FixIn: 7.0.1.47
                     $cell_width = '3%';
                     $dwa = $this->week_days_titles['1'];
                     $time_selles_num  = 1;
@@ -1130,6 +1241,14 @@ class WPBC_Timeline {
                     $cell_width =  '99%';;
                     $dwa = $this->week_days_titles['3'];
                     $time_selles_num  = 24;//25;
+
+                    if ( isset( $this->request_args[ 'limit_hours' ] ) ) {     // FixIn: 7.0.1.14 
+                        $limit_hours = explode(',',$this->request_args[ 'limit_hours' ]);
+                        $start_hour_for_1day_view = intval( $limit_hours[0] );
+                        $end_hour_for_1day_view   = intval( $limit_hours[1] );
+                        $limit_hours = $limit_hours[1] - $limit_hours[0];    
+                    }                    
+                    
                     //$view_days_num = 1;
                     break;
             }
@@ -1142,6 +1261,14 @@ class WPBC_Timeline {
                     $cell_width = '99%';//(7*4.75*31) . 'px';
                     $dwa = $this->week_days_titles['full'];
                     $time_selles_num  = 24;
+                    
+                    if ( isset( $this->request_args[ 'limit_hours' ] ) ) {     // FixIn: 7.0.1.14 
+                        $limit_hours = explode(',',$this->request_args[ 'limit_hours' ]);
+                        $start_hour_for_1day_view = intval( $limit_hours[0] );
+                        $end_hour_for_1day_view   = intval( $limit_hours[1] );
+                        $limit_hours = $limit_hours[1] - $limit_hours[0];    
+                    }                    
+                    
                     break;
                 case '7':
                     $days_num = 7;
@@ -1164,6 +1291,7 @@ class WPBC_Timeline {
 
                 default:  // 30
                     $days_num = 32;
+                    $days_num = intval( date_i18n('t',$start_date) );           // num of days in the specific  month,  wchih  relative to $real_date from  header        //FixIn: 7.0.1.47                    
                     $cell_width = '3%';//(31) . 'px';;
                     $dwa = $this->week_days_titles['3'];
                     $time_selles_num  = 1;//25;
@@ -1176,10 +1304,10 @@ class WPBC_Timeline {
             if ( ! empty( $this->request_args['scroll_start_date'] ) )           
                 list( $start_year, $start_month, $start_day ) = explode( '-', $this->request_args['scroll_start_date'] );   // scroll_start_date=2013-07-01
             else 
-                list( $start_year, $start_month, $start_day ) = explode( '-', date( 'Y-n-j' ) );
+                list( $start_year, $start_month, $start_day ) = explode( '-', date_i18n( 'Y-n-j' ) );
             
         } else {
-                list( $start_year, $start_month, $start_day ) = explode( '-', date( 'Y-m-d', $start_date ) );
+                list( $start_year, $start_month, $start_day ) = explode( '-', date_i18n( 'Y-m-d', $start_date ) );
         }
         
         $previous_booking_id = false;
@@ -1207,10 +1335,10 @@ class WPBC_Timeline {
                         $is_today = '';
                 }
 
-                $yy = date( "Y", $real_date );    //2012
-                $mm = date( "m", $real_date );    //09
-                $dd = date( "d", $real_date );    //31
-                $ww = date( "N", $real_date );    //7
+                $yy = date_i18n( "Y", $real_date );    //2012
+                $mm = date_i18n( "m", $real_date );    //09
+                $dd = date_i18n( "d", $real_date );    //31
+                $ww = date_i18n( "N", $real_date );    //7
 
                 $day_week = $dwa[$ww];          //Su
 
@@ -1331,6 +1459,14 @@ class WPBC_Timeline {
                                 else 
                                     $is_trash = false;
                                 
+                                if ( ! empty( $previous_booking_id ) ) {                                        //FixIn: 7.0.1.40
+                                    if (    ( isset($bookings[$previous_booking_id]->form_data['email']) ) 
+                                         && ( $bookings[$previous_booking_id]->form_data['email'] == 'admin@blank.com' )
+                                        )  $is_trash = true;
+                                }
+
+                                $css_class_additional = apply_filters( 'wpbc_timeline_booking_header_css', '', $previous_booking_id, $bookings );           //FixIn: 7.0.1.41
+                                
                                 echo '<div class="' . $this->wpbc_write_bk_id_css_classes( 'cell_bk_id_', $previous_booking_id ) 
                                                     . ' wpbc_time_section_in_day timeslots_in_this_day' . $time_selles_num 
                                                     . ' time_hour' . ($tt * $tm) 
@@ -1338,6 +1474,7 @@ class WPBC_Timeline {
                                                     . ' ' . ( $is_bk ? 'time_booked_in_day' : '' ) 
                                                     . ' ' . ( $is_trash? ' booking_trash ': '')                 //FixIn:6.1.1.10    
                                                     . ' ' . ( $is_approved ? 'approved' : '' ) 
+                                                    . ' ' . $css_class_additional
                                                     . '">' 
                                         . ( $is_bk ? $my_bkid_title : '' ) 
                                     . '</div>';
@@ -1345,18 +1482,23 @@ class WPBC_Timeline {
                         }
 
 
-                        if ($time_selles_num ==24 ) {  // Time Slots in a date
+                        if ($time_selles_num == 24 ) {                          // Time Slots in a date
+                            
+                            $is_showed_title_in_row = 0;                        // FixIn: 7.0.1.16
                             
                             if ( isset( $time_array_new[$day_filter_id] ) ) {
-
+//debuge($time_array_new[$day_filter_id]);
                                 // Loop time cells  /////////////////////////////////////////////////////////////////////////////////////////////////
                                 $tm = floor( 24 / $time_selles_num );
                                 for ( $tt = 0; $tt < $time_selles_num; $tt++ ) {
 
+                                    
+                                    
                                     $my_bk_id_array = $time_array_new[$day_filter_id][$tt * 60 * 60];
                                     $my_bk_id_array = array_unique( $my_bk_id_array ); //remove dublicates
 
                                     if ( empty( $my_bk_id_array ) ) {       // Time cell  is    E m p t y
+
                                         $is_bk = 0;
                                         $previous_booking_id = false;
                                         $my_bkid_title = $title_in_day = $title = $title_hint = '';
@@ -1377,7 +1519,9 @@ class WPBC_Timeline {
                                                 $link_id_parameter[] = $bk_id;
                                             }
                                         } else {
-                                            $my_bkid_title = $title_in_day = $title = $title_hint = '';
+                                            if ( $is_showed_title_in_row == 1 ){                        // FixIn: 7.0.1.16
+                                                $my_bkid_title = $title_in_day = $title = $title_hint = '';
+                                            }
                                         }
                                         $previous_booking_id = $my_bk_id_array;
 
@@ -1430,6 +1574,13 @@ class WPBC_Timeline {
                                     else 
                                         $is_trash = false;
                                     
+
+                                    if ( ( $tt < $start_hour_for_1day_view ) || ( $tt > $end_hour_for_1day_view ) ) { continue; } // FixIn: 7.0.1.14
+                                    if ( $limit_hours < 24 ) {     // FixIn: 7.0.1.14          
+                                       $style_width = 'width:' . floatval( floor( round( 100 / $limit_hours , 2 ) * 10 ) / 10 - 0.2 ) . '%;';
+                                    } else {
+                                        $style_width = '';
+                                    }
                                     
                                     echo '<div class="' 
                                                     . $this->wpbc_write_bk_id_css_classes( 'cell_bk_id_', $previous_booking_id ) 
@@ -1439,9 +1590,12 @@ class WPBC_Timeline {
                                                     . ' ' . ( $is_bk ? ' time_booked_in_day' . $is_past_time : '' ) 
                                                     . ' ' . ( $is_approved ? 'approved' : '' ) 
                                                     . ' ' . ( $is_trash? ' booking_trash ': '')                  //FixIn:6.1.1.10    
-                                                    . '">' 
+                                                    . '"'
+                                            . ' style="' . $style_width . '"'
+                                        . '>' 
                                             . ( $is_bk ? $my_bkid_title : '' ) 
                                         . '</div>';
+                                    $is_showed_title_in_row = 1;                // FixIn: 7.0.1.16
                                 } //////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
                             } else { // Just  time borders
@@ -1450,15 +1604,25 @@ class WPBC_Timeline {
                                 
                                 for ( $tt = 0; $tt < $time_selles_num; $tt++ ) {
                                     
+                                    if ( ( $tt < $start_hour_for_1day_view ) || ( $tt > $end_hour_for_1day_view ) ) { continue; } // FixIn: 7.0.1.14
+                                    if ( $limit_hours < 24 ) {     // FixIn: 7.0.1.14          
+                                       $style_width = 'width:' . floatval( floor( round( 100 / $limit_hours , 2 ) * 10 ) / 10 - 0.2 ) . '%;';
+                                    } else {
+                                        $style_width = '';
+                                    }
+                                    
                                     echo '<div class="wpbc_time_section_in_day'
                                                   . ' timeslots_in_this_day' . $time_selles_num 
                                                   . ' time_hour' . ($tt * $tm) 
                                                   . '  wpbc_time_in_days_num_' . $view_days_num 
                                                   . ' ' . ( $is_bk ? 'time_booked_in_day' : '' ) 
                                                   . ' ' . ( $is_approved ? 'approved' : '' ) 
-                                                 . '">' 
+                                                    . '"'
+                                            . ' style="' . $style_width . '"'
+                                        . '>' 
                                             . ( $is_bk ? $my_bkid_title : '' ) 
                                         . '</div>';
+                                    $is_showed_title_in_row = 1;                // FixIn: 7.0.1.16
                                 }
                             }
                         }
@@ -1490,12 +1654,29 @@ class WPBC_Timeline {
     /** Show Structure of the TimeLine */
     public function wpbc_show_timeline( $dates_array, $bookings, $booking_types, $time_array_new = array() ){
 
+        // Skip showing rows of booking resource(s) in TimeLine or Calendar Overview, if no any exist booking(s) for current view
+        $booked_booking_resources = array();                                    //FixIn: 7.0.1.51  
+        if ( ! empty( $this->request_args['only_booked_resources'] ) ) {
+           
+            foreach ( $bookings as $single_booking ) {
+
+                if ( ! empty( $single_booking->booking_type ) )
+                    $booked_booking_resources[] = $single_booking->booking_type;
+
+                foreach ( $single_booking->dates as $booking_date_obj ) {
+                    if ( ( isset( $booking_date_obj->type_id ) ) && ( ! empty( $booking_date_obj->type_id ) ) )
+                        $booked_booking_resources[] = $booking_date_obj->type_id;
+                }    
+            }
+            $booked_booking_resources = array_unique( $booked_booking_resources );
+        }
+
         $view_days_num  = $this->request_args['view_days_num'];                 // Get start date and number of rows, which is depend from the view days mode        
         $is_matrix      = $this->request_args['is_matrix'];
         $scroll_day     = 0;
         $scroll_month   = 0;
-        $start_year     = date( "Y" );
-        $start_month    = date( "m" );                                          // 09            
+        $start_year     = date_i18n( "Y" );
+        $start_month    = date_i18n( "m" );                                          // 09            
                         
         if ( ! empty( $this->request_args['scroll_start_date'] ) ) {            // scroll_start_date=2013-07-01
                                                                                 // Set the correct  start  date, if was selected the stard date different from the today  in the Filters Tab.
@@ -1515,7 +1696,7 @@ class WPBC_Timeline {
                     if ( isset( $this->request_args['scroll_day'] ) )
                         $scroll_day = $this->request_args['scroll_day'];
                     if ( empty( $this->request_args['scroll_start_date'] ) )
-                        $start_day = date( "d" );
+                        $start_day = date_i18n( "d" );                          //FixIn: 7.0.1.13
                     break;
 
                 case '30':
@@ -1530,8 +1711,8 @@ class WPBC_Timeline {
                     if ( isset( $this->request_args['scroll_day'] ) )
                         $scroll_day = $this->request_args['scroll_day'];
                     if ( empty( $this->request_args['scroll_start_date'] ) )
-                        $start_day = date( "d" );
-                    $start_week_day_num = date( "w" );
+                        $start_day = date_i18n( "d" );
+                    $start_week_day_num = date_i18n( "w" );
                     $start_day_weeek = get_bk_option( 'booking_start_day_weeek' ); //[0]:Sun .. [6]:Sut
 
                     if ( $start_week_day_num != $start_day_weeek ) {
@@ -1539,11 +1720,11 @@ class WPBC_Timeline {
                             
                             $real_date = mktime( 0, 0, 0, $start_month, ($start_day - $d_inc ), $start_year );
 
-                            $start_week_day_num = date( "w", $real_date );
+                            $start_week_day_num = date_i18n( "w", $real_date );
                             if ( $start_week_day_num == $start_day_weeek ) {
-                                $start_day = date( "d", $real_date );
-                                $start_year = date( "Y", $real_date );
-                                $start_month = date( "m", $real_date );
+                                $start_day = date_i18n( "d", $real_date );
+                                $start_year = date_i18n( "Y", $real_date );
+                                $start_month = date_i18n( "m", $real_date );
                                 $d_inc = 9;
                             }
                         }
@@ -1569,19 +1750,19 @@ class WPBC_Timeline {
 
                     $max_rows_number = 12;
                     if ( empty( $this->request_args['scroll_start_date'] ) )
-                        $start_day = date( "d" );
-                    $start_week_day_num = date( "w" );
+                        $start_day = date_i18n( "d" );
+                    $start_week_day_num = date_i18n( "w" );
                     $start_day_weeek = get_bk_option( 'booking_start_day_weeek' ); //[0]:Sun .. [6]:Sut
 
                     if ( $start_week_day_num != $start_day_weeek ) {
                         for ( $d_inc = 1; $d_inc < 8; $d_inc++ ) {                // Just get week  back
                             $real_date = mktime( 0, 0, 0, $start_month, ($start_day - $d_inc ), $start_year );
 
-                            $start_week_day_num = date( "w", $real_date );
+                            $start_week_day_num = date_i18n( "w", $real_date );
                             if ( $start_week_day_num == $start_day_weeek ) {
-                                $start_day = date( "d", $real_date );
-                                $start_year = date( "Y", $real_date );
-                                $start_month = date( "m", $real_date );
+                                $start_day = date_i18n( "d", $real_date );
+                                $start_year = date_i18n( "Y", $real_date );
+                                $start_month = date_i18n( "m", $real_date );
                                 $d_inc = 9;
                             }
                         }
@@ -1606,11 +1787,11 @@ class WPBC_Timeline {
 
                     $max_rows_number = 31;
                     if ( empty( $this->request_args['scroll_start_date'] ) )
-                        $start_day = date( "d" );
+                        $start_day = date_i18n( "d" );                          //FixIn: 7.0.1.13
                     break;
             }
         }
-        
+
         ////////////////////////////////////////////////////////////////////////////////////////////////
         
         ?><div class="wpbc_timeline_frame<?php if ( $this->is_frontend ) echo ' wpbc_timeline_front_end' ?>">
@@ -1685,9 +1866,21 @@ class WPBC_Timeline {
                         ?>
                     </td>
                 </tr><?php
-
+                
                 for ( $d_inc = 0; $d_inc < $max_rows_number; $d_inc++ ) {
 
+                    // Skip showing rows of booking resource(s) in TimeLine or Calendar Overview, if no any exist booking(s) for current view
+                    if ( ! empty( $this->request_args['only_booked_resources'] ) ) {                         //FixIn: 7.0.1.51  
+
+                        if ( $is_matrix ) $resource_id = $bk_resources_id[$d_inc];
+                        else              $resource_id = $this->request_args['wh_booking_type'];  // Request from  GET or REQUEST
+
+                        if ( ! in_array( $resource_id, $booked_booking_resources ) ) {
+                            continue;
+                        }
+                    }                    
+                    
+                    
                     // Ger Start Date to real_date  variabale  /////////////////////
                     if ( $is_matrix ) {    // MATRIX VIEW                    
                         switch ( $view_days_num ) {                                        // Set real start date for the each rows in calendar
@@ -1729,16 +1922,25 @@ class WPBC_Timeline {
                                 if ( ( $is_matrix ) && ( isset( $bk_resources_id[$d_inc] ) ) && (isset( $booking_types[$bk_resources_id[$d_inc]] )) ) {  // Matrix - resource titles
                                     
                                     $resource_value = $booking_types[$bk_resources_id[$d_inc]];
-                                    $bk_admin_url = wpbc_get_params_in_url( wpbc_get_bookings_url( false, false ), array( 'wh_booking_type' ) );
+                                    $bk_admin_url = wpbc_get_params_in_url( wpbc_get_bookings_url( false, false ), array( 'wh_booking_type' ) );                                                                       
                                     
                                     ?><div class="wpbc_tl_resource_title <?php 
                                                     if ( isset( $resource_value->parent ) ) { if ( $resource_value->parent == 0 ) { echo 'parent'; } else { echo 'child'; } }
                                         ?> "><?php 
                                             if ( $this->is_frontend ) {
-                                                echo $resource_value->title; 
+
+                                                if ( ( isset( $this->options['resource_link'] ) ) && ( isset( $this->options['resource_link'][ $resource_value->booking_type_id ] ) ) ){        //FixIn: 7.0.1.50
+                                                    ?><a href="<?php echo $this->options['resource_link'][ $resource_value->booking_type_id ]; ?>" /><?php 
+                                                }
+                                                
+                                                echo apply_bk_filter('wpdev_check_for_active_language', $resource_value->title );       //FixIn: 7.0.1.11
+                                                
+                                                if ( ( isset( $this->options['resource_link'] ) ) && ( isset( $this->options['resource_link'][ $resource_value->booking_type_id ] ) ) ){        //FixIn: 7.0.1.50  
+                                                    ?></a><?php 
+                                                }
                                             } else {
                                             ?><a href="<?php echo $bk_admin_url . '&wh_booking_type=' . $bk_resources_id[$d_inc]; ?>" /><?php 
-                                                echo $resource_value->title; 
+                                                echo apply_bk_filter('wpdev_check_for_active_language', $resource_value->title ); 
                                             ?></a><?php 
                                             }
                                   ?></div><?php
@@ -1751,17 +1953,17 @@ class WPBC_Timeline {
                                         case '90':
                                             $end_real_date = mktime( 0, 0, 0, $start_month, ( $start_day + $d_inc * 7 + $scroll_day ) + 6, $start_year );
                                             $date_format = ' j, Y'; //get_bk_option( 'booking_date_format');
-                                            echo __( date_i18n( "M", $real_date ) ) . date( $date_format, $real_date ) . ' - ' . __( date_i18n( "M", $end_real_date ) ) . date( $date_format, $end_real_date );
+                                            echo __( date_i18n( "M", $real_date ) ) . date_i18n( $date_format, $real_date ) . ' - ' . __( date_i18n( "M", $end_real_date ) ) . date_i18n( $date_format, $end_real_date );
                                             break;
 
                                         case '365':
-                                            echo __( date( "F", $real_date ) ) . ', ' . date( "Y", $real_date );
+                                            echo __( date_i18n( "F", $real_date ) ) . ', ' . date_i18n( "Y", $real_date );
                                             break;
 
                                         default:  // 30
                                             //$date_format = 'd / m / Y';
                                             $date_format = get_bk_option( 'booking_date_format' );                           //FixIn:5.4.5.13
-                                            echo __( date_i18n( "D", $real_date ) ) . ', ' . date( $date_format, $real_date );
+                                            echo __( date_i18n( "D", $real_date ) ) . ', ' . date_i18n( $date_format, $real_date );
                                             break;
                                     }
                                     
@@ -2056,16 +2258,18 @@ function wpbc_ajax_timeline() {
 
         if ( $is_show_popover_in_timeline ) {                                   // Update New Popovers
             
-            ?><script type="text/javascript">                    
-                    jQuery('.popover_click.popover_bottom').popover( {
-                          placement: 'bottom auto'
-                        , trigger:'manual'  
-                        //, delay: {show: 100, hide: 8}
-                        , content: ''
-                        , template: '<div class="popover" role="tooltip"><div class="arrow"></div><div class="popover-close"><a href="javascript:void(0)" data-dismiss="popover" aria-hidden="true">&times;</a></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
-                        , container: '.wpbc_timeline_frame'
-                        , html: 'true'
-                    });        
+            ?><script type="text/javascript">   
+                    if ( jQuery.isFunction( jQuery(".popover_click.popover_bottom" ).popover )  ) {      // FixIn: 7.0.1.2  - 2016-12-10
+                        jQuery('.popover_click.popover_bottom').popover( {
+                              placement: 'bottom auto'
+                            , trigger:'manual'  
+                            //, delay: {show: 100, hide: 8}
+                            , content: ''
+                            , template: '<div class="popover" role="tooltip"><div class="arrow"></div><div class="popover-close"><a href="javascript:void(0)" data-dismiss="popover" aria-hidden="true">&times;</a></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
+                            , container: '.wpbc_timeline_frame'
+                            , html: 'true'
+                        });      
+                    }
             </script><?php 
         }
     //echo '</div>'; 

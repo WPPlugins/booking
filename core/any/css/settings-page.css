@@ -38,6 +38,20 @@
     width:35%; 
     float:left;
 }
+/* FixIn: 7.0.1.54 */
+.wpbc_page input::-moz-placeholder,
+.wpbc_page textarea::-moz-placeholder{
+  color: #ccc;
+  opacity: 1;
+}
+.wpbc_page input:-ms-input-placeholder,
+.wpbc_page textarea:-ms-input-placeholder{
+  color: #ccc;
+}
+.wpbc_page input::-webkit-input-placeholder,
+.wpbc_page textarea::-webkit-input-placeholder{
+  color: #ccc;
+}
 
 /* iPad mini and all iPhones  and other Mobile Devices */
 @media (max-width: 782px) { 

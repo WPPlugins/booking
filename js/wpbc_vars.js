@@ -72,6 +72,7 @@ if (typeof wpbc_global3 !== 'undefined') {
     var is_booking_recurrent_time       = ( wpbc_global3.is_booking_recurrent_time  == "true" );
         is_booking_used_check_in_out_time = ( wpbc_global3.is_booking_used_check_in_out_time == "true" );
     var bk_show_info_in_form = ( wpbc_global3.bk_show_info_in_form == "true" );
+    var bk_currency_pos                 = wpbc_global3.bk_currency_pos;         //FixIn: 7.0.1.49
 }
 if (typeof wpbc_global4 !== 'undefined') {
     var wpbc_available_days_num_from_today = parseInt( wpbc_global4.wpbc_available_days_num_from_today ); 

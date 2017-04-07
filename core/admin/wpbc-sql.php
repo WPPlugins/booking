@@ -622,6 +622,9 @@ function wpbc_get_bookings_objects( $args ){
     );
 
     $r = wp_parse_args( $args, $defaults );
+    
+    $r = apply_filters( 'wpbc_request_params_for_get_booking_obj', $r );               //FixIn: 7.0.1.41
+
     extract( $r, EXTR_SKIP );
 
     $page_start = ( $page_num - 1 ) * $page_items_count;
@@ -669,11 +672,11 @@ function wpbc_get_bookings_objects( $args ){
                                           , 'resource_title' => (isset( $booking_types[$booking->booking_type] )) ? $booking_types[$booking->booking_type] : ''
                                         )
                                 );
-
+//debuge($cont);
         $search  = array( "'(<br[ ]?[/]?>)+'si", "'(<p[ ]?[/]?>)+'si", "'(<div[ ]?[/]?>)+'si" );
         $replace = array( "&nbsp;&nbsp;", " &nbsp; ", " &nbsp; " );
         $cont['content'] = preg_replace( $search, $replace, $cont['content'] );
-        
+//debuge( $cont);        
         $bookings[$booking->booking_id]->form_show = $cont['content'];
         unset( $cont['content'] );
         $bookings[$booking->booking_id]->form_data = $cont;

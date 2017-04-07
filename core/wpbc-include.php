@@ -33,6 +33,9 @@ require_once( WPBC_PLUGIN_DIR . '/core/wpbc-debug.php' );                       
 require_once( WPBC_PLUGIN_DIR . '/core/wpbc-core.php' );                        // Core 
 require_once( WPBC_PLUGIN_DIR . '/core/wpbc-dates.php' );                       // Dates 
 require_once( WPBC_PLUGIN_DIR . '/core/wpbc-translation.php' );                 // Translations 
+if ( file_exists( WPBC_PLUGIN_DIR . '/core/lib/wpbc_all_translations.php' ) ){  
+    require_once( WPBC_PLUGIN_DIR . '/core/lib/wpbc_all_translations.php' );    // All Translation Terms
+}
 require_once( WPBC_PLUGIN_DIR . '/core/wpbc-functions.php' );                   // Functions
 require_once( WPBC_PLUGIN_DIR . '/core/wpbc-emails.php' );                      // Emails
 // JS & CSS

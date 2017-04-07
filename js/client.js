@@ -49,7 +49,8 @@ function init_datepick_cal(bk_type,  date_approved_par, my_num_month, start_day_
         function selectDay(date) { 
 
             if(typeof( bkRangeDaysSelection ) == 'function') { // Check if this minimum BS version, and then proced
-                jQuery('.datepick-days-cell' ).popover('hide');
+                if ( jQuery.isFunction( jQuery(".datepick-days-cell" ).popover )  )     // FixIn: 7.0.1.2  - 2016-12-10
+                    jQuery('.datepick-days-cell' ).popover('hide');
             }
             jQuery('#date_booking' + bk_type).val(date);              
             if(typeof( selectDayPro ) == 'function') {selectDayPro( date, bk_type);}
@@ -168,16 +169,20 @@ function init_datepick_cal(bk_type,  date_approved_par, my_num_month, start_day_
                       th = date2approve[ bk_type ][ class_day ][ia][3];
                       tm = date2approve[ bk_type ][ class_day ][ia][4];
                       ts = date2approve[ bk_type ][ class_day ][ia][5];
-                      if ( ( th == 0 ) && ( tm == 0 ) && ( ts == 0 ) )
-                          return [false, 'cal4date-' + class_day +' date2approve' + blank_admin_class_day]; // Orange
-                      else {
+                      if ( ( th == 0 ) && ( tm == 0 ) && ( ts == 0 ) ) {
+                            //    return [ true, 'cal4date-' + class_day +' date2approve' + blank_admin_class_day ];           // set pending days selectable       //FixIn: 7.0.1.23
+                            return [false, 'cal4date-' + class_day +' date2approve' + blank_admin_class_day]; // Orange                          
+                      } else {
                           if ( is_booking_used_check_in_out_time === true ) {
                               if (ts == '1')  additional_class += ' check_in_time' + ' check_in_time_date2approve';         //FixIn: 6.0.1.2
                               if (ts == '2')  additional_class += ' check_out_time'+ ' check_out_time_date2approve';        //FixIn: 6.0.1.2
                           }
                           time_return_value = [true, 'date_available cal4date-' + class_day +' date2approve timespartly' + additional_class]; // Times
                           if(typeof( isDayFullByTime ) == 'function') {
-                              if ( isDayFullByTime(bk_type, class_day ) ) return [false, 'cal4date-' + class_day +' date2approve' + blank_admin_class_day]; // Orange
+                              if ( isDayFullByTime(bk_type, class_day ) ) {                                    
+                                    // return [true, 'cal4date-' + class_day +' date2approve' + blank_admin_class_day];       // set pending days selectable        //FixIn: 7.0.1.23
+                                    return [false, 'cal4date-' + class_day +' date2approve' + blank_admin_class_day]; // Orange
+                              }
                           }
                       }
 
@@ -566,11 +571,19 @@ function mybooking_submit( submit_form , bk_type, wpdev_active_locale){
 
             } else if ( element.type == 'radio' ) {
 
-                if (element.checked) 
+                if (element.checked) {
                     inp_value = element.value; 
-                else 
-                    inp_value='';                                               //FixIn:6.2.2
-
+                } else {
+                        // Cehck  if this radio required,  and if its do not checked,  then show warning, otherwise if it not required or some other option checked skip this loop
+                        // We need to  check  it here, because radio have the several  otions with  same name and type and otherwsie we will save several options with  selcted and empty values.
+                    if (                                                        //FixIn: 7.0.1.62
+                           ( element.className.indexOf('wpdev-validates-as-required') !== -1 )
+                        && ( ! jQuery(':radio[name="'+element.name+'"]', submit_form).is(":checked") ) ) {
+                        showErrorMessage( element , message_verif_requred_for_radio_box);
+                        return;   
+                    }
+                    continue;
+                }
             } else {
                 inp_value = element.value;
             }                      
@@ -612,7 +625,7 @@ function mybooking_submit( submit_form , bk_type, wpdev_active_locale){
                         return;                            
                     }
                 }
-                if  ( (element.type !='checkbox') && (element.type !='radio') && ( String(inp_value).trim() === '')) {       //FixIn:6.2.3.4                
+                if  ( (element.type !='checkbox') && (element.type !='radio') && ( jQuery.trim(inp_value) === '')) {       //FixIn:7.0.1.39
                     showErrorMessage( element , message_verif_requred);
                     return;
                 }
@@ -1010,11 +1023,14 @@ function daysInMonth(month,year) {
 
 function wpbc_timeline_nav( timeline_obj, nav_step ){
     
+    jQuery( ".wpbc_timeline_front_end" ).trigger( "timeline_nav" , [ timeline_obj, nav_step ] );        // FixIn:7.0.1.48
+    
     jQuery( '#'+timeline_obj.html_client_id + ' .wpbc_tl_prev,#'+timeline_obj.html_client_id + ' .wpbc_tl_next').remove();
     
     jQuery('#'+timeline_obj.html_client_id + ' .wpbc_tl_title').html( '<span class="glyphicon glyphicon-refresh wpbc_spin"></span> &nbsp Loading...' );      // '<div style="height:20px;width:100%;text-align:center;margin:15px auto;">Loading ... <img style="vertical-align:middle;box-shadow:none;width:14px;" src="'+wpdev_bk_plugin_url+'/assets/img/ajax-loader.gif"><//div>'
 
-    jQuery('.popover_click.popover_bottom').popover( 'hide' );                  //Hide all opned popovers
+    if ( jQuery.isFunction( jQuery(".popover_click.popover_bottom" ).popover )  )       // FixIn: 7.0.1.2  - 2016-12-10
+        jQuery('.popover_click.popover_bottom').popover( 'hide' );                      //Hide all opned popovers
         
     jQuery.ajax({                                       
         url: wpbc_ajaxurl, 

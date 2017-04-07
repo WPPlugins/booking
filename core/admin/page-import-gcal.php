@@ -918,6 +918,26 @@ function wpbc_fields_after_saving_to_db__import_gcal( $fields, $page_id ) {
         
         if (isset($booking_gcal_events_form_fields['where']))
             $fields[ 'booking_gcal_events_form_fields_where' ]['value'] = $booking_gcal_events_form_fields['where'];
+        
+        
+        // Update Cron                                                          //FixIn: 7.0.1.9
+        if ( $fields['booking_gcal_auto_import_is_active']['value'] == 'On' ) {
+            
+            update_bk_option( 'booking_gcal_auto_import_time', intval( $fields['booking_gcal_auto_import_time']['value'] ) );
+            // add
+            WPBC()->cron->update( 'wpbc_import_gcal'
+                                        , array(     
+                                               'action' => array( 'wpbc_silent_import_all_events' )                 // Action and parameters
+                                             , 'start_time' => time()                                               // Now
+                                             , 'recurrence' => intval( $fields['booking_gcal_auto_import_time']['value'] )    // Set  time in Hours
+                                                ) 
+                                             );
+
+        } else {
+            // delete
+            WPBC()->cron->delete( 'wpbc_import_gcal' );
+        }
+        
     }
     return $fields;
 }

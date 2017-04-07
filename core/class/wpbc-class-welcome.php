@@ -347,11 +347,99 @@ class WPBC_Welcome {
             
             $this->maintence_section(); 
             
+			?><h2 style='font-size: 2.1em;'>What's New in Booking Calendar 7.1</h2><?php 
+?>  
+<style type="text/css">
+	.wpbc-changelog-list ul {
+		list-style: outside;
+	}
+	.wpbc-changelog-list ul li{
+		margin-bottom: 0.5em;
+		line-height: 1.5em;
+	}
+	.wpbc-changelog-list ul li strong{
+		padding:0 5px;		
+	}
+</style>			
+<div class="wpbc-changelog-list">			
+<h3>- Changes in <strong>all</strong> versions:</h3>
+<ul style="">
+	<li> <strong>New.</strong> Ability to limit times for showing cells in TimeLine for 1 day view mode. In TimeLine shortcode possible to use new parameter: <strong>limit_hours='9,22'</strong> Where 9 - its 09:00, start hour and 22 - its 22:00, end hour. For example: <code>[bookingtimeline type='1' limit_hours='9,22']</code> or <code>[bookingtimeline type='1,5' view_days_num=1 limit_hours='10,21']</code> (7.0.1.14)</li>
+      <li> <strong>New.</strong> Constant <code>WP_BK_TIMILINE_LIMIT_HOURS</code> in wpbc-constants.php file. Limit times for showing cells in Calendar Overview page in admin panel for 1 day view mode. (7.0.1.18)</li>
+      <li> <strong>Improvement.</strong> additional checking of correct loading popover function to  prevent JavaScript error. If visitor disable loading of Bootstrap files or because of some JS conflict,  instead of showing JavaScript error system  will skip showing popover tooltip when mouse over days in calendar,  or when click on booking in timeline. (7.0.1.2)</li>
+      <li> <strong>Improvement.</strong> added checking about minimum required version of WordPress for using Booking Calendar  (7.0.1.6)</li>
+      <li> <strong>Improvement.</strong> Ability to  use <code>[reason]</code> or <code>[approvereason]</code> in Booking > Settings > Emails > Approve email template.</li>
+      <li> <strong>Improvement.</strong> Prepare functionality for removing language folder from plugin in a future, for reducing size of plugin. (7.0.1.53)</li>
+      <li> <strong>Improvement.</strong> Showing popovers in timeline (calendar  overview) only at  bottom  direction for better looking at mobile devices (7.0.1.42)</li>
+      <li> <strong>Improvement.</strong> Set color of placeholder text in settings fields lighter. (7.0.1.54)</li>
+      <li> <strong>Improvement.</strong> Increase time for script execution during initial activation  of plugin. (7.0.1.57)</li>
+      <li> <strong>Translation.</strong> Dutch translation [99% completed] </li>
+      <li> <strong>Translation.</strong> Italian translation [99% completed]</li>
+      <li> <strong>Translation.</strong> German translation [99% completed]</li>
+      <li> <strong>Translation.</strong> French translation [99% completed]</li>
+      <li> <strong>Fix</strong> Update captcha 1.1 to captcha 1.9,  which protect from potensional PHP file inclusion vulnerability (7.0.1.67)</li>
+      <li> <strong>Fix</strong> Minimum version of jQuery required as 1.9.1</li>
+      <li> <strong>Fix</strong> Issue of disabling sending emails during approving or cancellation of bookings at  Booking Listing or Calendar Overview pages,  when checkbox "Emails sending" unchecked. (7.0.1.5)</li>
+      <li> <strong>Fix</strong> Issue of <strong>auto import events</strong> from Google Calendar into the Booking Calendar (7.0.1.9)</li>
+      <li> <strong>Fix</strong> Issue of generating <strong>JavaScript errors</strong> when  user  deactivated loading of Bootstrap JS files at Booking Settings General page in Advanced section. Instead of it show warning message or skip showing tooltips. (7.0.1.10)</li>
+      <li> <strong>Fix</strong> issue of order loading translation,  if default language is not English  (7.0.1.12)    </li>
+      <li> <strong>Fix</strong> issue of redirection  to "Thank  you" page. Using home_url (www.server.com) instead of site_url (www.server.com/wordpress/) at some servers. (7.0.1.20)</li>
+      <li> <strong>Fix</strong> issue of ability to translate options in selectbox in format like <code>Eng 1 [lang=it_IT] Italian 1</code> at Settings Fields page in Booking Calendar Free version  (7.0.1.21)</li>
+      <li> <strong>Fix</strong> set email field as required field in Booking Calendar Free version  (7.0.1.22)</li>
+      <li> <strong>Fix</strong> issue of not sending emails, if server was set with using error_reporting(E_STRICT); and show this warning: "PHP Strict Standards: Only variables should be passed by reference in /wp-content/plugins/booking/core/admin/page-email-new-admin.php on line 1105"  (7.0.1.32)</li>
+      <li> <strong>Fix</strong> issue of not submitting booking in IE. Issue relative to  note support by IE String.trim() function. (7.0.1.39)</li>
+      <li> <strong>Fix</strong> issue of showing additional slashes in emails at reason of cancellation (7.0.1.46) (Also  fixed same issue for approve reason, payment request  text and adding notes to the booking).</li>
+      <li> <strong>Fix</strong> issue of showing in TimeLine (Calendar Overview) 1st day  of next Month, that  does not belong to current visible month. Sometimes in such  view if booking starting from 1st day of next month, system does not show this booking, and its can confuse visitors. (7.0.1.47)</li>
+      <li> <strong>Fix</strong> issue of not saving Booking > Settings General page if pressed on Save Changes button  at top right side in French language,  and some other languages (7.0.1.56)</li>
+      <li> <strong>Under Hood.</strong> do_action( 'wpbc_jquery_unknown' )  - new hook  for situation,  when we can not make identification version of jQuery,  sometimes,  need manually to  load  jquery-migrate (7.0.1.33)</li>
+      <li> <strong>Under Hood.</strong> Trigger event "timeline_nav" after clicking navigation  in timeline. To bind this event use this JS: <code>jQuery( ".wpbc_timeline_front_end" ).on('timeline_nav', function(event, timeline_obj, nav_step ) { ... } );</code> (7.0.1.48)</li>
+      <li> <strong>Under Hood.</strong> New constant. <code>WP_BK_AUTO_APPROVE_WHEN_IMPORT_GCAL</code> - Auto  approve booking,  if imported from Google Calendar. Default set to false (7.0.1.59)</li>
+</ul>
+<h3>- Changes in <strong>Personal / Business Small / Business Medium / Business Large / MultiUser</strong> versions:</h3>
+<ul style="list-style: outside;">
+      <li> <strong>New.</strong> Integration of <strong>iDEAL via Sisow</strong> payment gateway. (7.0.1.64) <em>(Business Small/Medium/Large, MultiUser)</em></li>
+      <li> <strong>New.</strong> <strong>Show change over days as triangles.</strong> <em>Beta Feature</em>. Its require showing calendar days cells as square (not rectangle). Width and height of calendar you can define in shortcode options parameter. Supported by: Chrome 36.0+, MS IE 10.0+, Firefox 16.0+, Safari 9.0+, Opera 23.0+ (7.0.1.24) <em>(Business Medium/Large, MultiUser)</em></li>
+      <li> <strong>New.</strong> Ability to define links for booking resource titles in TimeLine. Example: <code>[bookingtimeline  ... options='{resource_link 3="http://beta/resource-apartment3-id3/"},{resource_link 4="http://beta/resource-3-id4/"}' ... ]</code> (7.0.1.50) <em>(Personal, Business Small/Medium/Large, MultiUser)</em></li>
+      <li> <strong>Tip.</strong> Skip showing rows of booking resource(s) in TimeLine or Calendar Overview, if no any exist booking(s) for current view. For activation this feature you need to add only_booked_resources parameter to the URL. For example: http://server.com/wp-admin/admin.php?page=wpbc&view_mode=vm_calendar&only_booked_resources  Its have to  improve speed of page loading,  when  we are having too many resources at  the page. (7.0.1.51) <em>(Personal, Business Small/Medium/Large, MultiUser)</em></li>
+      <li> <strong>Improvement.</strong> Ability to set lower interval (15, 30 or 45 minutes) for auto cancellation pending bookings that have no successfully paid status (7.0.1.25)  <em>(Business Small/Medium/Large, MultiUser)</em></li>
+      <li> <strong>Improvement.</strong> Ability to  use aggregate parameter  in the <code>[bookingedit]</code> shortcode  (7.0.1.26) <em>(Personal, Business Small/Medium/Large, MultiUser)</em></li>
+      <li> <strong>Improvement.</strong> Ability to  use in field "From Name" in email templates at Booking - Settings - Emails page different shortcodes from booking form,  like <code>[name] [secondname]</code> (7.0.1.29) <em>(Personal, Business Small/Medium/Large, MultiUser)</em></li>
+      <li> <strong>Improvement.</strong> Ability to  show in cost_hints negative (discounted) cost for additional items. Previously  system  set instead of negative value just 0 (7.0.1.30) <em>(Business Medium/Large, MultiUser)</em></li>
+      <li> <strong>Improvement.</strong> Increase accuracy of rates calculation, if we are having more than 2 digits after comma in rates configurations  (7.0.1.44) <em>(Business Medium/Large, MultiUser)</em></li>
+      <li> <strong>Improvement.</strong> Ability to use HTML tags in popup window during sending payment request and then showing <code>[paymentreason]</code> in email template with  HTML formating (7.0.1.60) <em>(Business Small/Medium/Large, MultiUser)</em></li>
+      <li> <strong>Improvement.</strong> Showing "blank  bookings" in Calendar Overview page with  different color (red) (7.0.1.40) <em>(Business Small/Medium/Large, MultiUser)</em></li>
+      <li> <strong>Improvement.</strong> Showing all title for booking resources with long name (longer than 19 symbols) at the Booking Listing page. Previously  its was cutted of (7.0.1.66) <em>(Personal, Business Small/Medium/Large, MultiUser)</em></li>
+      <li> <strong>Fix</strong> issue of not showing "reason of cancellation" in emails, that are sending after auto-cancellation of pending not successfully paid bookings. (7.0.1.1) <em>(Business Small/Medium/Large, MultiUser)</em></li>
+      <li> <strong>Fix</strong> issue of incorrectly  booking cost calculation if setted cost  "per 1 night" and previously was used "Valuation days" cost  settings for specific booking resource. (7.0.1.4) <em>(Business Medium/Large, MultiUser)</em></li>
+      <li> <strong>Fix</strong> Do not apply "LAST" cost option for "Valuation days" if previously  was applied "Together" term. No need to  apply "LAST", because its have to be already calculated in together term (7.0.1.7) <em>(Business Medium/Large, MultiUser)</em></li>
+      <li> <strong>Fix</strong> Correctly replacing shortcodes with custom URL parameter, like: 'visitorbookingediturl', 'visitorbookingcancelurl', 'visitorbookingpayurl' in email templates. (7.0.1.8) <em>(Personal, Business Small/Medium/Large, MultiUser)</em></li>
+      <li> <strong>Fix</strong> issue of showing notice: "Use of undefined constant <code>WPDEV_BK_LOCALE_RELOAD</code>" in seacrh  results  (7.0.1.9) <em>(Business Large, MultiUser)</em></li>
+      <li> <strong>Fix</strong> issue of start showing timeline in "Day view" starting from Today date based on WordPress timezone. (7.0.1.13)</li>
+      <li> <strong>Fix</strong> issue of not showing some bookings,  which was made for specific times in 1 day view mode. (7.0.1.16)</li>
+      <li> <strong>Fix</strong> issue of saving additional  cost  at the Booking > Resources > Advanced cost page,  if some options have LABELs (options still  must  be simple words) with  umlauts. (7.0.1.27) <em>(Business Medium/Large, MultiUser)</em></li>
+      <li> <strong>Fix</strong> issue of updating <code>[cost_correction]</code> shortcode, if selecting dates for new booking and not editing exist booking (7.0.1.28) <em>(Business Medium/Large, MultiUser)</em></li>
+      <li> <strong>Fix</strong> issue of blocking days selection in calendar, when visitor use the search form and manually input dates that lower than minimum number of days selection in settings (7.0.1.31) <em>(Business Large, MultiUser)</em></li>
+      <li> <strong>Fix</strong> issue of showing blank page for printing in Chrome browser (7.0.1.34) <em>(Personal, Business Small/Medium/Large, MultiUser)</em></li>
+      <li> <strong>Fix</strong> issue of not changing hash of booking after approving of booking,  if this option was activated at settings (7.0.1.35) <em>(Personal, Business Small/Medium/Large, MultiUser)</em></li>
+      <li> <strong>Fix</strong> issue of rechecking booking dates (if activated "Checking to prevent double booking, during submitting booking" option), during booking editing (7.0.1.36) <em>(Personal, Business Small/Medium/Large, MultiUser)</em></li>
+      <li> <strong>Fix</strong> issue of not correctly blocking check-out day (showing weird 2 checkout days), if activated "Unavailable time before / after booking" option and set unavailable DAYs after booking (7.0.1.38) <em>(Business Medium/Large, MultiUser)</em></li>
+      <li> <strong>Fix</strong> issue of wrong deleting booking,  if activated option "Disable bookings in different booking resources" during editing booking that  try  to  store in different booking resources (7.0.1.43) <em>(Business Large, MultiUser)</em></li>
+      <li> <strong>Fix</strong> position of currency symbol in calendar day cells and in mouseover tooltip,  depend from  settings at  Booking > Settings > Payment page  (7.0.1.49) <em>(Business Medium/Large, MultiUser)</em></li>
+      <li> <strong>Fix</strong> replacinng shortcodes in a loop, if we are having several shortcodes with  bookingedit{cancel} in email templates (For example, if we have several  languges ). (7.0.1.52)</li>
+      <li> <strong>Fix</strong> issue of infinite loop,  which  was exist  since update 7.0.1.52 to 7.0.1.57 (7.0.1.58)</li>
+      <li> <strong>Fix</strong> issue of not saving data for radio button selection field in emails and may be in booking listing (7.0.1.62) <em>(Personal, Business Small/Medium/Large, MultiUser)</em></li>
+      <li> <strong>Under Hood.</strong> Trigger event "show_cost_hints" after showing cost or time hints in booking form. To bind this event use this JS: jQuery( ".booking_form_div" ).on('show_cost_hints', function(event, bk_type ) { ... } ); (7.0.1.53) <em>(Business Medium/Large, MultiUser)</em></li>
+      <li> <strong>Under Hood.</strong> Add automatically new payment system, after visit Settings Payment page, if payment system folder and file(s) was created correctly. (7.0.1.55,7.0.1.61) <em>(Business Small/Medium/Large, MultiUser)</em></li>
+</ul>
+</div>
+<?php            
+			
+			
+			
+			?><h2 style='font-size: 2.1em;'>What's New in Booking Calendar 7.0</h2><?php 
             if (0) {
-                ?><h2 style='font-size: 2.1em;'>What's New in Booking Calendar</h2><?php 
-            }
-            ?><h2 style="text-align:center;">The only thing that's new is everything... Almost:)</h2><?php 
-
+				?><h2 style="text-align:center;">The only thing that's new is everything... Almost:)</h2><?php 
+			}
             //$this->show_separator();
 
             ?><h2 style='font-size: 1.6em;margin:40px 0 0 0;text-align: left;'>Changes in all versions</h2><?php

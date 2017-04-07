@@ -58,3 +58,29 @@
     padding: 2px 0px;
     text-shadow: 0 1px 1px #F5F5F5;
 }
+
+@media screen {
+  #wpbc_print_section {
+    display: none;
+  }
+}
+@media print {
+  body * {
+    visibility:hidden;
+  }
+  /* Completely Hide WP interface - for having corrrect  width  and height in print loyout and number of pages */
+  #adminmenumain                                                                
+  #adminmenumain *, 
+  #wpcontent, 
+  #wpcontent *{
+    display:none;
+  }  
+  #wpbc_print_section, #wpbc_print_section * {
+    visibility:visible;
+  }
+  #wpbc_print_section {
+    position:absolute;
+    left:0;
+    top:0;
+  }
+}

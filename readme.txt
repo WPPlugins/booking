@@ -4,7 +4,7 @@ Donate link: http://wpbookingcalendar.com/buy/
 Tags: booking calendar, availability calendar, timeline, booking system, booking form, reservation, events, appointment, availability, schedule, calendar, contact form
 Requires at least: 4.0
 Tested up to: 4.7
-Stable tag: 7.0
+Stable tag: 7.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -133,7 +133,7 @@ If you're unclear about the installation process, check out our [HELP](http://wp
 - PHP 5.2.4 or newer,
 - MySQL version 5.0 or newer,
 - WordPress 4.0 or newer,
-- jQuery 1.7.1 or newer
+- jQuery 1.9.1 or newer
 
 
 
@@ -159,6 +159,73 @@ If you have any further questions, please fill free to <a href="mailto:support@w
 12. **Timeline**. Glance booking checking for a year (3 months or month), at front-end side of your website.
 
 == Changelog ==
+= 7.1 =
+- Changes in **all** versions:
+    * *New* Ability to limit times for showing cells in TimeLine for 1 day view mode. In TimeLine shortcode possible to use new parameter: **limit_hours='9,22'** Where 9 - its 09:00, start hour and 22 - its 22:00, end hour. For example: [bookingtimeline type='1' limit_hours='9,22'] or [bookingtimeline type='1,5' view_days_num=1 limit_hours='10,21'] (7.0.1.14)
+    * *New* constant WP_BK_TIMILINE_LIMIT_HOURS in wpbc-constants.php file. Limit times for showing cells in Calendar Overview page in admin panel for 1 day view mode. (7.0.1.18)
+    * *Improvement* additional checking of correct loading popover function to  prevent JavaScript error. If visitor disable loading of Bootstrap files or because of some JS conflict,  instead of showing JavaScript error system  will skip showing popover tooltip when mouse over days in calendar,  or when click on booking in timeline. (7.0.1.2)
+    * *Improvement* added checking about minimum required version of WordPress for using Booking Calendar  (7.0.1.6)
+    * *Improvement* Ability to  use [reason] or [approvereason] in Booking > Settings > Emails > Approve email template.
+    * *Improvement* Prepare functionality for removing language folder from plugin in a future, for reducing size of plugin. (7.0.1.53)
+    * *Improvement* Showing popovers in timeline (calendar  overview) only at  bottom  direction for better looking at mobile devices (7.0.1.42)
+    * *Improvement* Set color of placeholder text in settings fields lighter. (7.0.1.54)
+    * *Improvement* Increase time for script execution during initial activation  of plugin. (7.0.1.57)
+    * **Translation** Dutch translation [99% completed] 
+    * **Translation** Italian translation [99% completed]
+    * **Translation** German translation [99% completed]
+    * **Translation** French translation [99% completed]
+    * *Fix* Update captcha 1.1 to captcha 1.9,  which protect from potensional PHP file inclusion vulnerability. Thanks to Thunderscan tool (http://www.defensecode.com) (7.0.1.67) 
+    * *Fix* Minimum version of jQuery required as 1.9.1
+    * *Fix* Issue of disabling sending emails during approving or cancellation of bookings at  Booking Listing or Calendar Overview pages,  when checkbox "Emails sending" unchecked. (7.0.1.5)
+    * *Fix* Issue of **auto import events** from Google Calendar into the Booking Calendar (7.0.1.9)
+    * *Fix* Issue of generating **JavaScript errors** when  user  deactivated loading of Bootstrap JS files at Booking Settings General page in Advanced section. Instead of it show warning message or skip showing tooltips. (7.0.1.10)
+    * *Fix* issue of order loading translation,  if default language is not English  (7.0.1.12)    
+    * *Fix* issue of redirection  to "Thank  you" page. Using home_url (www.server.com) instead of site_url (www.server.com/wordpress/) at some servers. (7.0.1.20)    
+    * *Fix* issue of ability to translate options in selectbox in format like "Eng 1 [lang=it_IT] Italian 1" at Settings Fields page in Booking Calendar Free version  (7.0.1.21)
+    * *Fix* set email field as required field in Booking Calendar Free version  (7.0.1.22)
+    * *Fix* issue of not sending emails, if server was set with using error_reporting(E_STRICT); and show this warning: "PHP Strict Standards: Only variables should be passed by reference in /wp-content/plugins/booking/core/admin/page-email-new-admin.php on line 1105"  (7.0.1.32)
+    * *Fix* issue of not submitting booking in IE. Issue relative to  note support by IE String.trim() function. (7.0.1.39)
+    * *Fix* issue of showing additional slashes in emails at reason of cancellation (7.0.1.46) (Also  fixed same issue for approve reason, payment request  text and adding notes to the booking).
+    * *Fix* issue of showing in TimeLine (Calendar Overview) 1st day  of next Month, that  does not belong to current visible month. Sometimes in such  view if booking starting from 1st day of next month, system does not show this booking, and its can confuse visitors. (7.0.1.47)
+    * *Fix* issue of not saving Booking > Settings General page if pressed on Save Changes button  at top right side in French language,  and some other languages (7.0.1.56)
+    * *Under Hood* do_action( 'wpbc_jquery_unknown' )  - new hook  for situation,  when we can not make identification version of jQuery,  sometimes,  need manually to  load  jquery-migrate (7.0.1.33)
+    * *Under Hood* Trigger event "timeline_nav" after clicking navigation  in timeline. To bind this event use this JS: jQuery( ".wpbc_timeline_front_end" ).on('timeline_nav', function(event, timeline_obj, nav_step ) { ... } ); (7.0.1.48)    
+    * *Under Hood* New constant. 'WP_BK_AUTO_APPROVE_WHEN_IMPORT_GCAL' - Auto  approve booking,  if imported from Google Calendar. Default set to false (7.0.1.59)
+- Changes in **Personal / Business Small / Business Medium / Business Large / MultiUser** versions:    
+    * *New* Integration of *iDEAL via Sisow* payment gateway. (7.0.1.64) *(Business Small/Medium/Large, MultiUser)*
+    * *New* Show change over days as triangles. *Beta Feature.* Its require showing calendar days cells as square (not rectangle). Width and height of calendar you can define in shortcode options parameter. Supported by: Chrome 36.0+, MS IE 10.0+, Firefox 16.0+, Safari 9.0+, Opera 23.0+ (7.0.1.24) *(Business Medium/Large, MultiUser)*
+    * *New* Ability to define links for booking resource titles in TimeLine. Example: [bookingtimeline  ... options='{resource_link 3="http://beta/resource-apartment3-id3/"},{resource_link 4="http://beta/resource-3-id4/"}' ... ] (7.0.1.50) *(Personal, Business Small/Medium/Large, MultiUser)*
+    * *Tip* Skip showing rows of booking resource(s) in TimeLine or Calendar Overview, if no any exist booking(s) for current view. For activation this feature you need to add only_booked_resources parameter to the URL. For example: http://server.com/wp-admin/admin.php?page=wpbc&view_mode=vm_calendar&only_booked_resources  Its have to  improve speed of page loading,  when  we are having too many resources at  the page. (7.0.1.51) *(Personal, Business Small/Medium/Large, MultiUser)*
+    * *Improvement* Ability to set lower interval (15, 30 or 45 minutes) for auto cancellation pending bookings that have no successfully paid status (7.0.1.25)  *(Business Small/Medium/Large, MultiUser)*
+    * *Improvement* Ability to  use aggregate parameter  in the [bookingedit] shortcode  (7.0.1.26) *(Personal, Business Small/Medium/Large, MultiUser)*
+    * *Improvement* Ability to  use in field "From Name" in email templates at Booking - Settings - Emails page different shortcodes from booking form,  like [name] [secondname] (7.0.1.29) *(Personal, Business Small/Medium/Large, MultiUser)*
+    * *Improvement* Ability to  show in cost_hints negative (discounted) cost for additional items. Previously  system  set instead of negative value just 0 (7.0.1.30) *(Business Medium/Large, MultiUser)*
+    * *Improvement* Increase accuracy of rates calculation, if we are having more than 2 digits after comma in rates configurations  (7.0.1.44) *(Business Medium/Large, MultiUser)*
+    * *Improvement* Ability to use HTML tags in popup window during sending payment request and then showing [paymentreason] in email template with  HTML formating (7.0.1.60) *(Business Small/Medium/Large, MultiUser)*
+    * *Improvement* Showing "blank  bookings" in Calendar Overview page with  different color (red) (7.0.1.40) *(Business Small/Medium/Large, MultiUser)*
+    * *Improvement* Showing all title for booking resources with long name (longer than 19 symbols) at the Booking Listing page. Previously  its was cutted of (7.0.1.66) *(Personal, Business Small/Medium/Large, MultiUser)*
+    * *Fix* issue of not showing "reason of cancellation" in emails, that are sending after auto-cancellation of pending not successfully paid bookings. (7.0.1.1) *(Business Small/Medium/Large, MultiUser)*
+    * *Fix* issue of incorrectly  booking cost calculation if setted cost  "per 1 night" and previously was used "Valuation days" cost  settings for specific booking resource. (7.0.1.4) *(Business Medium/Large, MultiUser)*
+    * *Fix* Do not apply "LAST" cost option for "Valuation days" if previously  was applied "Together" term. No need to  apply "LAST", because its have to be already calculated in together term (7.0.1.7) *(Business Medium/Large, MultiUser)*
+    * *Fix* Correctly replacing shortcodes with custom URL parameter, like: 'visitorbookingediturl', 'visitorbookingcancelurl', 'visitorbookingpayurl' in email templates. (7.0.1.8) *(Personal, Business Small/Medium/Large, MultiUser)*
+    * *Fix* issue of showing notice: "Use of undefined constant WPDEV_BK_LOCALE_RELOAD" in seacrh  results  (7.0.1.9) *(Business Large, MultiUser)*
+    * *Fix* issue of start showing timeline in "Day view" starting from Today date based on WordPress timezone. (7.0.1.13)
+    * *Fix* issue of not showing some bookings,  which was made for specific times in 1 day view mode. (7.0.1.16)
+    * *Fix* issue of saving additional  cost  at the Booking > Resources > Advanced cost page,  if some options have LABELs (options still  must  be simple words) with  umlauts. (7.0.1.27) *(Business Medium/Large, MultiUser)*
+    * *Fix* issue of updating [cost_correction] shortcode, if selecting dates for new booking and not editing exist booking (7.0.1.28) *(Business Medium/Large, MultiUser)*
+    * *Fix* issue of blocking days selection in calendar, when visitor use the search form and manually input dates that lower than minimum number of days selection in settings (7.0.1.31) *(Business Large, MultiUser)*
+    * *Fix* issue of showing blank page for printing in Chrome browser (7.0.1.34) *(Personal, Business Small/Medium/Large, MultiUser)*
+    * *Fix* issue of not changing hash of booking after approving of booking,  if this option was activated at settings (7.0.1.35) *(Personal, Business Small/Medium/Large, MultiUser)*
+    * *Fix* issue of rechecking booking dates (if activated "Checking to prevent double booking, during submitting booking" option), during booking editing (7.0.1.36) *(Personal, Business Small/Medium/Large, MultiUser)*
+    * *Fix* issue of not correctly blocking check-out day (showing weird 2 checkout days), if activated "Unavailable time before / after booking" option and set unavailable DAYs after booking (7.0.1.38) *(Business Medium/Large, MultiUser)*
+    * *Fix* issue of wrong deleting booking,  if activated option "Disable bookings in different booking resources" during editing booking that  try  to  store in different booking resources (7.0.1.43) *(Business Large, MultiUser)*
+    * *Fix* position of currency symbol in calendar day cells and in mouseover tooltip,  depend from  settings at  Booking > Settings > Payment page  (7.0.1.49) *(Business Medium/Large, MultiUser)*
+    * *Fix* replacinng shortcodes in a loop, if we are having several shortcodes with  bookingedit{cancel} in email templates (For example, if we have several  languges ). (7.0.1.52)
+    * *Fix* issue of infinite loop,  which  was exist  since update 7.0.1.52 to 7.0.1.57 (7.0.1.58)
+    * *Fix* issue of not saving data for radio button selection field in emails and may be in booking listing (7.0.1.62) *(Personal, Business Small/Medium/Large, MultiUser)*
+    * *Under Hood* Trigger event "show_cost_hints" after showing cost or time hints in booking form. To bind this event use this JS: jQuery( ".booking_form_div" ).on('show_cost_hints', function(event, bk_type ) { ... } ); (7.0.1.53) *(Business Medium/Large, MultiUser)*
+    * *Under Hood* Add automatically new payment system, after visit Settings Payment page, if payment system folder and file(s) was created correctly. (7.0.1.55,7.0.1.61) *(Business Small/Medium/Large, MultiUser)*    
+
 = 7.0 =
 - Changes in **all** versions:
 
@@ -361,37 +428,37 @@ If you have any further questions, please fill free to <a href="mailto:support@w
 For more information, see the [full release notes](http://wpbookingcalendar.com/changelog/).
 
 == Upgrade Notice ==
-= 7.0 =
-Huge update. New Timeline view (calendar overview) at front-end. Update of UI in admin panel. Full code refactoring.
+= 7.1 =
+Many improvements and fixes. Premium versions support iDEAL via Sisow gateway, showing change over days as triangles...
 
 == Languages ==
 
 Plugin supports following languages:
 
 - English
-- Swedish [100% Completed]
-- Norwegian [100% Completed]
-- Hungarian [100% Completed]
-- Ukrainian [100% Completed]
-- Russian [100% Completed]
-- Chinese [100% Completed]
-- Polish [98% Completed] 
-- Portugal [86% Completed]
-- German [85% Completed]
-- French [85% Completed]
-- Spanish [85% Completed]
-- Dutch [85% Completed]
-- Greece [85% Completed]
-- Danish [85% Completed]
-- Czech [85% Completed]
-- Slovak [85% Completed]
-- Italian [85% Completed]
-- Croatian [85% Completed]    
-- Finnish [85% Completed]
-- Turkish [85% Completed]
+- Swedish [99% Completed]
+- Norwegian [99% Completed]
+- Hungarian [99% Completed]
+- Ukrainian [99% Completed]
+- Russian [99% Completed]
+- Chinese [99% Completed]
+- Dutch [99% Completed]
+- Italian [99% Completed]
+- German [99% Completed]
+- French [99% Completed]
+- Polish [97% Completed] 
+- Portugal [85% Completed]
+- Spanish [84% Completed]
+- Greece [84% Completed]
+- Danish [84% Completed]
+- Czech [84% Completed]
+- Slovak [84% Completed]
+- Croatian [84% Completed]    
+- Finnish [84% Completed]
+- Turkish [84% Completed]
 - Catalan [84% Completed]
 - Bulgarian [84% Completed]
-- Brazilian Portuguese [80% Completed]    
+- Brazilian Portuguese [79% Completed]    
 - Hebrew [15% Completed]
 - Belarussian [10% Completed]
 

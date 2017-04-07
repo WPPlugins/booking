@@ -600,7 +600,7 @@ abstract class WPBC_Page_Structure {
                             type="button" 
                             class="button button-primary wpbc_submit_button" 
                             value="<?php echo $tab['title']; ?>" 
-                            onclick="if (typeof document.forms['<?php echo $tab['form']; ?>'] !== 'undefined'){ document.forms['<?php echo $tab['form']; ?>'].submit(); } else { wpbc_admin_show_message( '<?php echo ' <strong>', __('Error', 'booking') ,'!</strong> ', __('Form', 'booking') , ' <strong>' , $tab['form'] , '</strong> ', __('does not exist', 'booking'); ?>.', 'error', 10000 ); }" 
+                            onclick="if (typeof document.forms['<?php echo $tab['form']; ?>'] !== 'undefined'){ document.forms['<?php echo $tab['form']; ?>'].submit(); } else { wpbc_admin_show_message( '<?php echo ' <strong>Error!</strong> Form <strong>' , $tab['form'] , '</strong> does not exist.'; ?>', 'error', 10000 ); }"     <?php  //FixIn: 7.0.1.56 ?>
                             /><?php
                 break;
 

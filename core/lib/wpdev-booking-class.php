@@ -185,9 +185,9 @@ class wpdev_booking {
             foreach ($dates_approve as $my_date) {
             
                 $blocked_days_range = array( $my_date->booking_date );    
-            
+
                 list( $blocked_days_range, $prior_check_out_date ) = apply_filters( 'wpbc_get_extended_block_dates_filter', array( $blocked_days_range, $prior_check_out_date ) );
-             
+
                 // Define booked dates and times
                 foreach ( $blocked_days_range as $in_date) {
                     
@@ -212,8 +212,22 @@ class wpdev_booking {
                 || ( strpos($_SERVER['REQUEST_URI'], $admin_uri ) !== false ) 
            ) return '';
         else {
-            $this->captcha_instance->cleanup(1);
-
+			// Clean up dead files older than  2 minutes
+            $this->captcha_instance->cleanup(2);					//FixIn: 7.0.1.67				
+			//$this->captcha_instance->img_size = array( 72, 24 );
+			/* Background color of CAPTCHA image. RGB color 0-255 */
+			//$this->captcha_instance->bg = array( 0, 0, 0 );//array( 255, 255, 255 );
+			/* Foreground (character) color of CAPTCHA image. RGB color 0-255 */
+			//$this->captcha_instance->fg = array( 255, 255, 255 );//array( 0, 0, 0 );
+			/* Coordinates for a text in an image. I don't know the meaning. Just adjust. */
+			//$this->captcha_instance->base = array( 6, 18 );
+			/* Font size */
+			//$this->captcha_instance->font_size = 14;
+			/* Width of a character */
+			//$this->captcha_instance->font_char_width = 15;
+			/* Image type. 'png', 'gif' or 'jpeg' */
+			//$this->captcha_instance->img_type = 'png';
+			
             $word = $this->captcha_instance->generate_random_word();
             $prefix = mt_rand();
             $this->captcha_instance->generate_image($prefix, $word);
@@ -287,6 +301,7 @@ class wpdev_booking {
         $start_script_code .= "  date2approve[". $bk_type. "] = [];";
         
         $booking_is_days_always_available = get_bk_option( 'booking_is_days_always_available' );
+        // if ( in_array( $bk_type, array( '12', '15', '17' ) ) ) $booking_is_days_always_available = 'On';     // Set  dates in calendar always available only  for specific resources with specific ID
         if ( $booking_is_days_always_available == 'On' ) {
            // No Booked days
             
@@ -412,7 +427,7 @@ class wpdev_booking {
                                                 '<div class="block_check_in_out date_available date_approved check_in_time"  >
                                                     <div class="check-in-div"><div></div></div>
                                                     <div class="check-out-div"><div></div></div>
-                                                    '.$text_for_day_cell.'
+                                                    <em>'.$text_for_day_cell.'</em>
                                                 </div>'.
                                                 '<div class="block_text">- '. $booking_legend_text_for_item_partially .'</div>'.
                                         '</div>';                        
@@ -487,6 +502,13 @@ class wpdev_booking {
         $calendar .= '<textarea id="date_booking'.$bk_type.'" name="date_booking'.$bk_type.'" autocomplete="off" style="display:none;"></textarea>';   // Calendar code
         
         $calendar  .= $this->get_legend(); 
+        
+        
+        //FixIn: 7.0.1.24
+        $is_booking_change_over_days_triangles = get_bk_option( 'booking_change_over_days_triangles' );
+        if ( $is_booking_change_over_days_triangles == 'On' ) {
+            $calendar = '<div class="wpbc_change_over_triangle">' . $calendar . '</div>';
+        }
         
         return $calendar;
     }
@@ -794,6 +816,7 @@ class wpdev_booking {
         $form = apply_filters('wpdev_booking_form_content', $form , $my_boook_type);        
         
         
+        
         // Add booking type field
         $form      .= '<input id="bk_type'.$my_boook_type.'" name="bk_type'.$my_boook_type.'" class="" type="hidden" value="'.$my_boook_type.'" /></div>';        
         $submitting = '<div id="submiting'.$my_boook_type.'"></div><div class="form_bk_messages" id="form_bk_messages'.$my_boook_type.'" ></div>';
@@ -801,6 +824,7 @@ class wpdev_booking {
         //Params: $action = -1, $name = "_wpnonce", $referer = true , $echo = true
         $wpbc_nonce  = wp_nonce_field('INSERT_INTO_TABLE',  ("wpbc_nonce" . $my_boook_type) ,  true , false );
         $wpbc_nonce .= wp_nonce_field('CALCULATE_THE_COST', ("wpbc_nonceCALCULATE_THE_COST" . $my_boook_type) ,  true , false );
+        
         
         $res = $form . $submitting . $wpbc_nonce;
 
@@ -1034,6 +1058,15 @@ class wpdev_booking {
 
         if ( isset( $attr['nummonths'] ) ) { $my_boook_count = $attr['nummonths'];  }
         if ( isset( $attr['type'] ) )      { $my_boook_type = $attr['type'];        }
+        
+//        if (isset($_GET['resource_id'])) {                                                // Get ID of booking resource from  URL parameter ?resource_id=3
+//            $my_boook_type = intval( $_GET['resource_id'] );       
+//        }
+// $custom_field_in_post = intval( get_post_meta( get_the_ID() , 'resource_id' , true ) );  // Get ID of booking resource from  custom  field with  name  'resource_id=4'
+// if (! empty( $custom_field_in_post )){
+//      $my_boook_type = $custom_field_in_post;       
+// }
+        
         if ( isset( $attr['form_type'] ) ) { $my_booking_form = $attr['form_type']; }
 
         if ( isset( $attr['agregate'] )  && (! empty( $attr['agregate'] )) ) {
@@ -1128,6 +1161,14 @@ class wpdev_booking {
         if ( isset( $attr['nummonths'] ) )   { $my_boook_count = $attr['nummonths'];  }
         if ( isset( $attr['type'] ) )        { $my_boook_type = $attr['type'];        }
         if ( isset( $attr['form_type'] ) )   { $my_booking_form = $attr['form_type']; }
+        if ( isset( $attr['agregate'] )  && (! empty( $attr['agregate'] )) ) {  //FixIn:7.0.1.26
+            $additional_bk_types = $attr['agregate'];
+            $my_boook_type .= ';'.$additional_bk_types;
+        }
+        if ( isset( $attr['aggregate'] )  && (! empty( $attr['aggregate'] )) ) {
+            $additional_bk_types = $attr['aggregate'];
+            $my_boook_type .= ';'.$additional_bk_types;
+        }
 
         if (isset($_GET['booking_hash'])) {
             $my_booking_id_type = apply_bk_filter('wpdev_booking_get_hash_to_id',false, $_GET['booking_hash'] );

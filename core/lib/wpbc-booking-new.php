@@ -57,16 +57,17 @@ function wpbc_check_CAPTCHA( $the_answer_from_respondent, $prefix, $bktype ) {
 // Customization  for the integration  of Mail Chimp Subscription.
 function wpbc_integrate_MailChimp($formdata , $bktype) {
 
-return false;   // Exit
+return false;   // Exit                                                         // Comment this line,  if you need to  use MailChimp integration
 
     // Start Mail Chimp Customization
-    $booking_form_show = get_form_content ($formdata , $bktype );
+    $booking_form_show = get_form_content ( $formdata, $bktype );
     
-    if ( ( isset ($booking_form_show['subscribe_me'] )) && ( $booking_form_show['subscribe_me'] == 'yes') ) {   // In booking form  at the Booking > Settings > Fields page you need to  have this:      <p>[checkbox subscribe_me ""] Subscribe Me</p>
+    if ( ( isset ($booking_form_show['subscribe_me'] )) && ( $booking_form_show['subscribe_me'] == 'yes') ) {   
+                                                                                // In booking form at the Booking > Settings > Fields page you need to have this: <p>[checkbox subscribe_me ""] Subscribe Me</p>
 
-        if (file_exists(WPDEV_BK_PLUGIN_DIR. '/core/lib/MailChimp.php')) {           // Include MailChimp class (You can download (API v2) !!! from  here https://github.com/drewm/mailchimp-api/tree/api-v2
-            require_once( WPDEV_BK_PLUGIN_DIR. '/core/lib/MailChimp.php' ); 
-
+        if (file_exists(WPDEV_BK_PLUGIN_DIR. '/core/lib/MailChimp.php')) {      // Include MailChimp class (You can download (API v2) !!! from  here https://github.com/drewm/mailchimp-api/tree/api-v2
+            
+            require_once( WPDEV_BK_PLUGIN_DIR. '/core/lib/MailChimp.php' );     // Additioannly in this file (some servers) require to comment  line #3. Like this:     // namespace Drewm;    
             $MailChimp = new MailChimp('key-my');                               // You are need to specify here YOUR KEY !!!!
             $list_id = '3344044af8';                                            // Specify List ID here 
 
@@ -239,9 +240,15 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
     $start_time = $dates_in_diff_formats['start_time'];
     $end_time   = $dates_in_diff_formats['end_time'];
 
+    
+    $exclude_bookings = array();                                                //FixIn: 7.0.1.36
+    if ( $is_edit_booking !== false ) {
+        $exclude_bookings[] = $is_edit_booking['booking_id'];
+    }
+    
     //Here we need to check for double booking for the same sessions
-    if ( ( ! $is_edit_booking ) && 
-         (! wpbc_check_if_dates_free( $bktype, $formdata ,$dates_in_diff_formats, $start_time, $end_time ) ) 
+    if ( // ( ! $is_edit_booking ) &&                                           //FixIn: 7.0.1.36
+         (! wpbc_check_if_dates_free( $bktype, $formdata ,$dates_in_diff_formats, $start_time, $end_time , $exclude_bookings ) )    //FixIn: 7.0.1.36
        ) { 
        die;         
     }
@@ -358,8 +365,9 @@ die;
     
         if ( $is_send_emeils != 0 ) {
             // wpbc_send_email_new_REPLACED( $booking_id, $bktype, $formdata ) ;         // Old Sending emails.
-            wpbc_send_email_new_admin( $booking_id, $bktype, $formdata ) ;
+            wpbc_send_email_new_admin( $booking_id, $bktype, $formdata ) ;            
             wpbc_send_email_new_visitor( $booking_id, $bktype, $formdata ) ;
+      
         }
         
         if ( ( isset( $params["is_show_payment_form"]) ) && ( $params["is_show_payment_form"] == 1 ) ) {
@@ -568,7 +576,7 @@ function wpbc_check_dates_intersections( $dates_for_check, $dates_exist  ) {    
  * @param type $end_time
  * @return true|false - free or unavailable
  */
-function wpbc_check_if_dates_free($bktype, $formdata ,$dates_in_diff_formats, $start_time, $end_time) {
+function wpbc_check_if_dates_free($bktype, $formdata ,$dates_in_diff_formats, $start_time, $end_time, $exclude_bookings = array() ) {           //FixIn: 7.0.1.36
         
     if (     ( get_bk_option( 'booking_check_on_server_if_dates_free' ) == 'Off')     // Check if this feature active or not
           || ( get_bk_option( 'booking_is_days_always_available' ) == 'On')           // Check if any days available feature is active
@@ -669,9 +677,18 @@ function wpbc_check_if_dates_free($bktype, $formdata ,$dates_in_diff_formats, $s
     else 
         $approved_only = '';
     
-    $trash_bookings = ' AND bk.trash != 1 ';                                //FixIn: 6.1.1.10  - check also  below usage of {$trash_bookings}
+    $trash_bookings = ' AND bk.trash != 1 ';                                    //FixIn: 6.1.1.10  - check also  below usage of {$trash_bookings}
  
+    if ( ! empty( $exclude_bookings ) ) {                                       //FixIn: 7.0.1.36    
+        $exclude_bookings = implode( ',', $exclude_bookings );
+        $exclude_bookings = wpbc_clean_digit_or_csd( $exclude_bookings );
+        $exclude_bookings_sql = " AND ( bk.booking_id NOT IN ( {$exclude_bookings} ) ) ";
+    } else {
+        $exclude_bookings_sql = '';
+    }
+    
     // Get all booked dates ////////////////////////////////////////////////////
+    //FixIn: 7.0.1.36    
     $sql_req =  "SELECT DISTINCT dt.booking_date
         
                         FROM {$wpdb->prefix}bookingdates as dt
@@ -680,11 +697,12 @@ function wpbc_check_if_dates_free($bktype, $formdata ,$dates_in_diff_formats, $s
 
                         ON bk.booking_id = dt.booking_id
 
-                        WHERE   {$approved_only} {$dates_sql_where} {$trash_bookings} AND bk.booking_type IN ({$bktype})
+                        WHERE   {$approved_only} {$dates_sql_where} {$trash_bookings} {$exclude_bookings_sql} AND bk.booking_type IN ({$bktype})
                          
                         ORDER BY dt.booking_date" ;
-                           
+                     
     $exist_dates_results = $wpdb->get_results( $sql_req );
+ 
     ////////////////////////////////////////////////////////////////////////////
     
     if ( count($exist_dates_results) == 0 )                                           // We do not have here booked dates at all,  so - TRUE

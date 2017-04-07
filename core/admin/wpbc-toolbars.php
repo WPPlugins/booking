@@ -1245,9 +1245,14 @@ function wpbc_toolbar_btn__timeline_view_mode() {
     }
     wpbc_bs_button_group( $params );
 
+    //FixIn: 7.0.1.10
     ?><script type="text/javascript">
+        if ( jQuery.isFunction( jQuery('#calendar_overview_number_of_days_to_show .button').button ) ) {
                 jQuery('#calendar_overview_number_of_days_to_show .button').button();
                 jQuery('#calendar_overview_number_of_days_to_show .button.btn_dn_<?php echo $view_days_num; ?>').button('toggle');
+        } else {
+            console.log('Warning! Booking Calendar. Its seems that  you have deactivated loading of Bootstrap JS files at Booking Settings General page in Advanced section.')
+        }
     </script><?php     
 }
 

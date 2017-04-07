@@ -1832,68 +1832,73 @@ function wpbc_clear_div() {
 function wpbc_bs_javascript_tooltips() {
     
     ?><span id="wpbc_tooltips_container"></span><?php
-    
+    //FixIn: 7.0.1.10
     ?><script type="text/javascript">
         jQuery(document).ready( function(){
-          jQuery('.tooltip_right').tooltip( {
-              animation: true
-            , delay: { show: 500, hide: 100 }
-            , selector: false
-            , placement: 'right'
-            , trigger: 'hover'
-            , title: ''
-            , template: '<div class="wpdevelop tooltip"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div>'
-            , container: '#wpbc_tooltips_container'
-            , viewport: '#wpbody-content'
-          });
-
-          jQuery('.tooltip_left').tooltip( {
-              animation: true
-            , delay: { show: 500, hide: 100 }
-            , selector: false
-            , placement: 'left'
-            , trigger: 'hover'
-            , title: ''
-            , template: '<div class="wpdevelop tooltip"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div>'
-            , container: '#wpbc_tooltips_container'
-            , viewport: '#wpbody-content'
-          });
-
-          jQuery('.tooltip_top').tooltip( {
-              animation: true
-            , delay: { show: 500, hide: 100 }
-            , selector: false
-            , placement: 'top'
-            , trigger: 'hover'
-            , title: ''
-            , template: '<div class="wpdevelop tooltip" role="tooltip"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div>'
-            , container: '#wpbc_tooltips_container'
-            , viewport: '#wpbody-content'
-          });
-
-          jQuery('.tooltip_bottom').tooltip( {
-              animation: true
-            , delay: { show: 500, hide: 100 }
-            , selector: false
-            , placement: 'bottom'
-            , trigger: 'hover'
-            , title: ''
-            , template: '<div class="wpdevelop tooltip"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div>'
-            , container: '#wpbc_tooltips_container'
-            , viewport: '#wpbody-content'
-          });
-
-          jQuery('.tooltip_top_slow').tooltip( {
-              animation: true
-            , delay: { show: 2500, hide: 100 }
-            , selector: false
-            , placement: 'top'
-            , trigger: 'hover'
-            , title: ''
-            , template: '<div class="wpdevelop tooltip"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div>'
-            , container: '#wpbc_tooltips_container'
-            , viewport: '#wpbody-content'
-          });
+          
+            if ( jQuery.isFunction( jQuery('.tooltip_right').tooltip ) ) {
+                jQuery('.tooltip_right').tooltip( {
+                    animation: true
+                  , delay: { show: 500, hide: 100 }
+                  , selector: false
+                  , placement: 'right'
+                  , trigger: 'hover'
+                  , title: ''
+                  , template: '<div class="wpdevelop tooltip"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div>'
+                  , container: '#wpbc_tooltips_container'
+                  , viewport: '#wpbody-content'
+                });
+            } else {
+                console.log('Warning! Booking Calendar. Its seems that  you have deactivated loading of Bootstrap JS files at Booking Settings General page in Advanced section.')
+            }
+            if ( jQuery.isFunction( jQuery('.tooltip_left').tooltip ) )
+                jQuery('.tooltip_left').tooltip( {
+                    animation: true
+                  , delay: { show: 500, hide: 100 }
+                  , selector: false
+                  , placement: 'left'
+                  , trigger: 'hover'
+                  , title: ''
+                  , template: '<div class="wpdevelop tooltip"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div>'
+                  , container: '#wpbc_tooltips_container'
+                  , viewport: '#wpbody-content'
+                });
+            if ( jQuery.isFunction( jQuery('.tooltip_top').tooltip ) )
+                jQuery('.tooltip_top').tooltip( {
+                    animation: true
+                  , delay: { show: 500, hide: 100 }
+                  , selector: false
+                  , placement: 'top'
+                  , trigger: 'hover'
+                  , title: ''
+                  , template: '<div class="wpdevelop tooltip" role="tooltip"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div>'
+                  , container: '#wpbc_tooltips_container'
+                  , viewport: '#wpbody-content'
+                });
+            if ( jQuery.isFunction( jQuery('.tooltip_bottom').tooltip ) )
+                jQuery('.tooltip_bottom').tooltip( {
+                    animation: true
+                  , delay: { show: 500, hide: 100 }
+                  , selector: false
+                  , placement: 'bottom'
+                  , trigger: 'hover'
+                  , title: ''
+                  , template: '<div class="wpdevelop tooltip"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div>'
+                  , container: '#wpbc_tooltips_container'
+                  , viewport: '#wpbody-content'
+                });
+            if ( jQuery.isFunction( jQuery('.tooltip_top_slow').tooltip ) )
+                jQuery('.tooltip_top_slow').tooltip( {
+                    animation: true
+                  , delay: { show: 2500, hide: 100 }
+                  , selector: false
+                  , placement: 'top'
+                  , trigger: 'hover'
+                  , title: ''
+                  , template: '<div class="wpdevelop tooltip"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div>'
+                  , container: '#wpbc_tooltips_container'
+                  , viewport: '#wpbody-content'
+                });
             
          });
     </script><?php 
@@ -1905,94 +1910,105 @@ function wpbc_bs_javascript_popover() {
     
     ?><script type="text/javascript">
         jQuery(document).ready( function(){
-                    
-            jQuery('.popover_click.popover_bottom').popover( {
-                  placement: 'bottom auto'
-                , trigger:'manual'  
-                //, delay: {show: 100, hide: 8}
-                , content: ''
-                , template: '<div class="popover" role="tooltip"><div class="arrow"></div><div class="popover-close"><a href="javascript:void(0)" data-dismiss="popover" aria-hidden="true">&times;</a></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
-                , container: '.wpbc_timeline_frame'
-                , html: 'true'
-            });
-            jQuery('.popover_click.popover_top').popover( {
-                  placement: 'top auto'
-                , trigger:'manual'  
-                //, delay: {show: 100, hide: 8}
-                , content: ''
-                , template: '<div class="popover" role="tooltip"><div class="arrow"></div><div class="popover-close"><a href="javascript:void(0)" data-dismiss="popover" aria-hidden="true">&times;</a></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
-                , container: '.wpbc_timeline_frame'
-                , html: 'true'
-            });
-            jQuery('.popover_click.popover_left').popover( {
-                  placement: 'left auto'
-                , trigger:'manual'  
-                //, delay: {show: 100, hide: 8}
-                , content: ''
-                , template: '<div class="popover" role="tooltip"><div class="arrow"></div><div class="popover-close"><a href="javascript:void(0)" data-dismiss="popover" aria-hidden="true">&times;</a></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
-                , container: '.wpbc_timeline_frame'
-                , html: 'true'
-            });
-            jQuery('.popover_click.popover_right').popover( {
-                  placement: 'right auto'
-                , trigger:'manual'  
-                //, delay: {show: 100, hide: 8}
-                , content: ''
-                , template: '<div class="popover" role="tooltip"><div class="arrow"></div><div class="popover-close"><a href="javascript:void(0)" data-dismiss="popover" aria-hidden="true">&times;</a></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
-                , container: '.wpbc_timeline_frame'
-                , html: 'true'
-            });
-           
-            // Close popover by clicking on X button
-            jQuery(document).on("click", ".popover .popover-close a" , function(){  
-                  jQuery(this).parents(".popover").popover('hide');
-            });
-            // Show or hide popover on click at target element
-            jQuery(document).on("click", ".popover_click" , function(){  
-                jQuery(this).popover('toggle');
-                
-                //Solving Issue: sometime,  when many timelines at  the page with  long popover, its can overlap  exist  timelines, and then  its does not possible to  click on elements.     
-                jQuery('.wpbc_timeline_ajax_replace .popover.fade.bottom:not(.in)').css('left','-9000px'); 
-                  
-            });
+            if ( jQuery.isFunction( jQuery(".popover_click.popover_bottom" ).popover )  ) {       // FixIn: 7.0.1.2  - 2016-12-10        
+                jQuery('.popover_click.popover_bottom').popover( {
+                      placement: 'bottom'                                       //FixIn: 7.0.1.42
+//                                function (context, source) {
+//                                                     
+//                                    var position = jQuery(source).offset();
+//                                    //var elBounding = context.getBoundingClientRect();  
+//                                    var content_heigh = jQuery(context).find('.popover-content').clone().appendTo(jQuery( '#wpbc-footer') ).height();
+//                                    jQuery( '#wpbc-footer .popover-content').remove();
+//
+//                                    if ( position.top < content_heigh ){
+//                                        return "top";
+//                                    }
+//                                    return "bottom";
+//                                }
+                    , trigger:'manual'  
+                    //, delay: {show: 100, hide: 8}
+                    , content: ''
+                    , template: '<div class="popover" role="tooltip"><div class="arrow"></div><div class="popover-close"><a href="javascript:void(0)" data-dismiss="popover" aria-hidden="true">&times;</a></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
+                    , container: '.wpbc_timeline_frame'
+                    , html: 'true'
+                });
+                jQuery('.popover_click.popover_top').popover( {
+                      placement: 'top auto'
+                    , trigger:'manual'  
+                    //, delay: {show: 100, hide: 8}
+                    , content: ''
+                    , template: '<div class="popover" role="tooltip"><div class="arrow"></div><div class="popover-close"><a href="javascript:void(0)" data-dismiss="popover" aria-hidden="true">&times;</a></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
+                    , container: '.wpbc_timeline_frame'
+                    , html: 'true'
+                });
+                jQuery('.popover_click.popover_left').popover( {
+                      placement: 'left auto'
+                    , trigger:'manual'  
+                    //, delay: {show: 100, hide: 8}
+                    , content: ''
+                    , template: '<div class="popover" role="tooltip"><div class="arrow"></div><div class="popover-close"><a href="javascript:void(0)" data-dismiss="popover" aria-hidden="true">&times;</a></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
+                    , container: '.wpbc_timeline_frame'
+                    , html: 'true'
+                });
+                jQuery('.popover_click.popover_right').popover( {
+                      placement: 'right auto'
+                    , trigger:'manual'  
+                    //, delay: {show: 100, hide: 8}
+                    , content: ''
+                    , template: '<div class="popover" role="tooltip"><div class="arrow"></div><div class="popover-close"><a href="javascript:void(0)" data-dismiss="popover" aria-hidden="true">&times;</a></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
+                    , container: '.wpbc_timeline_frame'
+                    , html: 'true'
+                });
 
-            jQuery('.popover_hover.popover_bottom').popover( {
-                  placement: 'bottom auto'
-                , trigger:'hover'  
-                , delay: {show: 100, hide: 100}
-                , content: ''
-                , template: '<div class="popover" role="tooltip"><div class="arrow"></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
-                , container: '.wpbc_timeline_frame'
-                , html: 'true'
-            });
-            jQuery('.popover_hover.popover_top').popover( {
-                  placement: 'top auto'
-                , trigger:'hover'  
-                , delay: {show: 100, hide: 100}
-                , content: ''
-                , template: '<div class="popover" role="tooltip"><div class="arrow"></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
-                , container: '.wpbc_timeline_frame'
-                , html: 'true'
-            });
-            jQuery('.popover_hover.popover_left').popover( {
-                  placement: 'left auto'
-                , trigger:'hover'  
-                , delay: {show: 100, hide: 100}
-                , content: ''
-                , template: '<div class="popover" role="tooltip"><div class="arrow"></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
-                , container: '.wpbc_timeline_frame'
-                , html: 'true'
-            });
-            jQuery('.popover_hover.popover_right').popover( {
-                  placement: 'right auto'
-                , trigger:'hover'  
-                , delay: {show: 100, hide: 100}
-                , content: ''
-                , template: '<div class="popover" role="tooltip"><div class="arrow"></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
-                , container: '.wpbc_timeline_frame'
-                , html: 'true'
-            });
-                   
+                // Close popover by clicking on X button
+                jQuery(document).on("click", ".popover .popover-close a" , function(){  
+                      jQuery(this).parents(".popover").popover('hide');
+                });
+                // Show or hide popover on click at target element
+                jQuery(document).on("click", ".popover_click" , function(){  
+                    jQuery(this).popover('toggle');
+
+                    //Solving Issue: sometime,  when many timelines at  the page with  long popover, its can overlap  exist  timelines, and then  its does not possible to  click on elements.     
+                    jQuery('.wpbc_timeline_ajax_replace .popover.fade.bottom:not(.in)').css('left','-9000px'); 
+
+                });
+
+                jQuery('.popover_hover.popover_bottom').popover( {
+                      placement: 'bottom auto'
+                    , trigger:'hover'  
+                    , delay: {show: 100, hide: 100}
+                    , content: ''
+                    , template: '<div class="popover" role="tooltip"><div class="arrow"></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
+                    , container: '.wpbc_timeline_frame'
+                    , html: 'true'
+                });
+                jQuery('.popover_hover.popover_top').popover( {
+                      placement: 'top auto'
+                    , trigger:'hover'  
+                    , delay: {show: 100, hide: 100}
+                    , content: ''
+                    , template: '<div class="popover" role="tooltip"><div class="arrow"></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
+                    , container: '.wpbc_timeline_frame'
+                    , html: 'true'
+                });
+                jQuery('.popover_hover.popover_left').popover( {
+                      placement: 'left auto'
+                    , trigger:'hover'  
+                    , delay: {show: 100, hide: 100}
+                    , content: ''
+                    , template: '<div class="popover" role="tooltip"><div class="arrow"></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
+                    , container: '.wpbc_timeline_frame'
+                    , html: 'true'
+                });
+                jQuery('.popover_hover.popover_right').popover( {
+                      placement: 'right auto'
+                    , trigger:'hover'  
+                    , delay: {show: 100, hide: 100}
+                    , content: ''
+                    , template: '<div class="popover" role="tooltip"><div class="arrow"></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
+                    , container: '.wpbc_timeline_frame'
+                    , html: 'true'
+                });
           //////////////////////////////////////////////////////////////////////
           //////////////////////////////////////////////////////////////////////
 /*
@@ -2066,6 +2082,8 @@ function wpbc_bs_javascript_popover() {
 //                });
 //            });          
 /**/          
+    
+            }
         });
     </script><?php 
 }

@@ -14,8 +14,9 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;                                             // Exit if accessed directly
 
-
-if ( ! class_exists( 'Booking_Calendar' ) ) :
+global $wp_version;                                                                                                         
+$min_wp_version = version_compare( WP_BK_MIN_WP_VERSION, $wp_version, '<=' );   //FixIn: 7.0.1.6
+if ( ( ! class_exists( 'Booking_Calendar' ) ) && ( $min_wp_version ) ) :
 
     
 // General Init Class    
@@ -48,6 +49,7 @@ public static function init() {
 
 
         if ( class_exists( 'WPBC_BookingInstall' ) ) {                                 // Check if we need to run Install / Uninstal process.
+                        
             new WPBC_BookingInstall();
         }
 
@@ -309,12 +311,57 @@ public function define_admin_menu(){
 
 else:   // Its seems that  some instance of Booking Calendar still activted!!!
     
+    //FixIn: 7.0.1.6
+    global $wp_version;                                                     
+    $min_wp_version = version_compare( WP_BK_MIN_WP_VERSION, $wp_version, '<=' );
 
+    //FixIn: 7.0.1.6
+    function wpbc_show_min_wp_version_error() {
+
+        $message_type = 'error';
+        $title        = __( 'Error' , 'booking') . '!';
+        
+        
+        $message = 'Booking Calendar ';
+        
+        $booking_version_num = get_option( 'booking_version_num');        
+        if ( ! empty( $booking_version_num ) )
+            $message .= '<strong>' . $booking_version_num . '</strong> '; 
+        
+        
+        global $wp_version; 
+
+        $message .= sprintf(  'require minimum %s . You are using %s. ' 
+                                                        , ' <strong>' . 'WordPress ' . WP_BK_MIN_WP_VERSION . '</strong>'  
+                                                        , ' <strong>' . 'WordPress ' . $wp_version . '</strong>' );                
+        if ( current_user_can( 'update_core' ) ){
+            $message .= ' <a href="' . esc_url( self_admin_url( 'update-core.php' ) ) . '">' .  'Return to Dashboard &rarr; Updates'  . '</a>';
+        }				
+			
+                
+        $message_content = '';
+
+        $message_content .= '<div class="clear"></div>';
+
+        $message_content .= '<div class="updated wpbc-settings-notice notice-' . $message_type . ' ' . $message_type . '" style="text-align:left;padding:10px;">';
+
+        if ( ! empty( $title ) )
+        $message_content .=  '<strong>' . esc_js( $title ) . '</strong> ';
+
+        $message_content .= html_entity_decode( esc_js( $message ) ,ENT_QUOTES) ;
+
+        $message_content .= '</div>';
+
+        $message_content .= '<div class="clear"></div>';
+        
+        echo $message_content;
+    }    
+    
     function wpbc_show_activation_error() {
 
         $message_type = 'error';
         $title        = __( 'Error' , 'booking') . '!';
-        $message      = __( 'Please deactivate previous old version of' , 'booking' ) . ' ' . 'Booking Calendar';
+        $message      = 'Please deactivate previous old version of'  . ' ' . 'Booking Calendar';
         
         $booking_version_num = get_option( 'booking_version_num');        
         if ( ! empty( $booking_version_num ) )
@@ -347,7 +394,11 @@ else:   // Its seems that  some instance of Booking Calendar still activted!!!
         echo $message_content;
     }    
     
-    add_action('admin_notices', 'wpbc_show_activation_error');    
+    
+    if ( ! $min_wp_version )                                                    //FixIn: 7.0.1.6
+        add_action('admin_notices', 'wpbc_show_min_wp_version_error');    
+    else 
+        add_action('admin_notices', 'wpbc_show_activation_error');    
     
     return;         // Exit
 

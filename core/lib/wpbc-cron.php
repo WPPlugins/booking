@@ -57,6 +57,7 @@ class WPBC_Cron {
                 $booking_cron = unserialize($booking_cron);                    
             } 
         }
+//debuge($booking_cron);        
         $this->actions = $booking_cron;
         
         if ( ! empty( $this->actions ) )

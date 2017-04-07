@@ -206,7 +206,7 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
             return;        
         }
 
-        $skip_obligatory_field_types = array( 'calendar', 'submit', 'captcha' , 'email' );
+        $skip_obligatory_field_types = array( 'calendar', 'submit', 'captcha', 'email' );
 
         $visual_form_structure = array();
 
@@ -224,8 +224,8 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                                               'type'     => esc_attr( $_POST['form_field_type'][ $field_key ] )
                                             , 'name'     => esc_attr( $field_name )
                                             , 'obligatory' => ( ( in_array( esc_attr( $_POST['form_field_type'][ $field_key ] ), $skip_obligatory_field_types  ) ) ? 'On' : 'Off' )
-                                            , 'active'   => ( isset($_POST['form_field_active'][ $field_key ] ) ? 'On': 'Off' )
-                                            , 'required' => ( isset($_POST['form_field_required'][ $field_key ] ) ? 'On': 'Off' )
+                                            , 'active'   => ( ( in_array( esc_attr( $_POST['form_field_type'][ $field_key ] ), $skip_obligatory_field_types  ) ) ? 'On' : ( isset($_POST['form_field_active'][ $field_key ] ) ? 'On': 'Off' ) )         //FixIn: 7.0.1.22
+                                            , 'required' => ( ( in_array( esc_attr( $_POST['form_field_type'][ $field_key ] ), $skip_obligatory_field_types  ) ) ? 'On' : ( isset($_POST['form_field_required'][ $field_key ] ) ? 'On': 'Off' ) )       //FixIn: 7.0.1.22
                                             , 'label'    => WPBC_Settings_API::validate_text_post_static( 'form_field_label', $field_key )
                                             , 'value'    => WPBC_Settings_API::validate_text_post_static( 'form_field_value', $field_key ) 
                                         );
@@ -443,6 +443,7 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                     if ( $form_field['type'] == 'email' )
                         $my_form.='   <input type="text" name="'. $form_field['name'] . $my_boook_type.'" id="'. $form_field['name'] . $my_boook_type.'" class="input-xlarge wpdev-validates-as-email'
                                         . ( ( $form_field['required'] == 'On' ) ? ' wpdev-validates-as-required' : '' ) 
+                                        . ' wpdev-validates-as-required'        //FixIn: 7.0.1.22
                                       .'" />';
 
                     if ( $form_field['type'] == 'select' ) {
@@ -451,10 +452,18 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                                     . '" />';
 
                                 $form_field['value'] = preg_split( '/\r\n|\r|\n/', $form_field['value'] );
-                                foreach ($form_field['value'] as $select_option) {
+                                
+                                foreach ($form_field['value'] as $key => $select_option) {  //FixIn: 7.0.1.21
 
+                                    
+                                    $select_option = apply_bk_filter('wpdev_check_for_active_language', $select_option );
+                                    if ( function_exists('icl_translate') )                             // WPML    
+                                        $select_option = icl_translate( 'wpml_custom', 'wpbc_custom_form_select_value_' 
+                                                                                        . wpbc_get_slug_format( $form_field['name']) . '_' .$key
+                                                                                        , $select_option );
+                                                                                            // //FixIn: 7.0.1.21
                                     $select_option = str_replace(array("'",'"'), '', $select_option);
-
+                                    
                                     $my_form.='  <option value="' . $select_option . '">' . $select_option . '</option>';    
                                 }
 
@@ -658,7 +667,7 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                                 onclick="if (typeof document.forms['<?php echo $save_button['form']; ?>'] !== 'undefined'){ 
                                             document.forms['<?php echo $save_button['form']; ?>'].submit(); 
                                          } else { 
-                                             wpbc_admin_show_message( '<?php echo ' <strong>', __('Error', 'booking') ,'!</strong> ', __('Form', 'booking') , ' <strong>' , $save_button['form'] , '</strong> ', __('does not exist', 'booking'); ?>.', 'error', 10000 ); 
+                                             wpbc_admin_show_message( '<?php echo  ' <strong>Error!</strong> Form <strong>' , $save_button['form'] , '</strong> does not exist.'; ?>.', 'error', 10000 );   //FixIn: 7.0.1.56
                                          }" 
                                 />
         <?php
@@ -889,7 +898,7 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
     private function show_booking_form_fields_table( $booking_form_structure ) {
        
         $booking_form_structure = maybe_unserialize( $booking_form_structure );  
-     
+//debuge($booking_form_structure);     
         $skip_obligatory_field_types = array( 'calendar', 'submit', 'captcha' );
         ?><table class="widefat wpbc_input_table sortable wpdevelop wpbc_table_form_free" cellspacing="0" cellpadding="0">
             <thead>

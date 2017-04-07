@@ -595,9 +595,9 @@ $is_old = false;
     
     // Get Correct Absolute URL 
     function wpbc_make_link_absolute( $link ){
-    
-        if ( ( $link  != get_option('siteurl') ) && ( strpos($link, 'http') !== 0 ) )
-            $link  = get_option('siteurl') . '/' . trim( wp_make_link_relative( $link ), '/' ); 
+            
+        if ( ( $link  != home_url() ) && ( strpos($link, 'http') !== 0 ) )                  //FixIn: 7.0.1.20
+            $link  = home_url() . '/' . trim( wp_make_link_relative( $link ), '/' );        //FixIn: 7.0.1.20
         return esc_js( $link ) ;
     }
     
@@ -796,7 +796,11 @@ $is_old = false;
                 $all_fields_array[ str_replace('[]','',(string) $element_name) ] = $value;
                 $all_fields_array_without_types[ substr(   str_replace('[]','',(string) $element_name), 0 , -1*strlen( $bktype ) )   ] = $value;
             }
-            $booking_form_show = str_replace( '['. $type_name .']', $value ,$booking_form_show);
+            $is_skip_replace = false;                                           // FixIn: 7.0.1.45
+            if ( ( $type == 'radio' ) && empty( $value ) )        
+                    $is_skip_replace = true;
+            if( ! $is_skip_replace )
+                $booking_form_show = str_replace( '['. $type_name .']', $value ,$booking_form_show);
         }
 
 
@@ -810,7 +814,7 @@ $is_old = false;
         foreach ($extended_params as $key_param=>$value_param) {
             if (! isset($all_fields_array_without_types[  $key_param  ]))            $all_fields_array_without_types[ $key_param  ] = $value_param;
         }
-
+//debuge($booking_form_show, $all_fields_array_without_types);die;
         foreach ( $all_fields_array_without_types as $key_param=>$value_param) {                                  //FixIn: 6.1.1.4
             if (   ( gettype ( $value_param ) != 'array' ) 
                 && ( gettype ( $value_param ) != 'object' ) 
@@ -841,7 +845,7 @@ $is_old = false;
                 $return_array[$key] = $value;
             }
         }
-//debuge($return_array);
+
         return $return_array ;
 
     }
@@ -1178,6 +1182,36 @@ $is_old = false;
         }
     
 
+    /** Get parameters of shortcode in string
+     * 
+     * @param string $shortcode
+     * @param string $subject
+     * @return mixed: array | false
+     */    
+    function wpbc_get_params_of_shortcode_in_string( $shortcode, $subject , $pos = 0 ) {   //FixIn: 7.0.1.8     7.0.1.52
+        $pos = strpos($subject, '['.$shortcode , $pos );                                   //FixIn: 7.0.1.52 
+        if ( $pos !== false ) {
+           $pos2 = strpos($subject, ']', ($pos+2));
+
+           $my_params = substr($subject, $pos+strlen('['.$shortcode), ( $pos2-$pos-strlen('['.$shortcode) ) );
+
+            $pattern_to_search = '%\s*([^=]*)=[\'"]([^\'"]*)[\'"]\s*%';
+            preg_match_all($pattern_to_search, $my_params, $keywords, PREG_SET_ORDER);
+
+            foreach ($keywords as $value) {
+                if (count($value)>1) {
+                    $shortcode_params[ $value[1] ] = trim($value[2]);
+                }
+            }
+            $shortcode_params['start']=$pos+1;
+            $shortcode_params['end']=$pos2;
+
+            return $shortcode_params;
+        } else
+           return false;
+    }
+        
+        
     //   Get header info from this file, just for compatibility with WordPress 2.8 and older versions //////////////////////////////////////
     if (!function_exists ('get_file_data_wpdev')) {
     function get_file_data_wpdev( $file, $default_headers, $context = '' ) {
@@ -2559,6 +2593,96 @@ function wpbc_get_warning_text_in_demo_mode() {
 }
 
 
+/** Load transaltion POT file,  and generate PHP file with all translations relative to plugin.
+ *  Link: http://server.com/wp-admin/admin.php?page=wpbc-settings&system_info=show&pot=1#wpbc_general_settings_system_info_metabox
+ */
+function wpbc_pot_to_php() {
+    
+/*
+ *         $shortcode = 'wpml';
+
+        // Find anything between [wpml] and [/wpml] shortcodes. Magic here: [\s\S]*? - fit to any text
+        preg_match_all( '/\[' . $shortcode . '\]([\s\S]*?)\[\/' . $shortcode . '\]/i', $text, $wpml_translations, PREG_SET_ORDER );               
+//debuge( $wpml_translations );
+
+        foreach ( $wpml_translations as $translation ) {                
+
+ */    
+ 
+    $pot_file = WP_PLUGIN_DIR . '/' . trim( WPBC_PLUGIN_DIRNAME . '/languages/booking.pot' , '/' );
+
+    if ( !is_readable( $pot_file ) ) {
+        wpbc_show_message_in_settings( 'POT file not found: ' . $pot_file , 'error' );
+        return false;
+    } else 
+        wpbc_show_message_in_settings( 'POT file found: ' . $pot_file , 'info' );
+        
+        
+    if ( ! class_exists( 'PO' ) )
+        require_once ABSPATH . WPINC . '/pomo/po.php';
+    
+    if ( class_exists( 'PO' ) ) {
+        
+        $po = new PO();
+        $po->import_from_file( $pot_file );   
+        
+        wpbc_show_message_in_settings( 'Found <strong>' . count($po->entries)  . '</strong> translations' , 'info' );
+        
+        // Generate content of the file
+        $all_translations = '<?php  function wpbc_all_translations() { $wpbc_all_translations = array(); '; 
+        
+        foreach ( $po->entries as $transaltion => $transaltion_obj ) {
+            
+            $all_translations .= ' $wpbc_all_translations[] = __(\''.  $transaltion  .'\', \'booking\'); ' . "\n";
+        }
+        $all_translations .= ' } ';
+        
+        
+        // Path  to new PHP file with  all  
+        $new_php_file = WP_PLUGIN_DIR . '/' . trim( WPBC_PLUGIN_DIRNAME . '/core/lib/wpbc_all_translations.php' , '/' );
+
+        $fh = fopen( $new_php_file, 'w');
+        if (false === $fh) {
+            wpbc_show_message_in_settings( 'Can not create or edit PHP file: ' . $new_php_file , 'error' );
+            return false;
+        } 
+        $res = fwrite($fh, $all_translations);
+        if (false === $res) {
+            wpbc_show_message_in_settings( 'Some error during saving data into file ' . $new_php_file , 'error' );
+            return false;
+        } 
+        $res = fclose($fh);
+        
+        wpbc_show_message_in_settings( 'Completed! [ ' . htmlentities( $new_php_file ) . ' ]' , 'info' );
+        
+        return $res;
+        
+    } else  {
+        wpbc_show_message_in_settings( 'PO class does not exist or do not loaded' , 'error' );
+    }
+    
+    
+    
+//                $filename = $pot_file;
+//		$reader = new POMO_FileReader( $filename );
+////debuge($reader);
+//		if ( ! $reader->is_resource() ) {
+//			return false;
+//		}
+//
+//		$file_data = $reader->read_all();
+//
+//                $mo = new PO();
+//                $pomo_reader = new POMO_StringReader($file_data);
+//                $mo->import_from_reader( $pomo_reader );                
+//debuge($mo)       ;         
+//    if ( isset( $l10n[$domain] ) )
+//            $mo->merge_with( $l10n[$domain] );
+
+    
+}
+
+
 
  /** Show System Info (status) at Booking > Settings General page
   *  Link: http://server.com/wp-admin/admin.php?page=wpbc-settings&system_info=show#wpbc_general_settings_system_info_metabox
@@ -2568,6 +2692,13 @@ function wpbc_system_info() {
     if ( wpbc_is_this_demo() ) return;
         
     if ( current_user_can( 'activate_plugins' ) ) {                                // Only for Administrator or Super admin. More here: https://codex.wordpress.org/Roles_and_Capabilities
+       
+        if ( ( isset( $_GET['pot'] ) ) && ( $_GET['pot'] == '1' ) ) {
+            
+            wpbc_pot_to_php();
+            
+            return;
+        }
         
         global $wpdb, $wp_version;
         
