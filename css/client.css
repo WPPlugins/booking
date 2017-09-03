@@ -34,13 +34,14 @@ form.booking_form {
     border-width: 1px;
     vertical-align: baseline;
 }
+.booking_form_div select,                                                       /* FixIn: 7.2.0.2 */
 .booking_form_div textarea,
 .booking_form_div input[type="text"] {
-    box-sizing: padding-box;
-    -mox-box-sizing: padding-box;
-    -webkit-box-sizing: padding-box;
+    box-sizing: content-box;
+    -mox-box-sizing: content-box;
+    -webkit-box-sizing: content-box;
     height:28px;
-    padding:4px;    
+    padding:2px 8px;    
 }
 /* Height */
 .booking_form_div textarea,  
@@ -50,6 +51,7 @@ form.booking_form {
 }
 /* Width */
 .booking_form .form-group .controls select,
+.booking_form select,                                                           /* FixIn: 7.2.0.2 */
 .booking_form textarea,
 .booking_form input[type="text"]{
     width:250px;
@@ -92,8 +94,8 @@ form.booking_form {
 /* Visitors selection -  small selectboxes */
 .booking_form_div select.col-md-1 {
     float: none;
-    padding: 0 6px;
-    height: 29px;
+    padding: 4px 8px;
+    
 } 
 
 /* Booking Form Buttons *******************************************************/
@@ -396,7 +398,7 @@ form.booking_form {
     .wpdevelop input[type="text"], 
     .wpdevelop select{
         font-size: 1.1em;
-        height: 28px;
+        height: 36px;                                                           /* FixIn: 7.2.0.2 */
         padding: 4px 8px;
     }
 }

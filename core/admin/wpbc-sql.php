@@ -992,9 +992,9 @@ function wpbc_set_sql_where_for_dates( $wh_booking_date, $wh_booking_date2, $pre
     if (  ( ( $wh_booking_date  === '' ) && ( $wh_booking_date2  === '' ) ) || ($wh_booking_date  === '0') ) {
         $sql_where =               $and_pre."( ".$pref."booking_date >= ( CURDATE() - INTERVAL 1 DAY ) ) ".$and_suf ;
 
-    } else  if ($wh_booking_date  === '1') {                                    // Today
-        $sql_where  =               $and_pre."( ".$pref."booking_date <= ( CURDATE() + INTERVAL 0 DAY ) ) ".$and_suf ;
-        $sql_where .=               $and_pre."( ".$pref."booking_date >= ( CURDATE() - INTERVAL 0 DAY ) ) ".$and_suf ;
+    } else  if ($wh_booking_date  === '1') {                                    // Today								//FixIn: 7.1.2.8
+        $sql_where  =               $and_pre."( ".$pref."booking_date <= ( CURDATE() + INTERVAL '23:59:59' HOUR_SECOND ) ) ".$and_suf ;
+        $sql_where .=               $and_pre."( ".$pref."booking_date >= ( CURDATE() + INTERVAL '00:00:01' HOUR_SECOND ) ) ".$and_suf ;
 
 
     } else if ($wh_booking_date  === '2') {                                     // Previous

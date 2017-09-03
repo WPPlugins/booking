@@ -107,7 +107,7 @@ class WPBC_Page_AddNewBooking extends WPBC_Page_Structure {
      */
     function get_saved_user_calendar_options() {
         
-        // Get possible saved previous "Custom User Calednar data"
+        // Get possible saved previous "Custom User Calendar data"
         $user_calendar_options = get_user_option( 'booking_custom_' . 'add_booking_calendar_options', get_wpbc_current_user_id() );
 
         if ( $user_calendar_options === false ) {                       // Default, if no saved previously.

@@ -261,9 +261,9 @@ function wpbc_add_new_booking_toolbar() {
         
         //  T o o l b a r
         ?><div id="filter_toolbar_container" class="visibility_container clearfix-height" style="display:<?php echo ( $selected_tab == 'filter' ) ? 'block' : 'none'  ?>;margin-top:-5px;"><?php 
-        
+     
             if (    (  function_exists( 'wpbc_toolbar_btn__resource_selection' ) ) 
-                 && ( ! isset( $_GET['booking_hash'] ) )  )                     //Do not show resource seleciton  if editing booking.
+                 && ( empty( $_GET['booking_hash'] ) )  )                     //Do not show resource seleciton  if editing booking.	//FixIn:7.1.2.10
                 wpbc_toolbar_btn__resource_selection();
             
             if (  function_exists( 'wpbc_toolbar_btn__form_selection' ) )
@@ -285,7 +285,7 @@ function wpbc_add_new_booking_toolbar() {
             
             ?><span class="advanced_booking_filter" style="display:none;"><div class="clear" style="width:100%;border-bottom:1px solid #ccc;height:10px;"></div><?php 
                 
-                // Get possible saved previous "Custom User Calednar data"
+                // Get possible saved previous "Custom User Calendar data"
                 $user_calendar_options = get_user_option( 'booking_custom_' . 'add_booking_calendar_options', get_wpbc_current_user_id() );
 
                 if ( $user_calendar_options === false ) {                       // Default, if no saved previously.
@@ -1824,6 +1824,178 @@ function wpbc_toolbar_is_send_emails_btn_duplicated() {
 }
 
 
+/** Show Link (button) for adding booking to Google Calendar
+ * 
+ * @param int $booking_id
+ * @param array $button_attr
+ * @param bool $echo
+ * @return string
+ */
+function wpbc_btn_add_booking_to_google_calendar( $booking_data, $button_attr = array(), $echo = true ) {					//FixIn: 7.1.2.5
+	
+//debuge($booking_data);	
+	if ( ! $echo ) {
+            ob_start();
+	}
+		
+	$defaults = array(
+		  'title' => __( 'Add to Google Calendar', 'booking' )
+		, 'hint' => __( 'Add to Google Calendar', 'booking' )
+		, 'class' => 'button-secondary button'
+		, 'is_show_icon' => true
+		, 'is_only_url'  => false
+	);
+	$button_attr = wp_parse_args( $button_attr, $defaults );
+	
+	$params = array();
+	$params['timezone'] = get_bk_option('booking_gcal_timezone');
+
+	$booking_gcal_events_form_fields = get_bk_option( 'booking_gcal_events_form_fields'); 
+	if ( is_serialized( $booking_gcal_events_form_fields ) )   
+		$booking_gcal_events_form_fields = unserialize( $booking_gcal_events_form_fields );    
+
+	/** Array
+        (
+            [title] => text^name
+            [description] => textarea^details
+            [where] => text^
+        )
+	 */
+	
+	
+	// Fields
+	$fields = array( 'title' => '', 'description' => '', 'where' => '' );
+	
+	foreach ( $fields as $key_name => $field_value ) {
+
+		if ( ! empty( $booking_gcal_events_form_fields[ $key_name ] ) ) {
+
+			$field_name = explode( '^', $booking_gcal_events_form_fields[ $key_name ] );
+
+			$field_name = ( ! empty( $field_name[ 1 ] ) ) ? trim( $field_name[ 1 ] ) : '';
+
+			if (   (! empty($field_name)) 
+				&& (! empty($booking_data['form_data'])) 
+				&& (! empty($booking_data['form_data']['_all_fields_']))
+				&& (! empty($booking_data['form_data']['_all_fields_'][ $field_name ]))
+				) {
+				$fields[ $key_name ] = str_replace(   array( ' ', '"' )
+												, array( '+',  '' )
+												, $booking_data['form_data']['_all_fields_'][ $field_name ] 
+									);			
+			}
+		}
+	}
+	
+	
+	// Dates.
+	
+	$check_in_timestamp = $check_in_timestamp = '';
+	if ( ! empty( $booking_data[ 'dates_short' ] ) ) {
+		
+
+		/* all day events, you can use 20161208/20161209 - note that the old google documentation gets it wrong. 
+		 * You must use the following date as the end date for a one day all day event, 
+		 * or +1 day to whatever you want the end date to be.		
+		 */
+		
+		$check_in_timestamp  = strtotime( $booking_data[ 'dates_short' ][ 0 ], current_time( 'timestamp' ) );
+		if ( trim( substr( $booking_data[ 'dates_short' ][ 0 ], 11 ) ) == '00:00:00' ) {
+			$check_in_timestamp = date( "Ymd", $check_in_timestamp );		// All day
+		} else {
+			$check_in_timestamp = date( "Ymd\THis", $check_in_timestamp );
+			//$check_in_timestamp = date( "Ymd\THis\Z", $check_in_timestamp );
+		}
+
+		$check_out_timestamp = strtotime( $booking_data[ 'dates_short' ][ ( count( $booking_data[ 'dates_short' ] ) - 1 ) ], current_time( 'timestamp' ) );
+		if ( trim( substr( $booking_data[ 'dates_short' ][ ( count( $booking_data[ 'dates_short' ] ) - 1 ) ], 11 ) ) == '00:00:00' ) {
+			$check_out_timestamp = strtotime( '+1 day', $check_out_timestamp );
+			$check_out_timestamp = date( "Ymd", $check_out_timestamp );		// All day
+		} else {
+			$check_out_timestamp = date( "Ymd\THis", $check_out_timestamp );
+			//$check_out_timestamp = date( "Ymd\THis\Z", $check_out_timestamp );
+		}
+		
+	}
+
+	//debuge($check_in_timestamp,$check_out_timestamp, $fields );die;	
+    //Convert an ISO date/time to a UNIX timestamp
+    //function iso_to_ts( $iso ) {
+    //    sscanf( $iso, "%u-%u-%uT%u:%u:%uZ", $year, $month, $day, $hour, $minute, $second );
+    //    return mktime( $hour, $minute, $second, $month, $day, $year );
+	// 20140127T224000Z
+	// date("Ymd\THis\Z", time());
+	
+	/**
+action:
+    action=TEMPLATE
+    A default required parameter.
+
+src:
+    Example: src=default%40gmail.com
+    Format: src=text
+    This is not covered by Google help but is an optional parameter in order to add an event to a shared calendar rather than a user's default.
+
+text:
+    Example: text=Garden%20Waste%20Collection
+    Format: text=text
+    This is a required parameter giving the event title.
+
+dates:
+    Example: dates=20090621T063000Z/20090621T080000Z (i.e. an event on 21 June 2009 from 7.30am to 9.0am British Summer Time (=GMT+1)).
+    Format: dates=YYYYMMDDToHHMMSSZ/YYYYMMDDToHHMMSSZ
+    This required parameter gives the start and end dates and times (in Greenwich Mean Time) for the event.
+
+location:
+    Example: location=Home
+    Format: location=text
+    The obvious location field.
+
+trp:
+    Example: trp=false
+    Format: trp=true/false
+    Show event as busy (true) or available (false)
+
+sprop:
+    Example: sprop=http%3A%2F%2Fwww.me.org
+    Example: sprop=name:Home%20Page
+    Format: sprop=website and/or sprop=name:website_name
+	 */
+	
+	$link_add2gcal  = 'http://www.google.com/calendar/event?action=TEMPLATE';
+	$link_add2gcal .= '&text=' . $fields['title'];
+	//$link_add2gcal .= '&dates=[start-custom format='Ymd\\THi00\\Z']/[end-custom format='Ymd\\THi00\\Z']';
+	$link_add2gcal .= '&dates=' . $check_in_timestamp . '/' . $check_out_timestamp;
+	$link_add2gcal .= '&details=' . $fields['description'];
+	$link_add2gcal .= '&location=' . $fields['where'];
+	$link_add2gcal .= '&trp=false';
+	if ( ! empty( $params[ 'timezone' ] ) )
+		$link_add2gcal .= '&ctz=' . $params[ 'timezone' ];	   //TimeZone
+
+	//$link_add2gcal .= '&sprop=';
+	//$link_add2gcal .= '&sprop=name:';
+
+	if ( $button_attr['is_only_url'] ) {
+		echo $link_add2gcal;
+	} else {
+		
+		?><a href="<?php echo $link_add2gcal; ?>" target="_blank" rel="nofollow" 	
+			class="tooltip_top <?php echo esc_attr( $button_attr['class'] ) ?>" 
+			title="<?php echo esc_js( $button_attr['hint'] ); ?>"
+		><?php 
+		if ( $button_attr['is_show_icon'] ) { 
+		?><i class="glyphicon icon-1x glyphicon-export"></i><?php 
+		} else {
+			echo esc_js( $button_attr['title'] );
+		}
+		?></a><?php  
+	}
+	
+	if ( ! $echo ) {
+		return ob_get_clean();        
+	}
+	
+}
 ////////////////////////////////////////////////////////////////////////////////
 // Toolbar   Other UI elements - General
 ////////////////////////////////////////////////////////////////////////////////

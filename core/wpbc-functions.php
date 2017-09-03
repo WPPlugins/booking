@@ -820,11 +820,17 @@ $is_old = false;
                 && ( gettype ( $value_param ) != 'object' ) 
                 ) {
                 $booking_form_show = str_replace( '['. $key_param .']', $value_param ,$booking_form_show);
+				
+				$all_fields_array_without_types[ $key_param ] = str_replace( "&amp;", '&', $value_param );					//FixIn:7.1.2.12
             }
+			
+			
         }
         // Remove all shortcodes, which is not replaced early.
         $booking_form_show = preg_replace ('/[\s]{0,}\[[a-zA-Z0-9.,-_]{0,}\][\s]{0,}/', '', $booking_form_show);  //FixIn: 6.1.1.4
         
+		$booking_form_show = str_replace( "&amp;", '&', $booking_form_show );											//FixIn:7.1.2.12
+		
         $return_array =   array('content' => $booking_form_show,
                                 'email' => $email_adress,
                                 'name' => $name_of_person,
@@ -1349,8 +1355,9 @@ $is_old = false;
         $value = strip_tags( $value );
                 
         // Clean SQL injection    
-        $value = esc_sql( $value );
-        
+        $value = esc_sql( $value );		
+		$value = esc_textarea( $value );																				// FixIn 7.1.1.2
+		
         return $value; 
     }
 
@@ -1952,6 +1959,7 @@ add_bk_filter('wpbc_get_user_ip', 'wpbc_get_user_ip');
 function wpbc_get_params_in_url( $page_param , $exclude_params = array(), $only_these_parameters = false, $is_escape_url = false, $only_get = false ){
 
     $exclude_params[] = 'page';
+    $exclude_params[] = 'post_type';
     
     if ( isset( $_GET['page'] ) ) 
         $page_param = $_GET['page'];
@@ -1980,9 +1988,9 @@ function wpbc_get_params_in_url( $page_param , $exclude_params = array(), $only_
                         $get_paramaters[ $prm_key ] = $prm_value;
         }
     }
-//debuge($check_params, $get_paramaters, $exclude_params );    
+//debuge($exclude_params);    
     $url = admin_url( add_query_arg(  $get_paramaters , 'admin.php' ) );
-    
+
     if ( $is_escape_url )
         $url = esc_url( $url );
     

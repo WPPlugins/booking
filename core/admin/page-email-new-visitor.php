@@ -768,7 +768,7 @@ class WPBC_Settings_Page_Email_NewVisitor extends WPBC_Page_Structure {
             $replace['dates_count'] = '2';
             $replace['cost'] = '250.00';            
             $replace[ 'siteurl' ]       = htmlspecialchars_decode( '<a href="' . home_url() . '">' . home_url() . '</a>' );
-            $replace[ 'remote_ip'     ] = $_SERVER['REMOTE_ADDR'];                      // The IP address from which the user is viewing the current page. 
+            $replace[ 'remote_ip'     ] = wpbc_get_user_ip();   //FixIn:7.1.2.4                      // The IP address from which the user is viewing the current page. 
             $replace[ 'user_agent'    ] = $_SERVER['HTTP_USER_AGENT'];                  // Contents of the User-Agent: header from the current request, if there is one. 
             $replace[ 'request_url'   ] = ( isset( $_SERVER['HTTP_REFERER'] ) ? $_SERVER['HTTP_REFERER'] : '' );                     // The address of the page (if any) where action was occured. Because we are sending it in Ajax request, we need to use the REFERER HTTP
             $replace[ 'current_date' ]  = date_i18n( get_bk_option( 'booking_date_format' ) );
@@ -965,7 +965,7 @@ function wpbc__get_replace_shortcodes__email_new_visitor( $booking_id, $bktype, 
     $replace[ 'siteurl' ]       = htmlspecialchars_decode( '<a href="' . home_url() . '">' . home_url() . '</a>' );
     $replace[ 'resource_title'] = apply_bk_filter( 'wpdev_check_for_active_language', $bk_title );
     $replace[ 'bookingtype' ]   = $replace[ 'resource_title'];
-    $replace[ 'remote_ip'     ] = $_SERVER['REMOTE_ADDR'];                      // The IP address from which the user is viewing the current page. 
+    $replace[ 'remote_ip'     ] = wpbc_get_user_ip();   //FixIn:7.1.2.4                      // The IP address from which the user is viewing the current page. 
     $replace[ 'user_agent'    ] = $_SERVER['HTTP_USER_AGENT'];                  // Contents of the User-Agent: header from the current request, if there is one. 
     $replace[ 'request_url'   ] = ( isset( $_SERVER['HTTP_REFERER'] ) ? $_SERVER['HTTP_REFERER'] : '' );                     // The address of the page (if any) where action was occured. Because we are sending it in Ajax request, we need to use the REFERER HTTP
     $replace[ 'current_date' ]  = date_i18n( get_bk_option( 'booking_date_format' ) );

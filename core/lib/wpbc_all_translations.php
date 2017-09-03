@@ -525,6 +525,7 @@
  $wpbc_all_translations[] = __('Calendar width', 'booking'); 
  $wpbc_all_translations[] = __('Calendar cell height', 'booking'); 
  $wpbc_all_translations[] = __('Send email notification to customer about this operation', 'booking'); 
+ $wpbc_all_translations[] = __('Add to Google Calendar', 'booking'); 
  $wpbc_all_translations[] = __('Total', 'booking'); 
  $wpbc_all_translations[] = __('ID or Title', 'booking'); 
  $wpbc_all_translations[] = __('Email copy to', 'booking'); 
@@ -1575,4 +1576,5 @@
  $wpbc_all_translations[] = __('Always use Description', 'booking'); 
  $wpbc_all_translations[] = __('Integration of %s payment system', 'booking'); 
  $wpbc_all_translations[] = __('Processing your %s payments through %s', 'booking'); 
+ $wpbc_all_translations[] = __('%s - inserting link for export booking to', 'booking'); 
  } 

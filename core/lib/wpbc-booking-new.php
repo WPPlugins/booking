@@ -65,9 +65,9 @@ return false;   // Exit                                                         
     if ( ( isset ($booking_form_show['subscribe_me'] )) && ( $booking_form_show['subscribe_me'] == 'yes') ) {   
                                                                                 // In booking form at the Booking > Settings > Fields page you need to have this: <p>[checkbox subscribe_me ""] Subscribe Me</p>
 
-        if (file_exists(WPDEV_BK_PLUGIN_DIR. '/core/lib/MailChimp.php')) {      // Include MailChimp class (You can download (API v2) !!! from  here https://github.com/drewm/mailchimp-api/tree/api-v2
+        if (file_exists(WPBC_PLUGIN_DIR. '/core/lib/MailChimp.php')) {      // Include MailChimp class (You can download (API v2) !!! from  here https://github.com/drewm/mailchimp-api/tree/api-v2
             
-            require_once( WPDEV_BK_PLUGIN_DIR. '/core/lib/MailChimp.php' );     // Additioannly in this file (some servers) require to comment  line #3. Like this:     // namespace Drewm;    
+            require_once( WPBC_PLUGIN_DIR. '/core/lib/MailChimp.php' );     // Additioannly in this file (some servers) require to comment  line #3. Like this:     // namespace Drewm;    
             $MailChimp = new MailChimp('key-my');                               // You are need to specify here YOUR KEY !!!!
             $list_id = '3344044af8';                                            // Specify List ID here 
 
@@ -321,35 +321,6 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
      
     $insert = wpbc_get_insert_sql_for_dates( $dates_in_diff_formats , $is_approved_dates, $booking_id ); 
     
-if (0) {    
-//--            
-    $insert_arr = wpbc_get_insert_sql_for_dates( $dates_in_diff_formats , $is_approved_dates, $booking_id , true ); 
-    
-    $insert_dates = array();
-    foreach ( $insert_arr as $insert_d ) {
-        
-        $insert_dates = "('{$insert_d[0]}','{$insert_d[1]}','{$insert_d[2]}')";
-        
-        $insert_dates .= " WHERE NOT EXISTS( SELECT cd.booking_id AS bdi FROM {$wpdb->prefix}bookingdates AS cd WHERE "
-                       . "cd.booking_id = {$insert_d[0]} "
-                       . "AND cd.booking_date = '{$insert_d[1]}' "
-                       . "AND cd.approved = {$insert_d[2]} "
-                       . ")";
-debuge( $insert_dates );        
-        if ( !empty( $insert_dates ) )
-            if ( false === $wpdb->query( "INSERT INTO {$wpdb->prefix}bookingdates (booking_id, booking_date, approved) VALUES " . $insert_dates ) ){
-                ?> <script type="text/javascript"> if ( jQuery('#submiting<?php echo $bktype; ?>' ).length ) {  document.getElementById('submiting<?php echo $bktype; ?>').innerHTML = '<div style=&quot;height:20px;width:100%;text-align:center;margin:15px auto;&quot;><?php debuge_error('Error during inserting into BD - Dates',__FILE__,__LINE__); ?></div>'; }</script> <?php
-                die('Error during inserting into BD - Dates');
-            }
-            
-    }
-    
-        
-
-die;
-//--
-}
-
     if ( !empty($insert) )
         if ( false === $wpdb->query( "INSERT INTO {$wpdb->prefix}bookingdates (booking_id, booking_date, approved) VALUES " . $insert ) ){
             ?> <script type="text/javascript"> if ( jQuery('#submiting<?php echo $bktype; ?>' ).length ) {  document.getElementById('submiting<?php echo $bktype; ?>').innerHTML = '<div style=&quot;height:20px;width:100%;text-align:center;margin:15px auto;&quot;><?php debuge_error('Error during inserting into BD - Dates',__FILE__,__LINE__); ?></div>'; }</script> <?php

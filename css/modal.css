@@ -285,3 +285,9 @@
        color: #ccc;
        display: none;
 }
+/* FixIn: 7.1.2.7 */
+@media (max-width: 782px) { 
+    .wp-admin .modal-backdrop.in {
+        display:none;
+    }
+}

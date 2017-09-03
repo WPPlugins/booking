@@ -3,16 +3,15 @@ Contributors: wpdevelop
 Donate link: http://wpbookingcalendar.com/buy/
 Tags: booking calendar, availability calendar, timeline, booking system, booking form, reservation, events, appointment, availability, schedule, calendar, contact form
 Requires at least: 4.0
-Tested up to: 4.7
-Stable tag: 7.1
+Tested up to: 4.8
+Stable tag: 7.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 Booking Calendar plugin - is the ultimate booking system for online reservation and availability checking service for your site.
 
 == Description ==
-Booking Calendar plugin will enable **online booking services** for your site.
-It's highly supported, *oldest ([since 2009](http://wpbookingcalendar.com/changelog/)) booking wordpress plugin* with **intuitive interface** and **flexible functionality**, which is possible to use in wide range of businesses.
+Booking Calendar plugin will enable **online booking services** for your site. It's highly supported, *oldest ([since 2009](http://wpbookingcalendar.com/changelog/)) booking wordpress plugin* with **intuitive interface** and **flexible functionality**, which is possible to use in wide range of businesses.
 >[Plugin Homepage](http://wpbookingcalendar.com/ "Booking Calendar Homepage") | [Features](http://wpbookingcalendar.com/features/ "Features") | [Support Forum](http://wpbookingcalendar.com/support/ "Support") | [FAQ](http://wpbookingcalendar.com/faq/ "FAQ on Plugin site") | [Premium Demos](http://wpbookingcalendar.com/demo/ "Live Demos of Premium versions")
 
 Your website visitors can **check availability** of **property** *(like apartment, house, hotel room, etc.)* or any **service** you offer and **make a booking** in a minute.
@@ -64,6 +63,7 @@ Booking Calendar is built to work out of the box. Just activate it and insert bo
 
 **Google Calendar Events**  
 - **Import your Google Calendar** events to your booking admin panel.
+- Fast manual **adding booking to Google Calendar** by clicking on export button near each booking(s) at Booking Listing page.
 
 **Configure Booking Form and Availability Calendar.**  
 
@@ -143,6 +143,45 @@ Please see [FAQ](http://wpbookingcalendar.com/faq/).
 
 If you have any further questions, please fill free to <a href="mailto:support@wpbookingcalendar.com" title="faq">contact directly</a>.
 
+= Support Languages =
+
+- English
+- German [100% Completed]
+- Italian [100% Completed]
+- Danish [100% Completed]
+- Swedish [100% Completed]
+- Hebrew [100% Completed]
+- Norwegian [99% Completed]
+- Hungarian [99% Completed]
+- Ukrainian [99% Completed]
+- Russian [99% Completed]
+- Chinese [99% Completed]
+- Dutch [99% Completed]
+- French [99% Completed]
+- Polish [97% Completed] 
+- Portugal [85% Completed]
+- Spanish [84% Completed]
+- Greece [84% Completed]
+- Czech [84% Completed]
+- Slovak [84% Completed]
+- Croatian [84% Completed]    
+- Finnish [84% Completed]
+- Turkish [84% Completed]
+- Catalan [84% Completed]
+- Bulgarian [84% Completed]
+- Arabic [83% Completed]
+- Brazilian Portuguese [79% Completed]    
+- Belarussian [10% Completed]
+
+Please recheck the status of each translation, before using plugin. 
+We open for your help in new translations or correcting existing ones. You can translate to new language or update exist one, using this [tutorial of translation](http://wpbookingcalendar.com/faq/make-translation-of-wp-plugin/)
+= Tech support =
+
+If you have some questions, which you haven't found at [FAQ](http://wpbookingcalendar.com/faq/) you can post them at [technical help board](http://wpbookingcalendar.com/support/)
+= Have New idea? =
+
+Please, fill free for suggesting [new ideas](http://wpbookingcalendar.com/ideas/) or [new features](http://wpbookingcalendar.com/ideas/)
+
 == Screenshots ==
 
 1. **Calendar Overview Panel**. Easy to Understand Interface with Buttons for Fast Actions.
@@ -159,6 +198,40 @@ If you have any further questions, please fill free to <a href="mailto:support@w
 12. **Timeline**. Glance booking checking for a year (3 months or month), at front-end side of your website.
 
 == Changelog ==
+= 7.2 =
+- Changes in **all** versions:
+    * **New** New buttons in Booking Listing page for fast manual **export** (adding) of specific **booking to Google Calendar** (7.1.2.5)
+    * **New** Shortcode **[add_to_google_cal_url]** in email template for sending email to admin for fast manual **export** (adding) of specific **booking to Google Calendar** (7.1.2.5)
+    * **Translation** Danish translation [100% completed] by Daniel Moesgaard 
+    * **Translation** Swedish translation [100% completed] by Mikael Göransson
+    * **Translation** Hebrew translation [100% completed] by Alex Rabayev and Iris Schuster
+    * **Translation** Arabic translation [84% completed] 
+    * *Fix* some translation issue (7.1.2.1)
+    * *Fix* issue of showing today bookings in Booking Listing page (7.1.2.8)
+    * *Improvement* remove today day highlighting in calendar, after loading of page (7.1.2.8)
+    * *Fix* Renamed Greek translation files from booking-el_GR.mo to booking-el.mo (booking-el_GR.po to booking-el.po) Its seems that  default locale for Greek  is 'el' (7.1.2.10)
+    * *Fix* add possibility to check  and load file for 'short' translation locale (like 'en'), if file for 'long' locale (like 'en_US') was not found in translation folder. (7.1.2.11)
+- Changes in **Personal / Business Small / Business Medium / Business Large / MultiUser** versions:    
+    * *Improvement* New form template with  30 minutes time-slots selection at Booking > Settings > Form page (7.1.2.6) *(Business Small/Medium/Large, MultiUser)*
+    * *Improvement* Ability to  add empty parameter "&booking_hash" to URL in browser at  Booking > Add booking page for ability to add bookings for past  days (7.1.2.10) *(Personal Business Small/Medium/Large, MultiUser)* 
+    * *Improvement* Ability to use "Valuation days" cost  settings, if activated "Use time selections as recurrent time slots" and set  cost "per 1 day" and option "Time impact to cost" deactivated at  Booking > Settings > Payment page. Useful, when  need to set cost  per days, but also save time-slots during booking on several days. (7.1.2.11) *(Business Medium/Large, MultiUser)*
+    * *Improvement* Ability to use "selected_dates" option  in [bookingselect ...] shortcode for showing only booking form for specific predefined date in booking resource selection  list. Example of Booking Calendar shortcode: *[bookingselect type='4,3' label='Please select the resource:' selected_dates='25.11.2017']*. (7.2.0.1) *(Business Large, MultiUser)*
+    * *New* Constant WP_BK_CHECK_IF_CUSTOM_PARAM_IN_SEARCH in wpbc-constants.php file. Check in search  results custom fields parameter that  can  include to  multiple selected options in search  form.  Logical OR (7.1.2.9) *(Business Large, MultiUser)*
+    * *Trick* Using in Booking > Resources page parameter "show_all_resources" in browser URL, will  show all booking resources,  even lost booking resources. Lost  booking resources can be, if you was assigned as parent booking resource to single booking resource,  itself. (7.1.2.2) *(Business Large, MultiUser)*
+    * *Fix* do not show option for ability to select as parent booking resource itself, at Booking > Resources page. Its prevent from generating lost booking resources. (7.1.2.3) *(Business Large, MultiUser)*
+    * *Fix* issue of not having access in modal  windows (like payment request) to enter some data,  when opened page with  mobile device (7.1.2.7) *(Personal Business Small/Medium/Large, MultiUser)*
+    * *Fix* issue in Danish translation,  which  was show warning at Booking > Settings > Payment > Bank transfer page (7.1.2.9) *(Business Small/Medium/Large, MultiUser)*    
+    * *Fix* issue of showing &#36, instead of $ symbol in the Booking Listing,  if was used in "Content of booking fields data" form HINT cost shortcodes (7.1.2.12) *(Business Medium/Large, MultiUser)*        
+    * *Fix* issue of hiding selection of booking resources field after submit of booking (7.1.2.13) *(Personal Business Small/Medium/Large, MultiUser)*
+    * *Fix* issue of not checking (during booking submit process) elements from  conditional fields logic, if these fields does not visible. (7.1.2.14) *(Business Medium/Large, MultiUser)*
+
+= 7.1.1 =
+- Changes in **all** versions:
+    * **Translation** German translation [100% completed]
+    * *Fix* Cross-site scripting potential vulnerability in booking form (7.1.1.2)
+- Changes in **Personal / Business Small / Business Medium / Business Large / MultiUser** versions:    
+    * *Fix* issue of Sage Pay payment,  if was configured several admin emails separated by  comma at Settings Emails page (7.1.1.1)
+
 = 7.1 =
 - Changes in **all** versions:
     * *New* Ability to limit times for showing cells in TimeLine for 1 day view mode. In TimeLine shortcode possible to use new parameter: **limit_hours='9,22'** Where 9 - its 09:00, start hour and 22 - its 22:00, end hour. For example: [bookingtimeline type='1' limit_hours='9,22'] or [bookingtimeline type='1,5' view_days_num=1 limit_hours='10,21'] (7.0.1.14)
@@ -428,46 +501,5 @@ If you have any further questions, please fill free to <a href="mailto:support@w
 For more information, see the [full release notes](http://wpbookingcalendar.com/changelog/).
 
 == Upgrade Notice ==
-= 7.1 =
-Many improvements and fixes. Premium versions support iDEAL via Sisow gateway, showing change over days as triangles...
-
-== Languages ==
-
-Plugin supports following languages:
-
-- English
-- Swedish [99% Completed]
-- Norwegian [99% Completed]
-- Hungarian [99% Completed]
-- Ukrainian [99% Completed]
-- Russian [99% Completed]
-- Chinese [99% Completed]
-- Dutch [99% Completed]
-- Italian [99% Completed]
-- German [99% Completed]
-- French [99% Completed]
-- Polish [97% Completed] 
-- Portugal [85% Completed]
-- Spanish [84% Completed]
-- Greece [84% Completed]
-- Danish [84% Completed]
-- Czech [84% Completed]
-- Slovak [84% Completed]
-- Croatian [84% Completed]    
-- Finnish [84% Completed]
-- Turkish [84% Completed]
-- Catalan [84% Completed]
-- Bulgarian [84% Completed]
-- Brazilian Portuguese [79% Completed]    
-- Hebrew [15% Completed]
-- Belarussian [10% Completed]
-
-
-Please recheck the status of each translation, before using plugin. 
-We open for your help in new translations or correcting existing ones. You can translate to new language or update exist one, using this [tutorial of translation](http://wpbookingcalendar.com/faq/make-translation-of-wp-plugin/)
-== Tech support ==
-
-If you have some questions, which you haven't found at [FAQ](http://wpbookingcalendar.com/faq/) you can post them at [technical help board](http://wpbookingcalendar.com/support/)
-== New ideas ==
-
-Please, fill free for suggesting [new ideas](http://wpbookingcalendar.com/ideas/) or [new features](http://wpbookingcalendar.com/ideas/)
+= 7.2 =
+Fast manual export (adding) of the booking to Google Calendar. Premium versions support iDEAL via Sisow gateway, showing change over days as triangles...

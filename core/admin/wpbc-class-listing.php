@@ -125,7 +125,7 @@ class WPBC_Booking_Listing_Table {
                     </div>
                 </div>
             </div>            
-            <div class="wpbc-listing-collumn col-sm-6 col-xs-6 text-center wpbc_column_4"><?php _e('Booking Data', 'booking'); ?></div>
+            <div class="wpbc-listing-collumn col-sm-<?php echo ( $is_free ) ? '5' : '6'; ?> col-xs-6 text-center wpbc_column_4"><?php _e('Booking Data', 'booking'); ?></div>	<?php //FixIn: 7.1.2.5 ?>
             <div class="wpbc-listing-collumn col-sm-3 hide-sm text-center wpbc_column_5"><?php _e('Booking Dates', 'booking'); ?>&nbsp;&nbsp;&nbsp;
                 <a  id="booking_dates_full" 
                     onclick="javascript:jQuery('#booking_dates_full,.booking_dates_small').hide();jQuery('#booking_dates_small,.booking_dates_full').show();" href="javascript:void(0)" 
@@ -141,7 +141,7 @@ class WPBC_Booking_Listing_Table {
                 ><i class="glyphicon glyphicon-resize-small" style=" margin-top: 2px;"></i></a>                
             </div>
             <?php if ( $is_free ) { ?>
-            <div class="wpbc-listing-collumn col-sm-1 hide-sm text-center wpbc_column_6"><?php _e('Actions', 'booking'); ?></div>
+            <div class="wpbc-listing-collumn col-sm-2 hide-sm text-center wpbc_column_6"><?php _e('Actions', 'booking'); ?></div>	<?php //FixIn: 7.1.2.5 ?>
             <?php } ?>
         </div>
         <?php
@@ -160,8 +160,10 @@ class WPBC_Booking_Listing_Table {
         
         foreach ( $this->bookings as $bk ) {            
             $bk_key++;
-            
-            $row_data = array();                
+			
+			$bk->form_show = str_replace( "&amp;", '&', $bk->form_show );												//FixIn:7.1.2.12
+
+			$row_data = array();                
             $row_data[ 'availbale_locales' ] = $availbale_locales_in_system;            
             $row_data[ 'css' ]  = '';
             $row_data[ 'css' ] .= $bk_key % 2 ? '' : ' row_alternative_color';
@@ -328,7 +330,7 @@ class WPBC_Booking_Listing_Table {
             </div><?php 
                         
             // Data
-            ?><div class="wpbc-listing-collumn col-sm-6 col-xs-12 wpbc-text-justify field-content wpbc_column_4">
+            ?><div class="wpbc-listing-collumn col-sm-<?php echo ( $is_free ) ? '5' : '6'; ?> col-xs-12 wpbc-text-justify field-content wpbc_column_4">	<?php //FixIn: 7.1.2.5 ?>
                 <?php  echo $row_data['form_show'];  ?>
             </div><?php 
             
@@ -343,7 +345,7 @@ class WPBC_Booking_Listing_Table {
             }
             
             // Actions
-            ?><div class="wpbc-listing-collumn col-sm-<?php echo $is_free ? '1' : '10'; ?> col-xs-12 text-left field-action-buttons booking-actions wpbc_column_6"><?php  
+            ?><div class="wpbc-listing-collumn col-sm-<?php echo $is_free ? '2' : '10'; ?> col-xs-12 text-left field-action-buttons booking-actions wpbc_column_6"><?php  //FixIn: 7.1.2.5
 
                 // Cost
                 make_bk_action( 'wpbc_booking_listing_button_cost_edit', $row_data );
@@ -375,7 +377,8 @@ class WPBC_Booking_Listing_Table {
                     // Change Locale
                     make_bk_action( 'wpbc_booking_listing_button_locale', $row_data );
                     
-                    
+                    wpbc_btn_add_booking_to_google_calendar( $row_data );												//FixIn: 7.1.2.5					
+					
                     ?><span class="wpbc-buttons-separator"></span><?php
                                         
                                                                                 //FixIn: 6.1.1.10             

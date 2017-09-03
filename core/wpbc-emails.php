@@ -240,9 +240,10 @@ function wpbc_get_email_help_shortcodes( $skip_shortcodes = array() , $email_exa
     }
     
     // [moderatelink]
-    if ( ! in_array( 'moderatelink', $skip_shortcodes ) ) 
+    if ( ! in_array( 'moderatelink', $skip_shortcodes ) ) {
         $fields[] = sprintf(__('%s - inserting moderate link of new booking ' ,'booking'),'<code>[moderatelink]</code>');
-    
+        $fields[] = sprintf(__('%s - inserting link for export booking to' ,'booking'),'<code>[add_to_google_cal_url]</code>') . ' Google Calendar';	//FixIn: 7.1.2.5
+	}
     
     if ( class_exists('wpdev_bk_personal') ) { 
         // [visitorbookingediturl]

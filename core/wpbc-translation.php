@@ -190,17 +190,28 @@ function wpbc_load_locale( $locale = '' ) {
                
     if ( empty( $locale ) ) 
         $locale = wpbc_get_booking_locale();
-    
+//debuge($locale);    
     if ( ! empty( $locale ) ) {
 
         $domain = 'booking'; 
         $mofile = WPBC_PLUGIN_DIR  . '/languages/' . $domain . '-' . $locale . '.mo';
         
+		if ( strpos( $locale, '_') !== false ) {		//FixIn: 7.1.2.11
+			// we have long locale like en_US,  get  only 2 firstletters,  for general  locale,  like 'en'
+			$mofile_local_short = WPBC_PLUGIN_DIR  . '/languages/' . $domain . '-' . substr( $locale, 0 , 2 ) . '.mo';
+		}
+		
+		
         if ( file_exists( $mofile ) ) {
                                                                             
             $plugin_rel_path = WPBC_PLUGIN_DIRNAME . '/languages'  ;
             return load_plugin_textdomain( $domain, false, $plugin_rel_path ) ;
-        }
+			
+        } elseif ( file_exists( $mofile_local_short ) ) {
+            
+			// Direct  load of this short MO file		booking-en.mo
+            return load_textdomain( $domain, $mofile_local_short ); 
+		}
     }
     
     return false;

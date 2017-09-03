@@ -332,8 +332,12 @@ function init_datepick_cal(bk_type,  date_approved_par, my_num_month, start_day_
                     useThemeRoller :false // ui-cupertino.datepick.css
                 }
         );
-
-
+        
+        //FixIn: 7.1.2.8
+        setTimeout( function ( ) {
+            jQuery( '.datepick-days-cell.datepick-today.datepick-days-cell-over' ).removeClass( 'datepick-days-cell-over' );
+        }, 500 );
+        
         if ( start_bk_month != false ) {
             var inst = jQuery.datepick._getInst(document.getElementById('calendar_booking'+bk_type));
             inst.cursorDate = new Date();
@@ -478,6 +482,9 @@ function setReservedSelectedDates( bk_type ){
             jQuery('#calendar_booking' + bk_type).insertBefore("#booking_form_div" + bk_type);
             document.getElementById("booking_form_div" + bk_type).style.display = "none";
 
+            jQuery( '#hided_booking_form' + bk_type ).prevAll( 'select[name="active_booking_form"]' ).hide();       //FixIn: 7.1.2.13
+            jQuery( '#hided_booking_form' + bk_type ).prevAll( 'label[for="calendar_type"]' ).hide();
+
             makeScroll('#ajax_respond_insert' + bk_type);
 
             if ((document.getElementById('gateway_payment_forms' + bk_type) != null) &&
@@ -555,6 +562,10 @@ function mybooking_submit( submit_form , bk_type, wpdev_active_locale){
     // Serialize form here
     for (i=0; i<count; i++)   {
         element = submit_form.elements[i];
+        
+        if ( jQuery( element ).closest( '.booking_form_garbage' ).length ) {
+            continue;       // Skip elements from garbage                                           //FixIn: 7.1.2.14
+        }
 
         if ( (element.type !=='button') && (element.type !=='hidden') && ( element.name !== ('date_booking' + bk_type) )   ) {           // Skip buttons and hidden element - type
 
@@ -602,7 +613,7 @@ function mybooking_submit( submit_form , bk_type, wpdev_active_locale){
                     if ( is_max_visitors_selection_more_than_available( bk_type, inp_value, element ) )
                         return;
 
-            // Recheck for max num. available visitors selection
+            // Phone validation
             /*if ( element.name == ('phone'+bk_type) ) {
                 // we validate a phone number of 10 digits with no comma, no spaces, no punctuation and there will be no + sign in front the number - See more at: http://www.w3resource.com/javascript/form/phone-no-validation.php#sthash.U9FHwcdW.dpuf
                 var reg =  /^\d{10}$/;

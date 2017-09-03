@@ -143,3 +143,12 @@ select option.wpbc_child_resource{
     margin: 10px 0;
     opacity: 1;    
 }
+/* Align buttons center for Free version //FixIn: 7.1.2.5 */
+.field-action-buttons.booking-actions.col-sm-2 {
+    text-align: center;
+}
+@media (max-width: 782px) { 
+    .field-action-buttons.booking-actions.col-sm-2 {
+        text-align: left;
+    }
+}

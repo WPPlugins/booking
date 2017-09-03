@@ -773,7 +773,7 @@ class WPBC_Settings_Page_Email_NewAdmin extends WPBC_Page_Structure {
             $replace['dates_count'] = '2';
             $replace['cost'] = '250.00';            
             $replace[ 'siteurl' ]       = htmlspecialchars_decode( '<a href="' . home_url() . '">' . home_url() . '</a>' );
-            $replace[ 'remote_ip'     ] = $_SERVER['REMOTE_ADDR'];                      // The IP address from which the user is viewing the current page. 
+            $replace[ 'remote_ip'     ] = wpbc_get_user_ip();   //FixIn:7.1.2.4                      // The IP address from which the user is viewing the current page. 
             $replace[ 'user_agent'    ] = $_SERVER['HTTP_USER_AGENT'];                  // Contents of the User-Agent: header from the current request, if there is one. 
             $replace[ 'request_url'   ] = ( isset( $_SERVER['HTTP_REFERER'] ) ? $_SERVER['HTTP_REFERER'] : '' );                     // The address of the page (if any) where action was occured. Because we are sending it in Ajax request, we need to use the REFERER HTTP
             $replace[ 'current_date' ]  = date_i18n( get_bk_option( 'booking_date_format' ) );
@@ -1040,7 +1040,7 @@ function wpbc__get_replace_shortcodes__email_new_admin( $booking_id, $bktype, $f
     $replace[ 'siteurl' ]       = htmlspecialchars_decode( '<a href="' . home_url() . '">' . home_url() . '</a>' );
     $replace[ 'resource_title'] = apply_bk_filter( 'wpdev_check_for_active_language', $bk_title );
     $replace[ 'bookingtype' ]   = $replace[ 'resource_title'];
-    $replace[ 'remote_ip'     ] = $_SERVER['REMOTE_ADDR'];                      // The IP address from which the user is viewing the current page. 
+    $replace[ 'remote_ip'     ] = wpbc_get_user_ip();   //FixIn:7.1.2.4                      // The IP address from which the user is viewing the current page. 
     $replace[ 'user_agent'    ] = $_SERVER['HTTP_USER_AGENT'];                  // Contents of the User-Agent: header from the current request, if there is one. 
     $replace[ 'request_url'   ] = ( isset( $_SERVER['HTTP_REFERER'] ) ? $_SERVER['HTTP_REFERER'] : '' );                     // The address of the page (if any) where action was occured. Because we are sending it in Ajax request, we need to use the REFERER HTTP
     $replace[ 'current_date' ]  = date_i18n( get_bk_option( 'booking_date_format' ) );
@@ -1067,6 +1067,15 @@ function wpbc__get_replace_shortcodes__email_new_admin( $booking_id, $bktype, $f
     $replace[ 'visitorbookingpayurl' ]      = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[visitorbookingpayurl]', $booking_id );
     $replace[ 'bookinghash' ]               = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[bookinghash]', $booking_id );
 
+
+	//FixIn: 7.1.2.5
+	$booking_data = array( 'form_data' => $booking_form_show_array );	
+	$booking_data[ 'dates_short' ] = array( $my_dates4emeil_check_in_out[ 0 ], '-', $my_dates4emeil_check_in_out[ count( $my_dates4emeil_check_in_out ) - 1 ] );
+	$replace[ 'add_to_google_cal_url' ]  = htmlspecialchars_decode( esc_url( 
+												wpbc_btn_add_booking_to_google_calendar( $booking_data , array( 'is_only_url' => true ), false ) 
+											) );
+	
+	
     ////////////////////////////////////////////////////////////////////////////
     
     return $replace;

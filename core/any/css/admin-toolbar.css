@@ -263,6 +263,12 @@
 .wpdevelop .control-group .btn-group .dropdown-toggle label{
     margin-bottom: 3px;
 }
+/*FixIn: 7.1.2.15 */
+.wpdevelop .control-group .btn-group .dropdown-toggle span.wpbc_selected_in_dropdown{   
+    display: inline-block;
+    vertical-align: middle;
+    margin-bottom: 3px;
+}
 /* .form-group  */
 .wpdevelop .form-group .input-group > .button,
 .wpdevelop .form-group .input-group .input-group-btn .button {    
