@@ -1540,9 +1540,10 @@ $is_old = false;
      */
     function wpbc_is_this_demo() {
 //return ! true;     //TODO: comment it. 2016-09-27    // Replaced!   
+		//FixIn: 7.2.1.17
         if  (     
-                   ( strpos( $_SERVER['SCRIPT_FILENAME'], 'wpbookingcalendar.com' ) !== false )
-                || ( strpos( $_SERVER['HTTP_HOST'], 'wpbookingcalendar.com' ) !== false )
+                    (  ( isset( $_SERVER['SCRIPT_FILENAME'] ) ) && ( strpos( $_SERVER['SCRIPT_FILENAME'], 'wpbookingcalendar.com' ) !== false ) )
+                ||  (  ( isset( $_SERVER['HTTP_HOST'] ) ) && ( strpos( $_SERVER['HTTP_HOST'], 'wpbookingcalendar.com' ) !== false )  )
             )
               return true;
             else
@@ -1729,7 +1730,7 @@ $is_old = false;
                 $wp_admin_bar->add_menu(
                         array(
                             'id' => 'bar_wpbc_settings_sync',
-                            'title' => __( 'Import', 'booking' ),
+                            'title' => __( 'Sync', 'booking' ),															//FixIn: 8.0
                             'href' => $link_settings . '&tab=sync',
                             'parent' => 'bar_wpbc_settings'
                         )
@@ -2993,4 +2994,18 @@ function wpbc_get_currency_symbol_for_user( $booking_resource_id  = 0 ){
         make_bk_action( 'wpbc_mu_set_environment_for_user', $previous_active_user );                                                // MU
 
     return $currency_symbol;
+}
+
+
+
+/** Check  if "Booking Manager" installed/activated and return version number
+ * 
+ * @return string - 0 if not installed,  otherwise version num
+ */
+function wpbc_get_wpbm_version() {
+	
+	if ( ! defined( 'WPBM_VERSION_NUM' ) )
+		return 0;
+	else 
+		return WPBM_VERSION_NUM;
 }

@@ -310,10 +310,9 @@
 }
 
 .label_resource_not_exist {
-    color: #000;
+    color: #000 !important;
     font-weight: 600;
-    text-shadow: 0 1px 0 #59D;
-    text-transform: none;
+    text-transform: uppercase;
 }
 .wpbc-listing-row .booking_row_modification_element {
     display: none;

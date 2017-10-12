@@ -395,7 +395,7 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
         $visual_form_structure = maybe_unserialize( $visual_form_structure );
         
         $my_form =  '[calendar]' . "\n";
-        
+//$my_form =  '<div style="float:left;margin-right:35px;" >[calendar]</div><div style="float:left;margin-top:-20px;" >';        
         $skip_already_exist_field_types = array( 'calendar', 'submit', 'captcha' );
       
         foreach ( $visual_form_structure as $key => $form_field ) {
@@ -499,7 +499,7 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
 
         $my_form.='<div class="form-group">[captcha]</div>' . "\n";
         $my_form.='<div class="form-group"><button class="btn btn-default" type="button" onclick="mybooking_submit(this.form,'.$my_boook_type.',\''.wpbc_get_booking_locale().'\');" >'.__('Send' ,'booking').'</button></div>' . "\n";
-        
+//$my_form .= '  </div><div style="clear:both;"></div>' ;				        
         return $my_form;
         
     }

@@ -1,10 +1,11 @@
-=== Booking Calendar ===
+﻿=== Booking Calendar ===
 Contributors: wpdevelop
 Donate link: http://wpbookingcalendar.com/buy/
-Tags: booking calendar, availability calendar, timeline, booking system, booking form, reservation, events, appointment, availability, schedule, calendar, contact form
+Tags: booking calendar, availability calendar, ical, booking system, booking form, reservation, events, appointment, availability, schedule, calendar, contact form
 Requires at least: 4.0
+Requires PHP: 5.2.4
 Tested up to: 4.8
-Stable tag: 7.2
+Stable tag: 8.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,13 +18,13 @@ Booking Calendar plugin will enable **online booking services** for your site. I
 Your website visitors can **check availability** of **property** *(like apartment, house, hotel room, etc.)* or any **service** you offer and **make a booking** in a minute.
 
   
-Your Customers will be able to:  
-**(1)** select day(s) in calendar *(which is possible to customize for fitting to your site design)*,  
-**(2)** fill booking form fields *(which is possible to configure - change fields labels, activate/deactivate or set as required)*,  
-**(3)** and submit a booking.  
-Administrator *(and also your visitors)* will **receive notification email(s)** about the new booking, 
-and be able to **Approve** or **Decline** this reservation in Easy to Understand, sleek Admin Booking Panel 
-(with possibility to **see all bookings** in day/week/month view of Calendar Overview mode - **Timeline** or just in Booking **Listing Table**).  
+**Your Customers will be able to:**
+
+1. Select day(s) in calendar *(which is possible to customize for fitting to your site design)*
+1. Fill booking form fields *(which is possible to configure - change fields labels, activate/deactivate or set as required)*
+1. Submit a booking
+
+Administrator *(and also your visitors)* will **receive notification email(s)** about the new booking, and be able to **Approve** or **Decline** this reservation in Easy to Understand, sleek Admin Booking Panel (with possibility to **see all bookings** in day/week/month view of Calendar Overview mode - **Timeline** or just in Booking **Listing Table**).
 
   
 = KEY BENEFITS: =
@@ -61,7 +62,15 @@ Booking Calendar is built to work out of the box. Just activate it and insert bo
 - Administrator can **Approve** or **Decline** specific bookings.
 - View the number of new bookings on the **booking dashboard section**.
 
+**Sync bookings**
+
+- Native integration with our **Booking Manager** plugin for ability to **import/export .ics feeds** or files
+- **Import .ics feeds** via shortcodes at pages. It gives a great flexibility to import .ics feeds from different sources (like **Airbnb, Booking.com, HomeAway, TripAdvisor, VRBO, FlipKey** or any other calendar that uses .ics format, including iCal (iCalendar)) into same booking resource.
+- Define different parameters in import shortcode, for example, you can set "start from" and "finish to" date condition or maximum number of items to import or import only events for available dates in exist calendar, etc...
+- Confgure custom ULRs at setting page for **export bookings to .ics feeds/files**, which possible to import in Google Calendar (or Airbnb, Booking.com, HomeAway, TripAdvisor, VRBO, FlipKey and any other calendar that uses .ics format, including iCal (iCalendar)).
+
 **Google Calendar Events**  
+
 - **Import your Google Calendar** events to your booking admin panel.
 - Fast manual **adding booking to Google Calendar** by clicking on export button near each booking(s) at Booking Listing page.
 
@@ -136,7 +145,6 @@ If you're unclear about the installation process, check out our [HELP](http://wp
 - jQuery 1.9.1 or newer
 
 
-
 == Frequently Asked Questions ==
 
 Please see [FAQ](http://wpbookingcalendar.com/faq/).
@@ -146,31 +154,32 @@ If you have any further questions, please fill free to <a href="mailto:support@w
 = Support Languages =
 
 - English
-- German [100% Completed]
-- Italian [100% Completed]
-- Danish [100% Completed]
-- Swedish [100% Completed]
-- Hebrew [100% Completed]
-- Norwegian [99% Completed]
-- Hungarian [99% Completed]
-- Ukrainian [99% Completed]
-- Russian [99% Completed]
-- Chinese [99% Completed]
-- Dutch [99% Completed]
-- French [99% Completed]
-- Polish [97% Completed] 
-- Portugal [85% Completed]
-- Spanish [84% Completed]
-- Greece [84% Completed]
-- Czech [84% Completed]
-- Slovak [84% Completed]
-- Croatian [84% Completed]    
-- Finnish [84% Completed]
-- Turkish [84% Completed]
-- Catalan [84% Completed]
-- Bulgarian [84% Completed]
-- Arabic [83% Completed]
-- Brazilian Portuguese [79% Completed]    
+- Dutch [100% Completed]
+- German [98% Completed]
+- Italian [98% Completed]
+- Danish [98% Completed]
+- Finnish [98% Completed]
+- Swedish [98% Completed]
+- Hebrew [98% Completed]
+- Chinese (Taiwan) [98% Completed]
+- Norwegian [98% Completed]
+- Brazilian Portuguese [98% Completed]    
+- Hungarian [97% Completed]
+- Ukrainian [97% Completed]
+- Russian [97% Completed]
+- Chinese [97% Completed]
+- French [97% Completed]
+- Polish [95% Completed] 
+- Portugal [83% Completed]
+- Spanish [83% Completed]
+- Greece [83% Completed]
+- Czech [83% Completed]
+- Slovak [83% Completed]
+- Croatian [83% Completed]    
+- Turkish [83% Completed]
+- Catalan [82% Completed]
+- Bulgarian [82% Completed]
+- Arabic [82% Completed]
 - Belarussian [10% Completed]
 
 Please recheck the status of each translation, before using plugin. 
@@ -198,6 +207,39 @@ Please, fill free for suggesting [new ideas](http://wpbookingcalendar.com/ideas/
 12. **Timeline**. Glance booking checking for a year (3 months or month), at front-end side of your website.
 
 == Changelog ==
+= 8.0 =
+- Changes in **all** versions:
+    * **New** **Sync bookings** between different sources easily via .ics feeds
+    * **New** Native integration with our **Booking Manager** plugin for ability to **import/export .ics feeds** or files
+    * **New** **Import .ics feeds** via shortcodes at pages. It gives a great flexibility to import .ics feeds from different sources (like **Airbnb, Booking.com, HomeAway, TripAdvisor, VRBO, FlipKey** or any other calendar that uses .ics format) into same booking resource.
+    * **New** Define different parameters in import shortcode, for example, you can set "start from" and "finish to" date condition or maximum number of items to import or import only events for available dates in exist calendar, etc...
+    * **New** Confgure custom ULRs at setting page for **export bookings to .ics feeds/files**
+    * **Translation** Finnish translation [98% completed] by Teemu Valkeapää
+    * **Translation** Chinese (Taiwan) translation [98% completed] by Howdy Lee
+    * **Translation** Dutch translation [98% completed] by Alex Rabayev and Iris Schuster
+    * **Translation** Norwegian translation [98% completed] by Bjørn Kåre Løland
+    * **Translation** Brazilian Portuguese translation [98% completed] by Rafael Rocha
+    * **Improvement** New setting option for activation showing system debug log, for Beta features. Useful in case, if need to find reason, if something was going wrong. You can activate it at the Booking > Settings General page in Advanced section after clicking on "Show advanced settings of JavaScript loading." ( 7.2.1.15 )
+    * **Improvement** Showing system messages one under other instead of replacing each other in admin panel. Its possible to hide top one and see previous notices (7.2.1.16)
+    * **Improvement** Show in "New (visitor)" email (that is sending to the visitor after new booking) the date that is one day previous to the last selected day, by using this shortcode: [check_out_minus1day] (7.2.1.6)
+    * *Fix* Correctly load custom jQuery via https (in some servers), if website is using SSL ( 7.2.1.4 )
+    * *Fix* Compatibility issue with other plugins, during expand/collapsing sections at settings pages (7.2.1.10)
+    * *Fix* Additional checking about $_SERVER variables, for preventing of showing "Warning Notices" at some servers ( 7.2.1.17 )
+    * *Fix* Loading correct language, if language was set to English in user profile but in WordPress > General > Settings page was set some other default language ( 7.2.1.21 )
+    * *Under Hood* New API File /{Booking Calendar Folder}/core/wpbc-dev-api.php - well documented list of functions and hooks that possible to use for third-party integrations.
+- Changes in **Personal / Business Small / Business Medium / Business Large / MultiUser** versions:    
+    * **New** shortcode for showing coupon discount value of the booking: [coupon_discount_hint] at Booking > Settings > Form page *(Business Large, MultiUser)* 
+    * *Improvement* Discount coupon codes will not depend from symbols lowercase or uppercase. Prevent of saving coupon codes with specific symbols, which can generate issue of not showing discount at payment form. (7.2.1.3) *(Business Large, MultiUser)*
+    * *Improvement* Show "blank" bookings with different border color at Calendar Overview page. (7.2.1.8) *(Personal Business Small/Medium/Large, MultiUser)*
+    * *Improvement* Apply "Valuation days" cost settings "For = LAST", even if previous TOGATHER = X% settings was applied. (7.2.1.20) *(Business Medium/Large, MultiUser)*
+    * *Under Hood* New column in booking resources table for saving export info (7.2.1.13) *(Personal Business Small/Medium/Large, MultiUser)*
+    * *Fix* Issue of not showing search results (during searching in same page - ajax request), when using custom fields parameters and selected - "" (which is means "any value") ( 7.2.1.5 ) *(Business Large, MultiUser)*
+    * *Fix* Issue of showing correct number of decimal digits depend from cost format, in calendar days cells and mouseover tooltips ( 7.2.1.11) *(Business Medium/Large, MultiUser)*
+    * *Fix* Do not check about required fields, if the fields are hidded (7.2.1.12) *(Personal Business Small/Medium/Large, MultiUser)*
+    * *Fix* Issue of not showing links for booking resources in timeline after scrolling, if using (resource_link) parameter with links in timeline shortcode. (7.2.1.14) *(Personal Business Small/Medium/Large, MultiUser)*
+    * *Fix* "Request-URI Too Long" fatal error at "Calendar Overview" page, when visitor have too many booking resources (7.2.1.18) *(Personal Business Small/Medium/Large, MultiUser)*
+    * *Fix* Issue of not showing correctly booking resources titles in TimeLine during months scrolling (7.2.1.22) *(MultiUser)*
+
 = 7.2 =
 - Changes in **all** versions:
     * **New** New buttons in Booking Listing page for fast manual **export** (adding) of specific **booking to Google Calendar** (7.1.2.5)
@@ -501,5 +543,5 @@ Please, fill free for suggesting [new ideas](http://wpbookingcalendar.com/ideas/
 For more information, see the [full release notes](http://wpbookingcalendar.com/changelog/).
 
 == Upgrade Notice ==
-= 7.2 =
-Fast manual export (adding) of the booking to Google Calendar. Premium versions support iDEAL via Sisow gateway, showing change over days as triangles...
+= 8.0 =
+Sync bookings (via import/export .ics feeds) between different sources, like Airbnb, Booking.com, HomeAway, TripAdvisor, VRBO, FlipKey or any other calendar that uses .ics format. (Require Booking Manager plugin).

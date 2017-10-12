@@ -567,7 +567,12 @@ function mybooking_submit( submit_form , bk_type, wpdev_active_locale){
             continue;       // Skip elements from garbage                                           //FixIn: 7.1.2.14
         }
 
-        if ( (element.type !=='button') && (element.type !=='hidden') && ( element.name !== ('date_booking' + bk_type) )   ) {           // Skip buttons and hidden element - type
+        if ( 
+               ( element.type !== 'button' ) 
+            && ( element.type !== 'hidden' ) 
+            && ( element.name !== ( 'date_booking' + bk_type ) )   
+            // && ( jQuery( element ).is( ':visible' ) )                                            //FixIn: 7.2.1.12.2 // Its prevent of saving hints,  and some other hidden element
+        ) {           // Skip buttons and hidden element - type                                     //FixIn: 7.2.1.12
 
 
             // Get Element Value
@@ -589,6 +594,7 @@ function mybooking_submit( submit_form , bk_type, wpdev_active_locale){
                         // We need to  check  it here, because radio have the several  otions with  same name and type and otherwsie we will save several options with  selcted and empty values.
                     if (                                                        //FixIn: 7.0.1.62
                            ( element.className.indexOf('wpdev-validates-as-required') !== -1 )
+                        && ( jQuery( element ).is( ':visible' ) )                                            //FixIn: 7.2.1.12.2 // Its prevent of saving hints,  and some other hidden element   
                         && ( ! jQuery(':radio[name="'+element.name+'"]', submit_form).is(":checked") ) ) {
                         showErrorMessage( element , message_verif_requred_for_radio_box);
                         return;   
@@ -606,71 +612,74 @@ function mybooking_submit( submit_form , bk_type, wpdev_active_locale){
                     inp_value='';
             }
 
+            // Make validation  only  for visible elements
+            if ( jQuery( element ).is( ':visible' ) ) {                                             //FixIn: 7.2.1.12.2
+                // Recheck for max num. available visitors selection
+                if ( element.name == ('visitors'+bk_type) )
+                    if( typeof( is_max_visitors_selection_more_than_available ) == 'function' )
+                        if ( is_max_visitors_selection_more_than_available( bk_type, inp_value, element ) )
+                            return;
 
-            // Recheck for max num. available visitors selection
-            if ( element.name == ('visitors'+bk_type) )
-                if( typeof( is_max_visitors_selection_more_than_available ) == 'function' )
-                    if ( is_max_visitors_selection_more_than_available( bk_type, inp_value, element ) )
-                        return;
+                // Phone validation
+                /*if ( element.name == ('phone'+bk_type) ) {
+                    // we validate a phone number of 10 digits with no comma, no spaces, no punctuation and there will be no + sign in front the number - See more at: http://www.w3resource.com/javascript/form/phone-no-validation.php#sthash.U9FHwcdW.dpuf
+                    var reg =  /^\d{10}$/;
+                    var message_verif_phone = "Please enter correctly phone number";
+                    if ( inp_value != '' )
+                        if(reg.test(inp_value) == false) {showErrorMessage( element , message_verif_phone);return;}
+                }*/
 
-            // Phone validation
-            /*if ( element.name == ('phone'+bk_type) ) {
-                // we validate a phone number of 10 digits with no comma, no spaces, no punctuation and there will be no + sign in front the number - See more at: http://www.w3resource.com/javascript/form/phone-no-validation.php#sthash.U9FHwcdW.dpuf
-                var reg =  /^\d{10}$/;
-                var message_verif_phone = "Please enter correctly phone number";
-                if ( inp_value != '' )
-                    if(reg.test(inp_value) == false) {showErrorMessage( element , message_verif_phone);return;}
-            }*/
-
-            // Validation Check --- Requred fields
-            if ( element.className.indexOf('wpdev-validates-as-required') !== -1 ){             
-                if  ((element.type =='checkbox') && ( element.checked === false)) {
-                    if ( ! jQuery(':checkbox[name="'+element.name+'"]', submit_form).is(":checked") ) {
-                        showErrorMessage( element , message_verif_requred_for_check_box);
-                        return;                            
-                    }
-                }
-                if  (element.type =='radio') {
-                    if ( ! jQuery(':radio[name="'+element.name+'"]', submit_form).is(":checked") ) {
-                        showErrorMessage( element , message_verif_requred_for_radio_box);
-                        return;                            
-                    }
-                }
-                if  ( (element.type !='checkbox') && (element.type !='radio') && ( jQuery.trim(inp_value) === '')) {       //FixIn:7.0.1.39
-                    showErrorMessage( element , message_verif_requred);
-                    return;
-                }
-            }
-
-            // Validation Check --- Email correct filling field
-            if ( element.className.indexOf('wpdev-validates-as-email') !== -1 ){   
-                inp_value = inp_value.replace(/^\s+|\s+$/gm,'');                // Trim  white space //FixIn: 5.4.5
-                var reg = /^([A-Za-z0-9_\-\.\+])+\@([A-Za-z0-9_\-\.])+\.([A-Za-z]{2,})$/;
-                if ( inp_value != '' )
-                    if(reg.test(inp_value) == false) {showErrorMessage( element , message_verif_emeil);return;}
-            }
-
-            // Validation Check --- Same Email Field
-            if ( ( element.className.indexOf('wpdev-validates-as-email') !== -1 ) && ( element.className.indexOf('same_as_') !== -1 ) ) { 
-
-                // Get  the name of Primary Email field from the "same_as_NAME" class                    
-                var primary_email_name = element.className.match(/same_as_([^\s])+/gi); 
-                if (primary_email_name != null) { // We found
-                    primary_email_name = primary_email_name[0].substr(8);
-
-                    // Recehck if such primary email field exist in the booking form
-                    if (jQuery('[name="' + primary_email_name + bk_type + '"]').length > 0) {
-
-                        // Recheck the values of the both emails, if they do  not equla show warning                    
-                        if ( jQuery('[name="' + primary_email_name + bk_type + '"]').val() !== inp_value ) {
-                            showErrorMessage( element , message_verif_same_emeil );return;
+                // Validation Check --- Requred fields
+                if ( element.className.indexOf('wpdev-validates-as-required') !== -1 ){             
+                    if  ((element.type =='checkbox') && ( element.checked === false)) {
+                        if ( ! jQuery(':checkbox[name="'+element.name+'"]', submit_form).is(":checked") ) {
+                            showErrorMessage( element , message_verif_requred_for_check_box);
+                            return;                            
                         }
                     }
+                    if  (element.type =='radio') {
+                        if ( ! jQuery(':radio[name="'+element.name+'"]', submit_form).is(":checked") ) {
+                            showErrorMessage( element , message_verif_requred_for_radio_box);
+                            return;                            
+                        }
+                    }
+                    if  ( (element.type !='checkbox') && (element.type !='radio') && ( jQuery.trim(inp_value) === '')) {       //FixIn:7.0.1.39
+                        showErrorMessage( element , message_verif_requred);
+                        return;
+                    }
                 }
-                // Skip one loop for the email veryfication field
-                continue;
-            }
 
+                // Validation Check --- Email correct filling field
+                if ( element.className.indexOf('wpdev-validates-as-email') !== -1 ){   
+                    inp_value = inp_value.replace(/^\s+|\s+$/gm,'');                // Trim  white space //FixIn: 5.4.5
+                    var reg = /^([A-Za-z0-9_\-\.\+])+\@([A-Za-z0-9_\-\.])+\.([A-Za-z]{2,})$/;
+                    if ( inp_value != '' )
+                        if(reg.test(inp_value) == false) {showErrorMessage( element , message_verif_emeil);return;}
+                }
+
+                // Validation Check --- Same Email Field
+                if ( ( element.className.indexOf('wpdev-validates-as-email') !== -1 ) && ( element.className.indexOf('same_as_') !== -1 ) ) { 
+
+                    // Get  the name of Primary Email field from the "same_as_NAME" class                    
+                    var primary_email_name = element.className.match(/same_as_([^\s])+/gi); 
+                    if (primary_email_name != null) { // We found
+                        primary_email_name = primary_email_name[0].substr(8);
+
+                        // Recehck if such primary email field exist in the booking form
+                        if (jQuery('[name="' + primary_email_name + bk_type + '"]').length > 0) {
+
+                            // Recheck the values of the both emails, if they do  not equla show warning                    
+                            if ( jQuery('[name="' + primary_email_name + bk_type + '"]').val() !== inp_value ) {
+                                showErrorMessage( element , message_verif_same_emeil );return;
+                            }
+                        }
+                    }
+                    // Skip one loop for the email veryfication field
+                    continue;
+                }
+
+            }
+            
             // Get Form Data
             if ( element.name !== ('captcha_input' + bk_type) ) {
                 if (formdata !=='') formdata +=  '~';                                                // next field element

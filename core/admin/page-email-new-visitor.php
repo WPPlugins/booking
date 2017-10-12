@@ -948,6 +948,7 @@ function wpbc__get_replace_shortcodes__email_new_visitor( $booking_id, $bktype, 
     $my_check_in_date  = wpbc_change_dates_format( $my_dates4emeil_check_in_out[0] );
     $my_check_out_date = wpbc_change_dates_format( $my_dates4emeil_check_in_out[ count( $my_dates4emeil_check_in_out ) - 1 ] );
     $my_check_out_plus1day = wpbc_change_dates_format( date_i18n( 'Y-m-d H:i:s', strtotime( $my_dates4emeil_check_in_out[ count( $my_dates4emeil_check_in_out ) - 1 ] . " +1 day" ) ) ); //FixIn: 6.0.1.11
+	$my_check_out_minus1day = wpbc_change_dates_format( date_i18n( 'Y-m-d H:i:s', strtotime( $my_dates4emeil_check_in_out[ count( $my_dates4emeil_check_in_out ) - 1 ] . " -1 day" ) ) ); //FixIn: 7.2.1.6
 
     // Cost ////////////////////////////////////////////////////////////////////
     $booking_cost = apply_bk_filter( 'get_booking_cost_from_db', '', $booking_id );    
@@ -960,6 +961,7 @@ function wpbc__get_replace_shortcodes__email_new_visitor( $booking_id, $bktype, 
     $replace[ 'check_in_date' ] = $my_check_in_date;
     $replace[ 'check_out_date' ]    = $my_check_out_date;
     $replace[ 'check_out_plus1day'] = $my_check_out_plus1day;                   //FixIn: 6.0.1.11
+    $replace[ 'check_out_minus1day'] = $my_check_out_minus1day;                   //FixIn: 7.2.1.6
     $replace[ 'dates_count' ]   = count( $my_dates4emeil_check_in_out );
     $replace[ 'cost' ]          = $booking_cost;
     $replace[ 'siteurl' ]       = htmlspecialchars_decode( '<a href="' . home_url() . '">' . home_url() . '</a>' );

@@ -250,8 +250,9 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
     if ( // ( ! $is_edit_booking ) &&                                           //FixIn: 7.0.1.36
          (! wpbc_check_if_dates_free( $bktype, $formdata ,$dates_in_diff_formats, $start_time, $end_time , $exclude_bookings ) )    //FixIn: 7.0.1.36
        ) { 
-       die;         
-    }
+		if ( ! empty( $params[ 'return_instead_die_on_error' ] ) ) return 0;											//FixIn: 7.2.1.7
+		die( 'Dates unavailable' );
+	}
     
     
     $my_check_in_date = explode( '-', $dates_in_diff_formats['array'][0] );
@@ -260,6 +261,7 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
     
     if ( empty( $str_dates__dd_mm_yyyy ) ){
         ?> <script type="text/javascript"> if ( jQuery('#submiting<?php echo $bktype; ?>' ).length ) { document.getElementById('submiting<?php echo $bktype; ?>').innerHTML = '<div style=&quot;height:20px;width:100%;text-align:center;margin:15px auto;&quot;><?php debuge_error('Error! No Dates',__FILE__,__LINE__); ?></div>'; } </script> <?php
+		if ( ! empty( $params[ 'return_instead_die_on_error' ] ) ) return 0;											//FixIn: 7.2.1.7
         die('Error! No Dates');
     }
 
@@ -282,7 +284,8 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
 
         if ( false === $wpdb->query( $sql_insertion ) ){
             ?> <script type="text/javascript"> if ( jQuery('#submiting<?php echo $bktype; ?>' ).length ) {  document.getElementById('submiting<?php echo $bktype; ?>').innerHTML = '<div style=&quot;height:20px;width:100%;text-align:center;margin:15px auto;&quot;><?php debuge_error('Error during inserting into DB',__FILE__,__LINE__); ?></div>'; }</script> <?php
-            die('Error during inserting into DB');
+            if ( ! empty( $params[ 'return_instead_die_on_error' ] ) ) return 0;										//FixIn: 7.2.1.7	
+			die('Error during inserting into DB');
         }
         $booking_id = (int) $wpdb->insert_id;                                       // Get ID of booking
         
@@ -294,7 +297,8 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
         $update_sql = "UPDATE {$wpdb->prefix}booking AS bk SET bk.form='{$formdata}', bk.booking_type={$bktype}, bk.modification_date={$my_modification_date}, sort_date='{$my_check_in_date_sql}' WHERE bk.booking_id={$booking_id};";
         if ( false === $wpdb->query( $update_sql  ) ){
             ?> <script type="text/javascript"> if ( jQuery('#submiting<?php echo $bktype; ?>' ).length ) {  document.getElementById('submiting<?php echo $bktype; ?>').innerHTML = '<div style=&quot;height:20px;width:100%;text-align:center;margin:15px auto;&quot;><?php debuge_error('Error during updating exist booking in DB',__FILE__,__LINE__); ?></div>'; }</script> <?php
-            die('Error during updating exist booking in DB');
+            if ( ! empty( $params[ 'return_instead_die_on_error' ] ) ) return 0;										//FixIn: 7.2.1.7
+			die('Error during updating exist booking in DB');
         }
 
         // Check if dates already aproved or no
@@ -307,7 +311,8 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
         $delete_sql = "DELETE FROM {$wpdb->prefix}bookingdates WHERE booking_id IN ({$booking_id})";
         if ( false === $wpdb->query( $delete_sql  ) ){
             ?> <script type="text/javascript"> if ( jQuery('#submiting<?php echo $bktype; ?>' ).length ) {  document.getElementById('submiting<?php echo $bktype; ?>').innerHTML = '<div style=&quot;height:20px;width:100%;text-align:center;margin:15px auto;&quot;><?php debuge_error('Error during updating exist booking for deleting dates in DB' ,__FILE__,__LINE__); ?></div>'; }</script> <?php
-            die('Error during updating exist booking for deleting dates in DB');
+            if ( ! empty( $params[ 'return_instead_die_on_error' ] ) ) return 0;										//FixIn: 7.2.1.7	
+			die('Error during updating exist booking for deleting dates in DB');
         }        
     }
     
@@ -320,11 +325,12 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
      
     $insert = wpbc_get_insert_sql_for_dates( $dates_in_diff_formats , $is_approved_dates, $booking_id ); 
-    
+//debuge('$insert',$insert);    
     if ( !empty($insert) )
         if ( false === $wpdb->query( "INSERT INTO {$wpdb->prefix}bookingdates (booking_id, booking_date, approved) VALUES " . $insert ) ){
             ?> <script type="text/javascript"> if ( jQuery('#submiting<?php echo $bktype; ?>' ).length ) {  document.getElementById('submiting<?php echo $bktype; ?>').innerHTML = '<div style=&quot;height:20px;width:100%;text-align:center;margin:15px auto;&quot;><?php debuge_error('Error during inserting into BD - Dates',__FILE__,__LINE__); ?></div>'; }</script> <?php
-            die('Error during inserting into BD - Dates');
+            if ( ! empty( $params[ 'return_instead_die_on_error' ] ) ) return 0;										//FixIn: 7.2.1.7
+			die('Error during inserting into BD - Dates');
         }
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         
@@ -384,7 +390,8 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
              $appr_sql = $wpdb->prepare( "UPDATE {$wpdb->prefix}bookingdates SET approved = %s WHERE booking_id IN ({$booking_id})", $is_approve_or_pending ); 
             if ( false === $wpdb->query( $appr_sql ) ){
                 ?> <script type="text/javascript"> if ( jQuery('#submiting<?php echo $bktype; ?>' ).length ) {  document.getElementById('submiting<?php echo $bktype; ?>').innerHTML = '<div style=&quot;height:20px;width:100%;text-align:center;margin:15px auto;&quot;><?php debuge_error('Error during updating BD - Dates',__FILE__,__LINE__); ?></div>'; }</script> <?php
-                die('Error during updating BD - Dates');
+                if ( ! empty( $params[ 'return_instead_die_on_error' ] ) ) return 0;									//FixIn: 7.2.1.7	
+				die('Error during updating BD - Dates');
             } 
             wpbc_send_email_approved( $booking_id, 1, "" );
         }

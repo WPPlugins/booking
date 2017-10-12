@@ -1074,6 +1074,7 @@ function wpbc_send_email_approved( $approved_id_str, $is_send_emeils, $denyreaso
         $replace[ 'denyreason' ] = $denyreason;                                 //FixIn: 7.0.1.1
         $replace[ 'approvereason' ] = $denyreason;                              //FixIn: 7.0.1.1
         $replace[ 'reason' ] = $denyreason;                                     //FixIn: 7.0.1.1
+		$replace[ 'remark' ] = $res->remark;                                    //FixIn: 7.2.1.19
 
         // Replace shortcodes with  custom URL parameter,  like: 'visitorbookingediturl', 'visitorbookingcancelurl', 'visitorbookingpayurl' 
         foreach ( array( 'visitorbookingediturl', 'visitorbookingcancelurl', 'visitorbookingpayurl' ) as $url_shortcode ) {                     //FixIn: 7.0.1.8

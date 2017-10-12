@@ -99,10 +99,10 @@ class WPBC_Page_Bookings extends WPBC_Page_Structure {
 
      
         ?><div class="clear" style="height:40px;"></div><?php
-
+//debuge($_REQUEST);
         $args = wpbc_get_clean_paramas_from_request_for_booking_listing();      // Get safy PARAMS from REQUEST
         echo '<textarea id="bk_request_params" style="display:none;">', serialize( $args ), '</textarea>';
-        
+//debuge($args);        
         ////////////////////////////////////////////////////////////////////////
         // B O O K I N G    L I S T I N G    P A G E     
         ////////////////////////////////////////////////////////////////////////

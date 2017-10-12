@@ -491,14 +491,14 @@ class WPBC_Page_SettingsImportGCal extends WPBC_Page_Structure {
         $tabs = array();
                 
         $tabs[ 'sync' ] = array(
-                              'title'     => __( 'Import', 'booking')           // Title of TAB    
-                            , 'page_title'=> __( 'Import', 'booking')           // Title of Page   
-                            , 'hint'      => __('Google Calendar' ,'booking') . '  - ' . __('Events Import' ,'booking')
+                              'title'     => __( 'Sync', 'booking')					   // Title of TAB    
+                            , 'page_title'=> __( 'Sync', 'booking')           // Title of Page   
+                            , 'hint'      => __('Import' ,'booking') . ' / '  . __('Export' ,'booking')
                             //, 'link'      => ''                                 // Can be skiped,  then generated link based on Page and Tab tags. Or can  be extenral link
                             //, 'position'  => ''                                 // 'left'  ||  'right'  ||  ''
                             //, 'css_classes'=> ''                                // CSS class(es)
                             //, 'icon'      => ''                                 // Icon - link to the real PNG img
-                            , 'font_icon' => 'glyphicon glyphicon-import'         // CSS definition  of forn Icon
+                            , 'font_icon' => 'glyphicon glyphicon-refresh'         // CSS definition  of forn Icon
                             //, 'default'   => false                               // Is this tab activated by default or not: true || false. 
                             //, 'disabled'  => false                              // Is this tab disbaled: true || false. 
                             //, 'hided'     => false                              // Is this tab hided: true || false. 
@@ -510,15 +510,15 @@ class WPBC_Page_SettingsImportGCal extends WPBC_Page_Structure {
         
         $subtabs[ 'gcal' ] = array( 
                             'type' => 'subtab'                                  // Required| Possible values:  'subtab' | 'separator' | 'button' | 'goto-link' | 'html'
-                            , 'title' => __('Google Calendar' ,'booking') . '  - ' . __('Events Import' ,'booking')         // Title of TAB    
-                            , 'page_title' => __('Import Settings' ,'booking')    // Title of Page   
-                            , 'hint' => __('Customization of synchronization with Google Calendar' ,'booking')      // Hint    
+                            , 'title' => __('Import Google Calendar Events', 'booking')	//__('Google Calendar' ,'booking') . '  - ' . __('Events Import' ,'booking')         // Title of TAB    
+                            , 'page_title' => __('Import Google Calendar Events', 'booking')		//__('Import Settings' ,'booking')    // Title of Page   
+                            , 'hint' => __('Import Google Calendar Events' ,'booking')      // Hint    
                             , 'link' => ''                                      // link
                             , 'position' => ''                                  // 'left'  ||  'right'  ||  ''
                             , 'css_classes' => ''                               // CSS class(es)
                             //, 'icon' => 'http://.../icon.png'                 // Icon - link to the real PNG img
                             //, 'font_icon' => 'glyphicon glyphicon-envelope'   // CSS definition of Font Icon
-                            , 'default' =>  true                                // Is this sub tab activated by default or not: true || false. 
+                            , 'default' =>  !true                                // Is this sub tab activated by default or not: true || false. 
                             , 'disabled' => false                               // Is this sub tab deactivated: true || false. 
                             , 'checkbox'  => false                              // or definition array  for specific checkbox: array( 'checked' => true, 'name' => 'feature1_active_status' )   //, 'checkbox'  => array( 'checked' => $is_checked, 'name' => 'enabled_active_status' )
                             , 'content' => 'content'                            // Function to load as conten of this TAB

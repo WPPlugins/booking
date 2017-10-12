@@ -137,22 +137,24 @@ function wpbc_js_load_libs( $where_to_load ) {
 
     $version = wpbc_get_registered_jquery_version();
 
+	$schema = is_ssl() ? 'https://' : 'http://'; // set_url_scheme() is not defined yet									//FixIn: 7.2.1.4
+	
     if ( $version !== false ) {
         
         if ( version_compare( $version, '1.9.1', '<' ) ) {                      // load jQuery 1.7.1, if "Theme" load older jQuery      //FixIn: 7.0.1.3 
             wp_deregister_script('jquery');
-            wp_register_script( 'jquery', 'http://code.jquery.com/jquery-1.9.1.min.js', false, '1.9.1' );                   //FixIn: 7.0.1.3 
-            // wp_register_script('jquery', 'http://code.jquery.com/jquery-latest.min.js', false, false);                
+            wp_register_script( 'jquery', $schema . 'code.jquery.com/jquery-1.9.1.min.js', false, '1.9.1' );                   //FixIn: 7.0.1.3 
+            // wp_register_script('jquery', $schema . 'code.jquery.com/jquery-latest.min.js', false, false);                
             wp_enqueue_script('jquery');
             
-            wp_register_script('jquery-migrate', 'http://code.jquery.com/jquery-migrate-1.0.0.js', false, '1.0.0' );       //FixIn: 7.0.1.3  
+            wp_register_script('jquery-migrate', $schema . 'code.jquery.com/jquery-migrate-1.0.0.js', false, '1.0.0' );       //FixIn: 7.0.1.3  
             wp_enqueue_script( 'jquery-migrate' );                                                                         //FixIn: 7.0.1.3  
         }
 
         ////////////////////////////////////////////////////////////////////////
         // jQuery Migrate 
         if ( version_compare( $version, '1.9', '>=' ) ) {                       // if the jQuery newer then 1.9,  then  need to  load this jquery-migrate-1.0.0 and NOT the jquery-migrate-3.0.0.min.js
-            wp_register_script('jquery-migrate', 'http://code.jquery.com/jquery-migrate-1.0.0.js', false, '1.0.0' );
+            wp_register_script('jquery-migrate', $schema . 'code.jquery.com/jquery-migrate-1.0.0.js', false, '1.0.0' );
             wp_enqueue_script( 'jquery-migrate' );
         }
     } else {
@@ -165,7 +167,13 @@ function wpbc_js_load_libs( $where_to_load ) {
          // || (  is_admin() && ( defined( 'DOING_AJAX' ) ) && ( DOING_AJAX )  )
         ) {
         
-        wp_enqueue_style(  'wp-color-picker' );                                 // Color Picker
+		if ( wpbc_is_settings_page() ) {
+			wp_enqueue_style(  'thickbox' );										// CSS Thickbox
+			wp_enqueue_script(  'thickbox' );										// JS Thickbox
+			wp_enqueue_media();
+		}
+		
+		wp_enqueue_style(  'wp-color-picker' );                                 // Color Picker
         wp_enqueue_script( 'wp-color-picker' ); 
         wp_enqueue_script( 'jquery-ui-sortable' );                              // UI Sortable
 //        if ( wpbc_is_bookings_page()  )

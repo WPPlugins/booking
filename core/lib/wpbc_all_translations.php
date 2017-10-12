@@ -107,6 +107,8 @@
  $wpbc_all_translations[] = __('Activate loading of CSS and JavaScript files of plugin only at specific pages.', 'booking'); 
  $wpbc_all_translations[] = __('Relative URLs of pages, where to load plugin CSS and JS files', 'booking'); 
  $wpbc_all_translations[] = __('Enter relative URLs of pages, where you have Booking Calendar elements (booking forms or availability calendars). Please enter one URL per line. Example: %s', 'booking'); 
+ $wpbc_all_translations[] = __('Show system debugging log for beta features', 'booking'); 
+ $wpbc_all_translations[] = __('Activate this option only for testing beta features', 'booking'); 
  $wpbc_all_translations[] = __('Show settings of powered by notice', 'booking'); 
  $wpbc_all_translations[] = __('Hide settings of powered by notice', 'booking'); 
  $wpbc_all_translations[] = __('Powered by notice', 'booking'); 
@@ -245,6 +247,38 @@
  $wpbc_all_translations[] = __('Enter dropdown options. One option per line.', 'booking'); 
  $wpbc_all_translations[] = __('Close', 'booking'); 
  $wpbc_all_translations[] = __('Cancel', 'booking'); 
+ $wpbc_all_translations[] = __('Sync', 'booking'); 
+ $wpbc_all_translations[] = __('Import', 'booking'); 
+ $wpbc_all_translations[] = __('Export', 'booking'); 
+ $wpbc_all_translations[] = __('feed', 'booking'); 
+ $wpbc_all_translations[] = __('Important!', 'booking'); 
+ $wpbc_all_translations[] = __('This feature require %s plugin. You can install %s plugin from this %spage%s.', 'booking'); 
+ $wpbc_all_translations[] = __('How it works', 'booking'); 
+ $wpbc_all_translations[] = __('.ics feed URL', 'booking'); 
+ $wpbc_all_translations[] = __('Open in new window', 'booking'); 
+ $wpbc_all_translations[] = __('Please enter URL for generating .ics feed', 'booking'); 
+ $wpbc_all_translations[] = __('This .ics feed of bookings starting from today for 1 year', 'booking'); 
+ $wpbc_all_translations[] = __('feeds', 'booking'); 
+ $wpbc_all_translations[] = __('parent resource', 'booking'); 
+ $wpbc_all_translations[] = __('Enter URL to .ics feed', 'booking'); 
+ $wpbc_all_translations[] = __('Choose file', 'booking'); 
+ $wpbc_all_translations[] = __('Insert file URL', 'booking'); 
+ $wpbc_all_translations[] = __('Upload / Select ', 'booking'); 
+ $wpbc_all_translations[] = __('What does .ics feeds import/export mean?', 'booking'); 
+ $wpbc_all_translations[] = __('Its useful, if you need to import/export bookings from/to external websites, like %s', 'booking'); 
+ $wpbc_all_translations[] = __('and any other calendar that uses .ics format', 'booking'); 
+ $wpbc_all_translations[] = __('.ics - is a file format of iCalendar standard for exchanging calendar and scheduling information between different sources %s Using a common calendar format (.ics), you can keep all your calendars updated and synchronized.', 'booking'); 
+ $wpbc_all_translations[] = __('How to start import of .ics feeds (files)?', 'booking'); 
+ $wpbc_all_translations[] = __('Install %s plugin.', 'booking'); 
+ $wpbc_all_translations[] = __('Insert %s shortcode into  some post(s) or page(s). Check more info about this %sshortcode configuration%s', 'booking'); 
+ $wpbc_all_translations[] = __('Using such shortcodes in pages give a great flexibility to import from  different .ics feeds (sources) into the same resource.%sAlso  its possible to define different CRON parameters for accessing such different pages with  different time intervals.', 'booking'); 
+ $wpbc_all_translations[] = __('Or you can import .ics feed or file directly at current page.', 'booking'); 
+ $wpbc_all_translations[] = __('If you have inserted import shortcodes from %s, then  you can configure your CRON for periodically access these pages and import .ics feeds.', 'booking'); 
+ $wpbc_all_translations[] = __('How to start export of .ics feeds (files)?', 'booking'); 
+ $wpbc_all_translations[] = __('Confgure ULR feed(s) at this settings page.', 'booking'); 
+ $wpbc_all_translations[] = __('Using such URL(s) you can import .ics feeds, from  interface of other websites. %sCheck  more info  about how to import .ics feeds into other websites at the support pages of sepcific website.', 'booking'); 
+ $wpbc_all_translations[] = __('Visit these (previosly configured URL feeds) pages for downloading .ics files.', 'booking'); 
+ $wpbc_all_translations[] = __('Done', 'booking'); 
  $wpbc_all_translations[] = __('None', 'booking'); 
  $wpbc_all_translations[] = __('Event Title', 'booking'); 
  $wpbc_all_translations[] = __('Select field for assigning to %sevent property%s', 'booking'); 
@@ -301,11 +335,7 @@
  $wpbc_all_translations[] = __('Click the checkbox to make calendar public. Do not check the other option.', 'booking'); 
  $wpbc_all_translations[] = __('Find Your Calendar ID', 'booking'); 
  $wpbc_all_translations[] = __('Now copy the Calendar ID to use in the plugin settings in your WordPress admin. Make sure to %suse the Calendar ID only, not the entire XML feed URL%s.', 'booking'); 
- $wpbc_all_translations[] = __('Import', 'booking'); 
- $wpbc_all_translations[] = __('Google Calendar', 'booking'); 
- $wpbc_all_translations[] = __('Events Import', 'booking'); 
- $wpbc_all_translations[] = __('Import Settings', 'booking'); 
- $wpbc_all_translations[] = __('Customization of synchronization with Google Calendar', 'booking'); 
+ $wpbc_all_translations[] = __('Import Google Calendar Events', 'booking'); 
  $wpbc_all_translations[] = __('General Settings', 'booking'); 
  $wpbc_all_translations[] = __('Assign events fields to specific booking form field', 'booking'); 
  $wpbc_all_translations[] = __('Auto import events', 'booking'); 
@@ -380,7 +410,6 @@
  $wpbc_all_translations[] = __('Only Form', 'booking'); 
  $wpbc_all_translations[] = __('Other', 'booking'); 
  $wpbc_all_translations[] = __('Insert into page', 'booking'); 
- $wpbc_all_translations[] = __('parent resource', 'booking'); 
  $wpbc_all_translations[] = __('Booking resources', 'booking'); 
  $wpbc_all_translations[] = __('Select booking resources. Please use CTRL to select multiple booking resources.', 'booking'); 
  $wpbc_all_translations[] = __('View mode', 'booking'); 
@@ -548,6 +577,10 @@
  $wpbc_all_translations[] = __('Updated successfully', 'booking'); 
  $wpbc_all_translations[] = __('Error!', 'booking'); 
  $wpbc_all_translations[] = __('Probably these date(s) just was booking by other visitor. Please reload this page and make booking again.', 'booking'); 
+ $wpbc_all_translations[] = __('Google Calendar', 'booking'); 
+ $wpbc_all_translations[] = __('Events Import', 'booking'); 
+ $wpbc_all_translations[] = __('Import Settings', 'booking'); 
+ $wpbc_all_translations[] = __('Customization of synchronization with Google Calendar', 'booking'); 
  $wpbc_all_translations[] = __('Error', 'booking'); 
  $wpbc_all_translations[] = __('does not exist', 'booking'); 
  $wpbc_all_translations[] = __('Calendar is loading...', 'booking'); 
@@ -570,7 +603,6 @@
  $wpbc_all_translations[] = __('The feed could not be found (404). Please ensure your feed URL is correct.', 'booking'); 
  $wpbc_all_translations[] = __('Access to this feed was denied (403). Please ensure you have public sharing enabled for your calendar.', 'booking'); 
  $wpbc_all_translations[] = __('The feed data could not be retrieved. Error code: %s. Please ensure your feed URL is correct.', 'booking'); 
- $wpbc_all_translations[] = __('Done', 'booking'); 
  $wpbc_all_translations[] = __('GID', 'booking'); 
  $wpbc_all_translations[] = __('Selection', 'booking'); 
  $wpbc_all_translations[] = __('Location:', 'booking'); 
@@ -580,7 +612,6 @@
  $wpbc_all_translations[] = __('Retrieve Google Calendar Events ', 'booking'); 
  $wpbc_all_translations[] = __('Please configure settings for import Google Calendar events', 'booking'); 
  $wpbc_all_translations[] = __('Configure', 'booking'); 
- $wpbc_all_translations[] = __('Import Google Calendar Events', 'booking'); 
  $wpbc_all_translations[] = __('%s Found %s not indexed bookings %s', 'booking'); 
  $wpbc_all_translations[] = __('%s Finish getting sort dates. %s', 'booking'); 
  $wpbc_all_translations[] = __('Updated booking: %s', 'booking'); 
@@ -681,7 +712,6 @@
  $wpbc_all_translations[] = __('Warning!!! After you approved the specific booking(s), all your pending bookings of the same booking resource as an approved booking for the dates, which are intersect with dates of approved booking, will be automatically canceled!', 'booking'); 
  $wpbc_all_translations[] = __('Set capacity based on number of visitors', 'booking'); 
  $wpbc_all_translations[] = __('Check this box if you want total availability (daily capacity) to depend on the number of selected visitors.', 'booking'); 
- $wpbc_all_translations[] = __('Important!', 'booking'); 
  $wpbc_all_translations[] = __('Please read more info about configuration of this parameter %shere%s', 'booking'); 
  $wpbc_all_translations[] = __('Add tooltip on calendar(s) to show availability based on the number of available booking resource items remaining for each day.', 'booking'); 
  $wpbc_all_translations[] = __('Be sure to match the maximum number of visitors for the %sone booking resource%s with the number of visitors specified on the booking form.', 'booking'); 
@@ -1230,7 +1260,6 @@
  $wpbc_all_translations[] = __('Delete your previously saved default filer template!', 'booking'); 
  $wpbc_all_translations[] = __('Delete template', 'booking'); 
  $wpbc_all_translations[] = __('Print bookings listing', 'booking'); 
- $wpbc_all_translations[] = __('Export', 'booking'); 
  $wpbc_all_translations[] = __('Export only current page of bookings to CSV format', 'booking'); 
  $wpbc_all_translations[] = __('Export All', 'booking'); 
  $wpbc_all_translations[] = __('Export All bookings to CSV format', 'booking'); 
@@ -1577,4 +1606,5 @@
  $wpbc_all_translations[] = __('Integration of %s payment system', 'booking'); 
  $wpbc_all_translations[] = __('Processing your %s payments through %s', 'booking'); 
  $wpbc_all_translations[] = __('%s - inserting link for export booking to', 'booking'); 
+ $wpbc_all_translations[] = __('.ics Feed URL', 'booking'); 
  } 

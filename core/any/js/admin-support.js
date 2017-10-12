@@ -102,12 +102,13 @@ function wpbc_admin_show_message_processing( message_type ){
 
 /** Show Alert Messages
  * 
- * @param {type} message
- * @param {type} m_type
- * @param {type} m_delay
+ * @param {string} message 
+ * @param {string} m_type   - notice (default) | error | warning | info | success
+ * @param {tyintpe} m_delay - microseconds
+ * @param {bool} is_append (default true) - append notice instead of replacing
  * @returns {undefined}
  */
-function wpbc_admin_show_message( message, m_type, m_delay ){
+function wpbc_admin_show_message( message, m_type, m_delay, is_append = true ){                     //FixIn: 7.2.1.16
 
     var alert_class = 'notice ';                                                //'alert ';
     if (m_type == 'error')      alert_class += 'notice-error ';                 //'alert-danger '; 
@@ -115,14 +116,32 @@ function wpbc_admin_show_message( message, m_type, m_delay ){
     if (m_type == 'info')       alert_class += 'notice-info ';                  //'alert-info '; 
     if (m_type == 'success')    alert_class += 'alert-success updated '; 
 
-    jQuery('#ajax_working').html(   '<div id="wpbc_alert_message" class="wpbc_alert_message">' +
+//    var ajx_working_content = '';
+//    if ( is_append )
+//     ajx_working_content = jQuery('#ajax_working').html();    
+
+    var unique_div_id = new Date();
+    unique_div_id = 'wpbc_notice_' + unique_div_id.getTime();
+
+    if ( is_append )
+        jQuery('#ajax_working').append(  
+                                  '<div id="' + unique_div_id + '"><div id="wpbc_alert_message" class="wpbc_alert_message">' +
                                         '<div class="wpbc_inner_message '+alert_class+'"> ' +
                                             '<a class="close" href="javascript:void(0)" onclick="javascript:jQuery(this).parent().hide();">&times;</a> ' + 
                                             message + 
                                         '</div>' +
-                                    '</div>' 
+                                    '</div></div>' 
                                 );
-    jQuery('#wpbc_alert_message').animate( {opacity: 1}, m_delay ).fadeOut(500);        
+    else                        
+        jQuery('#ajax_working').html(  
+                                  '<div id="' + unique_div_id + '"><div id="wpbc_alert_message" class="wpbc_alert_message">' +
+                                        '<div class="wpbc_inner_message '+alert_class+'"> ' +
+                                            '<a class="close" href="javascript:void(0)" onclick="javascript:jQuery(this).parent().hide();">&times;</a> ' + 
+                                            message + 
+                                        '</div>' +
+                                    '</div></div>' 
+                                );
+    jQuery('#' + unique_div_id ).animate( {opacity: 1}, m_delay ).fadeOut(500);        
 }
 
 

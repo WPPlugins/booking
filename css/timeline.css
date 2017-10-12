@@ -436,7 +436,11 @@
     background-color: #a44;
 }
 
-
+/* FixIn:7.2.1.8 */
+.wpbc_tl_day_cell .time_booked_in_day.booking_blank,  
+.wpbc_tl_day_cell.today_date .time_booked_in_day.booking_blank{
+    border: 1px dashed #F55;
+}
 
 
 /* Show description title of the booking */

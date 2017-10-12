@@ -126,3 +126,69 @@ if ( ! function_exists ('wpbc_check_post_key_max_number')) {
         }        
     }
 }
+
+
+/** Show System debug log for Beta features.
+ * 
+ * @param mixed $show_debug_info
+ * 
+ * Example of usage:
+ * 
+   		$is_show_debug_info = (  ( get_bk_option( 'booking_is_show_system_debug_log' ) == 'On' ) ? true : false );
+		if ( $is_show_debug_info )
+			add_action( 'wpbc_show_debug', 'wpbc_start_showing_debug', 10, 1 );			
+		...
+        //-
+	    do_action( 'wpbc_show_debug', array( 'after import' , $ics_array) );
+        ...
+		if ( $is_show_debug_info )		
+			remove_action( 'wpbc_show_debug', 'wpbc_start_showing_debug', 10 );
+ */
+function wpbc_start_showing_debug( $show_debug_info ) {											//FixIn: 7.2.1.15
+		
+	// Make first  item  as header - bold
+	if ( is_array(  $show_debug_info ) )
+		$show_debug_info[0] = '<strong>' . $show_debug_info[0] . '</strong>';
+	
+	// Get evrything in human redable view
+	$show_debug_info = print_r ( $show_debug_info, true );
+
+	// Remove unnecesary new lines
+	$show_debug_info = preg_replace( '/Array[\n\r\s]*\(/', 'array(', $show_debug_info );
+	$show_debug_info = preg_replace( '/\)\n/', ")", $show_debug_info );
+	
+	// Show
+	echo "<div><pre class='prettyprint linenums'>";
+	
+	echo( $show_debug_info );
+	
+	echo "</pre></div>";
+	
+	echo '<hr/>';
+	
+	// For system  debug log in Ajax request  show it
+	?><script type="text/javascript"> jQuery( '.wpbc_system_info_log' ).show(); </script><?php
+}
+	 
+	 
+/** Show Top Notice in Admin panel  by writing in-line JS
+ * 
+ * @param string $message
+ * @param string $message_type		- (default notice) notice | error | warning | info | success
+ * @param int $seconds_to_show		- (default 3000) - delay in microseconds
+ * @param bool $is_append			- (default true) - append notice instead of replacing
+ */
+function wpbc_admin_show_top_notice( $message, $message_type = 'info', $seconds_to_show = 3000, $is_append = true ) {
+
+	if ( ! is_admin() ) return;
+	
+	// Show Notice in Admin header
+	?><script type="text/javascript">
+		wpbc_admin_show_message( '<?php echo html_entity_decode( esc_js(  $message ), ENT_QUOTES ); ?>'
+								, '<?php echo $message_type; ?>'
+								, <?php echo intval( $seconds_to_show ); ?> 
+								, <?php echo ( $is_append ? 'true' : 'false' ); ?> 
+							);				
+	</script><?php	
+}
+add_action( 'wpbc_admin_show_top_notice', 'wpbc_admin_show_top_notice', 10, 3 );

@@ -187,7 +187,10 @@ add_filter( 'load_textdomain_mofile', 'wpbc_load_custom_plugin_translation_file'
 
 
 function wpbc_load_locale( $locale = '' ) { 
-               
+//debuge($locale);     
+//if ( $locale == 'en_US')
+//debuge($dfgdfg);
+
     if ( empty( $locale ) ) 
         $locale = wpbc_get_booking_locale();
 //debuge($locale);    
@@ -201,31 +204,41 @@ function wpbc_load_locale( $locale = '' ) {
 			$mofile_local_short = WPBC_PLUGIN_DIR  . '/languages/' . $domain . '-' . substr( $locale, 0 , 2 ) . '.mo';
 		}
 		
-		
+//debuge( $mofile );		
         if ( file_exists( $mofile ) ) {
                                                                             
             $plugin_rel_path = WPBC_PLUGIN_DIRNAME . '/languages'  ;
+//debuge(1,$domain, false, $plugin_rel_path )	;		
             return load_plugin_textdomain( $domain, false, $plugin_rel_path ) ;
 			
         } elseif ( file_exists( $mofile_local_short ) ) {
-            
+//debuge(2,$domain, $mofile_local_short)       ;     
 			// Direct  load of this short MO file		booking-en.mo
             return load_textdomain( $domain, $mofile_local_short ); 
+		} else {														// FixIn: 7.2.1.21
+			unload_textdomain( $domain );
 		}
     }
-    
+//debuge( 3 ) ;   
     return false;
 }
 
 
 function wpbc_get_booking_locale() {
-    
+
+//debuge( get_locale(), get_user_locale() , WPBC_LOCALE_RELOAD );    // FixIn: 7.2.1.21
     if ( defined( 'WPBC_LOCALE_RELOAD' ) ) 
         return WPBC_LOCALE_RELOAD;
-    else 
-        define( 'WPBC_LOCALE_RELOAD', get_locale() );
     
-    return get_locale();
+	if( function_exists( 'get_user_locale' ) )
+		$locale = is_admin() ? get_user_locale() : get_locale();
+	else
+		$locale = get_locale();
+        
+	define( 'WPBC_LOCALE_RELOAD', $locale );
+    
+    return $locale;
+
 }
 
 

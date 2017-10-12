@@ -807,6 +807,21 @@ class  WPBC_Settings_API_General extends WPBC_Settings_API {
                                 , 'tr_class'    => 'wpbc_advanced_js_loading_settings wpbc_is_load_js_css_on_specific_pages wpbc_sub_settings_grayed hidden_items'
                                 , 'is_demo_safe' => wpbc_is_this_demo()
                         );        
+		
+		$this->fields['hr_booking_is_show_system_debug_log'] = array( 'type' => 'hr', 'group' => 'advanced', 'tr_class' => 'wpbc_advanced_js_loading_settings wpbc_sub_settings_grayed hidden_items' );
+		//FixIn: 7.2.1.15
+        $this->fields[ 'booking_is_show_system_debug_log' ] = array(   
+                                'type'          => 'checkbox'
+                                , 'default'     => $default_options_values['booking_is_show_system_debug_log']         //'Off'            
+                                , 'title'       => __('Show system debugging log for beta features' ,'booking')
+                                , 'label'       => __('Activate this option only for testing beta features' ,'booking')
+                                , 'description' => ''
+                                , 'group'       => 'advanced'
+                                , 'tr_class'    => 'wpbc_advanced_js_loading_settings wpbc_sub_settings_grayed hidden_items'
+                                , 'is_demo_safe' => wpbc_is_this_demo()
+            );       
+
+		
         if ( wpbc_is_this_demo() ) 
             $this->fields['booking_pages_for_load_js_css_demo'] = array( 'group' => 'advanced', 'type' => 'html', 'html' => wpbc_get_warning_text_in_demo_mode(), 'cols' => 2 , 'tr_class' => 'wpbc_advanced_js_loading_settings wpbc_sub_settings_grayed hidden_items' ); 
         

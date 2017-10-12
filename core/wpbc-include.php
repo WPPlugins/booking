@@ -67,6 +67,8 @@ if ( file_exists( WPBC_PLUGIN_DIR.'/inc/_ps/personal.php' ) ){
     require_once( WPBC_PLUGIN_DIR . '/core/admin/page-email-deny.php' );        // Email - Deny - set  pending
     require_once( WPBC_PLUGIN_DIR . '/core/admin/page-email-trash.php' );       // Email - Trash
     require_once( WPBC_PLUGIN_DIR . '/core/admin/page-email-deleted.php' );     // Email - Deleted - completely  erase
+	require_once( WPBC_PLUGIN_DIR . '/core/admin/page-ics-import.php' );      // Import ICS Help Settings page			//FixIn: 8.0
+	require_once( WPBC_PLUGIN_DIR . '/core/admin/page-ics-export.php' );      // Export ICS Feeds Settings page			//FixIn: 8.0
     require_once( WPBC_PLUGIN_DIR . '/core/admin/page-import-gcal.php' );       // Import from  Google Calendar Settings page 
 }
 
@@ -88,5 +90,7 @@ require_once WPBC_PLUGIN_DIR . '/core/sync/wpbc-gcal.php';                      
 
 require_once( WPBC_PLUGIN_DIR . '/core/any/activation.php' );
 require_once( WPBC_PLUGIN_DIR . '/core/wpbc-activation.php' );
+
+require_once( WPBC_PLUGIN_DIR . '/core/wpbc-dev-api.php' );					// API for Booking Calendar integrations	//FixIn: 8.0
 
 make_bk_action( 'wpbc_loaded_php_files' );

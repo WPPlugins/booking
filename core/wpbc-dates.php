@@ -28,6 +28,13 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
  */
 function wpbc_get_insert_sql_for_dates( $dates_in_diff_formats , $is_approved_dates, $booking_id , $is_return_only_array = false) {
 
+	//FixIn: 7.2.1.9
+	$is_return_dates = false;
+	// Hook for overwriting dates saving into databse
+	$is_return_dates = apply_filters( 'wpbc_get_insert_sql_for_dates', $is_return_dates, $dates_in_diff_formats , $is_approved_dates, $booking_id, $is_return_only_array );	
+	if ( false !== $is_return_dates )
+		return $is_return_dates;
+	
     $my_dates = $dates_in_diff_formats['array'];
     
     if ( WP_BK_LAST_CHECKOUT_DAY_AVAILABLE )

@@ -22,7 +22,9 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 function wpdev_check_nonce_in_admin_panel( $action_check = 'wpbc_ajax_admin_nonce' ){    
     
     $nonce = ( isset($_REQUEST['wpbc_nonce']) ) ? $_REQUEST['wpbc_nonce'] : '';
-    
+
+	if ( '' === $nonce ) return false;	// Its was request  from  some other plugin										//FixIn: 7.2.1.10
+
     if ( ! wp_verify_nonce( $nonce, $action_check ) ) {                         // This nonce is not valid.     
         ?>
         <script type="text/javascript">
@@ -35,11 +37,12 @@ function wpdev_check_nonce_in_admin_panel( $action_check = 'wpbc_ajax_admin_nonc
         <?php
         die;                
     } 
+	return  true;																										//FixIn: 7.2.1.10
 }
 
 // Alias
 function wpbc_check_nonce_in_admin_panel( $action_check = 'wpbc_ajax_admin_nonce' ){        
-    wpdev_check_nonce_in_admin_panel( $action_check );
+    return wpdev_check_nonce_in_admin_panel( $action_check );
 }
 
 
@@ -72,8 +75,9 @@ function wpbc_check_locale_for_ajax() {
 
 function wpbc_ajax_WPBC_TIMELINE_NAV() {
     
-        // wpdev_check_nonce_in_admin_panel( $_POST['action'] );          // This line for admin panel
-        
+        // if ( ! wpdev_check_nonce_in_admin_panel( $_POST['action'] ) ) return false;  //FixIn: 7.2.1.10          // This line for admin panel
+        	
+	
         $nonce = ( isset($_REQUEST['wpbc_nonce']) ) ? $_REQUEST['wpbc_nonce'] : '';  
         if ( ! wp_verify_nonce( $nonce, $_POST['action'] ) ) {                  // This nonce is not valid.                 
             wp_die( sprintf(__('%sError!%s Request do not pass security check! Please refresh the page and try one more time.' ,'booking'),'<strong>','</strong>') );                                                         // Its prevent of showing '0' et  the end of request.
@@ -85,21 +89,21 @@ function wpbc_ajax_WPBC_TIMELINE_NAV() {
 
 function wpbc_ajax_CALCULATE_THE_COST() {
     
-        wpdev_check_nonce_in_admin_panel( $_POST['action'] );            
+        if ( ! wpdev_check_nonce_in_admin_panel( $_POST['action'] ) ) return false;  //FixIn: 7.2.1.10
         make_bk_action('wpdev_ajax_show_cost');        
 }
 
 
 function wpbc_ajax_INSERT_INTO_TABLE() {
- 
-    wpdev_check_nonce_in_admin_panel( $_POST['action'] );            
+	if ( ! wpdev_check_nonce_in_admin_panel( $_POST['action'] ) ) return false;  //FixIn: 7.2.1.10
+           
     wpdev_bk_insert_new_booking();        
 }
 
 
 function wpbc_ajax_UPDATE_READ_UNREAD () {
 
-    wpdev_check_nonce_in_admin_panel();
+    if ( ! wpdev_check_nonce_in_admin_panel() ) return false;  //FixIn: 7.2.1.10
     
     make_bk_action('check_multiuser_params_for_client_side_by_user_id', $_POST['user_id'] );
 
@@ -138,7 +142,8 @@ function wpbc_ajax_UPDATE_APPROVE() {
                     
     global $wpdb;
     
-    wpdev_check_nonce_in_admin_panel();
+    if ( ! wpdev_check_nonce_in_admin_panel() ) return false;  //FixIn: 7.2.1.10
+	
     make_bk_action('check_multiuser_params_for_client_side_by_user_id', $_POST['user_id'] );
 
     // Approve or Reject
@@ -206,7 +211,8 @@ function wpbc_ajax_UPDATE_APPROVE() {
 function wpbc_ajax_TRASH_RESTORE() {
     global $wpdb;
     
-    wpdev_check_nonce_in_admin_panel();
+    if ( ! wpdev_check_nonce_in_admin_panel() ) return false;  //FixIn: 7.2.1.10
+	
     make_bk_action('check_multiuser_params_for_client_side_by_user_id', $_POST['user_id'] );
 
     $booking_id = $_POST[ "booking_id" ];         // Booking ID
@@ -276,7 +282,8 @@ function wpbc_ajax_DELETE_APPROVE() {
         
     global $wpdb;
     
-    wpdev_check_nonce_in_admin_panel();
+    if ( ! wpdev_check_nonce_in_admin_panel() ) return false;  //FixIn: 7.2.1.10
+	
     make_bk_action('check_multiuser_params_for_client_side_by_user_id', $_POST['user_id'] );
 
     $booking_id = $_POST[ "booking_id" ];         // Booking ID
@@ -328,7 +335,8 @@ function wpbc_ajax_DELETE_APPROVE() {
 
 function wpbc_ajax_DELETE_BY_VISITOR() {
         
-    wpdev_check_nonce_in_admin_panel( $_POST['action'] );            
+    if ( ! wpdev_check_nonce_in_admin_panel( $_POST['action'] ) ) return false;  //FixIn: 7.2.1.10
+	
     make_bk_action('wpdev_delete_booking_by_visitor');
         
 }
@@ -336,14 +344,16 @@ function wpbc_ajax_DELETE_BY_VISITOR() {
 
 function wpbc_ajax_SAVE_BK_COST() {
         
-    wpdev_check_nonce_in_admin_panel();
+    if ( ! wpdev_check_nonce_in_admin_panel() ) return false;  //FixIn: 7.2.1.10
+	
     make_bk_action('wpdev_save_bk_cost');        
 }
 
 
 function wpbc_ajax_SEND_PAYMENT_REQUEST() {
         
-    wpdev_check_nonce_in_admin_panel();
+    if ( ! wpdev_check_nonce_in_admin_panel() ) return false;  //FixIn: 7.2.1.10
+	
     make_bk_action('check_multiuser_params_for_client_side_by_user_id', $_POST['user_id'] );    //FixIn: 5.4.5.6
     make_bk_action('wpdev_send_payment_request');
 }
@@ -351,35 +361,36 @@ function wpbc_ajax_SEND_PAYMENT_REQUEST() {
 
 function wpbc_ajax_CHANGE_PAYMENT_STATUS() {
         
-    wpdev_check_nonce_in_admin_panel();
+    if ( ! wpdev_check_nonce_in_admin_panel() ) return false;  //FixIn: 7.2.1.10
+	
     make_bk_action('wpdev_change_payment_status');
 }
 
 
 function wpbc_ajax_UPDATE_BK_RESOURCE_4_BOOKING() {
         
-    wpdev_check_nonce_in_admin_panel();
+    if ( ! wpdev_check_nonce_in_admin_panel() ) return false;  //FixIn: 7.2.1.10
     make_bk_action('wpdev_updating_bk_resource_of_booking');         
 }
 
 
 //FixIn:5.4.5.1
 function wpbc_ajax_DUPLICATE_BOOKING_TO_OTHER_RESOURCE() {
-    wpdev_check_nonce_in_admin_panel();
+    if ( ! wpdev_check_nonce_in_admin_panel() ) return false;  //FixIn: 7.2.1.10
     make_bk_action('wpbc_duplicate_booking_to_other_resource');         
 }
 
 
 function wpbc_ajax_UPDATE_REMARK() {
         
-    wpdev_check_nonce_in_admin_panel();
+    if ( ! wpdev_check_nonce_in_admin_panel() ) return false;  //FixIn: 7.2.1.10
     make_bk_action('wpdev_updating_remark');
 }
 
 
 function wpbc_ajax_DELETE_BK_FORM() {
         
-    wpdev_check_nonce_in_admin_panel();
+    if ( ! wpdev_check_nonce_in_admin_panel() ) return false;  //FixIn: 7.2.1.10
     make_bk_action('check_multiuser_params_for_client_side_by_user_id', $_POST['user_id'] );
     make_bk_action('wpbc_make_delete_custom_booking_form');          
 }
@@ -387,19 +398,21 @@ function wpbc_ajax_DELETE_BK_FORM() {
 
 function wpbc_ajax_USER_SAVE_WINDOW_STATE() {
         
-//    wpdev_check_nonce_in_admin_panel();
+//    if ( ! wpdev_check_nonce_in_admin_panel() ) return false;  //FixIn: 7.2.1.10
 //    update_user_option($_POST['user_id'],'booking_win_' . $_POST['window'] ,$_POST['is_closed']);
     
-    wpbc_check_nonce_in_admin_panel();
+	if ( ! wpbc_check_nonce_in_admin_panel() ) return false;
+
     update_user_option( (int) $_POST['user_id'], 'booking_win_' . esc_attr( $_POST['window'] ) , (int) $_POST['is_closed'] );
     
+	wp_send_json_success();				//FixIn: 7.2.1.10.2	//Fix "400 Bad Request" error showing. At some situations,  if Ajax request  does not return anything,  its will  generate an issue
 }
 
 
 /** Save Custom User Data */
 function wpbc_ajax_USER_SAVE_CUSTOM_DATA() {
             
-    wpbc_check_nonce_in_admin_panel();
+    if ( ! wpbc_check_nonce_in_admin_panel() ) return false;
     /*  Exmaple of $_POST:
         [data_name] => add_booking_calendar_options
         [data_value] => calendar_months_count=1&calendar_months_num_in_1_row=1&calendar_width=500px&calendar_cell_height
@@ -440,53 +453,54 @@ function wpbc_ajax_USER_SAVE_CUSTOM_DATA() {
 
 function wpbc_ajax_BOOKING_SEARCH() {
         
-    wpdev_check_nonce_in_admin_panel( $_POST['action'] );      
+    if ( ! wpdev_check_nonce_in_admin_panel( $_POST['action'] ) ) return false;  //FixIn: 7.2.1.10
+	
     make_bk_action('wpdev_ajax_booking_search');        
 }
 
 
 function wpbc_ajax_CHECK_BK_NEWS() {
         
-    wpdev_check_nonce_in_admin_panel();
+    if ( ! wpdev_check_nonce_in_admin_panel() ) return false;  //FixIn: 7.2.1.10
     wpdev_ajax_check_bk_news();
 }
 
 
 function wpbc_ajax_CHECK_BK_FEATURES() {
         
-    wpdev_check_nonce_in_admin_panel();
+    if ( ! wpdev_check_nonce_in_admin_panel() ) return false;  //FixIn: 7.2.1.10
     wpdev_ajax_check_bk_news('info/features/');
 }
 
 
 function wpbc_ajax_CHECK_BK_VERSION() {
     
-    wpdev_check_nonce_in_admin_panel();
+    if ( ! wpdev_check_nonce_in_admin_panel() ) return false;  //FixIn: 7.2.1.10
     wpdev_ajax_check_bk_version();
 }
 
 
 function wpbc_ajax_SAVE_BK_LISTING_FILTER() {
     
-    wpdev_check_nonce_in_admin_panel();
+    if ( ! wpdev_check_nonce_in_admin_panel() ) return false;  //FixIn: 7.2.1.10
     make_bk_action('wpdev_ajax_save_bk_listing_filter');
 }
 
 
 function wpbc_ajax_DELETE_BK_LISTING_FILTER() {
-    wpdev_check_nonce_in_admin_panel();
+    if ( ! wpdev_check_nonce_in_admin_panel() ) return false;  //FixIn: 7.2.1.10
     make_bk_action('wpdev_ajax_delete_bk_listing_filter');
 }
 
 
 function wpbc_ajax_EXPORT_BOOKINGS_TO_CSV() {
-    wpdev_check_nonce_in_admin_panel();
+    if ( ! wpdev_check_nonce_in_admin_panel() ) return false;  //FixIn: 7.2.1.10
     make_bk_action('wpdev_ajax_export_bookings_to_csv');
 }
 
 
 function wpbc_ajax_WPBC_IMPORT_GCAL_EVENTS() {
-    wpdev_check_nonce_in_admin_panel();
+    if ( ! wpdev_check_nonce_in_admin_panel() ) return false;  //FixIn: 7.2.1.10
     make_bk_action('check_multiuser_params_for_client_side_by_user_id', $_POST['user_id'] );
     make_bk_action('wpbc_import_gcal_events');    
 }
@@ -525,6 +539,8 @@ if (  is_admin() && ( defined( 'DOING_AJAX' ) ) && ( DOING_AJAX )  ) {
                             ,'DELETE_BK_LISTING_FILTER'     => 'admin'
                             ,'EXPORT_BOOKINGS_TO_CSV'       => 'admin'
                             ,'WPBC_IMPORT_GCAL_EVENTS'      => 'admin'          // Version:5.2
+							
+							, 'WPBC_IMPORT_ICS_URL'			=> 'admin'			// FixIn: 7.3
                          );
           
     $actions_list = apply_filters( 'wpbc_ajax_action_list', $actions_list );
@@ -539,5 +555,5 @@ if (  is_admin() && ( defined( 'DOING_AJAX' ) ) && ( DOING_AJAX )  ) {
             if ( ( $action_where == 'both' ) || ( $action_where == 'client' ) ) 
                 add_action( 'wp_ajax_nopriv_' . $action_name, 'wpbc_ajax_' . $action_name);      // Client         (not logged in)        
         }
-    }    
+    }  
 } 

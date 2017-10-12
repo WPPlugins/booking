@@ -341,6 +341,7 @@ class WPBC_Timeline {
 
         // Get booking data
         $bk_listing = wpbc_get_bookings_objects( $args );   
+		
         $this->bookings = $bk_listing['bookings'];
         $this->booking_types = $bk_listing['resources'];
 
@@ -388,7 +389,7 @@ class WPBC_Timeline {
     }
     
     
-    public function client_navigation( $param ) {
+    public function client_navigation( $param ) {		
         ?>
         <script type="text/javascript">
             wpbc_timeline_obj["<?php echo  $this->html_client_id; ?>"] = {     
@@ -406,6 +407,7 @@ class WPBC_Timeline {
                                       , 'wh_trash': "<?php          echo esc_js( $this->request_args['wh_trash'] ); ?>"
                                       , 'limit_hours': "<?php           echo esc_js( $this->request_args['limit_hours'] ); ?>"                // FixIn: 7.0.1.14
                                       , 'only_booked_resources': "<?php echo esc_js( $this->request_args['only_booked_resources'] ); ?>"      // FixIn: 7.0.1.51
+									  , 'options': '<?php echo  maybe_serialize( $this->options ) ; ?>'			// FixIn: 7.2.1.14
                                     };
         </script>
         <div class="wpbc_tl_nav">
@@ -663,7 +665,7 @@ class WPBC_Timeline {
                                 );    
      */
     public function define_request_view_params_from_params( $param ) {
-        
+        //debuge(  $param , $this->options , maybe_unserialize( wp_unslash( $param['options'] ) ) );die;
         if ( isset( $param['wh_booking_type'] ) )    $this->request_args['wh_booking_type'] = $param['wh_booking_type'];          // Used once for comma seperated resources only.            
         
         if (  ( isset( $param['wh_booking_type'] ) ) && ( strpos( $param['wh_booking_type'], ',' ) !== false )  ) 
@@ -675,8 +677,10 @@ class WPBC_Timeline {
         if ( isset( $param['wh_trash'] ) )           $this->request_args['wh_trash'] = $param['wh_trash'];
         if ( isset( $param['limit_hours'] ) )        $this->request_args['limit_hours'] = $param['limit_hours'];                                // FixIn: 7.0.1.14
         if ( isset( $param['only_booked_resources'] ) )  $this->request_args['only_booked_resources'] = $param['only_booked_resources'];        // FixIn: 7.0.1.14        
-        
-                
+		if ( ( empty( $this->options ) ) && ( isset( $param['options'] ) )  ) {
+			$this->options = maybe_unserialize( wp_unslash( $param['options'] ) );        // FixIn: 7.2.1.14
+        }
+			
     }
     
 
@@ -1460,10 +1464,11 @@ class WPBC_Timeline {
                                 else 
                                     $is_trash = false;
                                 
+								$is_blank_bookings = false;														//FixIn: 7.2.1.8
                                 if ( ! empty( $previous_booking_id ) ) {                                        //FixIn: 7.0.1.40
                                     if (    ( isset($bookings[$previous_booking_id]->form_data['email']) ) 
                                          && ( $bookings[$previous_booking_id]->form_data['email'] == 'admin@blank.com' )
-                                        )  $is_trash = true;
+                                        )  $is_blank_bookings = true;
                                 }
 
                                 $css_class_additional = apply_filters( 'wpbc_timeline_booking_header_css', '', $previous_booking_id, $bookings );           //FixIn: 7.0.1.41
@@ -1473,7 +1478,8 @@ class WPBC_Timeline {
                                                     . ' time_hour' . ($tt * $tm) 
                                                     . '  wpbc_time_in_days_num_' . $view_days_num 
                                                     . ' ' . ( $is_bk ? 'time_booked_in_day' : '' ) 
-                                                    . ' ' . ( $is_trash? ' booking_trash ': '')                 //FixIn:6.1.1.10    
+                                                    . ' ' . ( $is_trash ? ' booking_trash ': '')						//FixIn:6.1.1.10    
+                                                    . ' ' . ( $is_blank_bookings ? ' booking_blank ': '')               //FixIn: 7.2.1.8
                                                     . ' ' . ( $is_approved ? 'approved' : '' ) 
                                                     . ' ' . $css_class_additional
                                                     . '">' 
@@ -1931,9 +1937,10 @@ class WPBC_Timeline {
                                             if ( $this->is_frontend ) {
 
                                                 if ( ( isset( $this->options['resource_link'] ) ) && ( isset( $this->options['resource_link'][ $resource_value->booking_type_id ] ) ) ){        //FixIn: 7.0.1.50
-                                                    ?><a href="<?php echo $this->options['resource_link'][ $resource_value->booking_type_id ]; ?>" /><?php 
+                                                    
+													?><a href="<?php echo $this->options['resource_link'][ $resource_value->booking_type_id ]; ?>" ><?php //FixIn: 7.2.1.14
                                                 }
-                                                
+												
                                                 echo apply_bk_filter('wpdev_check_for_active_language', $resource_value->title );       //FixIn: 7.0.1.11
                                                 
                                                 if ( ( isset( $this->options['resource_link'] ) ) && ( isset( $this->options['resource_link'][ $resource_value->booking_type_id ] ) ) ){        //FixIn: 7.0.1.50  
@@ -1941,7 +1948,7 @@ class WPBC_Timeline {
                                                 }
                                             } else {
                                             ?><a href="<?php echo $bk_admin_url . '&wh_booking_type=' . $bk_resources_id[$d_inc]; ?>" /><?php 
-                                                echo apply_bk_filter('wpdev_check_for_active_language', $resource_value->title ); 
+                                                echo apply_bk_filter('wpdev_check_for_active_language', $resource_value->title ); 												
                                             ?></a><?php 
                                             }
                                   ?></div><?php
@@ -2251,7 +2258,7 @@ function wpbc_ajax_timeline() {
     $timeline = new WPBC_Timeline();
 
     $html_client_id = $timeline->ajax_init( $attr );                            // Define arameters and get bookings
-            
+//debuge($timeline->options);            
     
     //echo '<div class="wpbc_timeline_ajax_replace">';                          // Replace content of this container
         $timeline->show_timeline();

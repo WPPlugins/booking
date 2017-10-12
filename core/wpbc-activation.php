@@ -887,6 +887,10 @@ function wpbc_get_default_options( $option_name = '', $is_get_multiuser_general_
     $default_options['booking_is_not_load_bs_script_in_admin'] = 'Off';
  $mu_option4delete[]='booking_is_not_load_bs_script_in_admin';
     $default_options['booking_is_load_js_css_on_specific_pages'] = 'Off';
+//FixIn: 7.2.1.15	
+ $mu_option4delete[]='booking_is_show_system_debug_log';
+    $default_options['booking_is_show_system_debug_log'] = 'Off';
+	
  $mu_option4delete[]='booking_is_load_js_css_on_specific_pages';
     $default_options['booking_pages_for_load_js_css'] = '';
  $mu_option4delete[]='booking_pages_for_load_js_css';
