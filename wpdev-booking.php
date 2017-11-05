@@ -3,11 +3,11 @@
 Plugin Name: Booking Calendar
 Plugin URI: http://wpbookingcalendar.com/demo/
 Description: Online reservation and availability checking service for your site.
-Author: wpdevelop
+Author: wpdevelop, oplugins
 Author URI: http://wpbookingcalendar.com/
 Text Domain: booking 
 Domain Path: /languages/
-Version: 8.0
+Version: 8.0.1
 */
 
 /*  Copyright 2009 - 2016  www.wpbookingcalendar.com  (email: info@wpbookingcalendar.com),

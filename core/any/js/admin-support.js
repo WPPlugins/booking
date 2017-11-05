@@ -108,7 +108,11 @@ function wpbc_admin_show_message_processing( message_type ){
  * @param {bool} is_append (default true) - append notice instead of replacing
  * @returns {undefined}
  */
-function wpbc_admin_show_message( message, m_type, m_delay, is_append = true ){                     //FixIn: 7.2.1.16
+function wpbc_admin_show_message( message, m_type, m_delay, is_append ){                     //FixIn: 7.2.1.16
+
+	if ( is_append === undefined) {                                             //FixIn: 8.0.1.100
+		is_append = true;
+	}
 
     var alert_class = 'notice ';                                                //'alert ';
     if (m_type == 'error')      alert_class += 'notice-error ';                 //'alert-danger '; 

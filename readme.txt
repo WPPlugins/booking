@@ -1,11 +1,11 @@
 ﻿=== Booking Calendar ===
-Contributors: wpdevelop
+Contributors: wpdevelop, oplugins
 Donate link: http://wpbookingcalendar.com/buy/
 Tags: booking calendar, availability calendar, ical, booking system, booking form, reservation, events, appointment, availability, schedule, calendar, contact form
 Requires at least: 4.0
 Requires PHP: 5.2.4
 Tested up to: 4.8
-Stable tag: 8.0
+Stable tag: 8.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -207,6 +207,11 @@ Please, fill free for suggesting [new ideas](http://wpbookingcalendar.com/ideas/
 12. **Timeline**. Glance booking checking for a year (3 months or month), at front-end side of your website.
 
 == Changelog ==
+= 8.0.1 =
+- Changes in **all** versions:
+    * **Fix** issue of not ability to approve / decline bookings in Safari browser (8.0.1.100)
+    * **Fix** Set url escaping by default in wpbc_get_params_in_url (8.0.1.101)
+
 = 8.0 =
 - Changes in **all** versions:
     * **New** **Sync bookings** between different sources easily via .ics feeds

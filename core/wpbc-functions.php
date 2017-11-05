@@ -1957,7 +1957,7 @@ add_bk_filter('wpbc_get_user_ip', 'wpbc_get_user_ip');
  * @param type $only_these_parameters
  * @return type
  */
-function wpbc_get_params_in_url( $page_param , $exclude_params = array(), $only_these_parameters = false, $is_escape_url = false, $only_get = false ){
+function wpbc_get_params_in_url( $page_param , $exclude_params = array(), $only_these_parameters = false, $is_escape_url = true, $only_get = false ){
 
     $exclude_params[] = 'page';
     $exclude_params[] = 'post_type';
