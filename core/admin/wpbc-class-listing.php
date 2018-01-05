@@ -35,7 +35,8 @@ class WPBC_Booking_Listing_Table {
     }
 
     
-    /** Get URL  for specific menu
+    /**
+	 * Get URL  for specific menu
      * 
      * @param sting $url    - 'listing' | 'add' | 'resources' | 'settings' | 'request'
      * @return string       - url
@@ -148,7 +149,8 @@ class WPBC_Booking_Listing_Table {
     }
     
     
-    /** Show Listing Rows
+    /**
+	 * Show Listing Rows
      * 
      * @param boolean $is_free
      */
@@ -281,7 +283,8 @@ class WPBC_Booking_Listing_Table {
     }
     
     
-    /** Show 1 Listing Row
+    /**
+	 * Show 1 Listing Row
      * 
      * @param array $row_data - Array of data to  show
      * @param boolean $is_free 
@@ -319,7 +322,7 @@ class WPBC_Booking_Listing_Table {
                     </div><?php 
                     
                     // Labels
-                  ?><div class="wpbc-no-margin col-sm-<?php echo $is_free ? '6' : '7'; ?> col-xs-10 text-left field-labels booking-labels wpbc_column_3" >
+                  ?><div class="wpbc-no-margin col-sm-<?php echo $is_free ? '6' : '8'; ?> col-xs-10 text-left field-labels booking-labels wpbc_column_3" >	<?php // FixIn: 8.0.2.5    $is_free ? '6' : '7' ?>
                         <?php make_bk_action('wpbc_booking_listing_show_label_resource', $row_data['resource_name'], $this->url['request'] .'&wh_booking_type='. $row_data['resource'] );  ?>
                         <span class="label label-default label-pending <?php if ($row_data['is_approved']) echo ' hidden_items '; ?> "><?php _e('Pending' ,'booking'); ?></span>
                         <span class="label label-default label-approved <?php if (! $row_data['is_approved']) echo ' hidden_items '; ?>"><?php _e('Approved' ,'booking'); ?></span>

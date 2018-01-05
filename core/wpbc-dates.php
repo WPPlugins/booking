@@ -19,7 +19,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 ////////////////////////////////////////////////////////////////////////////////
 
 
-/** Get SQL for inserttion Dates into DB
+/**
+	 * Get SQL for inserttion Dates into DB
  * 
  * @param type $dates_in_diff_formats
  * @param type $is_approved_dates
@@ -108,7 +109,8 @@ function wpbc_get_insert_sql_for_dates( $dates_in_diff_formats , $is_approved_da
 }
 
 
-/** Get the dates in different formats
+/**
+	 * Get the dates in different formats
  * 
  * @param type $str_dates__dd_mm_yyyy
  * @param type $booking_type
@@ -174,7 +176,8 @@ function wpbc_get_dates_in_diff_formats( $str_dates__dd_mm_yyyy, $booking_type, 
 }
 
 
-/** Get Times from booking Form, if these times fields exist
+/**
+	 * Get Times from booking Form, if these times fields exist
  * 
  * @param type $booking_form_data
  * @param type $booking_type
@@ -187,8 +190,9 @@ function wpbc_get_times_in_form( $booking_form_data, $booking_type ){
 
     $is_time_exist = false;
 
-    if ( ! class_exists('wpdev_bk_biz_s') )         
-        return $is_time_exist;
+    //if ( false )                                                                                                        //FixIn: 8.0.1.4        //Fix: TimeFree
+        if ( ! class_exists('wpdev_bk_biz_s') )
+            return $is_time_exist;
 
     $start_time = $end_time = '00:00:00';
 
@@ -291,7 +295,8 @@ function wpbc_get_times_in_form( $booking_form_data, $booking_type ){
 }    
 
  
-/** Change Dates format from  SQL Dates to predefined settings  Date/Time format
+/**
+	 * Change Dates format from  SQL Dates to predefined settings  Date/Time format
  * 
  * @param string $dates_in_sql_format - '2015-02-29 00:00:00, 2015-02-30 00:00:00'
  * @return string - Formated Dates to show for visitor
@@ -332,7 +337,8 @@ function wpbc_change_dates_format( $dates_in_sql_format ) {
 }
 
 
-/** Get dates from DB of specific booking
+/**
+	 * Get dates from DB of specific booking
  * 
  * @global type $wpdb
  * @param type $booking_id_str - booking ID
@@ -367,7 +373,8 @@ function wpbc_get_str_sql_dates_in_booking( $booking_id_str ) {
 }
 
 
-/** Get Time in 24 hours (military) format,  from  possible AM/PM format
+/**
+	 * Get Time in 24 hours (military) format,  from  possible AM/PM format
  * 
  * @param string $time_str  - '01:20 PM'
  * @return string           - '13:20'
@@ -400,7 +407,8 @@ function wpbc_get_time_in_24_hours_format( $time_str ) {
 }
 
 
-/** Get number of days between 2 dates (dates in mySQL format)
+/**
+	 * Get number of days between 2 dates (dates in mySQL format)
  * 
  * @param string $day1 - Day  in MySQL format
  * @param string $day2 - Day  in MySQL format
@@ -412,7 +420,8 @@ function wpbc_get_difference_in_days( $day1, $day2 ) {
 }
 
 
-/** Get Sorted Days array in SQL format
+/**
+	 * Get Sorted Days array in SQL format
  * 
  * @param string $booking_days - comma separated dates: 06.04.2015, 05.04.2015, 07.04.2015, 08.04.2015, 26.03.2015, 09.04.2015, 27.03.2015
  * @return array - sorted dates array
@@ -444,7 +453,8 @@ function wpbc_get_sorted_days_array( $booking_days ) {
 }
 
 
-/** Get Dates in Comma seperated format, based on start and end dates.
+/**
+	 * Get Dates in Comma seperated format, based on start and end dates.
  * 
  * @param string $date_str_from - start date: 06.04.2015
  * @param string $date_str_to   - end date:   08.04.2015 
@@ -474,7 +484,8 @@ function wpbc_get_comma_seprated_dates_from_to_day( $date_str_from, $date_str_to
 }
 
 
-/** Get dates array based on start and end dates.
+/**
+	 * Get dates array based on start and end dates.
  * 
  * @param string $sStartDate - start date: 2015-04-06
  * @param string $sEndDate   - end date:   2015-04-08 
@@ -509,7 +520,8 @@ function wpbc_get_dates_array_from_start_end_days( $sStartDate, $sEndDate ){
 }
 
 
-/** Check if nowday is tommorow from previosday
+/**
+	 * Check if nowday is tommorow from previosday
  * 
  * @param string $nowday        : 2015-02-29
  * @param string $previosday    : 2015-02-30
@@ -537,7 +549,8 @@ function wpbc_is_next_day( $nowday, $previosday ) {
 }
 
 
-/** Get tommorow day from  input value
+/**
+	 * Get tommorow day from  input value
  * 
  * @param string $nowday    : 2015-02-29
  * @return int              : Unix timestamp for a date like this 2015-02-30
@@ -551,7 +564,8 @@ function wpbc_get_tommorow_day( $nowday ){
 }
 
 
-/** Check if this date is today day
+/**
+	 * Check if this date is today day
  * 
  * @param string $some_day  : '2015-05-29'
  * @return boolean          : true | false
@@ -566,7 +580,8 @@ function wpbc_is_today_date( $some_day ) {
 }
 
 
-/** Get days in short format view
+/**
+	 * Get days in short format view
  * 
  * @param string $days        Dates: 15.05.2015, 16.05.2015, 17.05.2015
  * @return string           Dates in format: 15.05.2015 - 17.05.2015
@@ -611,7 +626,8 @@ function wpbc_get_dates_short_format( $days ) {                                 
 
 
 
-/** Change date / time format
+/**
+	 * Change date / time format
  * 
  * @param string $dt        - MySQL Date - '2015-11-21 00:00:00'
  * @param type $date_format - Optional. Date format
@@ -638,7 +654,8 @@ function wpbc_get_date_in_correct_format( $dt, $date_format = false, $time_forma
 }
 
 
-/** Get SHORT Dates showing data 
+/**
+	 * Get SHORT Dates showing data
  * 
  * @param array $bk_dates_short - Array  of dates
  * @param bool $is_approved     - is dates approved or not
@@ -684,7 +701,8 @@ function wpbc_get_short_dates_formated_to_show( $bk_dates_short, $is_approved = 
     return $short_dates_content;    
 }
 
-/** Get Wide Dates showing data 
+/**
+	 * Get Wide Dates showing data
  * 
  * @param array $bk_dates       - Array of dates Objects
  * @param bool $is_approved     - is dates approved or not

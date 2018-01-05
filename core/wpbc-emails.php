@@ -135,7 +135,8 @@ function wpbc_check_for_several_emails_in_form( $mail_recipients, $formdata, $bk
 //  N E W  /////////////////////////////////////////////////////////////////////
 
 
-/** Parse email and get Parts of Email - Name and Email
+/** 
+	 * Parse email and get Parts of Email - Name and Email
  * 
  * @param string $email
  * @return array [email] => beta@wpbookingcalendar.com
@@ -235,10 +236,21 @@ function wpbc_get_email_help_shortcodes( $skip_shortcodes = array() , $email_exa
         $fields[] = sprintf(__('%s - inserting IP address of the user who made this action ' ,'booking'),'<code>[remote_ip]</code>');
         $fields[] = sprintf(__('%s - inserting contents of the User-Agent: header from the current request, if there is one ' ,'booking'),'<code>[user_agent]</code>');
         $fields[] = sprintf(__('%s - inserting address of the page (if any), where visitor make this action ' ,'booking'),'<code>[request_url]</code>');
-        $fields[] = sprintf(__('%s - inserting date of this action ' ,'booking'),'<code>[current_date]</code>');
         $fields[] = sprintf(__('%s - inserting time of this action ' ,'booking'),'<code>[current_time]</code>');
     }
-    
+
+    $fields[] = sprintf(__('%s - inserting date of this action ' ,'booking'),'<code>[current_date]</code>');
+
+    $fields[] = sprintf(__('%s - inserting modification date of booking ' ,'booking'),'<code>[modification_date]</code>');
+    $fields[] = sprintf(__('%s - inserting modification date of booking ' ,'booking'),'<code>[modification_year]</code>');
+    $fields[] = sprintf(__('%s - inserting modification date of booking ' ,'booking'),'<code>[modification_month]</code>');
+    $fields[] = sprintf(__('%s - inserting modification date of booking ' ,'booking'),'<code>[modification_day]</code>');
+    $fields[] = sprintf(__('%s - inserting modification date of booking ' ,'booking'),'<code>[modification_hour]</code>');
+    $fields[] = sprintf(__('%s - inserting modification date of booking ' ,'booking'),'<code>[modification_minutes]</code>');
+    $fields[] = sprintf(__('%s - inserting modification date of booking ' ,'booking'),'<code>[modification_seconds]</code>');
+
+
+
     // [moderatelink]
     if ( ! in_array( 'moderatelink', $skip_shortcodes ) ) {
         $fields[] = sprintf(__('%s - inserting moderate link of new booking ' ,'booking'),'<code>[moderatelink]</code>');
@@ -285,7 +297,8 @@ function wpbc_get_email_help_shortcodes( $skip_shortcodes = array() , $email_exa
 }
 
 
-/** Check  Email  subject  about Language sections
+/** 
+	 * Check  Email  subject  about Language sections
  * 
  * @param string $subject
  * @param string $email_id
@@ -300,7 +313,8 @@ function wpbc_email_api_get_subject_before( $subject, $email_id ) {
 add_filter( 'wpbc_email_api_get_subject_before', 'wpbc_email_api_get_subject_before', 10, 2 );    // Hook fire in api-email.php
 
 
-/** Check  Email  sections content  about Language sections
+/** 
+	 * Check  Email  sections content  about Language sections
  * 
  * @param array $fields_values - list  of params to  parse: 'content', 'header_content', 'footer_content' for different languges, etc ....
  * @param string $email_id - Email ID
@@ -325,7 +339,8 @@ function wpbc_email_api_get_content_before( $fields_values, $email_id , $email_t
 add_filter( 'wpbc_email_api_get_content_before', 'wpbc_email_api_get_content_before', 10, 3 );    // Hook fire in api-email.php
 
 
-/** Modify email  content,  if needed. - In HTML mail content,  make links clickable.
+/** 
+	 * Modify email  content,  if needed. - In HTML mail content,  make links clickable.
  * 
  * @param array $email_content - content of Email
  * @param string $email_id - Email ID
@@ -341,7 +356,8 @@ function wpbc_email_api_get_content_after( $email_content, $email_id , $email_ty
 add_filter( 'wpbc_email_api_get_content_after', 'wpbc_email_api_get_content_after', 10, 3 );    // Hook fire in api-email.php
 
 
-/** Check  Email  Headers  -  in New Booking Email (to admin) set Reply-To header to visitor email.
+/** 
+	 * Check  Email  Headers  -  in New Booking Email (to admin) set Reply-To header to visitor email.
  * 
  * @param string $headers
  * @param string $email_id - Email ID
@@ -385,7 +401,8 @@ function wpbc_email_api_get_headers_after( $mail_headers, $email_id , $fields_va
 add_filter( 'wpbc_email_api_get_headers_after', 'wpbc_email_api_get_headers_after', 10, 5 );    // Hook fire in api-email.php
 
 
-/** Check if we can send Email - block  sending in live demos
+/** 
+	 * Check if we can send Email - block  sending in live demos
  * 
  * @param bool $is_send_email 
  * @param string $email_id
@@ -402,7 +419,8 @@ function wpbc_email_api_is_allow_send( $is_send_email, $email_id, $fields_values
 add_filter( 'wpbc_email_api_is_allow_send', 'wpbc_email_api_is_allow_send', 10, 3 );    // Hook fire in api-email.php
 
 
-/** Show warning about not sending emails,  and reason about this.
+/** 
+	 * Show warning about not sending emails,  and reason about this.
  * 
  * @param object $wp_error_object     - WP Error object
  * @param string $error_description   - Description

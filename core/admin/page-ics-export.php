@@ -17,7 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 
 //FixIn: 8.0
 
-/** Show Content
+/**
+	 * Show Content
  *  Update Content
  *  Define Slug
  *  Define where to show
@@ -163,7 +164,7 @@ class WPBC_Page_SettingsExportFeeds extends WPBC_Page_Structure {
 					wpbc_ics_import_export__show_help_info( false );
 
 				wpbc_close_meta_box_section();
-			?></div<?php
+			?></span><?php
 
 		} else {						// Exist 
 		
@@ -187,6 +188,11 @@ class WPBC_Page_SettingsExportFeeds extends WPBC_Page_Structure {
 					?><input type="hidden" name="is_form_sbmitted_<?php echo $submit_form_name; ?>" id="is_form_sbmitted_<?php echo $submit_form_name; ?>" value="1" /><?php    
 					?>
 					<div class="clear" style="margin-top:10px;"></div>
+					<?php
+	            		// Add hidden input SEARCH KEY field into  main form, if previosly was searching by ID or Title
+						if ( class_exists('wpdev_bk_personal') )
+	            			wpbc_hidden_search_by_id_field_in_main_form( array( 'search_get_key' => 'wh_resource_id' ) );													//FixIn: 8.0.1.12
+					?>
 					<div id="wpbc_resources_link" class="clear"></div>
 					<?php  if ( class_exists('wpdev_bk_personal') ) {  ?>
 					<div id="wpbc_resource_table_gcal_id" class="wpbc_settings_row wpbc_settings_row_rightNO"><?php 
@@ -235,7 +241,7 @@ class WPBC_Page_SettingsExportFeeds extends WPBC_Page_Structure {
     }
 
 
-    /** Save Chanages */  
+    /** Save Chanages */
     public function update() {
 
         if ( function_exists( 'wpbc_export_feeds__update') )
@@ -314,7 +320,8 @@ class WPBC_Page_SettingsExportFeeds extends WPBC_Page_Structure {
     
     
     
-    /**     Add Custon JavaScript - for some specific settings options
+    /**
+	 * Add Custon JavaScript - for some specific settings options
      *      Executed After post content, after initial definition of settings,  and possible definition after POST request.
      * 
      * @param type $menu_slug
@@ -447,7 +454,8 @@ function wpbc_export_ics_feed__table() {
 }
 
 
-/** Save changes to  URL in Free version
+/**
+	 * Save changes to  URL in Free version
  * 
  * @return string - validated value
  */

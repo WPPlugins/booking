@@ -17,7 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 class  WPBC_Settings_API_General extends WPBC_Settings_API {
     
 
-    /**  Override Settings API Constructor
+    /**
+	 * Override Settings API Constructor
      *   During creation,  system try to load values from DB, if exist.
      * 
      *  @param type $id - of Settings
@@ -231,7 +232,26 @@ class  WPBC_Settings_API_General extends WPBC_Settings_API {
         
         
         // <editor-fold     defaultstate="collapsed"                        desc=" F o r m    S e c t i o n "  >
-        
+
+
+        //  Start Day of the week  /////////////////////////////////////////////
+		/*
+	    if ( ! class_exists('wpdev_bk_personal') )
+		    $this->fields['booking_form_structure_type'] = array(
+                                    'type'          => 'select'
+                                    , 'default' => $default_options_values['booking_form_structure_type']                   // '2'
+                                    // , 'value' => false
+                                    , 'title'       => __('Booking form structure', 'booking')
+                                    , 'description' => __('Select how to show your booking form.' ,'booking')
+		                            , 'description_tag' => 'p'
+                                    , 'options'     => array(
+                                                              'vertical' => __('Form under calendar' ,'booking')
+                                                            , 'form_right' => __('Form at right side of calendar' ,'booking')
+                                                            )
+                                    , 'group'       => 'form'
+                            );
+		*/
+
         $this->fields['booking_is_use_captcha'] = array(   
                                 'type'          => 'checkbox'
                                 , 'default'     => $default_options_values['booking_is_use_captcha']           //'Off'            
@@ -931,9 +951,9 @@ class  WPBC_Settings_API_General extends WPBC_Settings_API {
                                     , 'group'       => 'permissions'
                                     , 'is_demo_safe' => wpbc_is_this_demo()
                             );
-        $this->fields['booking_user_role_settings'] = array(   
+        $this->fields['booking_user_role_settings'] = array(
                                 'type'          => 'select'
-                                , 'default'     => $default_options_values['booking_user_role_settings']         //'administrator'            
+                                , 'default'     => $default_options_values['booking_user_role_settings']         //'administrator'
                                 , 'title'       => __('Settings', 'booking')
                                 , 'description' => __('Select user access level for the menu pages of plugin' ,'booking')
                                 , 'description_tag' => 'p'
@@ -941,8 +961,23 @@ class  WPBC_Settings_API_General extends WPBC_Settings_API {
                                 , 'group'       => 'permissions'
                                 , 'is_demo_safe' => wpbc_is_this_demo()
                         );
-        
-        if ( wpbc_is_this_demo() ) 
+
+	    if ( ! class_exists( 'wpdev_bk_personal' ) )
+		    $this->fields['booking_menu_go_pro'] = array(
+                                'type'          => 'select'
+                                , 'default'     => $default_options_values['booking_menu_go_pro']         //'administrator'
+                                , 'title'       => __('Premium', 'booking')
+                                , 'description' => __('Show / hide menu' ,'booking')
+                                , 'description_tag' => 'p'
+                                , 'options'     => array(
+				                                          'show' => __('Show', 'booking')
+                                	                    , 'hide' => __('Hide', 'booking')
+			                                        )
+                                , 'group'       => 'permissions'
+                                , 'is_demo_safe' => wpbc_is_this_demo()
+                        );
+
+        if ( wpbc_is_this_demo() )
             $this->fields['booking_user_role_settings_demo'] = array( 'group' => 'permissions', 'type' => 'html', 'html' => wpbc_get_warning_text_in_demo_mode(), 'cols' => 2 ); 
         
         
@@ -990,7 +1025,8 @@ class  WPBC_Settings_API_General extends WPBC_Settings_API {
     }      
     
 
-    /**     Add Custon JavaScript - for some specific settings options
+    /**
+	 * Add Custon JavaScript - for some specific settings options
      *      Need to executes after showing of entire settings page (on hook: wpbc_after_settings_content).
      *      After initial definition of settings,  and possible definition after POST request.
      * 
@@ -1217,10 +1253,11 @@ class  WPBC_Settings_API_General extends WPBC_Settings_API {
 }
 
 
-/** Override VALIDATED fields BEFORE saving to DB 
+/**
+ * Override VALIDATED fields BEFORE saving to DB
  * Description:
  * Check "Thank you page" URL
- * 
+ *
  * @param array $validated_fields
  */
 function wpbc_settings_validate_fields_before_saving__all( $validated_fields ) {

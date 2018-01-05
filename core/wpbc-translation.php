@@ -22,7 +22,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 // use the override_load_textdomain filter to load your text domains manually.
 // apply_filters( 'override_load_textdomain', bool $override, string $domain, string $mofile )
 
-/** Check text  for active language section
+/**
+	 * Check text  for active language section
  * 
  * @param string $content_orig
  * @return string
@@ -64,7 +65,8 @@ function wpdev_check_for_active_language($content_orig){
 }
 
 
-/**  Register and Translate everything in [wpml]Some Text to translate[/wpml] tags.
+/**
+	 * Register and Translate everything in [wpml]Some Text to translate[/wpml] tags.
  * 
  * @param string $text
  * @param string $locale
@@ -164,7 +166,8 @@ function wpbc_load_translation(){
 }
 
 
-/**  Overload loading of plugin transaltion  files from    "wp-content/plugins/languages" -> "wp-content/plugins/plugin_name/languages"
+/**
+	 * Overload loading of plugin transaltion  files from    "wp-content/plugins/languages" -> "wp-content/plugins/plugin_name/languages"
  * 
  * W:\home\beta\www/wp-content/languages/plugins/booking-it_IT.mo   ->   W:\home\beta\www\wp-content\plugins\booking/languages/booking-it_IT.mo
  * 
@@ -252,7 +255,8 @@ function wpbc_recheck_plugin_locale( $locale, $plugin_domain ) {
 }
 add_filter( 'plugin_locale', 'wpbc_recheck_plugin_locale', 100, 2 );            // When load_plugin_text_domain is work, its get def locale and not that, we send to it so need to reupdate it
 
-/** Get help rows about configuration in_several languges
+/**
+	 * Get help rows about configuration in_several languges
  * 
  * @return array - each  item of array  is text row for showing.
  */

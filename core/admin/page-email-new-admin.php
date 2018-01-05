@@ -474,7 +474,8 @@ class WPBC_Settings_Page_Email_NewAdmin extends WPBC_Page_Structure {
     public $email_settings_api = false;
     
     
-    /** Define interface for  Email API
+    /**
+	 * Define interface for  Email API
      * 
      * @param string $selected_email_name - name of Email template
      * @param array $init_fields_values - array of init form  fields data
@@ -922,7 +923,8 @@ class WPBC_Settings_Page_Email_NewAdmin extends WPBC_Page_Structure {
     
     
         
-    /**     Add Custon JavaScript - for some specific settings options
+    /**
+	 * Add Custon JavaScript - for some specific settings options
      *      Executed After post content, after initial definition of settings,  and possible definition after POST request.
      * 
      * @param type $menu_slug
@@ -974,8 +976,12 @@ class WPBC_Settings_Page_Email_NewAdmin extends WPBC_Page_Structure {
         $js_script .= "     wpbc_email_from.shift();";                                  // ['wpbookingcalendar.com']
         $js_script .= "     wpbc_email_from = wpbc_email_from.join('');";              // 'wpbookingcalendar.com'        
 
-        $js_script .= "     var wpbc_website_dns = jQuery(location).attr('hostname');"; // server.com
-        $js_script .= "     if ( wpbc_email_from != wpbc_website_dns ) {";
+        $js_script .= "     var wpbc_website_dns = jQuery(location).attr('hostname');"; 								// www.server.com
+		//FixIn: 8.0.2.9
+        $js_script .= "     var wpbc_website_dns_sub = jQuery(location).attr('hostname').split('.');"; 					// ['www', 'server', 'com']
+        $js_script .= "     wpbc_website_dns_sub.shift();";                                  							// ['server', 'com']
+        $js_script .= "     wpbc_website_dns_sub = wpbc_website_dns_sub.join('.');";              						// 'server.com'
+        $js_script .= "     if ( ( wpbc_email_from != wpbc_website_dns_sub ) && ( wpbc_email_from != wpbc_website_dns ) ){";
         $js_script .= "         jQuery('#new_admin_from').parent().append('<div class=\'updated\' style=\'border-left-color:#ffb900;padding:5px 10px;\'>". esc_js(__('Email different from website DNS, its can be a reason of not delivery emails. Please use the email withing the same domain as your website!', 'booking' ))."</div>')";
         $js_script .= "     }";
 
@@ -996,13 +1002,14 @@ add_action('wpbc_menu_created',  array( new WPBC_Settings_Page_Email_NewAdmin() 
 
 // <editor-fold     defaultstate="collapsed"                        desc=" Emails Sending After New Booking "  >
 
-/** Get ShortCodes to Replace 
+/**
+	 * Get ShortCodes to Replace
  * 
  * @param int $booking_id - ID of booking 
  * @param int $bktype     - booking resource type 
  * @param string $formdata   - booking form data content
  */
-function wpbc__get_replace_shortcodes__email_new_admin( $booking_id, $bktype, $formdata ) { 
+function wpbc__get_replace_shortcodes__email_new_admin( $booking_id, $bktype, $formdata ) {
     
     $replace = array();   
 
@@ -1074,8 +1081,11 @@ function wpbc__get_replace_shortcodes__email_new_admin( $booking_id, $bktype, $f
 	$replace[ 'add_to_google_cal_url' ]  = htmlspecialchars_decode( esc_url( 
 												wpbc_btn_add_booking_to_google_calendar( $booking_data , array( 'is_only_url' => true ), false ) 
 											) );
-	
-	
+
+
+	// Get additional  replace paramaters to the email shortcodes
+	$replace = apply_filters( 'wpbc_replace_params_for_booking', $replace, $booking_id, $bktype, $formdata );			//FixIn: 8.0.1.7
+
     ////////////////////////////////////////////////////////////////////////////
     
     return $replace;
@@ -1084,7 +1094,8 @@ function wpbc__get_replace_shortcodes__email_new_admin( $booking_id, $bktype, $f
 }
 
 
-/** Send email about New Booking to Admin
+/**
+	 * Send email about New Booking to Admin
  * 
  * @param type $booking_id - ID of booking
  * @param type $bktype - type

@@ -13,7 +13,8 @@
 if ( ! defined( 'ABSPATH' ) ) exit;                                             // Exit if accessed directly
 
 
-/** Show Content
+/**
+	 * Show Content
  *  Update Content
  *  Define Slug
  *  Define where to show
@@ -51,7 +52,8 @@ class WPBC_Page_SettingsGeneral extends WPBC_Page_Structure {
     }        
     
 
-    /** Get Settings API class - define, show, update "Fields".
+    /**
+	 * Get Settings API class - define, show, update "Fields".
      * 
      * @return object Settings API
      */    

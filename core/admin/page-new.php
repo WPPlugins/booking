@@ -13,7 +13,8 @@
 if ( ! defined( 'ABSPATH' ) ) exit;                                             // Exit if accessed directly
 
 
-/** Show Content
+/**
+	 * Show Content
  *  Update Content
  *  Define Slug
  *  Define where to show
@@ -101,7 +102,8 @@ class WPBC_Page_AddNewBooking extends WPBC_Page_Structure {
     }
     
     
-    /** Get Calendar Options of specific User 
+    /**
+	 * Get Calendar Options of specific User
      * 
      * @return array (number of months, options parameter
      */

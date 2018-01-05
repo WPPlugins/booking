@@ -47,7 +47,8 @@ if (!function_exists ('debuge_speed')) {
     }
 }
 
-/** Show error info
+/**
+	 * Show error info
  */
 if (!function_exists ('debuge_error')) {
     function debuge_error( $msg , $file_name='', $line_num=''){
@@ -128,7 +129,8 @@ if ( ! function_exists ('wpbc_check_post_key_max_number')) {
 }
 
 
-/** Show System debug log for Beta features.
+/**
+	 * Show System debug log for Beta features.
  * 
  * @param mixed $show_debug_info
  * 
@@ -171,7 +173,8 @@ function wpbc_start_showing_debug( $show_debug_info ) {											//FixIn: 7.2.1
 }
 	 
 	 
-/** Show Top Notice in Admin panel  by writing in-line JS
+/**
+	 * Show Top Notice in Admin panel  by writing in-line JS
  * 
  * @param string $message
  * @param string $message_type		- (default notice) notice | error | warning | info | success

@@ -17,7 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 /** Activation  & Deactivation  of Booking Calendar  */
 class WPBC_BookingInstall extends WPBC_Install {
 
-    /** Overload Booking Calendar option names and some other parameters 
+    /**
+	 * Overload Booking Calendar option names and some other parameters
      * 
      * //FixIn: 7.0.1.12 
      * Important! for correct loading of trasnaltions later, we must  do not use here loacale of plugin. So here will be untranslated strings!!!
@@ -825,14 +826,14 @@ function wpbc_booking_deactivate() {
 add_bk_action( 'wpbc_deactivation',  'wpbc_booking_deactivate' );
 
 
-
-/** Default Options 
- * 
+/**
+ * Default Options
+ *
  * Exmaple of getting options for deleting in MU:
- * 
-   $option_name = '';
-   $is_get_multiuser_general_options = true;
-   $options_for_delete = wpbc_get_default_options( $option_name, $is_get_multiuser_general_options );
+ *
+ * $option_name = '';
+ * $is_get_multiuser_general_options = true;
+ * $options_for_delete = wpbc_get_default_options( $option_name, $is_get_multiuser_general_options );
  */
 function wpbc_get_default_options( $option_name = '', $is_get_multiuser_general_options = false ) {
         
@@ -1056,10 +1057,16 @@ function wpbc_get_default_options( $option_name = '', $is_get_multiuser_general_
  $mu_option4delete[]='booking_gcal_auto_import_is_active';                      // Creation  in   wpbc-gcal.php file 
  $mu_option4delete[]='booking_gcal_auto_import_time';    
  $mu_option4delete[]='booking_cron';                                            // Creation  in wpbc-cron.php
-     
+
+	//FixIn: 8.0.1.6
+	$default_options['booking_form_structure_type'] = 'vertical';
+	$default_options['booking_menu_go_pro'] 		= 'show';	// show | hide
+
+
     ////////////////////////////////////////////////////////////////////////////
     // PS
     ////////////////////////////////////////////////////////////////////////////
+
     if ( class_exists( 'wpdev_bk_personal' ) ) {                                
         
         $default_options['booking_form']        = str_replace( '\\n\\', '', wpbc_get_default_booking_form() );

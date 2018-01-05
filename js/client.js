@@ -11,10 +11,19 @@ var is_show_availability_in_tooltips = false;
 var global_avalaibility_times = [];   
 var numbb = 0;
 //var is_use_visitors_number_for_availability;
-var timeoutID_of_thank_you_page = null;    
+var timeoutID_of_thank_you_page = null;
 
 
-// Calendar Initialisation /////////////////////////////////////////////////
+/**
+ * Calendar Init
+ *
+ * @param bk_type			- resource ID
+ * @param date_approved_par
+ * @param my_num_month
+ * @param start_day_of_week
+ * @param start_bk_month
+ * @returns {boolean}
+ */
 function init_datepick_cal(bk_type,  date_approved_par, my_num_month, start_day_of_week, start_bk_month  ){
 
         if ( jQuery('#calendar_booking'+ bk_type).hasClass('hasDatepick') == true ) { // If the calendar with the same Booking resource is activated already, then exist.
@@ -46,28 +55,53 @@ function init_datepick_cal(bk_type,  date_approved_par, my_num_month, start_day_
             if(typeof( selectDayPro ) == 'function') {selectDayPro(  bk_type);}
         }
 
-        function selectDay(date) { 
+        function selectDay(date) {
 
-            if(typeof( bkRangeDaysSelection ) == 'function') { // Check if this minimum BS version, and then proced
-                if ( jQuery.isFunction( jQuery(".datepick-days-cell" ).popover )  )     // FixIn: 7.0.1.2  - 2016-12-10
-                    jQuery('.datepick-days-cell' ).popover('hide');
-            }
-            jQuery('#date_booking' + bk_type).val(date);              
-            if(typeof( selectDayPro ) == 'function') {selectDayPro( date, bk_type);}
-            jQuery( ".booking_form_div" ).trigger( "date_selected" , [ bk_type, date ] );
+			// Set unselectable,  if only Availability Calendar  here (and we do not insert Booking form by mistake).
+			var is_calendar_booking_unselectable = jQuery( '#calendar_booking_unselectable' + bk_type );				//FixIn: 8.0.1.2
+			var is_booking_form_also = jQuery( '#booking_form_div' + bk_type );
+			if ( ( is_calendar_booking_unselectable.length > 0 ) && ( is_booking_form_also.length <= 0 ) ){
+
+				wpbc_unselect_all_days( bk_type );
+				jQuery('.wpbc_only_calendar .popover_calendar_hover').remove();                      					//Hide all opened popovers
+				return false;
+			}																											//FixIn: 8.0.1.2 end
+
+			if ( typeof( bkRangeDaysSelection ) == 'function' ){ 														// Check if this minimum BS version, and then proced
+				if ( jQuery.isFunction( jQuery( ".datepick-days-cell" ).popover ) )     								// FixIn: 7.0.1.2  - 2016-12-10
+					jQuery( '.datepick-days-cell' ).popover( 'hide' );
+			}
+
+			jQuery( '#date_booking' + bk_type ).val( date );
+			if ( typeof( selectDayPro ) == 'function' ){
+				selectDayPro( date, bk_type );
+			}
+			jQuery( ".booking_form_div" ).trigger( "date_selected", [ bk_type, date ] );
         }
 
-        function hoverDay(value, date){ 
+        function hoverDay(value, date){
 
-            if(typeof( hoverDayTime ) == 'function') {hoverDayTime(value, date, bk_type);}
+			if ( typeof( hoverDayTime ) == 'function' ){
+				hoverDayTime( value, date, bk_type );
+			}
 
-            if ( (location.href.indexOf('page=wpbc')==-1) ||
-                 (location.href.indexOf('page=wpbc-new')>0) )
-            { // Do not show it (range) at the main admin page
-                if(typeof( hoverDayPro ) == 'function')  {hoverDayPro(value, date, bk_type);}
-            }
-            //if(typeof( hoverAdminDay ) == 'function')  { hoverAdminDay(value, date, bk_type); }
-         }
+			if ( (location.href.indexOf( 'page=wpbc' ) == -1) ||
+				(location.href.indexOf( 'page=wpbc-new' ) > 0) ){ // Do not show it (range) at the main admin page
+				if ( typeof( hoverDayPro ) == 'function' ){
+					hoverDayPro( value, date, bk_type );
+				}
+			}
+
+			var is_calendar_booking_unselectable = jQuery( '#calendar_booking_unselectable' + bk_type );				//FixIn: 8.0.1.2
+			var is_booking_form_also = jQuery( '#booking_form_div' + bk_type );
+			// Set unselectable,  if only Availability Calendar  here (and we do not insert Booking form by mistake).
+			if ( ( is_calendar_booking_unselectable.length == 1 ) && ( is_booking_form_also.length != 1 ) ){
+				jQuery( '#calendar_booking' + bk_type + ' .datepick-days-cell-over' ).removeClass( 'datepick-days-cell-over' );        // clear all highlight days selections
+				jQuery( '.wpbc_only_calendar #calendar_booking' + bk_type + ' .datepick-days-cell, ' +
+						'.wpbc_only_calendar #calendar_booking' + bk_type + ' .datepick-days-cell a' ).css( 'cursor', 'default' );
+				return false;
+			}																											//FixIn: 8.0.1.2	end
+		}
 
         function applyCSStoDays(date ){
             var class_day = (date.getMonth()+1) + '-' + date.getDate() + '-' + date.getFullYear();
@@ -221,12 +255,14 @@ function init_datepick_cal(bk_type,  date_approved_par, my_num_month, start_day_
             }
 
             var is_datepick_unselectable = '';
+			//FixIn: 8.0.1.2
+            /*
             var is_calendar_booking_unselectable = jQuery('#calendar_booking_unselectable' + bk_type);            
             var is_booking_form_also             = jQuery('#booking_form_div' + bk_type);            
             // Set unselectable,  if only Availability Calendar  here (and we do not insert Booking form by mistake).
             if (  ( is_calendar_booking_unselectable.length == 1 ) && ( is_booking_form_also.length != 1 )  ){        
-                is_datepick_unselectable = 'datepick-unselectable';
-            }
+                is_datepick_unselectable = 'datepick-unselectable';  // 'ui-datepicker-unselectable ui-state-disabled';
+            }*/
 
 
 
@@ -1075,3 +1111,26 @@ function wpbc_timeline_nav( timeline_obj, nav_step ){
         }
     });     
 }
+
+
+
+/**
+	 * Unselect all days in calendar
+ *
+ * @param bk_type - ID of booking resource
+ */
+function wpbc_unselect_all_days( bk_type ){																				//FixIn: 8.0.1.2
+
+	var is_calendar_exist = jQuery( '#calendar_booking' + bk_type );
+
+	if ( is_calendar_exist.length > 0 ){
+
+		var inst = jQuery.datepick._getInst( document.getElementById( 'calendar_booking' + bk_type ) );					// Unselect all dates 	and set properties of Datepick
+
+		jQuery( '#date_booking' + bk_type ).val( '' );
+		inst.stayOpen = false;
+		inst.dates = [];
+		jQuery.datepick._updateDatepick( inst );
+	}
+}
+

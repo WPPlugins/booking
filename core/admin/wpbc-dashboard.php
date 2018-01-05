@@ -362,11 +362,15 @@ function wpbc_dashboard_section_version() {
     if ( wpbc_is_this_demo() ) 
         $version = 'free';
 
+    /*
+
+    Disbale hidded notice about Upgrade to  higher version in paid versions
+    //FixIn: 8.0.1.6
     if ( ( $version !== 'free' ) && ( class_exists('wpdev_bk_multiuser') === false ) ) { ?>
         <div class="wpbc_dashboard_section border_orrange" id="bk_upgrade_section"> 
             <div style="padding:0px 10px;width:96%;">
                 <h4><?php _e('Upgrade to higher versions' ,'booking') ?>:</h4>
-                <p>Check additional advanced functionality, which exist in higher versions and can be interesting for you <a href="http://wpbookingcalendar.com/features/" target="_blank">here &raquo;</a></p>
+                <p>Check additional advanced functionality, which exist in higher versions and can be interesting for you <a href="http://wpbookingcalendar.com/overview/" target="_blank">here &raquo;</a></p>
                 <p><a class="button button-primary" style="margin-top: 10px;font-weight: 600;"  href="<?php echo wpbc_up_link(); ?>" target="_blank"><?php if ( wpbc_get_ver_sufix() == '' ) { _e('Purchase' ,'booking'); } else { _e('Upgrade Now' ,'booking'); } ?></a> </p>
             </div>
         </div>
@@ -379,7 +383,7 @@ function wpbc_dashboard_section_version() {
             </script>
         <?php } ?>
     <?php } 
-    
+    */
     ?>
     <div class="wpbc_dashboard_section" >
         <span class="bk_header"><?php _e('Current version' ,'booking');?>:</span>

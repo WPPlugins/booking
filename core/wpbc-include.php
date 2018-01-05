@@ -60,7 +60,8 @@ require_once( WPBC_PLUGIN_DIR . '/core/admin/page-settings.php' );              
 if ( file_exists( WPBC_PLUGIN_DIR.'/inc/_ps/personal.php' ) ){   
     require_once WPBC_PLUGIN_DIR . '/inc/_ps/personal.php';  
 } else {
-    require_once( WPBC_PLUGIN_DIR . '/core/admin/page-form-free.php' );         // Fields
+	require_once( WPBC_PLUGIN_DIR . '/core/admin/page-up.php' );                // Up                                   //FixIn: 8.0.1.6
+	require_once( WPBC_PLUGIN_DIR . '/core/admin/page-form-free.php' );         // Fields
     require_once( WPBC_PLUGIN_DIR . '/core/admin/page-email-new-admin.php' );   // Email - New admin.
     require_once( WPBC_PLUGIN_DIR . '/core/admin/page-email-new-visitor.php' ); // Email - New visitor
     require_once( WPBC_PLUGIN_DIR . '/core/admin/page-email-approved.php' );    // Email - Approved

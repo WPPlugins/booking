@@ -28,7 +28,8 @@ class WPBC_JS extends WPBC_JS_CSS {
         */
     }
 
-    /** Enqueue Files and Varibales. 
+    /**
+	 * Enqueue Files and Varibales.
      *  Useful in case, if we use get_options and current user functions...
      * 
      * @param type $where_to_load
@@ -50,7 +51,8 @@ class WPBC_JS extends WPBC_JS_CSS {
         do_action( 'wpbc_enqueue_js_files', $where_to_load );                     
     }
 
-    /** Deregister  some conflict  scripts from  other plugins.
+    /**
+	 * Deregister  some conflict  scripts from  other plugins.
      * 
      * @param type $where_to_load
      */
@@ -251,7 +253,8 @@ function wpbc_load_calendar_localization_file() {
 }*/
 
 
-/** Get URL Datepicker Localization JS File 
+/**
+	 * Get URL Datepicker Localization JS File
  * 
  * @return string - URL to  calendar skin
  */
@@ -282,7 +285,8 @@ function wpbc_get_calendar_localization_url() {
 }
 
 
-/** Get Registred jQuery version
+/**
+	 * Get Registred jQuery version
  * 
  * @global type $wp_scripts
  * @return string - jQuery version
@@ -299,7 +303,8 @@ function wpbc_get_registered_jquery_version() {
 }
 
 
-/** Check if we activated loading of JS/CSS only on specific pages and then load or no it
+/**
+	 * Check if we activated loading of JS/CSS only on specific pages and then load or no it
  * 
  * @param boolean $is_load_scripts  - Default: true
  * @return boolean                  - true | false
@@ -332,3 +337,15 @@ function wpbc_is_load_css_js_on_client_page( $is_load_scripts ) {
     return true;
 }
 add_filter( 'wpbc_is_load_script_on_this_page', 'wpbc_is_load_css_js_on_client_page' );
+
+
+//FixIn: 8.0.1.2
+/**
+ *  Force to  load jquery-migrate in case, if we do  not know Thank you. version  of jQuery which  was loaded.
+ */
+function wpbc_jquery_unknown_force_jquery_migrate(){
+	$schema = is_ssl() ? 'https://' : 'http://'; // set_url_scheme() is not defined yet									//FixIn: 7.2.1.4
+	wp_register_script('jquery-migrate', $schema . 'code.jquery.com/jquery-migrate-1.0.0.js', false, '1.0.0' );
+	wp_enqueue_script( 'jquery-migrate' );
+}
+add_action( 'wpbc_jquery_unknown', 'wpbc_jquery_unknown_force_jquery_migrate' );

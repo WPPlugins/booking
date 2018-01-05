@@ -12,7 +12,8 @@
   */
 
 
-/** Scroll to  specific HTML element
+/**
+	 * Scroll to  specific HTML element
  * 
  * @param {type} object_name
  * @returns {undefined}
@@ -68,7 +69,8 @@ function wpbc_field_highlight( object_name ) {
     }
 }
 
-/**  Show Yes/No dialog
+/**
+	 * Show Yes/No dialog
  * 
  * @param {type} message_question
  * @returns {Boolean}
@@ -95,12 +97,13 @@ function wpbc_admin_show_message_processing( message_type ){
     if ( message == 'undefined' )  
         message = 'Processing'
       
-    message = ' <span class="wpdevelop"><span class="glyphicon glyphicon-refresh wpbc_spin wpbc_ajax_icon"  aria-hidden="true"></span></span> ' + message + '...';
+    message = ' <span class="wpdevelop"><span class="glyphicon glyphicon-refresh wpbc_spin wpbc_ajax_icon wpbc_processing"  aria-hidden="true"></span></span> ' + message + '...';
     
     wpbc_admin_show_message( message, 'info', 10000 );
 }
 
-/** Show Alert Messages
+/**
+	 * Show Alert Messages
  * 
  * @param {string} message 
  * @param {string} m_type   - notice (default) | error | warning | info | success
@@ -127,16 +130,19 @@ function wpbc_admin_show_message( message, m_type, m_delay, is_append ){        
     var unique_div_id = new Date();
     unique_div_id = 'wpbc_notice_' + unique_div_id.getTime();
 
-    if ( is_append )
-        jQuery('#ajax_working').append(  
-                                  '<div id="' + unique_div_id + '"><div id="wpbc_alert_message" class="wpbc_alert_message">' +
-                                        '<div class="wpbc_inner_message '+alert_class+'"> ' +
-                                            '<a class="close" href="javascript:void(0)" onclick="javascript:jQuery(this).parent().hide();">&times;</a> ' + 
-                                            message + 
-                                        '</div>' +
-                                    '</div></div>' 
-                                );
-    else                        
+    if ( is_append ){
+
+		jQuery( '#ajax_working .wpbc_processing' ).parent().parent().parent().hide();
+
+		jQuery( '#ajax_working' ).append(
+			'<div id="' + unique_div_id + '"><div id="wpbc_alert_message" class="wpbc_alert_message">' +
+			    '<div class="wpbc_inner_message ' + alert_class + '"> ' +
+			        '<a class="close" href="javascript:void(0)" onclick="javascript:jQuery(this).parent().hide();">&times;</a> ' +
+                    message +
+			    '</div>' +
+			'</div></div>'
+		);
+	} else
         jQuery('#ajax_working').html(  
                                   '<div id="' + unique_div_id + '"><div id="wpbc_alert_message" class="wpbc_alert_message">' +
                                         '<div class="wpbc_inner_message '+alert_class+'"> ' +
@@ -247,7 +253,8 @@ function wpbc_set_checkbox_in_table( el_stutus, el_class ){
     });    
 }( jQuery ) );    
 
-/** Ajax Request
+/**
+	 * Ajax Request
  * 
  * @param {type} us_id
  * @param {type} window_id
@@ -286,7 +293,8 @@ function wpbc_verify_window_opening( us_id, window_id ){
 
 
 
-/** Ajax Request - Saving Custom Data for User
+/**
+	 * Ajax Request - Saving Custom Data for User
  * 
  * @param {int} us_id
  * @param {string} data_name
@@ -477,7 +485,7 @@ function wpbc_submit_client_form( submit_form, wpdev_active_locale ){
  * @param {type} message_type "" | "alert-warning" | "alert-success" | "alert-info" | "alert-danger"
  */
 function wpbc_show_message_under_element( element , errorMessage , message_type) {
-    
+
      wpbc_scroll_to( element );
     
      if ( jQuery( element ).attr('type') == "radio" ) {
@@ -678,7 +686,8 @@ function wpbc_reset_wp_editor_content( editor_textarea_id, editor_textarea_conte
     }
 }
 
-/** Dismiss window / panel in Welcome Page
+/**
+	 * Dismiss window / panel in Welcome Page
  * 
  * @param {type} us_id
  * @param {type} window_id

@@ -12,50 +12,45 @@ class wpdev_booking {
 
     function __construct() {
 
-        $this->popover_front_end_js_is_writed = false;
-        
-        
-        
+	    $this->popover_front_end_js_is_writed = false;
 
-        $this->captcha_instance = new wpdevReallySimpleCaptcha();
-        
-        
-
-        if ( class_exists('wpdev_bk_personal'))  $this->wpdev_bk_personal = new wpdev_bk_personal();
-        else                                     $this->wpdev_bk_personal = false;
+	    $this->captcha_instance = new wpdevReallySimpleCaptcha();
 
 
-        // Set loading translation
-        add_action('plugins_loaded', 'wpbc_load_translation',1000);
-        
-        // Check content according language shortcodes
-        add_bk_filter('wpdev_check_for_active_language', 'wpdev_check_for_active_language');   
+	    if ( class_exists( 'wpdev_bk_personal' ) ) {
+		    $this->wpdev_bk_personal = new wpdev_bk_personal();
+	    } else {
+		    $this->wpdev_bk_personal = false;
+	    }
 
-        
-        // User defined - hooks
-        add_action('wpdev_bk_add_calendar', array(&$this, 'add_calendar_action') ,10 , 2);
-        add_action('wpdev_bk_add_form',     array(&$this, 'add_booking_form_action') ,10 , 2);
-        add_bk_action('wpdevbk_add_form',   array(&$this, 'add_booking_form_action'));
-        add_filter('wpdev_bk_get_form',            array(&$this, 'get_booking_form_action') ,10 , 2);
-        add_bk_filter('wpdevbk_get_booking_form',  array(&$this, 'get_booking_form_action'));
-        add_filter('wpdev_bk_get_showing_date_format', array(&$this,'get_showing_date_format') ,10 , 1);
-       
-                        
-        // Get script for calendar activation
-        add_bk_filter('get_script_for_calendar', array(&$this, 'get_script_for_calendar'));  
-        add_bk_filter('pre_get_calendar_html',   array(&$this, 'pre_get_calendar_html'));  
+	    // Set loading translation
+	    add_action( 'plugins_loaded', 'wpbc_load_translation', 1000 );
 
-        // S H O R T C O D E s - Booking
-        add_shortcode('booking', array(&$this, 'booking_shortcode'));
-        add_shortcode('bookingcalendar', array(&$this, 'booking_calendar_only_shortcode'));
-        add_shortcode('bookingform', array(&$this, 'bookingform_shortcode'));
-        add_shortcode('bookingedit', array(&$this, 'bookingedit_shortcode'));
-        add_shortcode('bookingsearch', array(&$this, 'bookingsearch_shortcode'));
-        add_shortcode('bookingsearchresults', array(&$this, 'bookingsearchresults_shortcode'));
-        add_shortcode('bookingselect', array(&$this, 'bookingselect_shortcode'));
-        add_shortcode('bookingresource', array(&$this, 'bookingresource_shortcode'));        
-        add_shortcode('bookingtimeline', array(&$this, 'bookingtimeline_shortcode'));
-               
+	    // Check content according language shortcodes
+	    add_bk_filter( 'wpdev_check_for_active_language', 'wpdev_check_for_active_language' );
+
+	    // User defined - hooks
+	    add_action( 'wpdev_bk_add_calendar', array( &$this, 'add_calendar_action' ), 10, 2 );
+	    add_action( 'wpdev_bk_add_form', array( &$this, 'add_booking_form_action' ), 10, 2 );
+	    add_bk_action( 'wpdevbk_add_form', array( &$this, 'add_booking_form_action' ) );
+	    add_filter( 'wpdev_bk_get_form', array( &$this, 'get_booking_form_action' ), 10, 2 );
+	    add_bk_filter( 'wpdevbk_get_booking_form', array( &$this, 'get_booking_form_action' ) );
+	    add_filter( 'wpdev_bk_get_showing_date_format', array( &$this, 'get_showing_date_format' ), 10, 1 );
+
+	    // Get script for calendar activation
+	    add_bk_filter( 'get_script_for_calendar', array( &$this, 'get_script_for_calendar' ) );
+	    add_bk_filter( 'pre_get_calendar_html', array( &$this, 'pre_get_calendar_html' ) );
+
+	    // S H O R T C O D E s - Booking
+	    add_shortcode( 'booking', array( &$this, 'booking_shortcode' ) );
+	    add_shortcode( 'bookingcalendar', array( &$this, 'booking_calendar_only_shortcode' ) );
+	    add_shortcode( 'bookingform', array( &$this, 'bookingform_shortcode' ) );
+	    add_shortcode( 'bookingedit', array( &$this, 'bookingedit_shortcode' ) );
+	    add_shortcode( 'bookingsearch', array( &$this, 'bookingsearch_shortcode' ) );
+	    add_shortcode( 'bookingsearchresults', array( &$this, 'bookingsearchresults_shortcode' ) );
+	    add_shortcode( 'bookingselect', array( &$this, 'bookingselect_shortcode' ) );
+	    add_shortcode( 'bookingresource', array( &$this, 'bookingresource_shortcode' ) );
+	    add_shortcode( 'bookingtimeline', array( &$this, 'bookingtimeline_shortcode' ) );
     }
     // </editor-fold>
 
@@ -109,7 +104,7 @@ class wpdev_booking {
             if (!empty($bkt)) { $additional_bk_types_1[] = $bkt; }
         }
         $additional_bk_types =$additional_bk_types_1;*/
-//return    array(array(),array()); 
+//return    array(array(),array());
         // if ( ! defined('WP_ADMIN') ) if ($approved == 0)  return array(array(),array());
 //debuge($bk_type, $additional_bk_types );
         make_bk_action('check_pending_not_paid_auto_cancell_bookings', $bk_type );
@@ -120,7 +115,7 @@ class wpdev_booking {
 
         $bk_type_additional = explode( ',', $bk_type_additional );
         $bk_type_additional = array_unique( $bk_type_additional );                        // Removes duplicate values from an array
-        $bk_type_additional = array_filter( $bk_type_additional );                      // all entries of array equal to FALSE (0, '', '0' ) will be removed. 
+        $bk_type_additional = array_filter( $bk_type_additional );                      // all entries of array equal to FALSE (0, '', '0' ) will be removed.
         $bk_type_additional = implode( ',', $bk_type_additional );
 
         global $wpdb;
@@ -518,8 +513,9 @@ class wpdev_booking {
     function get_booking_form( $my_boook_type ) {
         
         $my_form = apply_bk_filter( 'wpbc_get_free_booking_form' , $my_boook_type );
+
         return  $my_form;
-        
+        /*
         $booking_form_field_active1     = get_bk_option( 'booking_form_field_active1');
         $booking_form_field_required1   = get_bk_option( 'booking_form_field_required1');
         $booking_form_field_label1      = get_bk_option( 'booking_form_field_label1');
@@ -641,6 +637,7 @@ class wpdev_booking {
                 //        </div>';
 
         return $my_form;
+        */
     }
 
     // Get booking form
@@ -919,6 +916,17 @@ class wpdev_booking {
                                                 if(bk_af_reg.test(bk_af_element.name) != false)
                                                     if (bk_af_element.value == "" )
                                                         bk_af_element.value  = "'.str_replace("'",'',$curr_user->user_email).'";
+							// Phone
+                            bk_af_reg = /^([A-Za-z0-9_\-\.])*(phone|fone){1}([A-Za-z0-9_\-\.])*$/;
+                            if(bk_af_reg.test(bk_af_element.name) != false)
+                                if (bk_af_element.value == "" )
+                                    bk_af_element.value  = "'.str_replace("'",'',$curr_user->phone_number).'";
+                            // NB Enfants
+                            bk_af_reg = /^(e)?([_\-\.])?nb_enfant([0-9_\-\.])*$/;
+                            if(bk_af_reg.test(bk_af_element.name) != false)
+                                if (bk_af_element.value == "" )
+                                    bk_af_element.value  = "'.str_replace("'",'',$curr_user->nb_enfant).'";
+                                                                                            
                                                 // URL
                                                 bk_af_reg = /^([A-Za-z0-9_\-\.])*(URL|site|web|WEB){1}([A-Za-z0-9_\-\.])*$/;
                                                 if(bk_af_reg.test(bk_af_element.name) != false)
@@ -941,7 +949,8 @@ class wpdev_booking {
     //   S H O R T    C O D E S
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    /** TimeLine shortcode 
+    /**
+	 * TimeLine shortcode
      * 
      * @param type $attr
      * @return type
@@ -1121,7 +1130,7 @@ class wpdev_booking {
 
 
         $start_script_code = "<div id='calendar_booking_unselectable".$my_boook_type."'></div>";
-        return $start_script_code. $res ;
+	    return "<div class='wpbc_only_calendar'>" . $start_script_code . $res . '</div>';                               //FixIn: 8.0.1.2
     }
 
     // Show only booking form, with already selected dates

@@ -12,7 +12,8 @@
  */
 
 
-/** Set Booking listing row as   R e a d
+/**
+	 * Set Booking listing row as   R e a d
  * 
  * @param {type} booking_id
  * @returns {undefined}
@@ -27,7 +28,8 @@ function set_booking_row_read(booking_id){
     }
 }
 
-/** Set Booking listing row as   U n R e a d
+/**
+	 * Set Booking listing row as   U n R e a d
  * 
  * @param {type} booking_id
  * @returns {undefined}
@@ -38,7 +40,8 @@ function set_booking_row_unread(booking_id){
 }
 
 
-/** Increase counter about new bookings
+/**
+	 * Increase counter about new bookings
  * 
  * @returns {undefined}
  */
@@ -48,7 +51,8 @@ function increase_new_counter () {
     jQuery('.bk-update-count').html(my_num);
 }
 
-/** Decrease counter about new bookings
+/**
+	 * Decrease counter about new bookings
  * 
  * @returns {undefined}
  */
@@ -61,7 +65,8 @@ function decrese_new_counter () {
 }
 
 
-/** Functions for the TimeLine
+/**
+	 * Functions for the TimeLine
  * 
  * @param {type} booking_id
  * @returns {undefined}
@@ -537,7 +542,8 @@ function wpbc_import_gcal_events( us_id
 
 
 
-/** Selections of several  checkboxes like in gMail with shift :)
+/**
+	 * Selections of several  checkboxes like in gMail with shift :)
  * Need to  have this structure: 
  * .wpbc_selectable_table
  *      .wpbc_selectable_head

@@ -17,7 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 
 //FixIn: 8.0
 
-/** Show Content
+/**
+	 * Show Content
  *  Update Content
  *  Define Slug
  *  Define where to show
@@ -314,7 +315,8 @@ class WPBC_Page_SettingsImportFeeds extends WPBC_Page_Structure {
     
     
     
-    /**     Add Custon JavaScript - for some specific settings options
+    /**
+	 * Add Custon JavaScript - for some specific settings options
      *      Executed After post content, after initial definition of settings,  and possible definition after POST request.
      * 
      * @param type $menu_slug
@@ -484,7 +486,8 @@ add_action('wpbc_menu_created', array( new WPBC_Page_SettingsImportFeeds() , '__
 
 
 
-/** Show Help  info about .ics import/export at  Booking > Settings > Sync pages 
+/**
+	 * Show Help  info about .ics import/export at  Booking > Settings > Sync pages
  * 
  * @param bool $is_import
  */
@@ -616,7 +619,7 @@ function wpbc_ics_import_export__show_help_info( $is_import = true ) {
 			</li>
 			<li>			
 			<?php 
-				$message_ics = sprintf( __( 'Visit these (previosly configured URL feeds) pages for downloading .ics files.', 'booking' ) );
+				$message_ics = sprintf( __( 'Visit these (previously configured URL feeds) pages for downloading .ics files.', 'booking' ) );
 				$message_ics = str_replace( array( '.ics', 'iCalendar' ), array( '<strong>.ics</strong>', '<strong>iCalendar</strong>' ), $message_ics );
 				echo $message_ics; 
 			?>						
@@ -682,7 +685,7 @@ function wpbc_ics_import_ajax_js() {
 							wpbc_admin_show_message( '<strong style="text-transform: uppercase;">' + textStatus + '</strong> ~ ' + errorThrown , 'error', 5000 );
 							if ( window.console && window.console.log ){ console.log( 'Ajax_Error', jqXHR, textStatus, errorThrown ); }     
 						})  
-						// .done( function ( data, textStatus, jqXHR ) {   if ( window.console && window.console.log ){ console.log( 'second success', data, textStatus, jqXHR ); }    })                
+						// .done( function ( data, textStatus, jqXHR ) {   if ( window.console && window.console.log ){ console.log( 'second success', data, textStatus, jqXHR ); }    })
 						// .always( function ( data_jqXHR, textStatus, jqXHR_errorThrown ) {   if ( window.console && window.console.log ){ console.log( 'always finished', data_jqXHR, textStatus, jqXHR_errorThrown ); }     })
 						;
 
@@ -732,7 +735,10 @@ function wpbc_ajax_WPBC_IMPORT_ICS_URL() {
 			?><script type="text/javascript"> jQuery( '.wpbc_system_info_log' ).show(); </script><?php
 		}
 		*/
-		
-		// send JSON 	
-		wp_send_json( array( 'response' => 'success' ) );												// Return JS OBJ: response_data = { response: "success" } 
+
+		// send JSON
+		// FixIn: 8.0.2.1		//Fix: We need to  comment this line,  because previously its possible that  we already  sent some messages,  and its does not correct  json format in this case.
+							    //Fix: of showing "parsererror ~ SyntaxError: JSON.parse: unexpected character at line 1 column 1 of the JSON data"
+	    //wp_send_json( array( 'response' => 'success' ) );												// Return JS OBJ: response_data = { response: "success" }
+		wp_die( '', '', array( 'response' => null  ) );
 }

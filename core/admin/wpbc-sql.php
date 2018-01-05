@@ -17,7 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 // R e q u e s t     S u p p o r t
 ////////////////////////////////////////////////////////////////////////////////
 
-/** Get here default View mode saved in a General Booking Settings page or From REQUEST view_mode
+/**
+	 * Get here default View mode saved in a General Booking Settings page or From REQUEST view_mode
  * 
  * @return string = 'vm_calendar' | 'vm_listing'
  */
@@ -35,7 +36,8 @@ function wpbc_get_default_saved_view_mode_for_wpbc_page() {
 }
 
 
-/** Get from SETTINGS (if its not set in request yet) the "tab"  & "view_mode" and set to $_REQUEST        
+/**
+	 * Get from SETTINGS (if its not set in request yet) the "tab"  & "view_mode" and set to $_REQUEST
     If we have the "saved" filter set so LOAD it and set to REQUEST, if REQUEST was not set previously
     & skip "wh_booking_type" from the saved filter set
  * 
@@ -117,7 +119,8 @@ function wpbc_set_default_saved_params_to_request_for_booking_listing( $filter_n
 
 
 
-/** Clean Request Parameters
+/**
+	 * Clean Request Parameters
  * 
  */
 function wpbc_check_request_paramters() {                                       //FixIn:6.2.1.4
@@ -216,7 +219,8 @@ function wpbc_check_request_paramters() {                                       
 }
 
 
-/** Get array of cleaned (limited number) paramas from REQUEST 
+/**
+	 * Get array of cleaned (limited number) paramas from REQUEST
  * 
  * @return array
  */
@@ -250,7 +254,8 @@ function wpbc_get_clean_paramas_from_request_for_booking_listing(){
     return $args;
 }
 
-/** Get array of cleaned (limited number) paramas from REQUEST 
+/**
+	 * Get array of cleaned (limited number) paramas from REQUEST
  * 
  * @return array
  */
@@ -509,7 +514,8 @@ function wpbc_set_default_resource_to__get() {
 }
 
 
-/** Get ID of default booking resource, or return false (in case if user have no access to  this resource and show some warnings).
+/**
+	 * Get ID of default booking resource, or return false (in case if user have no access to  this resource and show some warnings).
  *  
  * @return boolean|int
  */
@@ -547,7 +553,8 @@ function wpbc_get_default_resource() {
 //   S u p p o r t 
 ////////////////////////////////////////////////////////////////////////////////
 
-/** Check if current WP user can be here
+/**
+	 * Check if current WP user can be here
  * Checking if the user activated,  and booking resource belong to  specific user
  * 
  * @param string $check_condition   'activated_user' | 'resource_owner' | 'only_super_admin'
@@ -575,9 +582,10 @@ function wpbc_is_mu_user_can_be_here( $check_condition,  $booking_resource  = ''
 // E n g i n e     B o o k i n g    L i s t i n g
 ////////////////////////////////////////////////////////////////////////////////
 
-/** E n g i n e   for getting Bookings objects for Booking Listing pages
+/**
+	 * E n g i n e   for getting Bookings objects for Booking Listing pages
  * 
- * @param type $args  - Request paramters from filters
+ * @param array $args  - Request paramters from filters
  * @return array(
                     'bookings' => $bookings
                     , 'resources' => $booking_types
@@ -591,7 +599,7 @@ function wpbc_get_bookings_objects( $args ){
     global $wpdb;
 
     // Initial  variables //////////////////////////////////////////////////////
-    
+
     $sql_boking_listing = wpbc_get_sql_for_booking_listing( $args );
     
     $sql_start_count    = $sql_boking_listing[ 'sql_start_count' ];
@@ -851,7 +859,8 @@ function wpbc_get_bookings_objects( $args ){
 // S Q L 
 ////////////////////////////////////////////////////////////////////////////////
 
-/** Get   S Q L    for bookings at Booking Listing page
+/**
+	 * Get   S Q L    for bookings at Booking Listing page
  * 
  * @param array $args   - Request paramters from filters
  * @return array        - Get array with SQL for getting bookings
@@ -975,7 +984,8 @@ function wpbc_get_sql_for_booking_listing( $args ){
 // S Q L     W H E R E
 ////////////////////////////////////////////////////////////////////////////////
 
-/** Get SQL   W H E R E   conditions for   D a t e s   of  bookings
+/**
+	 * Get SQL   W H E R E   conditions for   D a t e s   of  bookings
  * 
  * @param string $wh_booking_date     - Parameter from Booking Listing request (usually  its number)
  * @param string $wh_booking_date2    - Parameter from Booking Listing request (usually  its number)
@@ -1005,7 +1015,8 @@ function wpbc_set_sql_where_for_dates( $wh_booking_date, $wh_booking_date2, $pre
 
     } else if ($wh_booking_date  === '4') {                                     // Next
         $sql_where  =               $and_pre."( ".$pref."booking_date <= ( CURDATE() + INTERVAL ". $wh_booking_date2 . " DAY ) ) ".$and_suf ;
-        $sql_where .=               $and_pre."( ".$pref."booking_date >= ( CURDATE() - INTERVAL 1 DAY ) ) ".$and_suf ;
+        // $sql_where .=               $and_pre."( ".$pref."booking_date >= ( CURDATE() - INTERVAL 1 DAY ) ) ".$and_suf ;
+	    $sql_where .=               $and_pre."( ".$pref."booking_date > ( CURDATE() ) ) ".$and_suf ;                    //FixIn: 8.0.1.1
 
     } else if ($wh_booking_date  === '5') {                                     // Prior
         $wh_booking_date2 = str_replace('-', '', $wh_booking_date2);
@@ -1038,12 +1049,13 @@ function wpbc_set_sql_where_for_dates( $wh_booking_date, $wh_booking_date2, $pre
                  $sql_where.=               $and_pre."( ".$pref."booking_date <= '" . $wh_booking_date2 . " 23:59:59' ) ".$and_suf;
             else $sql_where.=               $and_pre."( ".$pref."booking_date <= '" . $wh_booking_date2 . "' ) ".$and_suf;
     }
-    
+
     return $sql_where;
 }
 
 
-/** Get SQL   W H E R E   conditions for   M o d i f i c a t i o n    D a t e   of  bookings
+/**
+	 * Get SQL   W H E R E   conditions for   M o d i f i c a t i o n    D a t e   of  bookings
  * 
  * @param type $wh_modification_date    - Parameter from Booking Listing request (usually  its number)
  * @param type $wh_modification_date2   - Parameter from Booking Listing request (usually  its number)

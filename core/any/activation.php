@@ -54,7 +54,8 @@ abstract class WPBC_Install {
     }
 
     
-    /** Must be overloaded in child CLASS
+    /**
+	 * Must be overloaded in child CLASS
      * 
      * * Important! for correct loading of trasnaltions later, we must  do not use here loacale of plugin. So here will be untranslated strings!!!
      * 
@@ -73,7 +74,8 @@ abstract class WPBC_Install {
     abstract function get_init_option_names();
 
     
-    /** Must be overloaded in child CLASS 
+    /**
+	 * Must be overloaded in child CLASS
      *  Exmaple:
      * 
         return false
@@ -189,7 +191,8 @@ abstract class WPBC_Install {
     }
     
     
-    /** Upgrade during bulk upgrade of plugins
+    /**
+	 * Upgrade during bulk upgrade of plugins
      * 
      * @param type $return
      * @param type $hook_extra
@@ -212,7 +215,8 @@ abstract class WPBC_Install {
     }
 
     
-    /** User clicked on "Activate" link at Plugins Menu.
+    /**
+	 * User clicked on "Activate" link at Plugins Menu.
      * 
      * @return type
      */

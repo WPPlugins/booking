@@ -20,7 +20,8 @@ abstract class WPBC_Emails_API extends WPBC_Settings_API  {
     
         
     
-    /** Email Settings API Constructor
+    /**
+	 * Email Settings API Constructor
      *  During creation,  system try to load values from DB, if exist.
      * 
      * @param type $id - "Pure Email Template name
@@ -43,7 +44,8 @@ abstract class WPBC_Emails_API extends WPBC_Settings_API  {
 
     
 
-    /** This function  must  be overriden - Initialise Settings Form Fields  
+    /**
+	 * This function  must  be overriden - Initialise Settings Form Fields
      
     public function init_settings_fields() {
         
@@ -66,7 +68,8 @@ abstract class WPBC_Emails_API extends WPBC_Settings_API  {
 
     // <editor-fold     defaultstate="collapsed"                        desc=" Suport functions "  >
     
-    /** List of preg* regular expression patterns to search for replace in plain emails.
+    /**
+	 * List of preg* regular expression patterns to search for replace in plain emails.
      *  More: https://raw.github.com/ushahidi/wp-silcc/master/class.html2text.inc
      */
     private function get_plain_search_array() {
@@ -124,7 +127,8 @@ abstract class WPBC_Emails_API extends WPBC_Settings_API  {
     }
     
             
-    /** Esacpe and replace any HTML entities
+    /**
+	 * Esacpe and replace any HTML entities
      * 
      * @param type $string
      * @return string
@@ -141,7 +145,8 @@ abstract class WPBC_Emails_API extends WPBC_Settings_API  {
     }
     
     
-    /** Set array for replacing shortcodes in Email Content and Subject
+    /**
+	 * Set array for replacing shortcodes in Email Content and Subject
      * 
      * @param array $replace - if this parameter skipped,  then array reseted to empty array
      */
@@ -150,7 +155,8 @@ abstract class WPBC_Emails_API extends WPBC_Settings_API  {
     }
 
 
-    /** Replace shortcodes in givven string. Usually its Email Content and Subject
+    /**
+	 * Replace shortcodes in givven string. Usually its Email Content and Subject
      * 
      * @param string $subject
      */
@@ -180,7 +186,8 @@ abstract class WPBC_Emails_API extends WPBC_Settings_API  {
     
     // <editor-fold     defaultstate="collapsed"                        desc=" Pure Email functions "  >
     
-    /** For MultiPart email define plain text - AltBody
+    /**
+	 * For MultiPart email define plain text - AltBody
      * 
      * Also  additionaly  fix Sender - its have to be same as From
      *
@@ -204,7 +211,8 @@ abstract class WPBC_Emails_API extends WPBC_Settings_API  {
     }
     
     
-    /** Get type of Email: 'plain' | 'html' | 'multipart'
+    /**
+	 * Get type of Email: 'plain' | 'html' | 'multipart'
      *
      * @return string
      */
@@ -214,7 +222,8 @@ abstract class WPBC_Emails_API extends WPBC_Settings_API  {
     }
 
     
-    /** Get Email Content Type: 'text/plain' | 'text/html' | 'multipart/alternative'
+    /**
+	 * Get Email Content Type: 'text/plain' | 'text/html' | 'multipart/alternative'
      *
      * @return string
      */
@@ -231,7 +240,8 @@ abstract class WPBC_Emails_API extends WPBC_Settings_API  {
     }
 
     
-    /** Define Email Headers.  For exmaple: "Conte type:" 'text/plain' | 'text/html' | 'multipart/alternative' or "From": Name <email@server.com>
+    /**
+	 * Define Email Headers.  For exmaple: "Conte type:" 'text/plain' | 'text/html' | 'multipart/alternative' or "From": Name <email@server.com>
      * 
      * @return string
      */
@@ -260,7 +270,8 @@ abstract class WPBC_Emails_API extends WPBC_Settings_API  {
     }
     
     
-    /** Get Content of Email
+    /**
+	 * Get Content of Email
      *
      * @return string
      */
@@ -281,7 +292,8 @@ abstract class WPBC_Emails_API extends WPBC_Settings_API  {
     }
 
 
-        /** Get Email Content as Text (from Plain Text template)
+        /**
+	 * Get Email Content as Text (from Plain Text template)
          * 
          * @return string 
          */
@@ -317,7 +329,8 @@ abstract class WPBC_Emails_API extends WPBC_Settings_API  {
         }
 
 
-        /** Get Email Content as HTML (from HTML template)
+        /**
+	 * Get Email Content as HTML (from HTML template)
          * 
          * @return type
          */
@@ -351,7 +364,8 @@ abstract class WPBC_Emails_API extends WPBC_Settings_API  {
         }
 
     
-    /** Get escaped Email Subject
+    /**
+	 * Get escaped Email Subject
      * 
      * @return string
      */
@@ -369,7 +383,8 @@ abstract class WPBC_Emails_API extends WPBC_Settings_API  {
     }   
 
     
-    /** Get escapeed Name from any not supporting characters
+    /**
+	 * Get escapeed Name from any not supporting characters
      * 
      * @return string
      */
@@ -378,7 +393,8 @@ abstract class WPBC_Emails_API extends WPBC_Settings_API  {
     }
     
     
-    /** Get sanitized Email address
+    /**
+	 * Get sanitized Email address
      * 
      * @return type
      */
@@ -387,7 +403,8 @@ abstract class WPBC_Emails_API extends WPBC_Settings_API  {
     }
     
 
-    /** For future support, right now does not support
+    /**
+	 * For future support, right now does not support
      * 
      * @return empty string
      */
@@ -396,7 +413,8 @@ abstract class WPBC_Emails_API extends WPBC_Settings_API  {
     }    
     
     
-    /** Check email and format  it
+    /**
+	 * Check email and format  it
      * 
      * @param string $emails
      * @return string
@@ -502,7 +520,8 @@ abstract class WPBC_Emails_API extends WPBC_Settings_API  {
     // </editor-fold>
     
 
-    /** Show possible erros during sending emails.
+    /**
+	 * Show possible erros during sending emails.
      * 
      * @param type $wp_error_object - new WP_Error( $e->getCode(), $e->getMessage(), $mail_error_data )
      */

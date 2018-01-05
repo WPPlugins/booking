@@ -20,7 +20,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 // Add New Booking 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-/** Add New Booking 
+/**
+	 * Add New Booking
  * 
  * @param array $booking_dates			// array( '2017-06-24',  '2017-06-24', '2017-06-25' );
  * @param array $booking_data			// array(
@@ -169,7 +170,8 @@ function wpbc_api_booking_add_new( $booking_dates, $booking_data, $resource_id =
 //  Is Date Booked ?
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-/** Check if dates available 
+/**
+	 * Check if dates available
  *  in specific resource
  * 
  * @param array $booking_dates			// Range List of Dates in MySQL format,  like:  array( '2017-06-23 14:00:01', '2017-06-24 00:00:00', '2017-06-25', '2017-06-26 12:00:02' );
@@ -238,7 +240,8 @@ function wpbc_api_is_dates_booked( $booking_dates, $resource_id = 1, $params = a
 // Get Bookings Array	-	[Listing]
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-/** Get bookings array from  Booking Calendar 
+/**
+	 * Get bookings array from  Booking Calendar
  * 
  * @param aray $params
  * @return array	
@@ -376,7 +379,7 @@ function wpbc_api_get_bookings_arr( $params = array() ) {
 		, 'wh_cost2' => ''
 		, 'or_sort' => get_bk_option( 'booking_sort_order' )
 		, 'page_num' => '1'
-		, 'wh_trash' => 'any'										// '' | trash | any
+		, 'wh_trash' => ''                                                          // '' | trash | any                 // FixIn: 8.0.2.8
 		, 'limit_hours' => '0,24'
 		, 'only_booked_resources' => 0
 		, 'page_items_count' => '100000'
@@ -384,6 +387,22 @@ function wpbc_api_get_bookings_arr( $params = array() ) {
 	$params = wp_parse_args( $params, $defaults );
 		
 	$bookings_arr = wpbc_get_bookings_objects( $params );   
-	
+
 	return $bookings_arr;
 }
+
+
+/**
+ * Hook action after creation  new booking
+ * @param int $booking_id
+ * @param int $resource_id
+ * @param string $str_dates__dd_mm_yyyy    - "30.02.2014, 31.02.2014, 01.03.2014"
+ * @param array  $times_array              - array($start_time, $end_time )
+ * @param string $booking_form
+function your_cust_func_add_new_booking( $booking_id, $resource_id, $str_dates__dd_mm_yyyy, $times_array , $booking_form  ) {
+
+}
+add_action( 'wpdev_new_booking', 'your_cust_func_add_new_booking', 100, 5 );
+ */
+
+

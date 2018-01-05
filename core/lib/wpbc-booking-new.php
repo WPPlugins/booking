@@ -415,7 +415,8 @@ make_bk_action('wpbc_add_new_booking' , array(
 
 
 
-/** Check if dates intersect with  other dates array
+/** 
+	 * Check if dates intersect with  other dates array
  * 
  * @param array $dates_for_check                            - Dates Array of specific booking, which we checking            - date in SQL format: '2014-11-21 10:00:01'
  * @param array $dates_exist                                - Other dates from booking resource(s),  that  already  exist   - date in SQL format: '2014-11-21 15:00:02'

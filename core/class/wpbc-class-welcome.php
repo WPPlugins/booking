@@ -14,14 +14,16 @@ class WPBC_Welcome {
 
     public $minimum_capability = 'read';    //'manage_options';
     
-    private $asset_path = 'http://wpbookingcalendar.com/assets/'; 
-    //private $asset_path = 'http://beta/assets/'; 
+    private $asset_path = 'http://wpbookingcalendar.com/assets/';
+    //private $asset_path = 'http://beta/assets/';
 
 
     public function __construct() {
         add_action( 'admin_menu', array( $this, 'admin_menus' ) );
         add_action( 'admin_head', array( $this, 'admin_head' ) );
         add_action( 'admin_init', array( $this, 'welcome' ) );
+
+        add_action( 'wpbc_premium_content_overview', array( $this, 'content_premium' ) );
     }
 
     
@@ -375,8 +377,103 @@ class WPBC_Welcome {
             </table>
             <?php 
             
-            $this->maintence_section(); 
-			
+            $this->maintence_section();
+
+
+
+
+			////////////////////////////////////////////////////////////////////////////////////////////////////////////
+			// 8.1
+			////////////////////////////////////////////////////////////////////////////////////////////////////////////
+			?>
+			<h2 style='font-size: 2.1em;'>What's New in Booking Calendar <span style="font-size: 1.1em;
+							font-weight: 600;font-family: Consolas,Monaco,monospace;padding-left: 10px;color: #5F5F5F;">8.1</span></h2><?php
+			$this->show_separator();
+
+			$this->show_col_section( array(
+
+					array( 'h4'   => wpbc_recheck_strong_symbols( 'Different structures of booking forms' ),
+						   'text' => wpbc_recheck_strong_symbols( '<ul style="list-style: none;padding: 5px;margin:0;">'
+									. '<li>' . 'Ability to define different structures of booking forms at Booking > Settings > Form page' . '</li>'
+									. '<li style="list-style: disc inside;">' . '**Vertical** - form under calendar' . '</li>'
+   								    . '<li style="list-style: disc inside;">' . '**Side by side** - form at right side of calendar' . '</li>'
+   								    . '<li style="list-style: disc inside;">' . '**Centered** - form and calendar are centered' . '</li>'
+   								    . '<li style="list-style: disc inside;">' . '**Dark** - form for dark background' . '</li>'
+								  . '</ul>' )
+
+						   . '<span style="font-size:0.85em;">' .wpbc_recheck_strong_symbols( 'Available in Booking Calendar **Free** version' ) . '</span>'
+
+					     )
+				, array(  'img'  => '8.1/booking-form-structure-2.png', 'img_style'=>'margin-top:20px;width: 85%;' )
+				)
+			);
+
+			$this->show_separator();
+
+			$this->show_col_section( array(
+
+				    array(  'img'  => '8.1/booking-calendar-stripe-gateway-2.png', 'img_style'=>'margin-top:20px;width: 85%;' )
+
+					, array( 'h4'   => wpbc_recheck_strong_symbols( '**Stripe** payment system integration' ),
+						   'text' => wpbc_recheck_strong_symbols( '<ul style="list-style: none;padding: 5px;margin:0;">'
+									. '<li>' . 'Integration with **<a target="_blank" href="https://stripe.com/">Stripe</a>** payment gateway.' . '</li>'
+									. '<li>' . 'Showing on screen (same page) payment form,  with ability to pay by cards.' . '</li>'
+   								    . '<li>' . 'Ability to  auto approve or auto  decline booking,  after successful  or failed payment.' . '</li>'
+								  . '</ul>' )
+
+						   . '<span style="font-size:0.85em;">' .wpbc_recheck_strong_symbols( 'Available in **Business Small / Business Medium / Business Large / MultiUser** versions' ) . '</span>'
+
+					     )
+				)
+			);
+
+			$this->show_separator();
+
+
+	    $this->show_col_section( array(
+			    array( 'text' =>
+							 '<h4>' .wpbc_recheck_strong_symbols( 'New' ) . '</h4>'
+							. '<ul style="list-style: disc outside;padding: 20px;margin:0;">'
+							. '<li>' . wpbc_recheck_strong_symbols( '**New** Ability to insert modification/creation date or (Year, month, day, hours,  minutes or seconds) of booking into email templates or in payment summary' ) . '</li>'
+							 . '<li>' . wpbc_recheck_strong_symbols( '**New.** Shortcode for showing check out date plus one additional day: <code>[check_out_plus1day_hint]</code> at Booking > Settings > Form page. (8.0.2.12) *(Business Medium/Large, MultiUser)*' ) . '</li>'
+							. '</ul>'
+							. '<h4>' .wpbc_recheck_strong_symbols( 'Translation' ) . '</h4>'
+							. '<ul style="list-style: disc outside;padding: 20px;margin:0;">'
+							. '<li>' . wpbc_recheck_strong_symbols( '**Translation** Spanish translation [100% completed] by Martin Romero' ) . '</li>'
+							. '<li>' . wpbc_recheck_strong_symbols( '**Translation** Galician (Spanish) translation [100% completed] by Martin Romero' ) . '</li>'
+							. '</ul>'
+
+							. '<h4>' .wpbc_recheck_strong_symbols( 'Improvement' ) . '</h4>'
+							. '<ul style="list-style: disc outside;padding: 20px;margin:0;">'
+							. '<li>' . wpbc_recheck_strong_symbols( '**Improvement** Improve admin UI styles in Chrome browser, by setting more sleek view of UI elements (8.0.2.4/5)' ) . '</li>'
+							. '<li>' . wpbc_recheck_strong_symbols( '**Improvement** Do not export to .ics feed bookings, that inside of Trash folder (8.0.2.7)' ) . '</li>'
+							. '</ul>'
+			    )
+			    , array( 'text' =>
+
+							 '<h4>' .wpbc_recheck_strong_symbols( 'Fixes' ) . '</h4>'
+				           . '<ul style="list-style: disc outside;padding: 20px;margin:0;">'
+
+				           . '<li>' . wpbc_recheck_strong_symbols( '**Fix** showing booking listing correctly  for "next  1 month" without bookings,  that  include past ("yesterday day") bookings (8.0.1.1)' ) . '</li>'
+				           . '<li>' . wpbc_recheck_strong_symbols( '**Fix** force to load jquery-migrate in case, if we do  not know the version  of jQuery which  was loaded. (8.0.1.2)' ) . '</li>'
+				           . '<li>' . wpbc_recheck_strong_symbols( '**Fix** issue of showing warning "parsererror ~ SyntaxError: JSON.parse: unexpected character at line 1 column 1 of the JSON data" during import process,  when  some bookings already  was imported (8.0.2.1)' ) . '</li>'
+				           . '<li>' . wpbc_recheck_strong_symbols( '**Fix** add support of Apache 2.4 directives relative captcha saving.' ) . '</li>'
+				           . '<li>' . wpbc_recheck_strong_symbols( '**Fix** issue of showing warning: "Email different from website DNS, its can be a reason of not delivery emails" at Booking > Settings > Emails page, in case if website DNS starting with "www." ot some other sub-domain. (8.0.2.9)' ) . '</li>'
+
+				           . '<li>' . wpbc_recheck_strong_symbols( '**Fix** showing correctly  change-over days (triangles),  when  inserted only "availability calendar", without booking form (8.0.1.2) *(Business Small/Medium/Large, MultiUser)*' ) . '</li>'
+				           . '<li>' . wpbc_recheck_strong_symbols( '**Fix** ability to use symbol **/** in placeholders in booking form fields shortcodes at Settings Form page (8.0.1.13) *(Personal Business Small/Medium/Large, MultiUser)*' ) . '</li>'
+				           . '<li>' . wpbc_recheck_strong_symbols( '**Fix** correctly showing single and double quotes (\' and ") symbols in textarea during editing booking (8.0.1.3) *(Personal Business Small/Medium/Large, MultiUser)*' ) . '</li>'
+				           . '<li>' . wpbc_recheck_strong_symbols( '**Fix** issue of not saving changes during editing, if you try to search some booking resource (or other item), and this booking resource was not at the 1st  page (during usual listing)  (8.0.1.12) *(Personal Business Small/Medium/Large, MultiUser)*' ) . '</li>'
+				           . '<li>' . wpbc_recheck_strong_symbols( '**Fix** issue of incorrect  cost calculation, during editing booking,  when selected days from 1 to 9 and used some rates. Issue relative of not using leading 0 in textarea. (8.0.2.2) *(Business Medium/Large, MultiUser)*' ) . '</li>'
+				           . '<li>' . wpbc_recheck_strong_symbols( '**Fix** issue of showing coupon discount description,  does not depend from uppercase or lowercase of entered coupon code (8.0.2.7) *(Business Large, MultiUser)*' ) . '</li>'
+				           . '</ul>'
+			    )
+		    )
+	    );
+	    $this->show_separator();
+
+
+	    //--
 			////////////////////////////////////////////////////////////////////////////////////////////////////////////
 			// 8.0
 			////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -1279,7 +1376,7 @@ class WPBC_Welcome {
                                                    ) 
                                             , array( 
                                                      'text' => '<strong>' . sprintf( 'Need even more functionality?' ) . '</strong>'
-                                                             . '<p>' . sprintf( ' Check %shigher versions%s of Booking Calendar', '<a href="http://wpbookingcalendar.com/features/" target="_blank">', '</a>' ) . '</p>'
+                                                             . '<p>' . sprintf( ' Check %shigher versions%s of Booking Calendar', '<a href="http://wpbookingcalendar.com/overview/" target="_blank">', '</a>' ) . '</p>'
 
                                                    ) 
 
@@ -1412,7 +1509,7 @@ at the popup configuration dialog, during inserting booking shortcode into post 
             
             $this->show_separator();
 
-            echo wpbc_recheck_strong_symbols( '<div style="font-size: 0.95em;font-style:italic;text-align:right;margin:5px 0 10px;">Check many other nice features in  Booking Calendar Personal version at <a target="_blank" href="http://wpbookingcalendar.com/features/">features list</a> and test <a target="_blank" href="http://wpbookingcalendar.com/demo/">live demo</a>.</div>' );            
+            echo wpbc_recheck_strong_symbols( '<div style="font-size: 0.95em;font-style:italic;text-align:right;margin:5px 0 10px;">Check many other nice features in  Booking Calendar Personal version at <a target="_blank" href="http://wpbookingcalendar.com/overview/">features list</a> and test <a target="_blank" href="http://wpbookingcalendar.com/demo/">live demo</a>.</div>' );
             
             ?><div class="clear" style="height:30px;"></div><?php
             
@@ -1521,7 +1618,7 @@ at the popup configuration dialog, during inserting booking shortcode into post 
             
             $this->show_separator();
 
-            echo wpbc_recheck_strong_symbols( '<div style="font-size: 0.95em;font-style:italic;text-align:right;margin:5px 0 10px;">Check many other nice features in Booking Calendar Business Small version at <a target="_blank" href="http://wpbookingcalendar.com/features/">features list</a> and test <a target="_blank" href="http://wpbookingcalendar.com/demo/">live demo</a>.</div>' );            
+            echo wpbc_recheck_strong_symbols( '<div style="font-size: 0.95em;font-style:italic;text-align:right;margin:5px 0 10px;">Check many other nice features in Booking Calendar Business Small version at <a target="_blank" href="http://wpbookingcalendar.com/overview/">features list</a> and test <a target="_blank" href="http://wpbookingcalendar.com/demo/">live demo</a>.</div>' );
             
             ?><div class="clear" style="height:30px;"></div><?php
             
@@ -1652,7 +1749,7 @@ at the popup configuration dialog, during inserting booking shortcode into post 
 
             $this->show_separator();
 
-            echo wpbc_recheck_strong_symbols( '<div style="font-size: 0.95em;font-style:italic;text-align:right;margin:5px 0 10px;">Check many other nice features in Booking Calendar Business Medium version at <a target="_blank" href="http://wpbookingcalendar.com/features/">features list</a> and test <a target="_blank" href="http://wpbookingcalendar.com/demo/">live demo</a>.</div>' );            
+            echo wpbc_recheck_strong_symbols( '<div style="font-size: 0.95em;font-style:italic;text-align:right;margin:5px 0 10px;">Check many other nice features in Booking Calendar Business Medium version at <a target="_blank" href="http://wpbookingcalendar.com/overview/">features list</a> and test <a target="_blank" href="http://wpbookingcalendar.com/demo/">live demo</a>.</div>' );
             
             ?><div class="clear" style="height:30px;"></div><?php
             
@@ -1730,7 +1827,7 @@ at the popup configuration dialog, during inserting booking shortcode into post 
 
             $this->show_separator();
 
-            echo wpbc_recheck_strong_symbols( '<div style="font-size: 0.95em;font-style:italic;text-align:right;margin:5px 0 10px;">Check many other nice features in Booking Calendar Business Large version at <a target="_blank" href="http://wpbookingcalendar.com/features/">features list</a> and test <a target="_blank" href="http://wpbookingcalendar.com/demo/">live demo</a>.</div>' );            
+            echo wpbc_recheck_strong_symbols( '<div style="font-size: 0.95em;font-style:italic;text-align:right;margin:5px 0 10px;">Check many other nice features in Booking Calendar Business Large version at <a target="_blank" href="http://wpbookingcalendar.com/overview/">features list</a> and test <a target="_blank" href="http://wpbookingcalendar.com/demo/">live demo</a>.</div>' );
             
             ?><div class="clear" style="height:30px;"></div><?php
             

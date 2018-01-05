@@ -9,7 +9,72 @@
  * 
  * @modified 2016-02-14
  */
+/* Booking form structure   //FixIn: 8.0.1.5  */
+.wpbc_booking_form_structure {
 
+}
+.wpbc_booking_form_structure .wpbc_structure_calendar {
+
+}
+.wpbc_booking_form_structure .wpbc_structure_form {
+
+}
+/* form_center */
+.wpbc_booking_form_structure.wpbc_form_center {
+    width:100%;
+}
+.wpbc_booking_form_structure.wpbc_form_center .wpbc_structure_calendar,
+.wpbc_booking_form_structure.wpbc_form_center .wpbc_structure_form {
+    margin:1px auto;
+    width:290px;
+}
+/* form_dark */
+.wpbc_booking_form_structure.wpbc_form_dark .wpbc_structure_form label{
+    color:#ddd;
+}
+.wpbc_booking_form_structure.wpbc_form_dark .wpbc_structure_form input[type="text"],
+.wpbc_booking_form_structure.wpbc_form_dark .wpbc_structure_form textarea,
+.wpbc_booking_form_structure.wpbc_form_dark .wpbc_structure_form select{
+    color:#000;
+}
+/* form_right */
+.wpbc_booking_form_structure.wpbc_form_right {
+	width:100%;
+}
+.wpbc_booking_form_structure.wpbc_form_right .wpbc_structure_calendar {
+    float:left;
+    margin-right:20px;
+}
+.wpbc_booking_form_structure.wpbc_form_right .wpbc_structure_form {
+    float:left;
+    margin-top:-20px;
+}
+/* form footer */
+.wpbc_booking_form_footer {
+	clear:both;
+	width:100%;
+}
+/*
+.wpbc_booking_form_structure.wpbc_wizard .wpbc-form-header-section{
+    padding: 0.8em 1em;
+    font-weight: 400;
+    font-size: 0.9em;
+    font-style: italic;
+    background: #f9f9f9;
+    box-shadow: none;
+}
+.wpbc_booking_form_structure.wpbc_wizard .wpbc-form-btn-section {
+    padding:20px 0;
+}
+.wpbc_booking_form_structure.wpbc_wizard .wpbc-form-btn-section .wpbc_wizard_btn{
+
+}
+.wpbc_booking_form_structure.wpbc_wizard .wpbc_structure_calendar,
+.wpbc_booking_form_structure.wpbc_wizard .wpbc_structure_form,
+.wpbc_booking_form_structure.wpbc_wizard .wpbc_structure_submit {
+    display: block;
+}
+*/
 /* Booking form General structure */
 form.booking_form {
     text-align: left;
@@ -401,4 +466,12 @@ form.booking_form {
         height: 36px;                                                           /* FixIn: 7.2.0.2 */
         padding: 4px 8px;
     }
+    /*  //FixIn: 8.0.1.5 */
+	.wpbc_booking_form_structure.wpbc_form_right,
+	.wpbc_booking_form_structure.wpbc_form_right .wpbc_structure_calendar,
+	.wpbc_booking_form_structure.wpbc_form_right .wpbc_structure_form {
+		width: 100%;
+		float: none;
+		margin: 0px;
+	}
 }

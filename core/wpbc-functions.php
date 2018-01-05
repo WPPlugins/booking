@@ -52,7 +52,8 @@ function wpbc_get_slug_format_4_option_name( $value ) {
 ////////////////////////////////////////////////////////////////////////////////
 
 
-/** Get Booking parameters
+/**
+	 * Get Booking parameters
  * 
  * @param int $booking_id - ID of booking                                       // 999
  * @param string $formdata         - booking form data content                  // select-one^rangetime4^10:00 - 12:00~text^name4^Jo~text^secondname4^Smith~email^email4^smith@wpbookingcalendar.com~...
@@ -213,12 +214,70 @@ $replace['selected_short_dates_hint']     = wpbc_get_dates_short_format( $sql_da
     $replace[ 'db_cost_hint' ]   = wpbc_get_cost_with_currency_for_user( $replace[ 'db_cost' ], $booking_resource_id );
 
     ////////////////////////////////////////////////////////////////////////////
-    
+
+	//FixIn: 8.0.1.7
+	$modification_date = wpbc_get_booking_modification_date( $booking_id );
+	$replace[ 'modification_date' ]  = $modification_date;
+	$replace[ 'modification_year' ]  = date_i18n( 'Y', strtotime( $modification_date ) );
+	$replace[ 'modification_month' ] = date_i18n( 'm', strtotime( $modification_date ) );
+	$replace[ 'modification_day' ]   = date_i18n( 'd', strtotime( $modification_date ) );
+	$replace['modification_hour']    = date_i18n( 'H', strtotime( $modification_date ) );
+	$replace['modification_minutes'] = date_i18n( 'i', strtotime( $modification_date ) );
+	$replace['modification_seconds'] = date_i18n( 's', strtotime( $modification_date ) );
+
     return $replace;
 }
 
 
-/** Replace shortcodes in string
+//FixIn: 8.0.1.7
+function wpbc_get_booking_modification_date( $booking_id ){
+	global $wpdb;
+    $modification_date = ' ' . $wpdb->get_var( $wpdb->prepare( "SELECT modification_date FROM {$wpdb->prefix}booking  WHERE booking_id = %d " , $booking_id ) );
+    return $modification_date;
+}
+
+
+/** Get additional parameters to the replace array  for specific booking
+ * @param $replace
+ * @param $booking_id
+ * @param $bktype
+ * @param $formdata
+ *
+ * @return mixed
+ */
+function wpbc_replace_params_for_booking_func( $replace, $booking_id, $bktype, $formdata ){
+
+	$modification_date = wpbc_get_booking_modification_date( $booking_id );
+	if ( ! isset( $replace['modification_date'] ) ) {
+		$replace['modification_date'] = $modification_date;
+	}
+	if ( ! isset( $replace['modification_year'] ) ) {
+		$replace['modification_year'] = date_i18n( 'Y', strtotime( $modification_date ) );
+	}
+	if ( ! isset( $replace['modification_month'] ) ) {
+		$replace['modification_month'] = date_i18n( 'm', strtotime( $modification_date ) );
+	}
+	if ( ! isset( $replace['modification_day'] ) ) {
+		$replace['modification_day'] = date_i18n( 'd', strtotime( $modification_date ) );
+	}
+
+	if ( ! isset( $replace['modification_hour'] ) ) {
+		$replace['modification_hour'] = date_i18n( 'H', strtotime( $modification_date ) );
+	}
+	if ( ! isset( $replace['modification_minutes'] ) ) {
+		$replace['modification_minutes'] = date_i18n( 'i', strtotime( $modification_date ) );
+	}
+	if ( ! isset( $replace['modification_seconds'] ) ) {
+		$replace['modification_seconds'] = date_i18n( 's', strtotime( $modification_date ) );
+	}
+
+	return $replace;
+}
+add_filter( 'wpbc_replace_params_for_booking', 'wpbc_replace_params_for_booking_func', 10, 4 );
+
+
+/**
+	 * Replace shortcodes in string
  * 
  * @param string $subject - string to  manipulate
  * @param array $replace_array - array with  values to  replace                 // array( [booking_id] => 9, [id] => 9, [dates] => July 3, 2016 14:00 - July 4, 2016 16:00, .... )
@@ -291,7 +350,8 @@ function wpbc_replace_booking_shortcodes( $subject, $replace_array , $replace_un
         return $results;
     }
     
-    /** Get absolute URL to  relative plugin path.
+    /**
+	 * Get absolute URL to  relative plugin path.
      *  Depend from the WP_BK_MIN contant can  be load minified version of file,  if its exist
      * @param string $path    - path
      * @return string
@@ -313,7 +373,8 @@ function wpbc_replace_booking_shortcodes( $subject, $replace_array , $replace_un
     }
    
     
-    /** Check  if such file exist or not.
+    /**
+	 * Check  if such file exist or not.
      * 
      * @param string $path - relative path to  file (relative to plugin folder).
      * @return boolean true | false
@@ -330,7 +391,8 @@ function wpbc_replace_booking_shortcodes( $subject, $replace_array , $replace_un
     // Admin Menu Links
     ////////////////////////////////////////////////////////////////////////////
 
-    /** Get URL to specific Admin Menu page
+    /**
+	 * Get URL to specific Admin Menu page
      * 
      * @param string $menu_type         -   { booking | add | resources | settings }
      * @param boolean $is_absolute_url  - Absolute or relative url { default: true }
@@ -407,7 +469,8 @@ $is_old = false;
 
     // // // // // // // // // // // // // // // // // // // // // // // // // /
     
-    /** Get URL of Booking Listing or Calendar Overview page
+    /**
+	 * Get URL of Booking Listing or Calendar Overview page
      * 
      * @param boolean $is_absolute_url  - Absolute or relative url { default: true }
      * @param boolean $is_old           - { default: true } 
@@ -417,7 +480,8 @@ $is_old = false;
         return wpbc_get_menu_url( 'booking', $is_absolute_url, $is_old );
     }
     
-    /** Get URL of Booking > Add booking page 
+    /**
+	 * Get URL of Booking > Add booking page
      * 
      * @param boolean $is_absolute_url  - Absolute or relative url { default: true }
      * @param boolean $is_old           - { default: true } 
@@ -427,7 +491,8 @@ $is_old = false;
         return wpbc_get_menu_url( 'add', $is_absolute_url, $is_old );
     }
     
-    /** Get URL of Booking > Resources page 
+    /**
+	 * Get URL of Booking > Resources page
      * 
      * @param boolean $is_absolute_url  - Absolute or relative url { default: true }
      * @param boolean $is_old           - { default: true } 
@@ -437,7 +502,8 @@ $is_old = false;
         return wpbc_get_menu_url( 'resources', $is_absolute_url, $is_old );
     }
        
-    /** Get URL of Booking > Settings page 
+    /**
+	 * Get URL of Booking > Settings page
      * 
      * @param boolean $is_absolute_url  - Absolute or relative url { default: true }
      * @param boolean $is_old           - { default: true } 
@@ -449,7 +515,8 @@ $is_old = false;
     
     // // // // // // // // // // // // // // // // // // // // // // // // // /
     
-    /** Check if this Booking Listing or Calendar Overview page
+    /**
+	 * Check if this Booking Listing or Calendar Overview page
      * @param string $server_param -  'REQUEST_URI' | 'HTTP_REFERER'  Default: 'REQUEST_URI'
      * @return boolean true | false
      */
@@ -471,7 +538,8 @@ $is_old = false;
         return false;
     }
     
-    /** Check if this Booking > Add booking page 
+    /**
+	 * Check if this Booking > Add booking page
      * @param string $server_param -  'REQUEST_URI' | 'HTTP_REFERER'  Default: 'REQUEST_URI'
      * @return boolean true | false
      */
@@ -491,7 +559,8 @@ $is_old = false;
         return false;
     }
     
-    /** Check if this Booking > Resources page 
+    /**
+	 * Check if this Booking > Resources page
      * @param string $server_param -  'REQUEST_URI' | 'HTTP_REFERER'  Default: 'REQUEST_URI'
      * @return boolean true | false
      */
@@ -512,7 +581,8 @@ $is_old = false;
         return false;
     }
 
-    /** Check if this Booking > Settings page 
+    /**
+	 * Check if this Booking > Settings page
      * @param string $server_param -  'REQUEST_URI' | 'HTTP_REFERER'  Default: 'REQUEST_URI'
      * @return boolean true | false
      */    
@@ -536,7 +606,8 @@ $is_old = false;
     ////////////////////////////////////////////////////////////////////////////
     
         
-    /** Insert New Line symbols after <br> tags. Usefull for the settings pages to  show in redable view
+    /**
+	 * Insert New Line symbols after <br> tags. Usefull for the settings pages to  show in redable view
      * 
      * @param type $param
      * @return type
@@ -619,7 +690,8 @@ $is_old = false;
 
         $booking_form_show = apply_bk_filter( 'wpbc_get_free_booking_show_form' );
         return  $booking_form_show;
-        
+
+        /*
         $booking_form_field_active1     = get_bk_option( 'booking_form_field_active1');
         $booking_form_field_label1      = get_bk_option( 'booking_form_field_label1');
         $booking_form_field_label1      = apply_bk_filter('wpdev_check_for_active_language', $booking_form_field_label1 );
@@ -660,6 +732,7 @@ $is_old = false;
         $booking_form_show.='</div>';
             
         return $booking_form_show;
+        */
     }
 
     // Parse form content
@@ -988,7 +1061,8 @@ $is_old = false;
     }
     
 
-    /** Check if user accidentially update Booking Calendar Paid version to Free
+    /**
+	 * Check if user accidentially update Booking Calendar Paid version to Free
      * 
      * @return bool
      */
@@ -1139,7 +1213,8 @@ $is_old = false;
 
 
 
-        /** Get fields from booking form at the settings page or return false if no fields
+        /**
+	 * Get fields from booking form at the settings page or return false if no fields
          * 
          * @param string $booking_form 
          * @return mixed  false | array( $fields_count, $fields_matches )
@@ -1167,7 +1242,8 @@ $is_old = false;
         }
     
 
-        /** Get Get only SELECT, CHCKBOX & RADIO fields from booking form at the settings page or return false if no fields
+        /**
+	 * Get Get only SELECT, CHCKBOX & RADIO fields from booking form at the settings page or return false if no fields
          * 
          * @param string $booking_form 
          * @return mixed  false | array( $fields_count, $fields_matches )
@@ -1188,7 +1264,8 @@ $is_old = false;
         }
     
 
-    /** Get parameters of shortcode in string
+    /**
+	 * Get parameters of shortcode in string
      * 
      * @param string $shortcode
      * @param string $subject
@@ -1286,7 +1363,8 @@ $is_old = false;
     }
 
     
-    /** Check  paramter  if it number or comma separated list  of numbers
+    /**
+	 * Check  paramter  if it number or comma separated list  of numbers
      * 
      * @global type $wpdb
      * @param string $value
@@ -1320,14 +1398,16 @@ $is_old = false;
 
         $result = array();
         foreach ($array_of_nums as $check_element) {
-            $result[] = $wpdb->prepare( "%d", $check_element );
+            //$result[] = $wpdb->prepare( "%d", $check_element );
+            $result[] = intval( $check_element );						//FixIn: 8.0.2.10
         }
         $result = implode(',', $result );
         return $result;
     }
+
     
-    
-    /** Cehck  about Valid date,  like 2016-07-20 or digit
+    /**
+	 * Cehck  about Valid date,  like 2016-07-20 or digit
      * 
      * @param string $value
      * @return string or int
@@ -1372,7 +1452,8 @@ $is_old = false;
     }
     
     
-    /** Clean user string for using in SQL LIKE statement - append to  LIKE sql
+    /**
+	 * Clean user string for using in SQL LIKE statement - append to  LIKE sql
      * 
      * @param string $value - to clean
      * @return string       - escaped
@@ -1411,7 +1492,8 @@ $is_old = false;
     }
     
     
-    /** Clean string for using in SQL LIKE requests inside single quotes:    WHERE title LIKE '%". $escaped_search_title ."%' 
+    /**
+	 * Clean string for using in SQL LIKE requests inside single quotes:    WHERE title LIKE '%". $escaped_search_title ."%'
      *  Replaced _ to \_     % to \%      \   to   \\
      * @param string $value - to clean
      * @return string       - escaped
@@ -1452,7 +1534,8 @@ $is_old = false;
     }
     
     
-    /** Escape string from SQL for the HTML form field
+    /**
+	 * Escape string from SQL for the HTML form field
      * 
      * @param string $value
      * @return string
@@ -1472,9 +1555,13 @@ $is_old = false;
         global $wpdb;
         
         $value_trimmed = trim( stripslashes( $value ) );
-        
-        $esc_sql_value =  esc_sql(  $value_trimmed );
-                
+
+        //FixIn: 8.0.2.10		//Fix for update of WP 4.8.3
+		if ( method_exists( $wpdb, 'remove_placeholder_escape' ) )
+        	$esc_sql_value =  $wpdb->remove_placeholder_escape( esc_sql( $value_trimmed ) );
+		else
+			$esc_sql_value =  esc_sql(  $value_trimmed );
+
         //$value = trim( $wpdb->prepare( "'%s'",  $esc_sql_value ) , "'" );
                
         $esc_sql_value = trim( stripslashes( $esc_sql_value ) );
@@ -1534,7 +1621,8 @@ $is_old = false;
 
 
     
-    /** Check if this demo website
+    /**
+	 * Check if this demo website
      * 
      * @return bool
      */
@@ -1912,7 +2000,8 @@ function get_wpbc_current_user_id() {
 }
 
 
-/** Check  if Current User have specific Role
+/**
+	 * Check  if Current User have specific Role
  * 
  * @return bool Whether the current user has the given capability. 
  */
@@ -1950,14 +2039,15 @@ function wpbc_get_user_ip() {
 add_bk_filter('wpbc_get_user_ip', 'wpbc_get_user_ip');
 
 
-/** Transform the REQESTS parameters (GET and POST) into URL
+/**
+	 * Transform the REQESTS parameters (GET and POST) into URL
  * 
  * @param type $page_param
  * @param array $exclude_params
  * @param type $only_these_parameters
  * @return type
  */
-function wpbc_get_params_in_url( $page_param , $exclude_params = array(), $only_these_parameters = false, $is_escape_url = true, $only_get = false ){
+function wpbc_get_params_in_url( $page_param , $exclude_params = array(), $only_these_parameters = false, $is_escape_url = true, $only_get = false ){			//FixIn: 8.0.1.101     //Fix: $is_escape_url = false
 
     $exclude_params[] = 'page';
     $exclude_params[] = 'post_type';
@@ -2041,7 +2131,8 @@ function wpbc_show_ajax_message( $message, $time_to_show = 3000, $is_error = fal
 }
 
 
-/** Show "Saved Changes" message at  the top  of settings page.
+/**
+	 * Show "Saved Changes" message at  the top  of settings page.
  * 
  */    
 function wpbc_show_changes_saved_message() {
@@ -2049,7 +2140,8 @@ function wpbc_show_changes_saved_message() {
 }    
 
 
-/** Show Message at  Top  of Admin Pages
+/**
+	 * Show Message at  Top  of Admin Pages
  * 
  * @param type $message         - mesage to  show
  * @param type $time_to_show    - number of seconds to  show, if 0 or skiped,  then unlimited time.
@@ -2078,7 +2170,8 @@ function wpbc_show_message ( $message, $time_to_show , $message_type = 'updated'
 }
 
 
-/** Escape and prepare message to  show it
+/**
+	 * Escape and prepare message to  show it
  * 
  * @param type $message                 - message
  * @param type $message_type            - Default: updated   { updated | error | notice }
@@ -2105,7 +2198,8 @@ function wpbc_get_formated_message ( $message, $message_type = 'updated', $inner
 }
 
 
-/** Show system info  in settings page
+/**
+	 * Show system info  in settings page
  * 
  * @param string $message                     ...  
  * @param string $message_type                'info' | 'warning' | 'error'
@@ -2171,7 +2265,8 @@ function wpbc_close_meta_box_section() {
 ////////////////////////////////////////////////////////////////////////////////
 //  P a g i n a t i o n    o f    T a b l e    L  i s t i n g    ///////////////
 ////////////////////////////////////////////////////////////////////////////////
-/** Show    P a g i n a t i o n
+/**
+	 * Show    P a g i n a t i o n
  * 
  * @param int $summ_number_of_items     - total  number of items
  * @param int $active_page_num          - number of activated page
@@ -2321,7 +2416,8 @@ function wpbc_reload_page_by_js( $url ) {
 }
 
 
-/** Redirect browser to a specific page
+/**
+	 * Redirect browser to a specific page
  * 
  * @param string $url - URL of page to redirect
  */
@@ -2340,7 +2436,8 @@ function wpbc_redirect( $url ) {
 }
 
 
-/** Show Welcome Panel with  links
+/**
+	 * Show Welcome Panel with  links
  * 
  * @global type $wpbc_Dismiss
  */
@@ -2502,7 +2599,8 @@ function wpbc_welcome_panel() {
 }
 
 
-/** Content of Welcome Panel with  links
+/**
+	 * Content of Welcome Panel with  links
  * 
  */
 function wpbc_welcome_panel_content() {
@@ -2587,7 +2685,7 @@ function wpbc_welcome_panel_content() {
         </div>
         <div class="welcome-icon welcome-widgets-menus" style="text-align:right;font-style:italic;"><?php
             printf( __( 'Need even more functionality? Check %s higher versions %s','booking'),
-                    '<a href="http://wpbookingcalendar.com/features/" target="_blank">',
+                    '<a href="http://wpbookingcalendar.com/overview/" target="_blank">',
                     '</a>' 
                 ); ?>
         </div>
@@ -2602,7 +2700,8 @@ function wpbc_get_warning_text_in_demo_mode() {
 }
 
 
-/** Load transaltion POT file,  and generate PHP file with all translations relative to plugin.
+/**
+	 * Load transaltion POT file,  and generate PHP file with all translations relative to plugin.
  *  Link: http://server.com/wp-admin/admin.php?page=wpbc-settings&system_info=show&pot=1#wpbc_general_settings_system_info_metabox
  */
 function wpbc_pot_to_php() {
@@ -2693,7 +2792,8 @@ function wpbc_pot_to_php() {
 
 
 
- /** Show System Info (status) at Booking > Settings General page
+ /**
+	 * Show System Info (status) at Booking > Settings General page
   *  Link: http://server.com/wp-admin/admin.php?page=wpbc-settings&system_info=show#wpbc_general_settings_system_info_metabox
   */
 function wpbc_system_info() {
@@ -2894,7 +2994,8 @@ function wpbc_system_info() {
 // Support functions for MU version
 ////////////////////////////////////////////////////////////////////////////////
 
-/** Set  active User Environment in MultiUser  version, depend from owner of booking resource
+/**
+	 * Set  active User Environment in MultiUser  version, depend from owner of booking resource
  * 
  * @param int $previous_active_user (default=-1) - blank parameter
  * @param int $bktype - booking resource ID for checking
@@ -2926,7 +3027,8 @@ function wpbc_mu_set_environment_for_owner_of_resource( $previous_active_user = 
 add_bk_filter('wpbc_mu_set_environment_for_owner_of_resource', 'wpbc_mu_set_environment_for_owner_of_resource');
 
 
-/** Set environment for this user in MU version
+/**
+	 * Set environment for this user in MU version
  * 
  * @param int $previous_active_user - ID of user
  * Usage:
@@ -2946,7 +3048,8 @@ add_bk_action('wpbc_mu_set_environment_for_user', 'wpbc_mu_set_environment_for_u
 ////////////////////////////////////////////////////////////////////////////////
 // Support functions in BS
 ////////////////////////////////////////////////////////////////////////////////
-/** Format booking cost with a currency symbol.
+/**
+	 * Format booking cost with a currency symbol.
  *  In MultiUser  version also checking about specific currency  that  belong to  specific WordPress user. 
  *  This checking based on belonging specific booking resource to  specific user.
  * 
@@ -2973,7 +3076,8 @@ function wpbc_get_cost_with_currency_for_user( $cost, $booking_resource_id  = 0 
 
 
 
-/** Get currency Symbol. 
+/**
+	 * Get currency Symbol.
  *  In MultiUser  version also checking about specific currency  that  belong to  specific WordPress user. 
  *  This checking based on belonging specific booking resource to  specific user.
  * 
@@ -2998,7 +3102,8 @@ function wpbc_get_currency_symbol_for_user( $booking_resource_id  = 0 ){
 
 
 
-/** Check  if "Booking Manager" installed/activated and return version number
+/**
+	 * Check  if "Booking Manager" installed/activated and return version number
  * 
  * @return string - 0 if not installed,  otherwise version num
  */

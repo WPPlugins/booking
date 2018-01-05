@@ -335,7 +335,8 @@ function wpbc_add_new_booking_toolbar() {
 //   HTML elements for Toolbar
 ////////////////////////////////////////////////////////////////////////////////
 
-/** Expand or Collapse Advanced Filter set
+/**
+	 * Expand or Collapse Advanced Filter set
  * 
  * @param string $css_class_of_expand_element - CSS Class of element section  to  show or hide
  */
@@ -426,13 +427,13 @@ function wpbc_bs_dropdown_menu_help() {
                                       , 'font_icon' => 'glyphicon glyphicon-question-sign'
                                       , 'position' => 'right'
                                       , 'items' => array( 
-                                               array( 'type' => 'link', 'title' => __('About Booking Calendar', 'booking'), 'url' => esc_url( admin_url( add_query_arg( array( 'page' => 'wpbc-about' ), 'index.php' ) ) ) )
+                                               array( 'type' => 'link', 'title' => "What's New"/*__('Get Started')*/, 'url' => esc_url( admin_url( add_query_arg( array( 'page' => 'wpbc-about' ), 'index.php' ) ) ) )
                                              , array( 'type' => 'divider' )
                                              , array( 'type' => 'link', 'title' => __('Help', 'booking'), 'url' => 'http://wpbookingcalendar.com/help/' )
                                              , array( 'type' => 'link', 'title' => __('FAQ', 'booking'), 'url' => 'http://wpbookingcalendar.com/faq/' )
                                              , array( 'type' => 'link', 'title' => __('Technical Support', 'booking'), 'url' => 'http://wpbookingcalendar.com/support/' )
                                              , array( 'type' => 'divider' )
-                                             , array( 'type' => 'link', 'title' => __('Upgrade Now', 'booking'), 'url' => wpbc_up_link()
+                                             , array( 'type' => 'link', 'title' => __('About Booking Calendar', 'booking'), 'url' => wpbc_up_link()
                                                                         , 'attr' => array(
                                                                               'target' => '_blank'
                                                                             , 'style' => 'font-weight: 600;font-size: 1em;'
@@ -1824,7 +1825,8 @@ function wpbc_toolbar_is_send_emails_btn_duplicated() {
 }
 
 
-/** Show Link (button) for adding booking to Google Calendar
+/**
+	 * Show Link (button) for adding booking to Google Calendar
  * 
  * @param int $booking_id
  * @param array $button_attr
@@ -1854,7 +1856,8 @@ function wpbc_btn_add_booking_to_google_calendar( $booking_data, $button_attr = 
 	if ( is_serialized( $booking_gcal_events_form_fields ) )   
 		$booking_gcal_events_form_fields = unserialize( $booking_gcal_events_form_fields );    
 
-	/** Array
+	/**
+	 * Array
         (
             [title] => text^name
             [description] => textarea^details
@@ -2000,7 +2003,8 @@ sprop:
 // Toolbar   Other UI elements - General
 ////////////////////////////////////////////////////////////////////////////////
     
-/** Selection elements in toolbar UI selectbox
+/**
+	 * Selection elements in toolbar UI selectbox
  * 
  * @param array $params
  * 
@@ -2066,7 +2070,37 @@ function wpbc_toolbar_btn__selection_element( $params ) {
 // Toolbar     S e a r c h    F o r m     at    Top  Right side of Settings page
 ////////////////////////////////////////////////////////////////////////////////
 
-/** Real Search booking data  by ID | Title (at top right side of page)  
+//FixIn: 8.0.1.12
+/**
+ * Add hidden input SEARCH KEY field into  main form, if previosly was searching by ID or Title
+ * @param array $params			=>  array( 'search_get_key'  => 'wh_resource_id' )
+ */
+function wpbc_hidden_search_by_id_field_in_main_form( $params = array() ){
+
+	$defaults = array(
+	    				'search_get_key'  => 'wh_search_id'
+				);
+	$params = wp_parse_args( $params, $defaults );
+
+
+	$search_form_value = '';
+	if ( isset( $_REQUEST[ $params[ 'search_get_key' ] ] ) ) {
+		$wh_resource_id    = wpbc_clean_digit_or_csd( $_REQUEST[ $params[ 'search_get_key' ] ] );          // '12,0,45,9' or '10'
+		$wh_resource_title = wpbc_clean_string_for_form( $_REQUEST[ $params[ 'search_get_key' ] ] );       // Clean string
+		if ( ! empty( $wh_resource_id ) ) {
+			$search_form_value = $wh_resource_id;
+		} else {
+			$search_form_value = $wh_resource_title;
+		}
+	}
+
+	if ( '' !== $search_form_value ) {
+		?><input name="<?php echo $params['search_get_key']; ?>" value="<?php echo $search_form_value; ?>" type="hidden"><?php
+	}
+}
+
+/**
+	 * Real Search booking data  by ID | Title (at top right side of page)
  * 
  * @param array $params - array of parameters
  * Exmaple:

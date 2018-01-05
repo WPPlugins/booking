@@ -19,7 +19,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 /** API  for  Settings Page  */
 class WPBC_API_SettingsImportGCal extends WPBC_Settings_API  {                             
     
-    /** Settings API Constructor
+    /**
+	 * Settings API Constructor
      *  During creation,  system try to load values from DB, if exist.
      * 
      * @param type $id - "Pure Name"
@@ -33,7 +34,8 @@ class WPBC_API_SettingsImportGCal extends WPBC_Settings_API  {
                                                                                 // separate_prefix: update_bk_option( $this->options['db_prefix_option'] . $settings_id . '_' . $field_name , $value );
         $options = wp_parse_args( $options, $default_options );
 
-        /** Activation  and deactivation  of these options already  done at  the wpbc-gcal.php file
+        /**
+	 * Activation  and deactivation  of these options already  done at  the wpbc-gcal.php file
         // 
         // add_bk_action( 'wpbc_other_versions_activation',   array( $this, 'activate'   ) );      // Activate
         // add_bk_action( 'wpbc_other_versions_deactivation', array( $this, 'deactivate' ) );      // Deactivate
@@ -457,7 +459,8 @@ class WPBC_API_SettingsImportGCal extends WPBC_Settings_API  {
 
 
 
-/** Show Content
+/**
+	 * Show Content
  *  Update Content
  *  Define Slug
  *  Define where to show
@@ -467,7 +470,8 @@ class WPBC_Page_SettingsImportGCal extends WPBC_Page_Structure {
 
     public $settings_api = false;
     
-    /** API - for Fields of this Settings Page
+    /**
+	 * API - for Fields of this Settings Page
      * 
      * @param array $init_fields_values - array of init form  fields data - this array  can  ovveride "default" fields and loaded data.
      * @return object API
@@ -553,7 +557,8 @@ class WPBC_Page_SettingsImportGCal extends WPBC_Page_Structure {
         
         $this->get_api();                                                       // Load fields Data from DB              
 
-        /**   O v e r l o a d    some   values   for our pseudo options - during normal  opening of page
+        /**
+	 * O v e r l o a d    some   values   for our pseudo options - during normal  opening of page
          * if we making saving,  so  we need to overload these options
          * one more time
          */
@@ -636,8 +641,12 @@ class WPBC_Page_SettingsImportGCal extends WPBC_Page_Structure {
                    // N o n c e   field, and key for checking   S u b m i t 
                    wp_nonce_field( 'wpbc_settings_page_' . $submit_form_name );
                 ?><input type="hidden" name="is_form_sbmitted_<?php echo $submit_form_name; ?>" id="is_form_sbmitted_<?php echo $submit_form_name; ?>" value="1" /><?php                 
-                ?><div class="clear"></div><?php 
-                
+                ?><div class="clear"></div><?php
+
+				// Add hidden input SEARCH KEY field into  main form, if previosly was searching by ID or Title
+				if ( class_exists('wpdev_bk_personal') )
+					wpbc_hidden_search_by_id_field_in_main_form( array( 'search_get_key' => 'wh_resource_id' ) );													//FixIn: 8.0.1.12
+
                 ?><div class="clear" style="height:10px;"></div><?php /* ?>
                 <div class="wpbc-settings-notice notice-info" style="text-align:left;">
                     <strong><?php _e('Note!' ,'booking'); ?></strong> <?php 
@@ -778,7 +787,8 @@ class WPBC_Page_SettingsImportGCal extends WPBC_Page_Structure {
     
     
     
-    /**     Add Custon JavaScript - for some specific settings options
+    /**
+	 * Add Custon JavaScript - for some specific settings options
      *      Executed After post content, after initial definition of settings,  and possible definition after POST request.
      * 
      * @param type $menu_slug
@@ -871,7 +881,8 @@ class WPBC_Page_SettingsImportGCal extends WPBC_Page_Structure {
 add_action('wpbc_menu_created', array( new WPBC_Page_SettingsImportGCal() , '__construct') );    // Executed after creation of Menu
 
 
-/** Validate some fields during saving to DB
+/**
+	 * Validate some fields during saving to DB
  *  Skip  saving some pseudo  options,  instead of that  creare new real  option.
  * 
  * @param array $validated_fields
@@ -895,7 +906,8 @@ function wpbc_fields_before_saving_to_db__import_gcal( $validated_fields ) {
 add_filter('wpbc_fields_before_saving_to_db__import_gcal', 'wpbc_fields_before_saving_to_db__import_gcal');
 
 
-/** Override fields array  of Settings page,  AFTER saving to  DB. Some fields have to have different Values.
+/**
+	 * Override fields array  of Settings page,  AFTER saving to  DB. Some fields have to have different Values.
  *  Set  here values for our pseudo-options, after saving to  DB
  *  Because they was not overloading during this saving
  * 

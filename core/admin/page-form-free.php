@@ -13,7 +13,8 @@
 if ( ! defined( 'ABSPATH' ) ) exit;                                             // Exit if accessed directly
 
 
-/** Show Content
+/**
+	 * Show Content
  *  Update Content
  *  Define Slug
  *  Define where to show
@@ -32,7 +33,8 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
         add_bk_filter('wpbc_get_free_booking_form_shortcodes',  array( $this, 'get_form_in__shortcodes' ) );
         
         
-        /** We need to  update these fields after  usual update process :
+        /**
+	 * We need to  update these fields after  usual update process :
          * 'booking_form'
          * 'booking_form_show'
          * 'booking_form_visual'
@@ -71,7 +73,7 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                               'title' => __('Check Premium Features','booking')                // Title of TAB    
                             , 'hint'  => __('Upgrade to higher versions', 'booking')              // Hint    
                             //, 'page_title' => __('Upgrade', 'booking')        // Title of Page    
-                            , 'link' => 'http://wpbookingcalendar.com/'                    // Can be skiped,  then generated link based on Page and Tab tags. Or can  be extenral link
+                            , 'link' => 'http://wpbookingcalendar.com/overview/'                    // Can be skiped,  then generated link based on Page and Tab tags. Or can  be extenral link
                             , 'position' => 'right'                             // 'left'  ||  'right'  ||  ''
                             //, 'css_classes' => ''                             // CSS class(es)
                             //, 'icon' => ''                                    // Icon - link to the real PNG img
@@ -130,7 +132,9 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
             $this->toolbar_select_field();                                      // Select Field Type
                    
             $this->toolbar_reset_booking_form();                                // Reset button
-            
+
+			$this->toolbar_select_form_structure();								// Select Form structure
+
             $save_button = array( 'title' => __('Save Changes', 'booking'), 'form' => 'wpbc_form_field_free' );
             $this->toolbar_save_button( $save_button );                         // Save Button 
             
@@ -176,7 +180,8 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                 ?><input type="hidden" name="is_form_sbmitted_<?php echo $submit_form_name; ?>" id="is_form_sbmitted_<?php echo $submit_form_name; ?>" value="1" /><?php 
                 
                 ?><input type="hidden" name="reset_to_default_form" id="reset_to_default_form" value="" /><?php 
-                
+                ?><input type="hidden" name="booking_form_structure_type" id="booking_form_structure_type" value="<?php echo get_bk_option( 'booking_form_structure_type' ); ?>" /><?php
+
                 $this->show_booking_form_fields_table( $booking_form_structure );
 
                 ?>
@@ -200,11 +205,16 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
 
         if ( $_POST['reset_to_default_form'] == 'standard' ) {
 
+        	update_bk_option( 'booking_form_structure_type',  'vertical'  );
+
             $visual_form_structure = $this->import_old_booking_form();              // We are importing old structure to  have default booking form.
             update_bk_option( 'booking_form_visual',  $visual_form_structure  );        
             wpbc_show_changes_saved_message();
             return;        
         }
+
+        // Update booking form structure
+        update_bk_option( 'booking_form_structure_type',  WPBC_Settings_API::validate_text_post_static( 'booking_form_structure_type' )  );
 
         $skip_obligatory_field_types = array( 'calendar', 'submit', 'captcha', 'email' );
 
@@ -249,7 +259,6 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                                     , 'required' => 'On'
                                     , 'label'    => __('Send', 'booking')
                                 );
-   
 
         update_bk_option( 'booking_form_visual',  $visual_form_structure  );
                         
@@ -393,9 +402,40 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
     
         $visual_form_structure = $this->get_booking_form_structure_for_visual();        
         $visual_form_structure = maybe_unserialize( $visual_form_structure );
-        
-        $my_form =  '[calendar]' . "\n";
-//$my_form =  '<div style="float:left;margin-right:35px;" >[calendar]</div><div style="float:left;margin-top:-20px;" >';        
+
+	    //FixIn: 8.0.1.5
+	    $booking_form_structure = get_bk_option( 'booking_form_structure_type' );
+        if ( empty( $booking_form_structure ) ) {
+	        $booking_form_structure = 'vertical';
+		}
+	    $booking_form_structure = 'wpbc_' . $booking_form_structure;
+
+
+	    $my_form = '<div class="wpbc_booking_form_structure '. $booking_form_structure . '">' . "\n";
+
+//if ( 'wpbc_wizard' === $booking_form_structure ) {
+//	$my_form .= '  <div class="wpbc-form-header-section well">' . "\n";
+//	$my_form .= '    <span>1.</span> ' . __( 'Please select day(s) in calendar',  'booking' ) . "\n";
+//	$my_form .= '  </div>' . "\n";
+//}
+
+	    $my_form .= '  <div class="wpbc_structure_calendar">' . "\n";
+        $my_form .= '    [calendar]' . "\n";
+
+//if ( 'wpbc_wizard' === $booking_form_structure ) {
+//	$my_form .= '    <div class="wpbc-form-btn-section">' . "\n";
+//	$my_form .= '      <a href="javascript:void(0)" class="wpbc_wizard_btn wpbc_wizard_btn_1 btn btn-standard">' . __( 'Next', 'booking' ) . '</a>' . "\n";
+//	$my_form .= '    </div>' . "\n";
+//}
+	    $my_form .= '  </div>' . "\n";
+	    $my_form .= '  <div class="wpbc_structure_form">' . "\n";
+
+//if ( 'wpbc_wizard' === $booking_form_structure ) {
+//	$my_form .= '  <div class="wpbc-form-header-section well">' . "\n";
+//	$my_form .= '    <span>2.</span> ' . __( 'Please fill the booking form fields',  'booking' ) . "\n";
+//	$my_form .= '  </div>' . "\n";
+//}
+
         $skip_already_exist_field_types = array( 'calendar', 'submit', 'captcha' );
       
         foreach ( $visual_form_structure as $key => $form_field ) {
@@ -497,11 +537,38 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
             }            
         }
 
+//if ( 'wpbc_wizard' === $booking_form_structure ) {
+//	$my_form .= '    <div class="wpbc-form-btn-section">' . "\n";
+//	$my_form .= '      <a href="javascript:void(0)" class="wpbc_wizard_btn wpbc_wizard_btn_2 btn btn-standard">' . __( 'Back', 'booking' ) . '</a> ' . "\n";
+//	$my_form .= '      <a href="javascript:void(0)" class="wpbc_wizard_btn wpbc_wizard_btn_3 btn btn-standard">' . __( 'Next', 'booking' ) . '</a>' . "\n";
+//	$my_form .= '    </div>' . "\n";
+//	$my_form .= '  </div>' . "\n";		// .wpbc_structure_form
+//	$my_form .= '  <div class="wpbc_structure_submit">' . "\n";
+//	$my_form .= '    <div class="wpbc-form-header-section well">' . "\n";
+//	$my_form .= '      <span>3.</span> ' . __( 'Check booking details and submit form',  'booking' ) . "\n";
+//	$my_form .= '    </div>' . "\n";
+//	$my_form .= '    <div class="wpbc_structure_summary">' . "\n";
+//	$my_form .= '      <strong>' . __('Summary', 'booking') . '</strong>' . "\n";
+//	$my_form .= '    </div>' . "\n";
+//}
+
+
         $my_form.='<div class="form-group">[captcha]</div>' . "\n";
-        $my_form.='<div class="form-group"><button class="btn btn-default" type="button" onclick="mybooking_submit(this.form,'.$my_boook_type.',\''.wpbc_get_booking_locale().'\');" >'.__('Send' ,'booking').'</button></div>' . "\n";
-//$my_form .= '  </div><div style="clear:both;"></div>' ;				        
+//if ( 'wpbc_wizard' === $booking_form_structure ) {
+//	$my_form .= '    <div class="wpbc-form-btn-section">' . "\n";
+//	$my_form .= '      <a href="javascript:void(0)" class="wpbc_wizard_btn wpbc_wizard_btn_4 btn btn-standard">' . __( 'Back', 'booking' ) . '</a> ' . "\n";
+//	$my_form .= '      <button class="btn btn-default" type="button" onclick="mybooking_submit(this.form,'.$my_boook_type.',\''.wpbc_get_booking_locale().'\');" >'.__('Send' ,'booking').'</button>' . "\n";
+//	$my_form .= '    </div>' . "\n";
+//} else {
+		$my_form.='<div class="form-group"><button class="btn btn-default" type="button" onclick="mybooking_submit(this.form,'.$my_boook_type.',\''.wpbc_get_booking_locale().'\');" >'.__('Send' ,'booking').'</button></div>' . "\n";
+//}
+
+	    //FixIn: 8.0.1.5
+	    $my_form .= '  </div>' . "\n";		// .wpbc_structure_form					|| .wpbc_structure_submit
+	    $my_form .= '</div>' . "\n";		// .wpbc_booking_form_structure
+	    $my_form .= '<div class="wpbc_booking_form_footer"></div>';
+
         return $my_form;
-        
     }
     
     /** Get Booking form in Shortcodes - format  compatible with  premium versions */
@@ -512,10 +579,27 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
         
         $visual_form_structure = maybe_unserialize( $visual_form_structure );
 
-        $my_form = '[calendar]' . "\n";
-        $my_form.= '<div class="standard-form">' . "\n";                    
 
-        $skip_already_exist_field_types = array( 'calendar', 'submit', 'captcha' );
+
+	    //FixIn: 8.0.1.5
+	    $booking_form_structure = get_bk_option( 'booking_form_structure_type' );
+	    if ( empty( $booking_form_structure ) ) {
+		    $booking_form_structure = 'vertical';
+	    }
+	    $booking_form_structure = 'wpbc_' . $booking_form_structure;
+
+
+	    $my_form = '<div class="wpbc_booking_form_structure '. $booking_form_structure . '">' . "\n";
+	    $my_form .= '  <div class="wpbc_structure_calendar">' . "\n";
+	    $my_form .=  '    [calendar]' . "\n";
+	    $my_form .= '  </div>' . "\n";
+	    $my_form .= '  <div class="wpbc_structure_form">' . "\n";
+
+//$my_form = '<div style="float:left;margin-right:10px;">[calendar]</div>' . "\n";										//FixIn: 8.0.1.5 	//Fix: Form2collumns
+//$my_form.= '<div style="float:left;" class="standard-form">' . "\n";													//FixIn: 8.0.1.5 	//Fix: Form2collumns
+
+
+	    $skip_already_exist_field_types = array( 'calendar', 'submit', 'captcha' );
       
         foreach ( $visual_form_structure as $key => $form_field ) {
 
@@ -599,11 +683,16 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
             }                
             
         }
-        
+
+
         $my_form.='     <p>[captcha]</p>' . "\n";                    
         $my_form.='     <p>[submit class:btn "Send"]</p>' . "\n";
-        $my_form.='</div>' . "\n"; 
-        
+
+	    //FixIn: 8.0.1.5
+	    $my_form .= '  </div>' . "\n";		// .wpbc_structure_form
+	    $my_form .= '</div>' . "\n";		// .wpbc_booking_form_structure
+	    $my_form .= '<div class="wpbc_booking_form_footer"></div>';
+
         return $my_form;
 
     }
@@ -674,7 +763,8 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
     }
     
     
-    /** Button for Reseting to default booking form 
+    /**
+	 * Button for Reseting to default booking form
      * (import form  fields  from OLD  free version 
      */
     private function toolbar_reset_booking_form() {
@@ -682,7 +772,7 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
         $params = array(  
                       'label_for' => 'min_cost'                             // "For" parameter  of label element
                     , 'label' => '' //__('Add New Field', 'booking')        // Label above the input group
-                    , 'style' => ''                                         // CSS Style of entire div element
+                    , 'style' => 'margin-right:20px;'                                         // CSS Style of entire div element
                     , 'items' => array(     /*
                                             array(      
                                                 'type' => 'addon' 
@@ -762,139 +852,249 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
         ?></div><?php
 
     }
-                
-    
+
+
     /** Show selectbox for selection Field Elements in Toolbar */
     private function toolbar_select_field() {
-        
-            $params = array(  
+
+            $params = array(
                           'label_for' => 'min_cost'                             // "For" parameter  of label element
                         , 'label' => '' //__('Add New Field', 'booking')        // Label above the input group
                         , 'style' => ''                                         // CSS Style of entire div element
                         , 'items' => array(
-                                array(      
-                                    'type' => 'addon' 
+                                array(
+                                    'type' => 'addon'
                                     , 'element' => 'text'           // text | radio | checkbox
                                     , 'text' => __('Add New Field', 'booking') . ':'
                                     , 'class' => ''                 // Any CSS class here
                                     , 'style' => 'font-weight:600;' // CSS Style of entire div element
-                                )  
-                                // Warning! Can be text or selectbox, not both  OR you need to define width                     
-                                , array(                                            
-                                      'type' => 'select'                              
-                                    , 'id' => 'select_form_help_shortcode'  
-                                    , 'name' => 'select_form_help_shortcode'  
-                                    , 'style' => ''                            
-                                    , 'class' => ''   
+                                )
+                                // Warning! Can be text or selectbox, not both  OR you need to define width
+                                , array(
+                                      'type' => 'select'
+                                    , 'id' => 'select_form_help_shortcode'
+                                    , 'name' => 'select_form_help_shortcode'
+                                    , 'style' => ''
+                                    , 'class' => ''
                                     , 'multiple' => false
                                     , 'disabled' => false
-                                    , 'disabled_options' => array()             // If some options disbaled,  then its must list  here                                
-                                    , 'attr' => array()                         // Any  additional attributes, if this radio | checkbox element                                                   
-                                    , 'options' => array(                       // Associated array  of titles and values   
-                                                          'selector_hint' => array(  
+                                    , 'disabled_options' => array()             // If some options disbaled,  then its must list  here
+                                    , 'attr' => array()                         // Any  additional attributes, if this radio | checkbox element
+                                    , 'options' => array(                       // Associated array  of titles and values
+                                                          'selector_hint' => array(
                                                                         'title' => __('Select', 'booking') . ' ' .  __('Form Field', 'booking')
-                                                                        , 'id' => ''   
-                                                                        , 'name' => ''  
-                                                                        , 'style' => 'font-weight: 400;border-bottom:1px dashed #ccc;'    
-                                                                        , 'class' => ''     
+                                                                        , 'id' => ''
+                                                                        , 'name' => ''
+                                                                        , 'style' => 'font-weight: 400;border-bottom:1px dashed #ccc;'
+                                                                        , 'class' => ''
                                                                         , 'disabled' => false
                                                                         , 'selected' => false
-                                                                        , 'attr' => array()   
+                                                                        , 'attr' => array()
                                                                     )
-//                                                          , 'info' => array(  
+//                                                          , 'info' => array(
 //                                                                        'title' => __('General Info', 'booking')
-//                                                                        , 'id' => ''   
-//                                                                        , 'name' => ''  
-//                                                                        , 'style' => ''    
-//                                                                        , 'class' => ''     
+//                                                                        , 'id' => ''
+//                                                                        , 'name' => ''
+//                                                                        , 'style' => ''
+//                                                                        , 'class' => ''
 //                                                                        , 'disabled' => false
 //                                                                        , 'selected' => false
-//                                                                        , 'attr' => array()   
+//                                                                        , 'attr' => array()
 //                                                                    )
-                                                        , 'optgroup_sf_s' => array( 
+                                                        , 'optgroup_sf_s' => array(
                                                                         'optgroup' => true
                                                                         , 'close'  => false
-                                                                        , 'title'  => '&nbsp;' . __('Standard Fields' ,'booking') 
+                                                                        , 'title'  => '&nbsp;' . __('Standard Fields' ,'booking')
                                                                     )
-                                                        , 'text' => array(  
+                                                        , 'text' => array(
                                                                         'title' => __('Text', 'booking')
-                                                                        , 'id' => ''   
-                                                                        , 'name' => ''  
+                                                                        , 'id' => ''
+                                                                        , 'name' => ''
                                                                         , 'style' => ''
-                                                                        , 'class' => ''     
+                                                                        , 'class' => ''
                                                                         , 'disabled' => false
                                                                         , 'selected' => false
-                                                                        , 'attr' => array()   
+                                                                        , 'attr' => array()
                                                                     )
-                                                        , 'select' => array(  
+                                                        , 'select' => array(
                                                                         'title' => __('Select', 'booking')
-                                                                        , 'id' => ''   
-                                                                        , 'name' => ''  
+                                                                        , 'id' => ''
+                                                                        , 'name' => ''
                                                                         , 'style' => ''
-                                                                        , 'class' => ''     
+                                                                        , 'class' => ''
                                                                         , 'disabled' => false
                                                                         , 'selected' => false
-                                                                        , 'attr' => array()   
+                                                                        , 'attr' => array()
                                                                     )
-                                                        , 'textarea' => array(  
+                                                        , 'textarea' => array(
                                                                         'title' => __('Textarea', 'booking')
-                                                                        , 'id' => ''   
-                                                                        , 'name' => ''  
+                                                                        , 'id' => ''
+                                                                        , 'name' => ''
                                                                         , 'style' => ''
-                                                                        , 'class' => ''     
+                                                                        , 'class' => ''
                                                                         , 'disabled' => false
                                                                         , 'selected' => false
-                                                                        , 'attr' => array()   
+                                                                        , 'attr' => array()
                                                                     )
-                                                        , 'checkbox' => array(  
+                                                        , 'checkbox' => array(
                                                                         'title' => __('Checkbox', 'booking')
-                                                                        , 'id' => ''   
-                                                                        , 'name' => ''  
+                                                                        , 'id' => ''
+                                                                        , 'name' => ''
                                                                         , 'style' => ''
-                                                                        , 'class' => ''     
+                                                                        , 'class' => ''
                                                                         , 'disabled' => false
                                                                         , 'selected' => false
-                                                                        , 'attr' => array()   
+                                                                        , 'attr' => array()
                                                                     )
                                                         , 'optgroup_sf_e' => array( 'optgroup' => true, 'close'  => true )
-                                        
-                                        
-                                                        , 'optgroup_af_s' => array( 
+
+
+                                                        , 'optgroup_af_s' => array(
                                                                         'optgroup' => true
                                                                         , 'close'  => false
-                                                                        , 'title'  => '&nbsp;' . __('Advanced Fields' ,'booking') 
+                                                                        , 'title'  => '&nbsp;' . __('Advanced Fields' ,'booking')
                                                                     )
-                                                        , 'info_advanced' => array(  
+                                                        , 'info_advanced' => array(
                                                                         'title' => __('Info', 'booking')
-                                                                        , 'id' => ''   
-                                                                        , 'name' => ''  
+                                                                        , 'id' => ''
+                                                                        , 'name' => ''
                                                                         , 'style' => ''
-                                                                        , 'class' => ''     
+                                                                        , 'class' => ''
                                                                         , 'disabled' => false
                                                                         , 'selected' => false
-                                                                        , 'attr' => array()   
+                                                                        , 'attr' => array()
                                                                     )
                                                         , 'optgroup_af_e' => array( 'optgroup' => true, 'close'  => true )
-                                        
+
                                                     )
-                                    , 'value' => ''                             // Some Value from optins array that selected by default                                                                              
+                                    , 'value' => ''                             // Some Value from optins array that selected by default
                                     , 'onfocus' => ''
                                     , 'onchange' => "wpbc_show_fields_generator( this.options[this.selectedIndex].value );"
-                                )              
+                                )
                         )
                     );
-        ?> 
-        <?php        
-        ?><div class="control-group wpbc-no-padding"><?php 
-                wpbc_bs_input_group( $params );                   
+        ?>
+        <?php
+        ?><div class="control-group wpbc-no-padding"><?php
+                wpbc_bs_input_group( $params );
         ?></div><?php
     }
-    
+
+
+    /** Show selectbox for selection Field Elements in Toolbar */
+    private function toolbar_select_form_structure() {
+
+            $params = array(
+                          'label_for' => 'form_structure'                             // "For" parameter  of label element
+                        , 'label' => '' //__('Add New Field', 'booking')        // Label above the input group
+                        , 'style' => ''                                         // CSS Style of entire div element
+                        , 'items' => array(
+                                array(
+                                    'type' => 'addon'
+                                    , 'element' => 'text'           // text | radio | checkbox
+                                    , 'text' => __('View', 'booking') . ':'
+                                    , 'class' => ''                 // Any CSS class here
+                                    , 'style' => 'font-weight:600;' // CSS Style of entire div element
+                                )
+                                // Warning! Can be text or selectbox, not both  OR you need to define width
+                                , array(
+                                      'type' => 'select'
+                                    , 'id' => 'form_structure'
+                                    , 'name' => 'form_structure'
+                                    , 'style' => ''
+                                    , 'class' => ''
+                                    , 'multiple' => false
+                                    , 'disabled' => false
+                                    , 'disabled_options' => array()             // If some options disbaled,  then its must list  here
+                                    , 'attr' => array()                         // Any  additional attributes, if this radio | checkbox element
+                                    , 'options' => array(                       // Associated array  of titles and values
+                                                          'optgroup_sf_s' => array(
+                                                                        'optgroup' => true
+                                                                        , 'close'  => false
+                                                                        , 'title'  => '&nbsp;' . __('Standard Forms' ,'booking')
+                                                                    )
+                                                        , 'vertical' => array(
+                                                                        'title' => __('Form under calendar', 'booking')
+                                                                        , 'id' => ''
+                                                                        , 'name' => ''
+                                                                        , 'style' => ''
+                                                                        , 'class' => ''
+                                                                        , 'disabled' => false
+                                                                        , 'selected' => false
+                                                                        , 'attr' => array()
+                                                                    )
+                                                        , 'form_right' => array(
+                                                                        'title' => __('Form at right side of calendar', 'booking')
+                                                                        , 'id' => ''
+                                                                        , 'name' => ''
+                                                                        , 'style' => ''
+                                                                        , 'class' => ''
+                                                                        , 'disabled' => false
+                                                                        , 'selected' => false
+                                                                        , 'attr' => array()
+                                                                    )
+                                                        , 'form_center' => array(
+                                                                        'title' => __('Form and calendar are centered', 'booking')
+                                                                        , 'id' => ''
+                                                                        , 'name' => ''
+                                                                        , 'style' => ''
+                                                                        , 'class' => ''
+                                                                        , 'disabled' => false
+                                                                        , 'selected' => false
+                                                                        , 'attr' => array()
+                                                                    )
+                                                        , 'form_dark' => array(
+                                                                        'title' => __('Form for dark background', 'booking')
+                                                                        , 'id' => ''
+                                                                        , 'name' => ''
+                                                                        , 'style' => ''
+                                                                        , 'class' => ''
+                                                                        , 'disabled' => false
+                                                                        , 'selected' => false
+                                                                        , 'attr' => array()
+                                                                    )
+                                                        , 'optgroup_sf_e' => array( 'optgroup' => true, 'close'  => true )
+														/*
+                                                        , 'optgroup_af_s' => array(
+                                                                        'optgroup' => true
+                                                                        , 'close'  => false
+                                                                        , 'title'  => '&nbsp;' . __('Advanced Fields' ,'booking')
+                                                                    )
+                                                        , 'wizard' => array(
+                                                                        'title' => __('Step by step wizard', 'booking')
+                                                                        , 'id' => ''
+                                                                        , 'name' => ''
+                                                                        , 'style' => ''
+                                                                        , 'class' => ''
+                                                                        , 'disabled' => false
+                                                                        , 'selected' => false
+                                                                        , 'attr' => array()
+                                                                    )
+                                                        , 'optgroup_af_e' => array( 'optgroup' => true, 'close'  => true )
+														*/
+                                                    )
+                                    , 'value' => get_bk_option( 'booking_form_structure_type' ) //''                    // Some Value from optins array that selected by default
+                                    , 'onfocus' => ''
+                                    , 'onchange' =>  "var selected_val = jQuery('#form_structure').val();"
+													. "jQuery('#booking_form_structure_type').val( selected_val );"
+													//. "jQuery('#wpbc_form_field_free').submit();"
+
+                                )
+                        )
+                    );
+        ?>
+        <?php
+        ?><div class="control-group wpbc-no-padding"><?php
+                wpbc_bs_input_group( $params );
+        ?></div><?php
+    }
+
     // </editor-fold>
     
     
     // <editor-fold     defaultstate="collapsed"                        desc=" T a b l e   of    F i e l d s"  >
-    /** Show Fields Table */                     
+    /**
+	 * Show Fields Table */
     private function show_booking_form_fields_table( $booking_form_structure ) {
        
         $booking_form_structure = maybe_unserialize( $booking_form_structure );  
@@ -1230,7 +1430,8 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
             }( jQuery ) );
 
 
-            /** Show selected Add New Field form, and reset fields in this form
+            /**
+	 * Show selected Add New Field form, and reset fields in this form
              *  
              * @param string selected_field_value
              */
@@ -1281,7 +1482,8 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
             }
                 
 
-            /** Add New Row with  new Field to Table and Submit Saving chages.
+            /**
+	 * Add New Row with  new Field to Table and Submit Saving chages.
             * 
 
              * @param {string} field_name
@@ -1377,7 +1579,8 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
             }
              
              
-            /** Check  Name  in  "field form" about possible usage of this name and about  any Duplicates in Filds Table 
+            /**
+	 * Check  Name  in  "field form" about possible usage of this name and about  any Duplicates in Filds Table
              * @param {string} field_name
              */     
             function wpbc_check_typed_name( field_name ){

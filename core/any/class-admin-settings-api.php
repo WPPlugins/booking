@@ -50,7 +50,8 @@ abstract class WPBC_Settings_API  {
     public $validated_fields = array();
     
     
-    /** If setted,  then  we can validate all form  fields, BEFORE post. 
+    /**
+	 * If setted,  then  we can validate all form  fields, BEFORE post.
      * Each form  field that  we need to  validate have to  have parameter: "validate_as" which  ia array, like array('required')
      * HTML fields elements will  have additional CSS classes,  like "validate-required"
      * If this $validated_form_id empty  so  then  no validation  procedure.
@@ -102,7 +103,8 @@ abstract class WPBC_Settings_API  {
     }
     
     
-    /** Validate Form Fields before $_POST request
+    /**
+	 * Validate Form Fields before $_POST request
      * 
      * @param string $page_tag
      */
@@ -163,7 +165,8 @@ abstract class WPBC_Settings_API  {
     // Functions
     ////////////////////////////////////////////////////////////////////////////    
     
-    /** Get array of Default fields Names and Values.
+    /**
+	 * Get array of Default fields Names and Values.
      *  Example:
      *           $default_values = array(
      *                           'my_date_format'           => get_option('date_format') 
@@ -188,7 +191,8 @@ abstract class WPBC_Settings_API  {
     }    
 
     
-    /** Define "Default Values" for all exist settings Fields.
+    /**
+	 * Define "Default Values" for all exist settings Fields.
      * 
      * @param array $fields_values - Optional. Field values
      */
@@ -216,7 +220,8 @@ abstract class WPBC_Settings_API  {
     
 
         
-    /**  Set Values to Fiels
+    /**
+	 * Set Values to Fiels
      *   Assign $this->fields_values   to  $fields[ 'some_field' ]['value']
      */
     public function set_values_to_fields() {
@@ -256,7 +261,8 @@ abstract class WPBC_Settings_API  {
     
 
     
-    /** Set Value to specfic Field
+    /**
+	 * Set Value to specfic Field
      * @param string $field_name
      * @return mixed or false,  if field does not exist
      * 
@@ -1323,7 +1329,8 @@ abstract class WPBC_Settings_API  {
     }
     
     
-    /** Get Description
+    /**
+	 * Get Description
      *
      * @param  array $field
      * @param  string $html_tag - HTML element,  which will be used as separator. Default - 'p' 

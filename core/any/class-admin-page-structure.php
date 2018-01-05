@@ -44,7 +44,8 @@ abstract class WPBC_Page_Structure {
     // Abstract Methods
     ////////////////////////////////////////////////////////////////////////////
     
-    /** Define slug in what menu to show this page.                             // Parameter relative: $_GET['page'].
+    /**
+	 * Define slug in what menu to show this page.                             // Parameter relative: $_GET['page'].
      * 
      * @return string         
      * 
@@ -55,7 +56,8 @@ abstract class WPBC_Page_Structure {
      */
     abstract public function in_page();
     
-    /** Define Tabs and Subtabs of this Admin Page
+    /**
+	 * Define Tabs and Subtabs of this Admin Page
      * 
      * @return array();
      
@@ -140,7 +142,8 @@ abstract class WPBC_Page_Structure {
     */
     abstract public function tabs();
 
-    /** Show Content of this page - Main function.
+    /**
+	 * Show Content of this page - Main function.
      *  
      *  In top  of this function  have to be checking ubout Update (saving POST request).
      * 
@@ -168,7 +171,8 @@ abstract class WPBC_Page_Structure {
     // C O N T E N T
     ////////////////////////////////////////////////////////////////////////////
         
-    /** General Page Structure
+    /**
+	 * General Page Structure
      * 
      * @param string $page_tag - its the same that  return $this->in_page()
      */        
@@ -231,7 +235,8 @@ abstract class WPBC_Page_Structure {
     // Active Page Parameters
     ////////////////////////////////////////////////////////////////////////////
     
-    /** Check if this page selected (active), depend from the GET parameter
+    /**
+	 * Check if this page selected (active), depend from the GET parameter
      *  If selected, then  define Current Page Parameters.
      * 
      * @return boolean 
@@ -297,7 +302,8 @@ abstract class WPBC_Page_Structure {
     }
     
     
-    /** Define parameters for current selected page
+    /**
+	 * Define parameters for current selected page
      * 
      * @param type $paramas
      */
@@ -310,7 +316,8 @@ abstract class WPBC_Page_Structure {
     }
         
     
-    /** Get Header Title (H1) of this selected page
+    /**
+	 * Get Header Title (H1) of this selected page
      * Firstly  check in subtabs,  otherwise get from  tabs and if not exist  then 
      * 
      * @return string
@@ -330,7 +337,8 @@ abstract class WPBC_Page_Structure {
     }
 
     
-    /** Get all SubTabs of current opened page Tab
+    /**
+	 * Get all SubTabs of current opened page Tab
      * 
      * @param string $menu_in_page_tag - Optional. Menu Tag, the same as $this->in_page();
      * @return array
@@ -353,7 +361,8 @@ abstract class WPBC_Page_Structure {
 
     // Define ------------------------------------------------------------------
     
-    /** Define TABS structure.
+    /**
+	 * Define TABS structure.
      *  General structure of tabs for every plugin menu page.
      */
     public function wpbc_define_nav_tabs() {                                    // Function executed after creation menu in class WPBC_Admin_Menus     
@@ -469,7 +478,8 @@ abstract class WPBC_Page_Structure {
         }        
     }
     
-    /** Get array  of visible TABs
+    /**
+	 * Get array  of visible TABs
      * Tabs that  do not hided or disbaled
      * 
      * @param string $menu_in_page_tag - Menu Tag, the same as $this->in_page();
@@ -541,7 +551,8 @@ abstract class WPBC_Page_Structure {
     }
       
     
-    /** Show Top nav TABs line 
+    /**
+	 * Show Top nav TABs line
      * 
      * @param string $menu_in_page_tag - Menu Tag, the same as $this->in_page();
      */
@@ -580,7 +591,8 @@ abstract class WPBC_Page_Structure {
     }
     
     
-    /** Show Sub Menu Lines at the Settings page for Active Tab
+    /**
+	 * Show Sub Menu Lines at the Settings page for Active Tab
      * 
      * @param array $bottom_tabs
      * @param string $menu_in_page_tag - Menu Tag, the same as $this->in_page();
@@ -644,7 +656,8 @@ abstract class WPBC_Page_Structure {
     // Support
     ////////////////////////////////////////////////////////////////////////////
     
-    /** Get URL of settings page, based on Page Slug and Tab Slug
+    /**
+	 * Get URL of settings page, based on Page Slug and Tab Slug
      * 
      * @param string $page_tag
      * @param string $tab_name

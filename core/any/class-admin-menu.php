@@ -82,7 +82,8 @@ class WPBC_Admin_Menus {
     }
                     
     
-    /** Define Plugin Menu Page
+    /**
+	 * Define Plugin Menu Page
      * 
      */
     public function new_admin_page(){
@@ -117,7 +118,8 @@ class WPBC_Admin_Menus {
     }
 
     
-    /** Content of the Menu Page
+    /**
+	 * Content of the Menu Page
      * 
          Define page   S t r u c t u r e,   nav   T A B s ,  set   N O N C E:   wpbc_ajax_admin_nonce field  
      
@@ -134,7 +136,8 @@ class WPBC_Admin_Menus {
         
         
     
-    /** Hack for changing Root 2nd Submenu Title
+    /**
+	 * Hack for changing Root 2nd Submenu Title
      * 
      * @global type $submenu
      */
@@ -152,7 +155,8 @@ class WPBC_Admin_Menus {
     }
     
     
-    /** Add Menu
+    /**
+	 * Add Menu
      * 
      * @param type $menu_page_title
      * @param type $menu_title
@@ -203,7 +207,8 @@ class WPBC_Admin_Menus {
     }
     
 
-    /** Add Sub Menu
+    /**
+	 * Add Sub Menu
      * 
      * @param type $parent_menu_slug -  The slug name for the parent menu (or the file name of a standard WordPress admin page)
      * @param type $menu_page_title

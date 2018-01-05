@@ -39,14 +39,16 @@ abstract class WPBC_JS_CSS {
     /** Define all Scripts or Styles here */
     abstract public function define();
     
-    /** Enqueue Scripts or Styles.
+    /**
+	 * Enqueue Scripts or Styles.
      * 
      * @param type $where_to_load - can be "admin" or "client"
      */
     abstract public function enqueue( $where_to_load );
     
     
-    /** Deregister some Conflict scripts from other plugins.
+    /**
+	 * Deregister some Conflict scripts from other plugins.
      * 
      * @param type $where_to_load - can be "admin" or "client"
      */

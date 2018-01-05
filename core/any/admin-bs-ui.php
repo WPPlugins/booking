@@ -17,7 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 //  Single  elements      //////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////
 
-/** Show BS Button
+/**
+	 * Show BS Button
  * 
  * @param array $item
                         array( 
@@ -95,7 +96,8 @@ function wpbc_bs_button( $item ) {
 }
 
 
-/** Show BS text
+/**
+	 * Show BS text
  * 
  * @param array $item
                         array( 
@@ -142,7 +144,8 @@ function wpbc_bs_text( $item ) {
 }
 
 
-/** Show BS selectbox
+/**
+	 * Show BS selectbox
  * 
  * @param array $item
                         array( 
@@ -252,7 +255,8 @@ function wpbc_bs_select( $item ) {
 }
 
 
-/** Show BS checkbox
+/**
+	 * Show BS checkbox
  * 
  * @param array $item
                         array( 
@@ -274,7 +278,8 @@ function wpbc_bs_radio( $item ) {
 }
 
 
-/** Show BS checkbox
+/**
+	 * Show BS checkbox
  * 
  * @param array $item
                         array( 
@@ -320,7 +325,8 @@ function wpbc_bs_checkbox( $item ) {
 }
 
 
-/** Show BS addon
+/**
+	 * Show BS addon
  * 
  * @param array $item
                         array( 
@@ -402,7 +408,8 @@ function wpbc_bs_addon( $item ) {
 }
 
 
-/** Show BS Dropdown
+/**
+	 * Show BS Dropdown
  * 
  * @param array $item
                         array( 
@@ -672,7 +679,8 @@ function wpbc_bs_list_of_options_for_dropdown( $params, $dropdown_type = 'simple
 //  Control elements      //////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////
 
-/** Button Groups
+/**
+	 * Button Groups
  * 
  * @param array $args
  * 
@@ -751,7 +759,8 @@ function wpbc_bs_button_group( $args = array() ) {
 }
 
 
-/** Show Input Group 
+/**
+	 * Show Input Group
  * 
  * @param array $args
  * 
@@ -1012,7 +1021,8 @@ function wpbc_bs_input_group( $args = array() ) {
 }
 
 
-/** Selectbox - Dropdown List with comple UI elements
+/**
+	 * Selectbox - Dropdown List with comple UI elements
  * 
  * @param array $args = array(
                                 'id' => ''                                              // HTML ID  of element
@@ -1485,7 +1495,8 @@ function wpbc_bs_dropdown_list( $args = array() ) {
 //  Drop Down Menu
 ////////////////////////////////////////////////////////////////////////////////
 
-/** Show Dropdown Menu
+/**
+	 * Show Dropdown Menu
  * 
  * Usage: 
 
@@ -1574,7 +1585,8 @@ function wpbc_bs_dropdown_menu( $args = array() ) {
 //  Vertical Buttons Group
 ////////////////////////////////////////////////////////////////////////////////
 
-/** Devine Vertical Buttons Group
+/**
+	 * Devine Vertical Buttons Group
  * 
  * @param array $params
  * 
@@ -1646,7 +1658,8 @@ function wpbc_bs_vertical_buttons_group( $params ) {
 //  Navigation Toolbar Tabs
 ////////////////////////////////////////////////////////////////////////////////
 
-/** Display Tab in Navigation line
+/**
+	 * Display Tab in Navigation line
  * 
  * @param array $args
                         array(                       
@@ -2094,7 +2107,8 @@ function wpbc_bs_javascript_popover() {
 // S U P P O R T 
 ////////////////////////////////////////////////////////////////////////////////
 
-/** Get custom atrributes for HTML elements
+/**
+	 * Get custom atrributes for HTML elements
  * 
  * @param array $field
  * @return type

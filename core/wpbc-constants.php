@@ -28,14 +28,15 @@ if (!defined('WP_BK_AUTO_APPROVE_WHEN_ZERO_COST'))      define('WP_BK_AUTO_APPRO
 if (!defined('WP_BK_AUTO_APPROVE_WHEN_IMPORT_GCAL'))    define('WP_BK_AUTO_APPROVE_WHEN_IMPORT_GCAL', false );       // Auto  approve booking,  if imported from Google Calendar   //FixIn:7.0.1.59
 if (!defined('WP_BK_CHECK_LESS_THAN_PARAM_IN_SEARCH'))  define('WP_BK_CHECK_LESS_THAN_PARAM_IN_SEARCH',  false );    // Check in search  results custom fields parameters relative to  less than  in search  form,  and not only equal.
 if (!defined('WP_BK_CHECK_IF_CUSTOM_PARAM_IN_SEARCH'))  define('WP_BK_CHECK_IF_CUSTOM_PARAM_IN_SEARCH',  true );	 // Check in search  results custom fields parameter that  can  include to  multiple selcted options in search  form.  Logical OR
+//if (!defined('WP_BK_CHECK_OUT_MINUS_DAY_SEARCH'))       define('WP_BK_CHECK_OUT_MINUS_DAY_SEARCH',  true );	     // Define minus one day for check out search  days. Search  availability workflow for some customers.
 if (!defined('WP_BK_TIMILINE_LIMIT_HOURS'))             define('WP_BK_TIMILINE_LIMIT_HOURS',  '0,24' );              // Limit times for showing cells in Calendar Overview page in admin panel for 1 day view mode. (7.0.1.18)
 
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //   SYSTEM  CONSTANTS                        //////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-if (!defined('WP_BK_VERSION_NUM'))      define('WP_BK_VERSION_NUM',     '8.0.1' );
-if (!defined('WP_BK_MINOR_UPDATE'))     define('WP_BK_MINOR_UPDATE',    true );    
+if (!defined('WP_BK_VERSION_NUM'))      define('WP_BK_VERSION_NUM',     '8.1' );
+if (!defined('WP_BK_MINOR_UPDATE'))     define('WP_BK_MINOR_UPDATE',    ! true );
 if (!defined('IS_USE_WPDEV_BK_CACHE'))  define('IS_USE_WPDEV_BK_CACHE', true );    
 if (!defined('WP_BK_DEBUG_MODE'))       define('WP_BK_DEBUG_MODE',      false );
 if (!defined('WP_BK_MIN'))              define('WP_BK_MIN',             false ); //TODO: Finish  with  this contstant, right now its not working correctly with TRUE status

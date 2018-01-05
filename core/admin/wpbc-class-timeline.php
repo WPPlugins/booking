@@ -98,7 +98,8 @@ class WPBC_Timeline {
     
     ////////////////////////////////////////////////////////////////////////////
 
-    /** Init Timeline From page shortcode
+    /**
+	 * Init Timeline From page shortcode
      * 
      * @param array $attr = array(                                     
                                       'wh_booking_type' => ''            
@@ -123,7 +124,8 @@ class WPBC_Timeline {
                 $pattern_to_search='%\s*{([^\s]+)' . $param .'}\s*[,]?\s*%';
                 preg_match_all($pattern_to_search, $bk_otions, $matches, PREG_SET_ORDER);
                 //debuge($matches);  
-                /** [bookingtimeline  ... options='{resource_link 3="http://beta/resource-apartment3-id3/"},{resource_link 4="http://beta/resource-3-id4/"}' ... ]
+                /**
+	 * [bookingtimeline  ... options='{resource_link 3="http://beta/resource-apartment3-id3/"},{resource_link 4="http://beta/resource-3-id4/"}' ... ]
                     [0] => {resource_link 3="http://beta/resource-apartment3-id3/"},
                     [1] => resource_link                                        // Name
                     [2] => 3                                                    // ID
@@ -182,7 +184,8 @@ class WPBC_Timeline {
     }
     
     
-    /** Init parameters after Ajax Navigation actions
+    /**
+	 * Init parameters after Ajax Navigation actions
      * 
      * @param array $attr
      * @return string html_client_id - exist  from input parameters
@@ -422,7 +425,8 @@ class WPBC_Timeline {
     //  S u p p o r t
     ////////////////////////////////////////////////////////////////////////////        
 
-    /** Get array of cleaned (limited number) paramas from request for getting bookings by "wpbc_get_bookings_objects"
+    /**
+	 * Get array of cleaned (limited number) paramas from request for getting bookings by "wpbc_get_bookings_objects"
      * 
      * @return array
      */
@@ -653,7 +657,8 @@ class WPBC_Timeline {
     }
      
     
-    /** Define Request View Params 
+    /**
+	 * Define Request View Params
      * 
      * @param array $param = = array(                                     
                                       'wh_booking_type' => ''            
@@ -684,7 +689,8 @@ class WPBC_Timeline {
     }
     
 
-    /** Get  D A T E S  and  T I M E S  from   B o o k i n g s
+    /**
+	 * Get  D A T E S  and  T I M E S  from   B o o k i n g s
      * 
      * @param array $bookings - Booking input array
      * @return array          - array( $dates_array, $time_array_new )  
@@ -1650,7 +1656,8 @@ class WPBC_Timeline {
     }
 
     
-    /** Show timeline
+    /**
+	 * Show timeline
      *  All  parameters must  be defined.
      */
     public function show_timeline() {
@@ -2008,7 +2015,8 @@ class WPBC_Timeline {
     // T O O L T I P 
     ////////////////////////////////////////////////////////////////////////////
     
-    /** Get Booking Date for PopOver and inday cell text.
+    /**
+	 * Get Booking Date for PopOver and inday cell text.
      * 
      * @param int $bk_id
      * @param array $bookings

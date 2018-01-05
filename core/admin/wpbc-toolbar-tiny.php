@@ -104,7 +104,8 @@ class WPBC_TinyMCE_Buttons {
                                                                                   
     //                                                                              <editor-fold   defaultstate="collapsed"   desc=" TinyMCE - Add Button " >    
 
-    /** Load JS file  - TinyMCE plugin
+    /**
+	 * Load JS file  - TinyMCE plugin
      * 
      * @param array $plugins
      * @return array
@@ -117,7 +118,8 @@ class WPBC_TinyMCE_Buttons {
     }
     
     
-    /** Add the custom TinyMCE buttons
+    /**
+	 * Add the custom TinyMCE buttons
      * 
      * @param array $buttons
      * @return array

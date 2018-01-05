@@ -91,30 +91,30 @@ public static function init() {
 
 /** Define Admin Menu items */
 public function define_admin_menu(){
-    
+
     $update_count = wpbc_get_number_new_bookings();
 
-    $title = __('Booking', 'booking'); //'&#223;<span style="font-size:0.75em;">&#920;&#920;</span>&kgreen;&imath;&eng;';   // __('Booking', 'booking') 
+    $title = __('Booking', 'booking'); //'&#223;<span style="font-size:0.75em;">&#920;&#920;</span>&kgreen;&imath;&eng;';   // __('Booking', 'booking')
     $is_user_activated = apply_bk_filter('multiuser_is_current_user_active',  true );           //FixIn: 6.0.1.17
 
     if ( ( $update_count > 0 ) && ( $is_user_activated ) ) {
         $update_count_title = "<span class='update-plugins count-$update_count' title=''><span class='update-count bk-update-count'>" . number_format_i18n($update_count) . "</span></span>" ;
         $title .= $update_count_title;
     }
-    
-    
+
+
     //global $menu;
     //if ( current_user_can(  ) ) {
     //$menu[] = array( '', 'read', 'separator-wpbc', '', 'wp-menu-separator wpbc' );
     //}
-    // debuge($menu); 
-    
+    // debuge($menu);
+
     $booking_menu_position = get_bk_option( 'booking_menu_position' );
     switch ( $booking_menu_position ) {
         case 'top':
             $booking_menu_position = 3.3;
             break;
-        case 'middle':    
+        case 'middle':
             global $_wp_last_object_menu;                                       // The index of the last top-level menu in the object menu group
             $_wp_last_object_menu++;
             $booking_menu_position = $_wp_last_object_menu; // 58.9;
@@ -126,19 +126,19 @@ public function define_admin_menu(){
             $booking_menu_position = 3.3;
             break;
     }
-    
-    
-    self::$instance->admin_menu['master'] = new WPBC_Admin_Menus( 
+
+
+    self::$instance->admin_menu['master'] = new WPBC_Admin_Menus(
                                                     'wpbc' , array (
-                                                    'in_menu' => 'root'                                                               
-                                                  , 'mune_icon_url' => '/assets/img/icon-16x16.png'      
+                                                    'in_menu' => 'root'
+                                                  , 'mune_icon_url' => '/assets/img/icon-16x16.png'
                                                   , 'menu_title' => $title
                                                   , 'menu_title_second' => __('Bookings', 'booking')
                                                   , 'page_header' => __('Bookings Listing','booking')
-                                                  , 'browser_header' =>  __('Bookings Listing', 'booking') . ' - ' . __('Booking Calendar', 'booking')  
+                                                  , 'browser_header' =>  __('Bookings Listing', 'booking') . ' - ' . __('Booking Calendar', 'booking')
                                                   , 'user_role' => get_bk_option( 'booking_user_role_booking' )
                                                   , 'position' => $booking_menu_position // 3.3 - top           //( 58.9 )  // - middle
-                                                                                /*  
+                                                                                /*
                                                                                 (Optional). Positions for Core Menu Items
                                                                                     2 Dashboard
                                                                                     4 Separator
@@ -156,46 +156,66 @@ public function define_admin_menu(){
                                                                                     99 Separator
                                                                                      */
                                                                             )
-                                                  
+
                                                 );
-   
-    self::$instance->admin_menu['new']    = new WPBC_Admin_Menus( 
+
+    self::$instance->admin_menu['new']    = new WPBC_Admin_Menus(
                                                     'wpbc-new' , array (
-                                                    'in_menu' => 'wpbc'     
+                                                    'in_menu' => 'wpbc'
                                                   , 'menu_title'    => ucwords( __('Add booking', 'booking') )
                                                   , 'page_header'   => ucwords( __('Add booking','booking') )
-                                                  , 'browser_header'=> ucwords( __('Add booking', 'booking') ) . ' - ' . __('Booking Calendar', 'booking')  
-                                                  , 'user_role' => get_bk_option( 'booking_user_role_addbooking' )  
+                                                  , 'browser_header'=> ucwords( __('Add booking', 'booking') ) . ' - ' . __('Booking Calendar', 'booking')
+                                                  , 'user_role' => get_bk_option( 'booking_user_role_addbooking' )
                                                                             )
                                                 );
 
     if ( class_exists( 'wpdev_bk_personal' ) )
-        self::$instance->admin_menu['resources']    = new WPBC_Admin_Menus( 
+        self::$instance->admin_menu['resources']    = new WPBC_Admin_Menus(
                                                     'wpbc-resources' , array (
-                                                    'in_menu' => 'wpbc'     
+                                                    'in_menu' => 'wpbc'
                                                   , 'menu_title'    => __('Resources', 'booking')
                                                   , 'page_header'   => ucwords( __('Booking resources','booking') )
-                                                  , 'browser_header'=> __('Resources', 'booking') . ' - ' . __('Booking Calendar', 'booking')  
-                                                  , 'user_role' => get_bk_option( 'booking_user_role_resources' )  
+                                                  , 'browser_header'=> __('Resources', 'booking') . ' - ' . __('Booking Calendar', 'booking')
+                                                  , 'user_role' => get_bk_option( 'booking_user_role_resources' )
                                                                             )
                                                 );
 
 
-    self::$instance->admin_menu['settings'] = new WPBC_Admin_Menus( 
+    self::$instance->admin_menu['settings'] = new WPBC_Admin_Menus(
                                                     'wpbc-settings' , array (
-                                                    'in_menu' => 'wpbc'                                                                         
+                                                    'in_menu' => 'wpbc'
                                                   , 'menu_title'    => __('Settings', 'booking')
                                                   , 'page_header'   => __('General Settings','booking')
-                                                  , 'browser_header'=> __('Settings', 'booking') . ' - ' . __('Booking Calendar', 'booking')  
+                                                  , 'browser_header'=> __('Settings', 'booking') . ' - ' . __('Booking Calendar', 'booking')
                                                   , 'user_role' => get_bk_option( 'booking_user_role_settings' )
                                                                             )
-                                                );        
-    
+                                                );
+
+
+	//FixIn: 8.0.1.6
+	if ( ! class_exists( 'wpdev_bk_personal' ) ) {
+
+		$is_show_this_menu = get_bk_option('booking_menu_go_pro');
+
+		if ( 'hide' !== $is_show_this_menu )
+			self::$instance->admin_menu['go_pro'] = new WPBC_Admin_Menus(
+													'wpbc-go-pro' , array (
+														  'in_menu' 	  => 'wpbc'
+														, 'menu_title'    => __('Premium', 'booking')
+														, 'page_header'   => ucwords( sprintf( __( 'Need even more functionality? Check %s higher versions %s','booking'), '', '' ) )
+														, 'browser_header'=> 'Booking Calendar'
+														, 'user_role' 	  => get_bk_option( 'booking_user_role_booking' )
+													)
+												);
+	}
+
+
 }
 
     
     
-    /** Get Menu Object
+    /** 
+	 * Get Menu Object
      * 
      * @param type  - menu type
      * @return boolean

@@ -1,11 +1,11 @@
-﻿=== Booking Calendar ===
+=== Booking Calendar ===
 Contributors: wpdevelop, oplugins
 Donate link: http://wpbookingcalendar.com/buy/
 Tags: booking calendar, availability calendar, ical, booking system, booking form, reservation, events, appointment, availability, schedule, calendar, contact form
 Requires at least: 4.0
 Requires PHP: 5.2.4
-Tested up to: 4.8
-Stable tag: 8.0.1
+Tested up to: 4.9
+Stable tag: 8.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,7 @@ Booking Calendar plugin - is the ultimate booking system for online reservation 
 
 == Description ==
 Booking Calendar plugin will enable **online booking services** for your site. It's highly supported, *oldest ([since 2009](http://wpbookingcalendar.com/changelog/)) booking wordpress plugin* with **intuitive interface** and **flexible functionality**, which is possible to use in wide range of businesses.
->[Plugin Homepage](http://wpbookingcalendar.com/ "Booking Calendar Homepage") | [Features](http://wpbookingcalendar.com/features/ "Features") | [Support Forum](http://wpbookingcalendar.com/support/ "Support") | [FAQ](http://wpbookingcalendar.com/faq/ "FAQ on Plugin site") | [Premium Demos](http://wpbookingcalendar.com/demo/ "Live Demos of Premium versions")
+>[Plugin Homepage](http://wpbookingcalendar.com/ "Booking Calendar Homepage") | [Features](http://wpbookingcalendar.com/overview/ "Features") | [Support Forum](http://wpbookingcalendar.com/support/ "Support") | [FAQ](http://wpbookingcalendar.com/faq/ "FAQ on Plugin site") | [Premium Demos](http://wpbookingcalendar.com/demo/ "Live Demos of Premium versions")
 
 Your website visitors can **check availability** of **property** *(like apartment, house, hotel room, etc.)* or any **service** you offer and **make a booking** in a minute.
 
@@ -102,7 +102,7 @@ Booking Calendar is built to work out of the box. Just activate it and insert bo
 - **Multi language** support. *(Check all available languages at this [page](http://wordpress.org/extend/plugins/booking/other_notes/ "Translations")).*
 
    
-And **much, much more**... *Please check ton of features in [premium versions](http://wpbookingcalendar.com/features/ "Booking Calendar Features list") of plugin.*
+And **much, much more**... *Please check ton of features in [premium versions](http://wpbookingcalendar.com/overview/ "Booking Calendar Features list") of plugin.*
 
    
 = BOOKING CALENDAR IS GREAT FOR: =
@@ -154,32 +154,33 @@ If you have any further questions, please fill free to <a href="mailto:support@w
 = Support Languages =
 
 - English
-- Dutch [100% Completed]
-- German [98% Completed]
-- Italian [98% Completed]
-- Danish [98% Completed]
-- Finnish [98% Completed]
-- Swedish [98% Completed]
-- Hebrew [98% Completed]
-- Chinese (Taiwan) [98% Completed]
-- Norwegian [98% Completed]
-- Brazilian Portuguese [98% Completed]    
-- Hungarian [97% Completed]
-- Ukrainian [97% Completed]
-- Russian [97% Completed]
-- Chinese [97% Completed]
-- French [97% Completed]
-- Polish [95% Completed] 
-- Portugal [83% Completed]
-- Spanish [83% Completed]
-- Greece [83% Completed]
-- Czech [83% Completed]
-- Slovak [83% Completed]
-- Croatian [83% Completed]    
-- Turkish [83% Completed]
-- Catalan [82% Completed]
-- Bulgarian [82% Completed]
-- Arabic [82% Completed]
+- Spanish [100% Completed]
+- Galician (Spanish) [100% Completed]
+- Dutch [98% Completed]
+- German [97% Completed]
+- Italian [97% Completed]
+- Danish [97% Completed]
+- Finnish [97% Completed]
+- Swedish [97% Completed]
+- Norwegian [97% Completed]
+- Brazilian Portuguese [97% Completed]
+- Hebrew [96% Completed]
+- Hungarian [96% Completed]
+- Ukrainian [96% Completed]
+- Russian [96% Completed]
+- Chinese [96% Completed]
+- Chinese (Taiwan) [96% Completed]
+- French [96% Completed]
+- Polish [94% Completed]
+- Portugal [82% Completed]
+- Greece [82% Completed]
+- Czech [82% Completed]
+- Slovak [82% Completed]
+- Croatian [82% Completed]
+- Turkish [82% Completed]
+- Catalan [81% Completed]
+- Bulgarian [81% Completed]
+- Arabic [81% Completed]
 - Belarussian [10% Completed]
 
 Please recheck the status of each translation, before using plugin. 
@@ -207,6 +208,30 @@ Please, fill free for suggesting [new ideas](http://wpbookingcalendar.com/ideas/
 12. **Timeline**. Glance booking checking for a year (3 months or month), at front-end side of your website.
 
 == Changelog ==
+= 8.1 =
+- Changes in **all** versions:
+	* **New** Ability to define **different structures of booking forms** at Booking > Settings > Form page: "Vertical", "**Side by side**", "Centered", "Dark"
+	* **New** Ability to insert modification/creation date or (Year, month, day, hours,  minutes or seconds) of booking into email templates or in payment summary
+    * **Improvement** Improve admin UI styles in Chrome browser, by setting more sleek view of UI elements (8.0.2.4/5)
+	* **Improvement** Export to .ics feed bookings, that does not inside of Trash folder (8.0.2.7)
+    * **Translation** Spanish translation [100% completed] by Martin Romero
+    * **Translation** Galician (Spanish) translation [100% completed] by Martin Romero
+	* **Fix** showing booking listing correctly  for "next  1 month" without bookings,  that  include past ("yesterday day") bookings (8.0.1.1)
+	* **Fix** force to load jquery-migrate in case, if we do  not know the version  of jQuery which  was loaded. (8.0.1.2)
+	* **Fix** issue of showing warning "parsererror ~ SyntaxError: JSON.parse: unexpected character at line 1 column 1 of the JSON data" during import process,  when  some bookings already  was imported (8.0.2.1)
+	* **Fix** add support of Apache 2.4 directives relative captcha saving.
+	* **Fix** issue of showing warning: "Email different from website DNS, its can be a reason of not delivery emails" at Booking > Settings > Emails page, in case if website DNS starting with "www." ot some other sub-domain. (8.0.2.9)
+- Changes in **Personal / Business Small / Business Medium / Business Large / MultiUser** versions:
+	* **New** Integration with **Stripe** payment gateway. *(Business Small/Medium/Large, MultiUser)*
+	* **New.** Shortcode for showing check out date plus one additional day: [check_out_plus1day_hint] at Booking > Settings > Form page. (8.0.2.12) *(Business Medium/Large, MultiUser)*
+	* **Fix** showing correctly  change-over days (triangles),  when  inserted only "availability calendar", without booking form (8.0.1.2) *(Business Small/Medium/Large, MultiUser)*
+	* **Fix** ability to use symbol **/** in placeholders in booking form fields shortcodes at Settings Form page (8.0.1.13) *(Personal Business Small/Medium/Large, MultiUser)*
+	* **Fix** correctly showing single and double quotes (' and ") symbols in textarea during editing booking (8.0.1.3) *(Personal Business Small/Medium/Large, MultiUser)*
+	* **Fix** issue of not saving changes during editing, if you try to search some booking resource (or other item), and this booking resource was not at the 1st  page (during usual listing)  (8.0.1.12) *(Personal Business Small/Medium/Large, MultiUser)*
+	* **Fix** issue of incorrect  cost calculation, during editing booking,  when selected days from 1 to 9 and used some rates. Issue relative of not using leading 0 in textarea. (8.0.2.2) *(Business Medium/Large, MultiUser)*
+	* **Fix** issue of showing coupon discount description,  does not depend from uppercase or lowercase of entered coupon code (8.0.2.7) *(Business Large, MultiUser)*
+
+
 = 8.0.1 =
 - Changes in **all** versions:
     * **Fix** issue of not ability to approve / decline bookings in Safari browser (8.0.1.100)
@@ -548,5 +573,5 @@ Please, fill free for suggesting [new ideas](http://wpbookingcalendar.com/ideas/
 For more information, see the [full release notes](http://wpbookingcalendar.com/changelog/).
 
 == Upgrade Notice ==
-= 8.0 =
-Sync bookings (via import/export .ics feeds) between different sources, like Airbnb, Booking.com, HomeAway, TripAdvisor, VRBO, FlipKey or any other calendar that uses .ics format. (Require Booking Manager plugin).
+= 8.1 =
+Free version: Ability to define different structures of booking forms: "Vertical", "Side by side", "Centered", "Dark". Paid versions: Stripe payment gateway support. Many other improvements.
