@@ -300,7 +300,7 @@
  $wpbc_all_translations[] = __('Or you can import .ics feed or file directly at current page.', 'booking'); 
  $wpbc_all_translations[] = __('If you have inserted import shortcodes from %s, then  you can configure your CRON for periodically access these pages and import .ics feeds.', 'booking'); 
  $wpbc_all_translations[] = __('How to start export of .ics feeds (files)?', 'booking'); 
- $wpbc_all_translations[] = __('Confgure ULR feed(s) at this settings page.', 'booking'); 
+ $wpbc_all_translations[] = __('Configure ULR feed(s) at this settings page.', 'booking'); 
  $wpbc_all_translations[] = __('Using such URL(s) you can import .ics feeds, from  interface of other websites. %sCheck  more info  about how to import .ics feeds into other websites at the support pages of sepcific website.', 'booking'); 
  $wpbc_all_translations[] = __('Visit these (previously configured URL feeds) pages for downloading .ics files.', 'booking'); 
  $wpbc_all_translations[] = __('Done', 'booking'); 
@@ -381,7 +381,6 @@
  $wpbc_all_translations[] = __('Completely Delete', 'booking'); 
  $wpbc_all_translations[] = __('Approve', 'booking'); 
  $wpbc_all_translations[] = __('Do you really want to set booking as pending ?', 'booking'); 
- $wpbc_all_translations[] = __('Reject', 'booking'); 
  $wpbc_all_translations[] = __('Created', 'booking'); 
  $wpbc_all_translations[] = __('Mon', 'booking'); 
  $wpbc_all_translations[] = __('Tue', 'booking'); 
@@ -588,6 +587,8 @@
  $wpbc_all_translations[] = __('Updated successfully', 'booking'); 
  $wpbc_all_translations[] = __('Error!', 'booking'); 
  $wpbc_all_translations[] = __('Probably these date(s) just was booking by other visitor. Please reload this page and make booking again.', 'booking'); 
+ $wpbc_all_translations[] = __('Confgure ULR feed(s) at this settings page.', 'booking'); 
+ $wpbc_all_translations[] = __('Reject', 'booking'); 
  $wpbc_all_translations[] = __('Visit these (previosly configured URL feeds) pages for downloading .ics files.', 'booking'); 
  $wpbc_all_translations[] = __('Google Calendar', 'booking'); 
  $wpbc_all_translations[] = __('Events Import', 'booking'); 
@@ -1628,4 +1629,6 @@
  $wpbc_all_translations[] = __('Secret key', 'booking'); 
  $wpbc_all_translations[] = __('For more information:', 'booking'); 
  $wpbc_all_translations[] = __('require PHP version %s or newer!', 'booking'); 
+ $wpbc_all_translations[] = __('%s - ID of booking resource, ', 'booking'); 
+ $wpbc_all_translations[] = __('%s - ID of page with booking form, ', 'booking'); 
  } 

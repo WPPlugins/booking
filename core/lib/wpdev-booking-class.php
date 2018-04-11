@@ -174,7 +174,7 @@ class wpdev_booking {
         }
 
 //debuge($sql_req);
-        // FixIn: 6.1.1.18
+        //FixIn: 6.1.1.18
         $prior_check_out_date = false;
         if ( ! empty( $dates_approve ) )
             foreach ($dates_approve as $my_date) {
@@ -195,7 +195,7 @@ class wpdev_booking {
                     array_push( $time_array , $my_tm );                        
                 }
             }
-        // FixIn: 6.1.1.18   End
+        //FixIn: 6.1.1.18   End
                 
         return    array($dates_array,$time_array); 
     }
@@ -492,7 +492,7 @@ class wpdev_booking {
         
         $booking_is_show_powered_by_notice = get_bk_option( 'booking_is_show_powered_by_notice' );          
         if ( (!class_exists('wpdev_bk_personal')) && ($booking_is_show_powered_by_notice == 'On') )
-            $calendar .= '<div style="font-size:9px;text-align:left;margin-top:3px;">Powered by <a style="font-size:9px;" href="https://wpbookingcalendar.com" target="_blank">WP Booking Calendar</a></div>';
+            $calendar .= '<div style="font-size:9px;text-align:left;margin-top:3px;">Powered by <a style="font-size:9px;" href="https://wpbookingcalendar.com" target="_blank" title="Booking Calendar plugin for WordPress">Booking Calendar</a></div>';
                 
         $calendar .= '<textarea id="date_booking'.$bk_type.'" name="date_booking'.$bk_type.'" autocomplete="off" style="display:none;"></textarea>';   // Calendar code
         
@@ -684,7 +684,7 @@ class wpdev_booking {
         }
 
         
-        // FixIn: 6.1.1.9             
+        //FixIn: 6.1.1.9             
         if ( isset( $_GET['booking_hash'] ) && (! isset($_GET['booking_pay'])) ) {  //Fix:2016-10-12
             $bk_edit_id = $my_booking_id_type[0];
             $bk_br_id   = $my_booking_id_type[1];    
@@ -770,7 +770,7 @@ class wpdev_booking {
 
 
         $form = '<a name="bklnk'.$my_boook_type.'"></a><div id="booking_form_div'.$my_boook_type.'" class="booking_form_div">';
-        // FixIn:6.0.1.5
+        //FixIn:6.0.1.5
         $custom_params = array();
         if (! empty($bk_otions)) {
             $param ='\s*([name|value]+)=[\'"]{1}([^\'"]+)[\'"]{1}\s*'; // Find all possible options
@@ -783,9 +783,9 @@ class wpdev_booking {
                 }
             }
         }
-        // FixIn:6.0.1.5
+        //FixIn:6.0.1.5
 
-        if(  $this->wpdev_bk_personal !== false  )   $form .= $this->wpdev_bk_personal->get_booking_form($my_boook_type, $my_booking_form, $custom_params);  // FixIn:6.0.1.5       // Get booking form
+        if(  $this->wpdev_bk_personal !== false  )   $form .= $this->wpdev_bk_personal->get_booking_form($my_boook_type, $my_booking_form, $custom_params);  //FixIn:6.0.1.5       // Get booking form
         else                                    $form .= $this->get_booking_form($my_boook_type);
 
         // Insert calendar into form

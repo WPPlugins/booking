@@ -87,7 +87,7 @@ class WPBC_Page_AddNewBooking extends WPBC_Page_Structure {
                             , ''                                                    // $my_selected_dates_without_calendar = ''
                             , false                                                 // $start_month_calendar = false
                             , '{calendar' . $saved_user_calendar_params['options_param'] . '}'          // $bk_otions=array() 
-                          );                                                        // FixIn:6.0.1.6
+                          );                                                        //FixIn:6.0.1.6
         
         ?></div><?php
         

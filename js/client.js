@@ -68,7 +68,7 @@ function init_datepick_cal(bk_type,  date_approved_par, my_num_month, start_day_
 			}																											//FixIn: 8.0.1.2 end
 
 			//if ( typeof( bkRangeDaysSelection ) == 'function' ){ 			//FixIn: TimeFree											// Check if this minimum BS version, and then proced
-				if ( jQuery.isFunction( jQuery( ".datepick-days-cell" ).popover ) )     								// FixIn: 7.0.1.2  - 2016-12-10
+				if ( jQuery.isFunction( jQuery( ".datepick-days-cell" ).popover ) )     								//FixIn: 7.0.1.2  - 2016-12-10
 					jQuery( '.datepick-days-cell' ).popover( 'hide' );
 			//}
 
@@ -271,8 +271,13 @@ function init_datepick_cal(bk_type,  date_approved_par, my_num_month, start_day_
             }*/
 
 
-
-
+            //FixIn: 8.1.2.3
+            if ( false ){
+				if ( (time_return_value !== false) && (time_return_value[ 1 ].indexOf( 'timespartly' ) != -1) && (is_booking_used_check_in_out_time !== true) ){
+					time_return_value[ 1 ] = time_return_value[ 1 ].replace( "date_approved", "" );
+					time_return_value[ 1 ] = time_return_value[ 1 ].replace( "date2approve", "" );
+				}
+			}
             var is_exist_check_in_out_for_parent_resource = Math.max( checkin_days_count[0], checkout_days_count[0] );                        
 
             if ( ( time_return_value !== false ) && ( is_exist_check_in_out_for_parent_resource == 0 ) ) { // Check  this only for single booking resources - is_exist_check_in_out_for_parent_resource == 0
@@ -510,6 +515,7 @@ function setReservedSelectedDates( bk_type ){
             } else {                                        // Message
                 document.getElementById('submiting'+bk_type).innerHTML = '<div class=\"submiting_content wpdev-help-message alert alert-warning alert-success\" >'+new_booking_title+'</div>';
                 jQuery('.submiting_content').fadeOut( new_booking_title_time );
+                setTimeout( function () { location.reload( true ); }, parseInt( 1000 + new_booking_title_time ) );  //FixIn: 8.1.2.14
             }
 
     } else {
@@ -542,6 +548,7 @@ function setReservedSelectedDates( bk_type ){
                     document.getElementById('submiting' + bk_type).innerHTML = '<div class=\"submiting_content wpdev-help-message alert alert-warning alert-success\" >' + new_booking_title + '</div>';
                     makeScroll( '#submiting' + bk_type );
                     jQuery('.submiting_content').fadeOut( new_booking_title_time );
+                    setTimeout( function () { location.reload( true ); }, parseInt( 1000 + new_booking_title_time ) );  //FixIn: 8.1.2.14
                 }
             }
 
@@ -717,7 +724,7 @@ function mybooking_submit( submit_form , bk_type, wpdev_active_locale){
                         }
                     }
                     // Skip one loop for the email veryfication field
-                    continue;
+                    continue;                                                                                           //FixIn: 8.1.2.15
                 }
 
             }
@@ -770,7 +777,7 @@ function mybooking_submit( submit_form , bk_type, wpdev_active_locale){
     }
 
     if ( bk_days_selection_mode == 'dynamic' ) {                                // Check if visitor finish  dates selection.
-                                                                                // FixIn:6.1.1.5
+                                                                                //FixIn:6.1.1.5
         var selected_dates_cal_id = [];                                         // Get ID of calendars,  where selected dates.  
         if ( document.getElementById('date_booking' + bk_type).value != '' ) {  
             selected_dates_cal_id[selected_dates_cal_id.length] = bk_type;   
@@ -1085,13 +1092,13 @@ function daysInMonth(month,year) {
 
 function wpbc_timeline_nav( timeline_obj, nav_step ){
     
-    jQuery( ".wpbc_timeline_front_end" ).trigger( "timeline_nav" , [ timeline_obj, nav_step ] );        // FixIn:7.0.1.48
+    jQuery( ".wpbc_timeline_front_end" ).trigger( "timeline_nav" , [ timeline_obj, nav_step ] );        //FixIn:7.0.1.48
     
     jQuery( '#'+timeline_obj.html_client_id + ' .wpbc_tl_prev,#'+timeline_obj.html_client_id + ' .wpbc_tl_next').remove();
     
     jQuery('#'+timeline_obj.html_client_id + ' .wpbc_tl_title').html( '<span class="glyphicon glyphicon-refresh wpbc_spin"></span> &nbsp Loading...' );      // '<div style="height:20px;width:100%;text-align:center;margin:15px auto;">Loading ... <img style="vertical-align:middle;box-shadow:none;width:14px;" src="'+wpdev_bk_plugin_url+'/assets/img/ajax-loader.gif"><//div>'
 
-    if ( jQuery.isFunction( jQuery(".popover_click.popover_bottom" ).popover )  )       // FixIn: 7.0.1.2  - 2016-12-10
+    if ( jQuery.isFunction( jQuery(".popover_click.popover_bottom" ).popover )  )       //FixIn: 7.0.1.2  - 2016-12-10
         jQuery('.popover_click.popover_bottom').popover( 'hide' );                      //Hide all opned popovers
         
     jQuery.ajax({                                       

@@ -143,7 +143,7 @@ td.timespartly.check_in_time.check_out_time.check_out_time_date2approve.check_in
 .block_hints .date2approve.block_check_in_out, 
 .block_hints .block_pending, 
 .datepick-inline .date2approve, 
-/* P E N D I N G  - BACKGROUND for Check In Approved & Check Out Pending ||  Check Out Approved & Check In Pending    Dates     // FixIn: 6.0.1.2  */
+/* P E N D I N G  - BACKGROUND for Check In Approved & Check Out Pending ||  Check Out Approved & Check In Pending    Dates     //FixIn: 6.0.1.2  */
 td.timespartly.check_in_time.check_out_time.check_in_time_date_approved.check_out_time_date2approve div.check-in-div, 
 td.timespartly.check_in_time.check_out_time.check_out_time_date_approved.check_in_time_date2approve div.check-out-div {    
   background-color: #77AAFF;

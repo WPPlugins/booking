@@ -932,7 +932,7 @@ abstract class WPBC_Settings_API  {
                                             if ( (  is_array( $field['value'] ) ) && ( in_array( $option_value, $field['value'] ) ) ) {
                                                 selected( true );  
                                             } else {
-												if ( ! is_array( $field['value'] ) ) {									//FixIn: 8.1.2
+												if ( ! is_array( $field['value'] ) ) {									//FixIn: 8.1.1.2
 													selected( $option_value, $field['value'] );
 												}
                                             }

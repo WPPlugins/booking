@@ -65,7 +65,7 @@ class WPBC_Page_SettingsImportFeeds extends WPBC_Page_Structure {
                             , 'css_classes' => ''                               // CSS class(es)
                             //, 'icon' => 'http://.../icon.png'                 // Icon - link to the real PNG img
                             //, 'font_icon' => 'glyphicon glyphicon-envelope'   // CSS definition of Font Icon
-                            , 'default' =>  ! true                                // Is this sub tab activated by default or not: true || false.		//FixIn: 8.1.10
+                            , 'default' =>  ! true                                // Is this sub tab activated by default or not: true || false.		//FixIn: 8.1.1.10
                             , 'disabled' => false                               // Is this sub tab deactivated: true || false. 
                             , 'checkbox'  => false                              // or definition array  for specific checkbox: array( 'checked' => true, 'name' => 'feature1_active_status' )   //, 'checkbox'  => array( 'checked' => $is_checked, 'name' => 'enabled_active_status' )
                             , 'content' => 'content'                            // Function to load as conten of this TAB
@@ -560,7 +560,7 @@ function wpbc_ics_import_export__show_help_info( $is_import = true ) {
 			<li><?php 
 				printf( __( 'Insert %s shortcode into  some post(s) or page(s). Check more info about this %sshortcode configuration%s', 'booking' ) 
 				, '<code>[booking-manager-import ...]</code>'
-				, '<a target="_blank" href="https://wpbookingcalendar.com/help/booking-manager/">' 
+				, '<a target="_blank" href="https://wpbookingcalendar.com/faq/booking-manager/">'
 				, '</a>'
 				);
 			?>.
@@ -570,7 +570,7 @@ function wpbc_ics_import_export__show_help_info( $is_import = true ) {
 					$message_ics = sprintf( __( 'Using such shortcodes in pages give a great flexibility to import from  different .ics feeds (sources) into the same resource.%sAlso  its possible to define different CRON parameters for accessing such different pages with  different time intervals.', 'booking' )
 											, '<br/>'
 											);
-					$message_ics = str_replace( array( '.ics', 'CRON' ), array( '<strong>.ics</strong>', '<a target="_blank" href="https://wpbookingcalendar.com/help/cron/"><strong>CRON</strong></a>' ), $message_ics );
+					$message_ics = str_replace( array( '.ics', 'CRON' ), array( '<strong>.ics</strong>', '<a target="_blank" href="https://wpbookingcalendar.com/faq/cron/"><strong>CRON</strong></a>' ), $message_ics );
 					echo $message_ics; 					 
 				?>					
 				</div>
@@ -586,7 +586,7 @@ function wpbc_ics_import_export__show_help_info( $is_import = true ) {
 					$message_ics = sprintf( __( 'If you have inserted import shortcodes from %s, then  you can configure your CRON for periodically access these pages and import .ics feeds.', 'booking' )
 											, '<a target="_blank" href="https://wordpress.org/plugins/booking-manager/"><strong>Booking Manager</strong></a> <code>[booking-manager-import ...]</code>'
 										);
-					$message_ics = str_replace( array( '.ics', 'CRON' ), array( '<strong>.ics</strong>', '<a target="_blank" href="https://wpbookingcalendar.com/help/cron/"><strong>CRON</strong></a>' ), $message_ics );
+					$message_ics = str_replace( array( '.ics', 'CRON' ), array( '<strong>.ics</strong>', '<a target="_blank" href="https://wpbookingcalendar.com/faq/cron/"><strong>CRON</strong></a>' ), $message_ics );
 					echo $message_ics; 
 				?>											
 			</li>
@@ -605,7 +605,7 @@ function wpbc_ics_import_export__show_help_info( $is_import = true ) {
 				, '<a target="_blank" href="https://wordpress.org/plugins/booking-manager/"><strong>Booking Manager</strong></a>' );
 			?></li>
 			<li>
-				<?php _e( 'Confgure ULR feed(s) at this settings page.', 'booking' );  ?>
+				<?php _e( 'Configure ULR feed(s) at this settings page.', 'booking' );  ?>
 				<div class="wpbc-settings-notice notice-info" 
 					 style='margin-left:25px;text-align:left;border-top:1px solid #f0f0f0;border-right:1px solid #f0f0f0;'>
 				<?php 
@@ -737,7 +737,7 @@ function wpbc_ajax_WPBC_IMPORT_ICS_URL() {
 		*/
 
 		// send JSON
-		// FixIn: 8.0.2.1		//Fix: We need to  comment this line,  because previously its possible that  we already  sent some messages,  and its does not correct  json format in this case.
+		//FixIn: 8.0.2.1		//Fix: We need to  comment this line,  because previously its possible that  we already  sent some messages,  and its does not correct  json format in this case.
 							    //Fix: of showing "parsererror ~ SyntaxError: JSON.parse: unexpected character at line 1 column 1 of the JSON data"
 	    //wp_send_json( array( 'response' => 'success' ) );												// Return JS OBJ: response_data = { response: "success" }
 		wp_die( '', '', array( 'response' => null  ) );

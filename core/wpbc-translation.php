@@ -218,7 +218,7 @@ function wpbc_load_locale( $locale = '' ) {
 //debuge(2,$domain, $mofile_local_short)       ;     
 			// Direct  load of this short MO file		booking-en.mo
             return load_textdomain( $domain, $mofile_local_short ); 
-		} else {														// FixIn: 7.2.1.21
+		} else {														//FixIn: 7.2.1.21
 			unload_textdomain( $domain );
 		}
     }
@@ -229,7 +229,13 @@ function wpbc_load_locale( $locale = '' ) {
 
 function wpbc_get_booking_locale() {
 
-//debuge( get_locale(), get_user_locale() , WPBC_LOCALE_RELOAD );    // FixIn: 7.2.1.21
+	// Exception for Polylang plugin. Its will force to load locale of Polylang plugin.
+	if( function_exists( 'pll_current_language' ) ) {                                                                   //FixIn: 8.1.2.5
+		$locale = pll_current_language('locale');
+		return $locale;
+	}
+
+//debuge( get_locale(), get_user_locale() , WPBC_LOCALE_RELOAD );    //FixIn: 7.2.1.21
     if ( defined( 'WPBC_LOCALE_RELOAD' ) ) 
         return WPBC_LOCALE_RELOAD;
     
@@ -237,11 +243,10 @@ function wpbc_get_booking_locale() {
 		$locale = is_admin() ? get_user_locale() : get_locale();
 	else
 		$locale = get_locale();
-        
+
 	define( 'WPBC_LOCALE_RELOAD', $locale );
     
     return $locale;
-
 }
 
 

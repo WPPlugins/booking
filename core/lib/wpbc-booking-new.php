@@ -100,7 +100,7 @@ function wpdev_bk_insert_new_booking() {
             $is_edit_booking['booking_type'] = $my_booking_id_type[1];
             $bktype = intval( $is_edit_booking['booking_type'] );
             
-            // FixIn: 6.1.1.9   
+            //FixIn: 6.1.1.9   
             // Check situation when  we have editing "child booking resource",  so  need to  reupdate calendar and form  to have it for parent resource.
             if  (  ( function_exists( 'wpbc_is_this_child_resource') ) && ( wpbc_is_this_child_resource( $bktype ) )  ){
                 $bk_parent_br_id = wpbc_get_parent_resource( $bktype );        
@@ -443,7 +443,7 @@ make_bk_action('wpbc_add_new_booking' , array(
  * @param array $dates_exist                                - Other dates from booking resource(s),  that  already  exist   - date in SQL format: '2014-11-21 15:00:02'
  * @return bool true - intersect, false - not intersect
  */
-function wpbc_check_dates_intersections( $dates_for_check, $dates_exist  ) {    // FixIn: 5.4.5 
+function wpbc_check_dates_intersections( $dates_for_check, $dates_exist  ) {    //FixIn: 5.4.5 
     
     $is_intersected = false;
 

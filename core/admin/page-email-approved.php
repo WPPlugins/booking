@@ -181,26 +181,28 @@ class WPBC_Emails_API_Approved extends WPBC_Emails_API  {                       
 
                                 );
 
+        $this->fields['enabled_hr'] = array( 'type' => 'hr' );
+
         $this->fields['copy_to_admin'] = array(   
                                       'type'        => 'checkbox'
                                     , 'default'     => 'Off'            
-                                    , 'title'       => __('Copy to admin', 'booking')
-                                    , 'label'       => __('Enable / disable sending copy of this email notification to admin', 'booking')   
+                                    , 'title'       => __('Copy(ies)', 'booking')																						//FixIn: 8.1.2.17.1
+                                    , 'label'       => __('Enable / disable sending email(s) to additional addresses', 'booking') . ' (admin@; sales@; others@)'		//FixIn: 8.1.2.17.1
                                     , 'description' => ''
                                     , 'group'       => 'general'
 
                                 );
-        
-        $this->fields['enabled_hr'] = array( 'type' => 'hr' );            
-/*
+
+
+//FixIn: 8.1.2.17
         $this->fields['to_html_prefix'] = array(   
                                     'type'          => 'pure_html'
                                     , 'group'       => 'general'
-                                    , 'html'        => '<tr valign="top">
+                                    , 'html'        => '<tr valign="top" class="wpbc_tr_copy_to_admin_to">
                                                         <th scope="row">
                                                             <label class="wpbc-form-email" for="' 
                                                                              . esc_attr( 'approved_to' ) 
-                                                            . '">' . wp_kses_post(  __('To' ,'booking') ) 
+                                                            . '">' . wp_kses_post(  __('To' ,'booking') )  . ' (' . strtolower( __('Copy(ies)', 'booking') ). ')'		//FixIn: 8.1.2.17.1
                                                             . '</label>
                                                         </th>
                                                         <td><fieldset style="float:left;width:50%;margin-right:5%;">'
@@ -210,13 +212,14 @@ class WPBC_Emails_API_Approved extends WPBC_Emails_API  {                       
                                     , 'default'     => get_option( 'admin_email' )
                                     //, 'placeholder' => ''
                                     , 'title'       => '' 
-                                    , 'description' => __('Email Address', 'booking') . '. ' . __('Required', 'booking') . '.'
+                                    , 'description' => __('Email Address', 'booking') . '. ' . __('Required', 'booking') . '. '
+													   	. __('You can put multiple emails separated by', 'booking') . ' <code>;</code>'									//FixIn: 8.1.2.17.1
                                     , 'description_tag' => ''
                                     , 'css'         => 'width:100%'
                                     , 'group'       => 'general'
                                     , 'tr_class'    => ''
                                     , 'only_field'  => true
-                                    , 'validate_as' => array( 'required' )
+                                    , 'validate_as' => array(  )
                                 );            
         $this->fields['to_html_middle'] = array(   
                                     'type'          => 'pure_html'
@@ -241,10 +244,13 @@ class WPBC_Emails_API_Approved extends WPBC_Emails_API  {                       
                                 , 'html'        => '    </fieldset>
                                                         </td>
                                                     </tr>'            
-                        );        
-*/
+                        );
 
-    
+        $this->fields['to_hr'] = array( 'type' => 'hr' );
+/**/
+//FixIn: 8.1.2.17 - END
+
+
 
         $this->fields['from_html_prefix'] = array(   
                                     'type'          => 'pure_html'
@@ -263,7 +269,7 @@ class WPBC_Emails_API_Approved extends WPBC_Emails_API  {                       
                                     , 'default'     => get_option( 'admin_email' )
                                     //, 'placeholder' => ''
                                     , 'title'       => ''
-                                    , 'description' => __('Email Address', 'booking') . '. ' . __('Required', 'booking') . '.' 
+                                    , 'description' => __('Email Address', 'booking') . '. ' . __('Required', 'booking') . '. '  . __('Email Address will be used in the FROM field of response to Visitor.', 'booking')    //FixIn: 8.1.2.17
                                     , 'description_tag' => ''
                                     , 'css'         => 'width:100%'
                                     , 'group'       => 'general'
@@ -296,7 +302,7 @@ class WPBC_Emails_API_Approved extends WPBC_Emails_API  {                       
                                                     </tr>'            
                         );                    
 
-        $this->fields['from_hr'] = array( 'type' => 'hr' );            
+        $this->fields['from_hr'] = array( 'type' => 'hr' );
 
     
         $this->fields['subject'] = array(   
@@ -552,7 +558,7 @@ class WPBC_Settings_Page_Email_Approved extends WPBC_Page_Structure {
                             'type' => 'subtab'                                  // Required| Possible values:  'subtab' | 'separator' | 'button' | 'goto-link' | 'html'
                             , 'title' =>  $icon . __('Approved' ,'booking') . $sufix        // Title of TAB    
                             , 'page_title' => __('Emails Settings', 'booking')  // Title of Page   
-                            , 'hint' => __('Customization of email template, which is sending to Visitor after approval of booking' ,'booking')   // Hint    
+                            , 'hint' => __('Customization of email template, which is sent to Visitor after approval of booking' ,'booking')   //FixIn: 8.1.2.17.1
                             , 'link' => ''                                      // link
                             , 'position' => ''                                  // 'left'  ||  'right'  ||  ''
                             , 'css_classes' => ''                               // CSS class(es)
@@ -607,7 +613,7 @@ class WPBC_Settings_Page_Email_Approved extends WPBC_Page_Structure {
         $init_fields_values = wpbc_import6_email__approved__get_fields_array_for_activation();
         
         // Get Value of first element - array of default or imported OLD data,  because need only  array  of values without key - name of options for wp_options table
-        $init_fields_values_temp = array_values( $init_fields_values );             // FixIn: 7.0.1.32
+        $init_fields_values_temp = array_values( $init_fields_values );             //FixIn: 7.0.1.32
         $init_fields_values = array_shift( $init_fields_values_temp );
 
         
@@ -687,8 +693,9 @@ class WPBC_Settings_Page_Email_Approved extends WPBC_Page_Structure {
 
                     <div class="wpbc_settings_row wpbc_settings_row_left" >
                     <?php 
-                            
-                        wpbc_open_meta_box_section( $submit_form_name . 'general', __('Email is sending to Visitor after Approval of booking.', 'booking')   );
+//debuge( 'From', $this->mail_api()->get_from__name() , $this->mail_api()->get_from__email_address() );
+//debuge( 'To', $this->mail_api()->fields_values['to'] , $this->mail_api()->fields_values['to_name'] );
+                        wpbc_open_meta_box_section( $submit_form_name . 'general', __('Email is sent to Visitor after Approval of booking.', 'booking')   );	//FixIn: 8.1.2.17.1
                             
                             $this->mail_api()->show( 'general' ); 
                             
@@ -930,8 +937,23 @@ class WPBC_Settings_Page_Email_Approved extends WPBC_Page_Structure {
 
         $js_script .= "  }); ";
         
-        
-        
+        //FixIn: 8.1.2.17
+		$js_script .= " jQuery('#approved_copy_to_admin').on( 'change', function(){ ";
+        $js_script .= "     if ( jQuery('#approved_copy_to_admin').is(':checked') ) {";
+        $js_script .= "         jQuery('.wpbc_tr_copy_to_admin_to').show();";
+        $js_script .= "     } else { ";
+        $js_script .= "         jQuery('.wpbc_tr_copy_to_admin_to').hide();";
+        $js_script .= "     }  ";
+		$js_script .= "  }); ";
+		$js_script .= " jQuery(document).ready(function(){ ";
+        $js_script .= "     if ( jQuery('#approved_copy_to_admin').is(':checked') ) {";
+        $js_script .= "         jQuery('.wpbc_tr_copy_to_admin_to').show();";
+        $js_script .= "     } else { ";
+        $js_script .= "         jQuery('.wpbc_tr_copy_to_admin_to').hide();";
+        $js_script .= "     }  ";
+		$js_script .= "  }); ";
+		//FixIn: 8.1.2.17 - END
+
         // Eneque JS to  the footer of the page
         wpbc_enqueue_js( $js_script );                
     }
@@ -1070,7 +1092,7 @@ function wpbc_send_email_approved( $approved_id_str, $is_send_emeils, $denyreaso
         $init_fields_values = wpbc_import6_email__approved__get_fields_array_for_activation();
 
         // Get Value of first element - array of default or imported OLD data,  because need only  array  of values without key - name of options for wp_options table
-        $init_fields_values_temp = array_values( $init_fields_values );             // FixIn: 7.0.1.32
+        $init_fields_values_temp = array_values( $init_fields_values );             //FixIn: 7.0.1.32
         $init_fields_values = array_shift( $init_fields_values_temp );
 
 
@@ -1085,13 +1107,14 @@ function wpbc_send_email_approved( $approved_id_str, $is_send_emeils, $denyreaso
         $replace[ 'denyreason' ] = $denyreason;                                 //FixIn: 7.0.1.1
         $replace[ 'approvereason' ] = $denyreason;                              //FixIn: 7.0.1.1
         $replace[ 'reason' ] = $denyreason;                                     //FixIn: 7.0.1.1
-		$replace[ 'remark' ] = $res->remark;                                    //FixIn: 7.2.1.19
+	    if ( ! empty( $res->remark ) )                                    //FixIn: 8.1.2.6
+			$replace[ 'remark' ] = $res->remark;                                    //FixIn: 7.2.1.19
 
         // Replace shortcodes with  custom URL parameter,  like: 'visitorbookingediturl', 'visitorbookingcancelurl', 'visitorbookingpayurl' 
         foreach ( array( 'visitorbookingediturl', 'visitorbookingcancelurl', 'visitorbookingpayurl' ) as $url_shortcode ) {                     //FixIn: 7.0.1.8
             
             // Loop to  search  if we are having several such  shortcodes in our $mail_api->fields_values['content']  (For example,  if we have several  languges ).
-            $pos = 0;                                                               // FixIn: 7.0.1.52        
+            $pos = 0;                                                               //FixIn: 7.0.1.52
             do {
                 $shortcode_params = wpbc_get_params_of_shortcode_in_string( $url_shortcode, $mail_api->fields_values['content'] , $pos );
 
@@ -1106,17 +1129,17 @@ function wpbc_send_email_approved( $approved_id_str, $is_send_emeils, $denyreaso
                     $mail_api->fields_values['content'] = str_replace( $exist_replace,  $new_replace ,$mail_api->fields_values['content'] );
 
                     $replace[ $new_replace ] = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '['.$exist_replace.']', $booking_id );
-                } else if (																								//FixIn: 8.1.8
+                } else if (																								//FixIn: 8.1.1.8
                 				   ( ! empty( $shortcode_params ) )
 								&& ( isset( $shortcode_params['end'] ) )
 								&& ( $shortcode_params['end'] < strlen( $mail_api->fields_values['content'] ) )
 						)  {
 					$pos = $shortcode_params['end'];
                 } else {
-                    $shortcode_params = false;                                      // FixIn: 7.0.1.58                           
+                    $shortcode_params = false;                                      //FixIn: 7.0.1.58
                 } 
 
-            } while ( ! empty( $shortcode_params ) );                               // FixIn: 7.0.1.52
+            } while ( ! empty( $shortcode_params ) );                               //FixIn: 7.0.1.52
             
         }
         

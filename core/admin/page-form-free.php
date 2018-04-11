@@ -68,7 +68,7 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                             //, 'hided'     => false                              // Is this tab hided: true || false. 
                             , 'subtabs'   => array()   
                     );
-        if ( ! class_exists( 'wpdev_bk_personal' ) )																	//FixIn: 8.1.12
+        if ( ! class_exists( 'wpdev_bk_personal' ) )																	//FixIn: 8.1.1.12
         	$tabs[ 'upgrade-link' ] = array(
                               'title' => __('Check Premium Features','booking')                // Title of TAB    
                             , 'hint'  => __('Upgrade to higher versions', 'booking')              // Hint    
@@ -287,7 +287,7 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
             >&times;</a>
             <strong class="alert-heading">Note!</strong>
                 Check how in <a href="https://wpbookingcalendar.com/overview/" target="_blank" style="text-decoration:underline;">other versions of Booking Calendar</a> 
-                possible fully <a href="https://wpbookingcalendar.com/help/booking-form-fields/" target="_blank" style="text-decoration:underline;">customize the booking form</a> 
+                possible fully <a href="https://wpbookingcalendar.com/faq/booking-form-fields/" target="_blank" style="text-decoration:underline;">customize the booking form</a> 
                 <em>(add or remove fields, configure time-slots, change structure of booking form, etc...).</em>
         </div>    
     </span>    
@@ -1716,7 +1716,7 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
             echo
                 '<p><strong>' . __('Shortcodes' ,'booking') . '.</strong> ' 
                            . sprintf(__('You can generate the form fields for your form (at the left side) by selection specific field in the above selectbox.' ,'booking'),'<code><strong>[email* email]</strong></code>')
-                .'<br/>'   . sprintf(__('Please read more about the booking form fields configuration %shere%s.' ,'booking'),'<a href="https://wpbookingcalendar.com/help/booking-form-fields/" target="_blank">', '</a>' ) 
+                .'<br/>'   . sprintf(__('Please read more about the booking form fields configuration %shere%s.' ,'booking'),'<a href="https://wpbookingcalendar.com/faq/booking-form-fields/" target="_blank">', '</a>' ) 
 
                 . '</p><p><strong>' . __('Default Form Templates' ,'booking') . '.</strong> ' . 
                              sprintf(__('You can reset your active form template by selecting default %sform template%s at the top toolbar. Please select the form template and click on %sReset%s button for resetting only active form (Booking Form or Content of Booking Fields form). Click  on %sBoth%s button if you want to reset both forms: Booking Form and Content of Booking Fields form.' ,'booking')

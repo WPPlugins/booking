@@ -446,7 +446,7 @@ WPBC();
  //add_action( 'admin_footer', 'show_debug_info', 130 ); 
 function show_debug_info() {
     
-    $request_uri = $_SERVER['REQUEST_URI'];                                 // FixIn:5.4.1
+    $request_uri = $_SERVER['REQUEST_URI'];                                 //FixIn:5.4.1
     if ( strpos( $request_uri, 'page=wpbc') === false ) {
         return;
     }

@@ -181,7 +181,7 @@ function setCheckBoxInTable(el_stutus, el_class){
 }
 
 
-// FixIn: 5.4.5
+//FixIn: 5.4.5
 function wpbc_get_selected_locale( booking_id, wpdev_active_locale ) {
     
     var id_to_check = "" + booking_id;
@@ -199,7 +199,7 @@ function wpbc_get_selected_locale( booking_id, wpdev_active_locale ) {
 // Approve or set Pending  booking
 function approve_unapprove_booking(booking_id, is_approve_or_pending, user_id, wpdev_active_locale, is_send_emeils ) {
 
-    // FixIn: 5.4.5
+    //FixIn: 5.4.5
     wpdev_active_locale = wpbc_get_selected_locale(booking_id,  wpdev_active_locale );
 
     if ( booking_id !='' ) {
@@ -284,7 +284,7 @@ function set_booking_row_restore( booking_id ){
 function trash__restore_booking( is_trash, booking_id, user_id, wpdev_active_locale, is_send_emeils ) {
 
     /////////////////////////////////////////////////////////////////////
-    // FixIn: 5.4.5
+    //FixIn: 5.4.5
     wpdev_active_locale = wpbc_get_selected_locale(booking_id,  wpdev_active_locale );
 
     if ( booking_id !='' ) {
@@ -335,7 +335,7 @@ function trash__restore_booking( is_trash, booking_id, user_id, wpdev_active_loc
 // Delete booking
 function delete_booking(booking_id, user_id, wpdev_active_locale, is_send_emeils ) {
 
-    // FixIn: 5.4.5
+    //FixIn: 5.4.5
     wpdev_active_locale = wpbc_get_selected_locale(booking_id,  wpdev_active_locale );
 
     if ( booking_id !='' ) {
@@ -383,7 +383,7 @@ function delete_booking(booking_id, user_id, wpdev_active_locale, is_send_emeils
 // Mark as Read or Unread selected bookings
 function mark_read_booking(booking_id, is_read_or_unread, user_id, wpdev_active_locale ) {
 
-    // FixIn: 5.4.5
+    //FixIn: 5.4.5
     wpdev_active_locale = wpbc_get_selected_locale(booking_id,  wpdev_active_locale );
 
     if ( booking_id !='' ) {

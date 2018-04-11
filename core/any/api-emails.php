@@ -502,8 +502,54 @@ abstract class WPBC_Emails_API extends WPBC_Settings_API  {
             $subject = __('Email copy to', 'booking') . ' ' . str_replace( array( '<', '>' ), '', $to) . ' - ' . $subject;
              
             $headers = $this->get_headers( array( 'reply' => $to ) );
-            
-            $to = $this->validate_emails( $this->get_from__name() . ' <' .  $this->get_from__email_address() . '> ' );
+
+//FixIn: 8.1.2.17
+if ( ! empty( $this->fields_values['to'] ) ) {
+	$admin_to = $this->fields_values['to'];
+	if ( ! empty( $this->fields_values['to_name'] )) {
+		$admin_to_name = $this->fields_values['to_name'];
+	}
+
+
+    if ( (  strpos( $this->fields_values['to'], ',') === false ) && (  strpos( $this->fields_values['to'], ';') === false ) ) {
+
+        $valid_email = sanitize_email( $this->fields_values['to'] );
+        if ( ! empty( $valid_email ) )
+            $to = trim( wp_specialchars_decode( esc_html( stripslashes( $this->fields_values['to_name'] ) ), ENT_QUOTES ) )
+                  . ' <' .  $valid_email . '> ';
+    } else {
+
+        // Comma separated several  emails - validate  all  these emails in Email API class
+        $to_array = $this->fields_values['to'];
+
+        $to_array = str_replace(';', ',', $to_array);
+	if ( !is_array( $to_array ) ) $to_array = explode( ',', $to_array );
+
+        $to_name = str_replace(';', ',', $this->fields_values['to_name']);
+	if ( !is_array( $to_name ) ) $to_name = explode( ',', $to_name );
+
+        $to = array();
+        foreach ( $to_array as $to_ind => $to_email) {
+
+            $to_name_str = $to_name[ ( count( $to_name ) - 1 ) ];
+
+            if ( isset( $to_name[ $to_ind ] ) )
+                $to_name_str = $to_name[ $to_ind ];
+
+            $valid_email = sanitize_email( $to_email );
+            if ( ! empty( $valid_email ) )
+                $to[] = trim( wp_specialchars_decode( esc_html( stripslashes( $to_name_str ) ), ENT_QUOTES ) ) . ' <' . $valid_email  . '> ';
+        }
+        $to = implode(',', $to);
+
+    }
+
+
+} else {    //FixIn: 8.1.2.17 - END
+
+			$to = $this->validate_emails( $this->get_from__name() . ' <' . $this->get_from__email_address() . '> ' );
+
+}           //FixIn: 8.1.2.17
 
             $is_send_email = apply_filters( 'wpbc_email_api_is_allow_send_copy', $is_send_email, $this->id, $this->fields_values );
             

@@ -32,11 +32,11 @@ class WPBC_Timeline {
     private $current_user_id;
     
     private $html_client_id;        // ID of border element at  client side.
-    public $options;                                                            // FixIn:7.0.1.50
+    public $options;                                                            //FixIn:7.0.1.50
     
     public function __construct(){// $bookings, $booking_types ) {
         
-        $this->options = array();                                               // FixIn:7.0.1.50
+        $this->options = array();                                               //FixIn:7.0.1.50
         
         $this->html_client_id = false;
         
@@ -52,7 +52,7 @@ class WPBC_Timeline {
                                     , 'scroll_day' => 0
                                     , 'scroll_month' => 0
                                     , 'wh_trash' => ''    
-                                    , 'limit_hours' => WP_BK_TIMILINE_LIMIT_HOURS       // '0,24'      // FixIn: 7.0.1.14  if ( ! ( ( $tt >= $start_hour_for_1day_view ) && ( $tt <= $end_hour_for_1day_view ) ) ) continue;
+                                    , 'limit_hours' => WP_BK_TIMILINE_LIMIT_HOURS       // '0,24'      //FixIn: 7.0.1.14  if ( ! ( ( $tt >= $start_hour_for_1day_view ) && ( $tt <= $end_hour_for_1day_view ) ) ) continue;
                                     , 'only_booked_resources' => ( isset( $_REQUEST['only_booked_resources'] ) ) ? 1 : 0              //FixIn: 7.0.1.51
         ); 
         
@@ -73,7 +73,7 @@ class WPBC_Timeline {
                                             , 6 => __( 'Saturday', 'booking' )
                                             , 7 => __( 'Sunday', 'booking' ) 
                                             )
-                                        , '3' => array(                         // FixIn: 7.0.1.11
+                                        , '3' => array(                         //FixIn: 7.0.1.11
                                               1 =>  __( 'Mon', 'booking' )
                                             , 2 =>  __( 'Tue', 'booking' )
                                             , 3 =>  __( 'Wed', 'booking' )
@@ -82,7 +82,7 @@ class WPBC_Timeline {
                                             , 6 =>  __( 'Sat', 'booking' )
                                             , 7 =>  __( 'Sun', 'booking' )
                                             )
-                                        , '1' => array(                         // FixIn: 7.0.1.11
+                                        , '1' => array(                         //FixIn: 7.0.1.11
                                               1 => substr( __( 'Mon', 'booking' ), 0, -1 )
                                             , 2 => substr( __( 'Tue', 'booking' ), 0, -1 )
                                             , 3 => substr( __( 'Wed', 'booking' ), 0, -1 )
@@ -114,7 +114,7 @@ class WPBC_Timeline {
         
         $this->is_frontend = true;
         
-        // FixIn:7.0.1.50
+        //FixIn:7.0.1.50
         if ( isset( $attr['options'] ) ) {
             
             $bk_otions = $attr['options'];
@@ -142,7 +142,7 @@ class WPBC_Timeline {
 
 //debuge($this->options);
         }
-        // FixIn:7.0.1.50
+        //FixIn:7.0.1.50
         
         
         //Ovverride some parameters
@@ -175,7 +175,7 @@ class WPBC_Timeline {
 //debuge($this->time_array_new['2017-01-13']);
 
 
-        //$milliseconds = round(microtime(true) * 1000);                       // FixIn: 7.0.Beta.18
+        //$milliseconds = round(microtime(true) * 1000);                       //FixIn: 7.0.Beta.18
         $milliseconds = rand( 10000, 99999 );
 
         $this->html_client_id = 'wpbc_timeline_' . $milliseconds;
@@ -408,9 +408,9 @@ class WPBC_Timeline {
                                       , 'header_column2': "<?php    echo esc_js( $this->timeline_titles['header_column2'] ); ?>"
                                       , 'header_title': "<?php      echo esc_js( $this->timeline_titles['header_title'] ); ?>"
                                       , 'wh_trash': "<?php          echo esc_js( $this->request_args['wh_trash'] ); ?>"
-                                      , 'limit_hours': "<?php           echo esc_js( $this->request_args['limit_hours'] ); ?>"                // FixIn: 7.0.1.14
-                                      , 'only_booked_resources': "<?php echo esc_js( $this->request_args['only_booked_resources'] ); ?>"      // FixIn: 7.0.1.51
-									  , 'options': '<?php echo  maybe_serialize( $this->options ) ; ?>'			// FixIn: 7.2.1.14
+                                      , 'limit_hours': "<?php           echo esc_js( $this->request_args['limit_hours'] ); ?>"                //FixIn: 7.0.1.14
+                                      , 'only_booked_resources': "<?php echo esc_js( $this->request_args['only_booked_resources'] ); ?>"      //FixIn: 7.0.1.51
+									  , 'options': '<?php echo  maybe_serialize( $this->options ) ; ?>'			//FixIn: 7.2.1.14
                                     };
         </script>
         <div class="wpbc_tl_nav">
@@ -652,8 +652,8 @@ class WPBC_Timeline {
         if ( isset( $_REQUEST['scroll_month'] ) )       $this->request_args['scroll_month'] = $_REQUEST['scroll_month'];        
         if ( isset( $_REQUEST['wh_trash'] ) )           $this->request_args['wh_trash'] = $_REQUEST['wh_trash'];
         
-        if ( isset( $_REQUEST['limit_hours'] ) )            $this->request_args['limit_hours'] = $_REQUEST['limit_hours'];                      // FixIn: 7.0.1.14        
-        if ( isset( $_REQUEST['only_booked_resources'] ) )  $this->request_args['only_booked_resources'] = 1;//$_REQUEST['only_booked_resources'];  // FixIn: 7.0.1.51
+        if ( isset( $_REQUEST['limit_hours'] ) )            $this->request_args['limit_hours'] = $_REQUEST['limit_hours'];                      //FixIn: 7.0.1.14
+        if ( isset( $_REQUEST['only_booked_resources'] ) )  $this->request_args['only_booked_resources'] = 1;//$_REQUEST['only_booked_resources'];  //FixIn: 7.0.1.51
     }
      
     
@@ -680,10 +680,10 @@ class WPBC_Timeline {
         if ( isset( $param['scroll_day'] ) )         $this->request_args['scroll_day'] = $param['scroll_day'];        
         if ( isset( $param['scroll_month'] ) )       $this->request_args['scroll_month'] = $param['scroll_month'];        
         if ( isset( $param['wh_trash'] ) )           $this->request_args['wh_trash'] = $param['wh_trash'];
-        if ( isset( $param['limit_hours'] ) )        $this->request_args['limit_hours'] = $param['limit_hours'];                                // FixIn: 7.0.1.14
-        if ( isset( $param['only_booked_resources'] ) )  $this->request_args['only_booked_resources'] = $param['only_booked_resources'];        // FixIn: 7.0.1.14        
+        if ( isset( $param['limit_hours'] ) )        $this->request_args['limit_hours'] = $param['limit_hours'];                                //FixIn: 7.0.1.14
+        if ( isset( $param['only_booked_resources'] ) )  $this->request_args['only_booked_resources'] = $param['only_booked_resources'];        //FixIn: 7.0.1.14
 		if ( ( empty( $this->options ) ) && ( isset( $param['options'] ) )  ) {
-			$this->options = maybe_unserialize( wp_unslash( $param['options'] ) );        // FixIn: 7.2.1.14
+			$this->options = maybe_unserialize( wp_unslash( $param['options'] ) );        //FixIn: 7.2.1.14
         }
 			
     }
@@ -735,7 +735,7 @@ class WPBC_Timeline {
                 $my_time_index = explode( ':', $my_time );
                 $my_time_index = (int) ($my_time_index[0] * 60 * 60 + $my_time_index[1] * 60 + $my_time_index[2]);
 
-                $my_time = strtotime( $my_time );                     //FixIn: 8.1.6
+                $my_time = strtotime( $my_time );                     //FixIn: 8.1.1.6
 
                 if ( !isset( $time_array[$my_date] ) ) {
                     $time_array[$my_date] = array( $my_time_index => array( $my_time => array( 'id' => $bk->booking_id, 'resource' => $date_bk_res_id ) ) );
@@ -990,7 +990,7 @@ class WPBC_Timeline {
         $view_days_num = $this->request_args['view_days_num'];
 
         
-        $start_hour_for_1day_view = 0;                                          // FixIn: 7.0.1.14 
+        $start_hour_for_1day_view = 0;                                          //FixIn: 7.0.1.14
         $end_hour_for_1day_view   = 24;
         $limit_hours = 24;
         
@@ -1003,7 +1003,7 @@ class WPBC_Timeline {
                     $cell_width = '99%';
                     $dwa = $this->week_days_titles['full'];
                     $time_selles_num = 24;
-                    if ( isset( $this->request_args[ 'limit_hours' ] ) ) {     // FixIn: 7.0.1.14 
+                    if ( isset( $this->request_args[ 'limit_hours' ] ) ) {     //FixIn: 7.0.1.14
                         $limit_hours = explode(',',$this->request_args[ 'limit_hours' ]);
                         $start_hour_for_1day_view = intval( $limit_hours[0] );
                         $end_hour_for_1day_view   = intval( $limit_hours[1] );
@@ -1058,7 +1058,7 @@ class WPBC_Timeline {
                     $cell_width = '99%';
                     $dwa = $this->week_days_titles['3'];
                     $time_selles_num = 24;
-                    if ( isset( $this->request_args[ 'limit_hours' ] ) ) {     // FixIn: 7.0.1.14 
+                    if ( isset( $this->request_args[ 'limit_hours' ] ) ) {     //FixIn: 7.0.1.14
                         $limit_hours = explode(',',$this->request_args[ 'limit_hours' ]);
                         $start_hour_for_1day_view = intval( $limit_hours[0] );
                         $end_hour_for_1day_view   = intval( $limit_hours[1] );
@@ -1178,12 +1178,12 @@ class WPBC_Timeline {
                                 $tm = floor( 24 / $time_selles_num );
                                 for ( $tt = 0; $tt < $time_selles_num; $tt++ ) { ?>
                                     
-                                    <?php  if ( ( $tt < $start_hour_for_1day_view ) || ( $tt > $end_hour_for_1day_view ) ) { continue; } // FixIn: 7.0.1.14 ?>
+                                    <?php  if ( ( $tt < $start_hour_for_1day_view ) || ( $tt > $end_hour_for_1day_view ) ) { continue; } //FixIn: 7.0.1.14 ?>
                                     
                                     <div class="wpbc_time_section_in_day wpbc_time_section_in_day_header time_hour<?php echo ($tt*$tm); 
                                              ?> wpbc_time_in_days_num_<?php echo $view_days_num;?>" style="<?php 
                                              
-                                    if ( $limit_hours < 24 ) {     // FixIn: 7.0.1.14          
+                                    if ( $limit_hours < 24 ) {     //FixIn: 7.0.1.14
                                        $style_width = 'width:' . floatval( floor( round( 100 / $limit_hours , 2 ) * 10 ) / 10 - 0.2 ) . '%;';
                                        echo $style_width;
                                     }
@@ -1209,7 +1209,7 @@ class WPBC_Timeline {
 
         $is_matrix = $this->request_args['is_matrix'];
 
-        $start_hour_for_1day_view = 0;                                          // FixIn: 7.0.1.14 
+        $start_hour_for_1day_view = 0;                                          //FixIn: 7.0.1.14
         $end_hour_for_1day_view   = 24;
         $limit_hours = 24;
         
@@ -1258,7 +1258,7 @@ class WPBC_Timeline {
                     $dwa = $this->week_days_titles['3'];
                     $time_selles_num  = 24;//25;
 
-                    if ( isset( $this->request_args[ 'limit_hours' ] ) ) {     // FixIn: 7.0.1.14 
+                    if ( isset( $this->request_args[ 'limit_hours' ] ) ) {     //FixIn: 7.0.1.14
                         $limit_hours = explode(',',$this->request_args[ 'limit_hours' ]);
                         $start_hour_for_1day_view = intval( $limit_hours[0] );
                         $end_hour_for_1day_view   = intval( $limit_hours[1] );
@@ -1278,7 +1278,7 @@ class WPBC_Timeline {
                     $dwa = $this->week_days_titles['full'];
                     $time_selles_num  = 24;
                     
-                    if ( isset( $this->request_args[ 'limit_hours' ] ) ) {     // FixIn: 7.0.1.14 
+                    if ( isset( $this->request_args[ 'limit_hours' ] ) ) {     //FixIn: 7.0.1.14
                         $limit_hours = explode(',',$this->request_args[ 'limit_hours' ]);
                         $start_hour_for_1day_view = intval( $limit_hours[0] );
                         $end_hour_for_1day_view   = intval( $limit_hours[1] );
@@ -1503,7 +1503,7 @@ class WPBC_Timeline {
 
                         if ($time_selles_num == 24 ) {                          // Time Slots in a date
                             
-                            $is_showed_title_in_row = 0;                        // FixIn: 7.0.1.16
+                            $is_showed_title_in_row = 0;                        //FixIn: 7.0.1.16
                             
                             if ( isset( $time_array_new[$day_filter_id] ) ) {
 //debuge($time_array_new[$day_filter_id]);
@@ -1538,7 +1538,7 @@ class WPBC_Timeline {
                                                 $link_id_parameter[] = $bk_id;
                                             }
                                         } else {
-                                            if ( $is_showed_title_in_row == 1 ){                        // FixIn: 7.0.1.16
+                                            if ( $is_showed_title_in_row == 1 ){                        //FixIn: 7.0.1.16
                                                 $my_bkid_title = $title_in_day = $title = $title_hint = '';
                                             }
                                         }
@@ -1594,8 +1594,8 @@ class WPBC_Timeline {
                                         $is_trash = false;
                                     
 
-                                    if ( ( $tt < $start_hour_for_1day_view ) || ( $tt > $end_hour_for_1day_view ) ) { continue; } // FixIn: 7.0.1.14
-                                    if ( $limit_hours < 24 ) {     // FixIn: 7.0.1.14          
+                                    if ( ( $tt < $start_hour_for_1day_view ) || ( $tt > $end_hour_for_1day_view ) ) { continue; } //FixIn: 7.0.1.14
+                                    if ( $limit_hours < 24 ) {     //FixIn: 7.0.1.14
                                        $style_width = 'width:' . floatval( floor( round( 100 / $limit_hours , 2 ) * 10 ) / 10 - 0.2 ) . '%;';
                                     } else {
                                         $style_width = '';
@@ -1614,7 +1614,7 @@ class WPBC_Timeline {
                                         . '>' 
                                             . ( $is_bk ? $my_bkid_title : '' ) 
                                         . '</div>';
-                                    $is_showed_title_in_row = 1;                // FixIn: 7.0.1.16
+                                    $is_showed_title_in_row = 1;                //FixIn: 7.0.1.16
                                 } //////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
                             } else { // Just  time borders
@@ -1623,8 +1623,8 @@ class WPBC_Timeline {
                                 
                                 for ( $tt = 0; $tt < $time_selles_num; $tt++ ) {
                                     
-                                    if ( ( $tt < $start_hour_for_1day_view ) || ( $tt > $end_hour_for_1day_view ) ) { continue; } // FixIn: 7.0.1.14
-                                    if ( $limit_hours < 24 ) {     // FixIn: 7.0.1.14          
+                                    if ( ( $tt < $start_hour_for_1day_view ) || ( $tt > $end_hour_for_1day_view ) ) { continue; } //FixIn: 7.0.1.14
+                                    if ( $limit_hours < 24 ) {     //FixIn: 7.0.1.14
                                        $style_width = 'width:' . floatval( floor( round( 100 / $limit_hours , 2 ) * 10 ) / 10 - 0.2 ) . '%;';
                                     } else {
                                         $style_width = '';
@@ -1641,7 +1641,7 @@ class WPBC_Timeline {
                                         . '>' 
                                             . ( $is_bk ? $my_bkid_title : '' ) 
                                         . '</div>';
-                                    $is_showed_title_in_row = 1;                // FixIn: 7.0.1.16
+                                    $is_showed_title_in_row = 1;                //FixIn: 7.0.1.16
                                 }
                             }
                         }
@@ -2057,10 +2057,10 @@ class WPBC_Timeline {
         else                      $what_show_in_day_template = get_bk_option( 'booking_default_title_in_day_for_calendar_view_mode' );        
         
         if ( function_exists( 'get_title_for_showing_in_day' ) ) {
-            $text_in_day_cell .= esc_textarea( get_title_for_showing_in_day( $bk_id, $bookings, $what_show_in_day_template ) );						// FixIn 7.1.1.2
+            $text_in_day_cell .= esc_textarea( get_title_for_showing_in_day( $bk_id, $bookings, $what_show_in_day_template ) );						//FixIn: 7.1.1.2
         } else {
             if ( ! $this->is_frontend ) 
-                $text_in_day_cell .= $bk_id . ':' . esc_textarea( $bookings[$bk_id]->form_data['_all_fields_']['name'] );       // Default Free		// FixIn 7.1.1.2
+                $text_in_day_cell .= $bk_id . ':' . esc_textarea( $bookings[$bk_id]->form_data['_all_fields_']['name'] );       // Default Free		//FixIn: 7.1.1.2
         }
         
         if ( ! $is_show_popover_in_timeline ) {
@@ -2165,7 +2165,7 @@ class WPBC_Timeline {
                 else                                                                $bk_title = get_booking_title( $bookings[$bk_id]->booking_type );
 
                 $content_text .= '<div class=\'text-left field-labels booking-labels\'>';            
-                $content_text .= '<span class=\'label label-default label-resource label-info\'>' . esc_textarea( $bk_title ) . '</span>';	// FixIn 7.1.1.2
+                $content_text .= '<span class=\'label label-default label-resource label-info\'>' . esc_textarea( $bk_title ) . '</span>';	//FixIn: 7.1.1.2
                 $content_text .= '</div>';
             } 
 
@@ -2177,9 +2177,9 @@ class WPBC_Timeline {
                     $pay_status = wpdev_bk_get_payment_status_simple( $bookings[$bk_id]->pay_status );                
                     $content_text .= '<div class=\'text-left field-labels booking-labels\'>';    
                     if ( wpbc_is_payment_status_ok( trim( $bookings[$bk_id]->pay_status ) ) )
-                        $content_text .= '<span class=\'label label-default label-payment-status payment-label-success\'><span class=\'label-payment-status-prefix\'>' . esc_js( __( 'Payment', 'booking' ) ). '</span> ' . esc_js( $pay_status ) . '</span>';		// FixIn 7.1.1.3
+                        $content_text .= '<span class=\'label label-default label-payment-status payment-label-success\'><span class=\'label-payment-status-prefix\'>' . esc_js( __( 'Payment', 'booking' ) ). '</span> ' . esc_js( $pay_status ) . '</span>';		//FixIn: 7.1.1.3
                     else
-                        $content_text .= '<span class=\'label label-default label-payment-status payment-label-unknown\'><span class=\'label-payment-status-prefix\'>' . esc_js( __( 'Payment', 'booking' ) ) . '</span> ' . esc_js( $pay_status ) . '</span>';		// FixIn 7.1.1.3
+                        $content_text .= '<span class=\'label label-default label-payment-status payment-label-unknown\'><span class=\'label-payment-status-prefix\'>' . esc_js( __( 'Payment', 'booking' ) ) . '</span> ' . esc_js( $pay_status ) . '</span>';		//FixIn: 7.1.1.3
                     $content_text .= '</div>';                
                 } 
 
@@ -2202,7 +2202,7 @@ class WPBC_Timeline {
         if ( ! $this->is_frontend ) {
             // Trash
             $content_text .= '<div class=\'text-left field-labels booking-labels\'>'; 
-            $content_text .= '<span class=\'label label-trash label-danger' . ( ( ! $bookings[$bk_id]->trash ) ? ' hidden_items ' : '' ) . '\'>' . esc_js( __('Trash' ,'booking') ) . '</span>';    //FixIn: 6.1.1.10 // FixIn 7.1.1.3
+            $content_text .= '<span class=\'label label-trash label-danger' . ( ( ! $bookings[$bk_id]->trash ) ? ' hidden_items ' : '' ) . '\'>' . esc_js( __('Trash' ,'booking') ) . '</span>';    //FixIn: 6.1.1.10 //FixIn: 7.1.1.3
             $content_text .= '</div>';
         }
         
@@ -2210,14 +2210,14 @@ class WPBC_Timeline {
         $content_text .= '<div class=\'clear\'></div>';                         // New line
         
         // Booking Data
-        $content_text .= '<div class=\'wpbc-popover-booking-data\'>' . esc_textarea( $bookings[$bk_id]->form_show ) . '</div>'; // FixIn 7.1.1.2
+        $content_text .= '<div class=\'wpbc-popover-booking-data\'>' . esc_textarea( $bookings[$bk_id]->form_show ) . '</div>'; //FixIn: 7.1.1.2
         
         $content_text .= '<div class=\'clear\'></div>';                         // New line
         
         
         // Notes 
         if ( ! empty( $bookings[$bk_id]->remark ) ) {        
-            $content_text .= '<div class=\'wpbc-popover-booking-notes\'>' . '<strong>' . esc_js( __('Note', 'booking') ). ':</strong> ' . esc_textarea( $bookings[$bk_id]->remark ) . '</div>'; // FixIn 7.1.1.2		// FixIn 7.1.1.3
+            $content_text .= '<div class=\'wpbc-popover-booking-notes\'>' . '<strong>' . esc_js( __('Note', 'booking') ). ':</strong> ' . esc_textarea( $bookings[$bk_id]->remark ) . '</div>'; //FixIn: 7.1.1.2		//FixIn: 7.1.1.3
             $content_text .= '<div class=\'clear\'></div>';                     // New line            
         }
         
@@ -2285,7 +2285,7 @@ function wpbc_ajax_timeline() {
         if ( $is_show_popover_in_timeline ) {                                   // Update New Popovers
             
             ?><script type="text/javascript">   
-                    if ( jQuery.isFunction( jQuery(".popover_click.popover_bottom" ).popover )  ) {      // FixIn: 7.0.1.2  - 2016-12-10
+                    if ( jQuery.isFunction( jQuery(".popover_click.popover_bottom" ).popover )  ) {      //FixIn: 7.0.1.2  - 2016-12-10
                         jQuery('.popover_click.popover_bottom').popover( {
                               placement: 'bottom auto'
                             , trigger:'manual'  

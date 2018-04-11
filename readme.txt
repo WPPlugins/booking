@@ -1,25 +1,28 @@
-=== Booking Calendar ===
+﻿=== Booking Calendar ===
 Contributors: wpdevelop, oplugins
 Donate link: https://wpbookingcalendar.com/buy/
-Tags: booking calendar, availability calendar, ical, booking system, booking form, reservation, events, appointment, availability, schedule, calendar, contact form
+Tags: booking calendar, booking system, availability calendar, events calendar, appointments , booking form, reservation, availability, schedule, calendar, contact form, ical
 Requires at least: 4.0
 Requires PHP: 5.2.4
 Tested up to: 4.9
-Stable tag: 8.1.1
+Stable tag: 8.1.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Booking Calendar plugin - is the ultimate booking system for online reservation and availability checking service for your site.
+Booking Calendar - all in one, awesome booking system for WordPress. Easily show availability and receive reservations in handy interface.
 
 == Description ==
-Booking Calendar plugin will enable **online booking services** for your site. It's highly supported, *oldest ([since 2009](https://wpbookingcalendar.com/changelog/)) booking wordpress plugin* with **intuitive interface** and **flexible functionality**, which is possible to use in wide range of businesses.
->[Homepage](https://wpbookingcalendar.com/ "Booking Calendar Homepage") | [Features Overview](https://wpbookingcalendar.com/overview/ "Features Overview of Booking Calendar") | [Premium Demos](https://wpbookingcalendar.com/demo/ "Live demos of booking premium versions") | [HELP](https://wpbookingcalendar.com/help/ "Video Guides of booking system")
+**Booking Calendar** plugin enable awesome **booking system** for your site. Easily show availability and receive bookings for your property or service.
+Original "**Booking Calendar**" plugin is the 1st booking system for WordPress ([since 2009](https://wpbookingcalendar.com/changelog/)), that's why it provides easy to use booking system with clean and smooth interface and hundreds of features to complete almost any booking functionality for your business.
+
+>[Homepage](https://wpbookingcalendar.com/ "Booking Calendar") | [Features Overview](https://wpbookingcalendar.com/overview/ "Features Overview of Booking Calendar") | [Premium Demos](https://wpbookingcalendar.com/demo/ "Live demos of PRO versions") | [HELP](https://wpbookingcalendar.com/help/ "Video Guides and Tutorials of Booking Calendar")
 
 Your website visitors can **check availability** of **property** *(like apartment, house, hotel room, etc.)* or any **service** you offer and **make a booking** in a minute.
 
-[youtube https://youtu.be/NR5pdYVkLhI]
+[youtube https://www.youtube.com/embed/videoseries?list=PLabuVtqCh9dwLA5cpz1p2RrZOitLuVupR&rel=0]
 > Overview of Booking Calendar, start receive bookings in 60 seconds
- 
+
+
 **Your Customers will be able to:**
 
 1. Select day(s) in calendar *(which is possible to customize for fitting to your site design)*
@@ -28,7 +31,7 @@ Your website visitors can **check availability** of **property** *(like apartmen
 
 Administrator *(and also your visitors)* will **receive notification email(s)** about the new booking, and be able to **Approve** or **Decline** this reservation in Easy to Understand, sleek Admin Booking Panel (with possibility to **see all bookings** in day/week/month view of Calendar Overview mode - **Timeline** or just in Booking **Listing Table**).
 
-  
+
 = KEY BENEFITS: =
 - Extremely **easy to use**.
 - Very **flexible** functionality. Fit to very wide range of business.
@@ -36,23 +39,22 @@ Administrator *(and also your visitors)* will **receive notification email(s)** 
 - Sleek and **customizable design** of calendars, for fitting to your site design.
 - **Responsive** front end and back end design.
 - An easy to use **Booking Admin Panel** that displays bookings in **Calendar Overview** or **Listing Table** and lets you manages bookings.
-- Built with **jQuery**, **Ajax** and other technologies.
 - **Easy to install and integrate** into your site. *For example, using booking button in edit toolbar for configuration and inserting booking shortcode into post or page.*
 
 = PLUG-N-PLAY =
 Booking Calendar is built to work out of the box. Just activate it and insert booking shortcode into the post or page and you are ready to receive new bookings. Most of the settings have the predefined values and small descriptions.
 
-= FEATURES: =   
-   
-   
-**Make New Bookings on Client side.**  
+= FEATURES: =
+
+
+**Make New Bookings on Client side.**
 
 - Make bookings in **friendly booking interface** - select the date(s) and fill booking form fields.
 - **Prevent of double booking** for already reserved days (1 booking per 1 day) or **allow multiple (unlimited) bookings per same day** in same calendar.
 - **New**. **Timeline** - Glance booking checking for a year (3 months or month), at front-end side of your website.
 - Booking form and calendar support fully **responsive design** that looks great on any device.
 
-**Manage your Bookings in Admin Panel.**  
+**Manage your Bookings in Admin Panel.**
 
 - **Email notifications** to administrator and site visitors about specific booking actions. Possibility to change the admin email.
 - Comfortable Admin Panel for booking management. View bookings in **Calendar Overview Panel (Timeline)** with  possibility to set Day/Week/Month view or in **Booking Listing Table**.
@@ -71,12 +73,12 @@ Booking Calendar is built to work out of the box. Just activate it and insert bo
 - Define different parameters in import shortcode, for example, you can set "start from" and "finish to" date condition or maximum number of items to import or import only events for available dates in exist calendar, etc...
 - Confgure custom ULRs at setting page for **export bookings to .ics feeds/files**, which possible to import in Google Calendar (or Airbnb, Booking.com, HomeAway, TripAdvisor, VRBO, FlipKey and any other calendar that uses .ics format, including iCal (iCalendar)).
 
-**Google Calendar Events**  
+**Google Calendar Events**
 
 - **Import your Google Calendar** events to your booking admin panel.
 - Fast manual **adding booking to Google Calendar** by clicking on export button near each booking(s) at Booking Listing page.
 
-**Configure Booking Form and Availability Calendar.**  
+**Configure Booking Form and Availability Calendar.**
 
 - Set showing **1 or several  months  in calendar**.
 - Set the **width of calendar** and number of months in a row easily from the settings. *(For example, showing **3x2 months in calendar**)*.
@@ -87,7 +89,7 @@ Booking Calendar is built to work out of the box. Just activate it and insert bo
 - Set specific **weekdays as unavailable**.
 - Possibility to customize the **calendar legend**.
 
-**Set different parameters.**  
+**Set different parameters.**
 
 - **New**. Manage **unlimited form fields** in your booking form.
 - **Change labels** near the each booking form field.
@@ -97,22 +99,22 @@ Booking Calendar is built to work out of the box. Just activate it and insert bo
 - Support **CAPTCHA**.
 - Possibility to **redirect** customer to the specific **"Thank you" page**, after the booking process.
 
-**And a little more.**  
+**And a little more.**
 
 - **Easy integration into posts/pages**, of Booking Calendar shortcodes by using friendly insertion dialog.
 - Plugin is **widget ready** so you can easily add a calendar or booking form to site sidebar.
 - **Multi language** support. *(Check all available languages at this [page](http://wordpress.org/extend/plugins/booking/other_notes/ "Translations")).*
 
-   
+
 And **much, much more**... *please check ton of features in [premium versions](https://wpbookingcalendar.com/overview/ "Booking Calendar Features list") of plugin.*
-   
-= Main features overview in premium versions of Booking Calendar =   
-[youtube https://www.youtube.com/watch?v=SpPAwrpP7q0&list=PLabuVtqCh9dwNZgeEmghr1PkbLMMM-BpV] 
+
+= Main features overview in premium versions of Booking Calendar =
+[youtube https://www.youtube.com/watch?v=HL6bqT8Ns58&list=PLabuVtqCh9dwNZgeEmghr1PkbLMMM-BpV&rel=0]
 > Videos of features in **premium** versions
 
-  
+
 = BOOKING CALENDAR IS GREAT FOR: =
-Booking Calendar is used by thousands of users. Whether you're operating a big hotel with hundreds of rooms, or you're a sole business owner, which need to automatize the bookings for your service, we have you in mind.  
+Booking Calendar is used by thousands of users. Whether you're operating a big hotel with hundreds of rooms, or you're a sole business owner, which need to automatize the bookings for your service, we have you in mind.
 
 - Resource scheduling (bed & breakfast, cottages, hotel rooms, houses, apartments etc).
 - Equipment rentals (cars, bikes, computers, technics, pools, etc).
@@ -139,7 +141,7 @@ Installation is complete!
 6. Now you can open (create new) post or page and using the "Booking" button in edit toolbar insert the booking shortcode. If you want to insert and configure the shortcode manually, please check  this [instruction](https://wpbookingcalendar.com/help/booking-calendar-shortcodes/)
 7. Update (publish) your post or page. Now your web site visitors can make new bookings in the booking form at that page.
 
-That's it! Just configure your settings (Booking --> Settings) and predefined booking form fields (Booking --> Settings --> Fields). 
+That's it! Just configure your settings (Booking --> Settings) and predefined booking form fields (Booking --> Settings --> Fields).
 If you're unclear about the installation process, check out our [HELP](https://wpbookingcalendar.com/help/) instructions. Still having trouble from there? See the [FAQ](https://wpbookingcalendar.com/faq/) for more troubleshooting ideas or contact [support](https://wpbookingcalendar.com/support/).
 
 **Important notice:** Because of changes in CSS and JavaScript files, please clear browser cache, after you made this update.
@@ -160,35 +162,35 @@ If you have any further questions, please fill free to <a href="mailto:support@w
 = Support Languages =
 
 - English
-- Spanish [100% Completed]
-- Galician (Spanish) [100% Completed]
-- Dutch [100% Completed]
-- Finnish [100% Completed]
-- Swedish [100% Completed]
-- Slovenian [100% Completed]
-- Thai [100% Completed]
-- German [96% Completed]
-- Italian [96% Completed]
-- Danish [96% Completed]
-- Norwegian [96% Completed]
-- Brazilian Portuguese [96% Completed]
-- Hebrew [96% Completed]
-- Hungarian [96% Completed]
-- Ukrainian [96% Completed]
-- Russian [96% Completed]
-- Chinese [96% Completed]
-- Chinese (Taiwan) [96% Completed]
-- French [96% Completed]
-- Polish [94% Completed]
-- Portugal [82% Completed]
-- Greece [82% Completed]
-- Czech [82% Completed]
-- Slovak [82% Completed]
-- Croatian [82% Completed]
-- Turkish [82% Completed]
-- Catalan [81% Completed]
-- Bulgarian [81% Completed]
-- Arabic [81% Completed]
+- Portugal [99% Completed]
+- German [99% Completed]
+- Spanish [98% Completed]
+- Galician (Spanish) [98% Completed]
+- Dutch [98% Completed]
+- Finnish [98% Completed]
+- Swedish [98% Completed]
+- Slovenian [98% Completed]
+- Thai [98% Completed]
+- Italian [95% Completed]
+- Danish [95% Completed]
+- Norwegian [95% Completed]
+- Brazilian Portuguese [95% Completed]
+- Hebrew [95% Completed]
+- Hungarian [95% Completed]
+- Ukrainian [95% Completed]
+- Russian [95% Completed]
+- Chinese [94% Completed]
+- Chinese (Taiwan) [95% Completed]
+- French [95% Completed]
+- Polish [93% Completed]
+- Greece [81% Completed]
+- Czech [81% Completed]
+- Slovak [81% Completed]
+- Croatian [81% Completed]
+- Turkish [81% Completed]
+- Catalan [80% Completed]
+- Bulgarian [80% Completed]
+- Arabic [80% Completed]
 - Belarussian [10% Completed]
 
 Please recheck the status of each translation, before using plugin. 
@@ -216,31 +218,55 @@ Please, fill free for suggesting [new ideas](https://wpbookingcalendar.com/ideas
 12. **Timeline**. Glance booking checking for a year (3 months or month), at front-end side of your website.
 
 == Changelog ==
+= 8.1.2 =
+- Changes in **all** versions:
+	* **New**  enable sending copy of email(s) to additional addresses (admin@, sales@, others@) for each email templates: Pending, Approved, Trash, Delete, Modified, Payment request
+    * **Translation** Portugal translation [99% completed] by Roberto Di Martino
+    * **Translation** German translation [99% completed] by Dominik Ziegler
+    * **Improvement** Added exception for Polylang plugin in loading translation  locale. Its will force to load locale of Polylang plugin,  if it activated. (8.1.2.5)
+    * **Improvement** Reload page with  booking form  after submit of booking and showing "thank you" message. (8.1.2.14)
+    * **Fix** showing "PHP Notice:  Undefined property: stdClass::$remark in ~/wp-content/plugins/booking/core/admin/page-email-approved.php"  (8.1.2.6)
+    * **Fix** Do not send "Approved" email,  if the booking was restored from Trash  (8.1.2.7)
+- Changes in **Personal / Business Small / Business Medium / Business Large / MultiUser** versions:
+	* **New** shortcode in search form at Booking > Settings > Search page, **[booking_resource_id]** - inserting ID of booking resource (8.1.2.1) *(Business Large, MultiUser)*
+	* **New** shortcode in search form at Booking > Settings > Search page, **[booking_resource_post_id]** - inserting ID of page with booking form  (8.1.2.1) *(Business Large, MultiUser)*
+	* **Improvement** Ability to use coupon codes, that have higher value for discount than total  booking cost. In this cost  booking cost just = 0.  (8.1.2.2) *(Business Large, MultiUser)*
+	* **Improvement** Check if booking approved or not during IPN request from PayPal or other payment system,  and do  not approve booking if its already approved. Its prevent from  sending 2 approved emails. (8.1.2.8)  *(Business Small/Medium/Large, MultiUser)*
+	* **Improvement** Change default sorting for booking resources from "descending" by "ID" field to  "ascending" by field "Title" (8.1.2.12) *(Business Large, MultiUser)*
+	* **Improvement** Set default sorting for booking resources as "ascending" by field "priority" in  Booking Calendar Business Large or higher versions (8.1.2.11) *(Business Large, MultiUser)*
+	* **Improvement** Wizard booking form  template. Now possible to have several booking forms "step  by step wizard" at  the same page. (8.1.2.16) *(Personal Business Small/Medium/Large, MultiUser)*
+	* **Under Hood** Added ability to activate showing partialy booked dates (bookings for specific timeslots) as in legend item (available dates with clock  icon). For having this feature,  you need to chnage false to true in client.js file near this mark: (8.1.2.3) *(Business Small/Medium/Large, MultiUser)*
+	* **Fix** Correctly export currency symbols during exporting to CSV files,  while using [cost_hint] (or similar) shortcodes in booking form (8.1.2.4) *(Business Medium/Large, MultiUser)*
+	* **Fix** Issue of showing costs, in calendar days cells and mouseover tooltips,  if was activated currency  format  with  space ( 8.1.2.9 ) *(Business Medium/Large, MultiUser)*
+	* **Fix** Issue of not showing available dates if actiavted option 'Allow unlimited bookings per same day(s)' for parent booking resources with specific capacity (8.1.2.10) *(Business Large, MultiUser)*
+	* **Fix** Showing warning messages on the site, when the editing link for the appointment: "Warning: count(): Parameter must be an array or an object that implements Countable" (8.1.2.13) *(Personal Business Small/Medium/Large, MultiUser)*
+	* **Fix** Save info about "verified email" field, for inserting this data during editing the booking (8.1.2.15) *(Personal Business Small/Medium/Large, MultiUser)*
+
 = 8.1.1 =
 - Changes in **all** versions:
-	* **New** Settings > Sync > "General" page,  where possible to define Timezone and assigning form fields for events (its was moved from "Import Google Calendar Events" page,  because these settings also apply for .ics feeds import / export functionality ) (8.1.10)
+	* **New** Settings > Sync > "General" page,  where possible to define Timezone and assigning form fields for events (its was moved from "Import Google Calendar Events" page,  because these settings also apply for .ics feeds import / export functionality ) (//FixIn: 8.1.1.10)
     * **Translation** Dutch translation [100% completed] by Boris Hoekmeijer
     * **Translation** Slovenian translation [100% completed] by Klemen G
     * **Translation** Finnish translation [100% completed] by Matti Helin
     * **Translation** Thai translation [100% completed] by Newage Keys
     * **Translation** Swedish translation [100% completed] by Mikael Göransson
-	* **Fix** showing notice warning in some selectboxes at the settings during editing of some options (8.1.2)
+	* **Fix** showing notice warning in some selectboxes at the settings during editing of some options (//FixIn: 8.1.1.2)
 	* **Fix** removing self closing tag for the textarea and selectbox. Can generate an issue in some systems (issue was only  in the Booking Calendar Free version). (8.1.1.4)
-	* **Fix** showing: "Notice: A non well formed numeric value encountered in .../wpbc-class-timeline.php on line 749 Notice" at some servers. (8.1.6)
-	* **Fix** Issue of showing "unnamed-file.ics" file, if in export relative URL was set term  likes "ics" (8.1.9)
-	* **Fix** Issue of showing link in Timeline in header of dates number (8.1.13)
+	* **Fix** showing: "Notice: A non well formed numeric value encountered in .../wpbc-class-timeline.php on line 749 Notice" at some servers. (//FixIn: 8.1.1.6)
+	* **Fix** Issue of showing "unnamed-file.ics" file, if in export relative URL was set term  likes "ics" (//FixIn: 8.1.1.9)
+	* **Fix** Issue of showing link in Timeline in header of dates number (//FixIn: 8.1.1.13)
 	* **Improvement** Updated all links from  http to https of plugin website.
 	* *Under Hood* New constant. WP_BK_AUTO_APPROVE_IF_ADD_IN_ADMIN_PANEL - Auto  approve booking, if booking added in admin panel
 - Changes in **Personal / Business Small / Business Medium / Business Large / MultiUser** versions:
-	* **New** Ability to use **simple booking form** customization from Booking Calendar Free version at the Booking > Settings > Form page. You can activate this option at the Booking > Settings General page in form section. (8.1.12) *(Personal Business Small/Medium/Large, MultiUser)*
-	* **Improvement** * Show warning "Stripe require CURL library in your PHP",  if curl have not installed (8.1.1) *(Business Small/Medium/Large, MultiUser)*
-	* **Improvement** * New default payment form template with  predefined US country  selection  and US states at the Booking > Settings > Form page  (8.1.5) *(Personal, Business Small/Medium/Large, MultiUser)*
-	* **Fix** conflict with paid versions of Booking Calendar with "Gravity Forms" plugin, if in "Gravity Forms" plugin was used "masked input" field(s). In this case in Booking Calendar will not work masked input for start/end times text  field. Its will be used as standard text inputs.  (8.1.5)
-	* **Fix** Removing all new lines from booking details during exporting to  CSV file,  otherwise its can  break CSV template (8.1.3) *(Personal Business Small/Medium/Large, MultiUser)*
-	* **Fix** Issue of not showing PayPal ipn verified email at the Booking > Settings > Payment > PayPal page (after  activation  of this option) (8.1.4) *(Business Small/Medium/Large, MultiUser)*
-	* **Fix** Issue of not ability to select  booking resources at the Calendar Overview page. Its was reseting to  all resources. (8.1.7) *(Personal Business Small/Medium/Large, MultiUser)*
-	* **Fix** Issue of correct replacing shortcodes: [visitorbookingediturl url='some_url'], [visitorbookingcancelurl url='some_url'], [visitorbookingpayurl url='some_url'], if was used severeal  languges and in English  languge was used this shortcode without URL parameter. (8.1.8) *(Personal Business Small/Medium/Large, MultiUser)*
-	* **Fix** Ability to search booking resources in sub tab pages (for example at the Booking > Settings > Sync > "Import Google Calendar Events" page ) (8.1.11) *(Personal Business Small/Medium/Large, MultiUser)*
+	* **New** Ability to use **simple booking form** customization from Booking Calendar Free version at the Booking > Settings > Form page. You can activate this option at the Booking > Settings General page in form section. (//FixIn: 8.1.1.12) *(Personal Business Small/Medium/Large, MultiUser)*
+	* **Improvement** * Show warning "Stripe require CURL library in your PHP",  if curl have not installed (//FixIn: 8.1.1.1) *(Business Small/Medium/Large, MultiUser)*
+	* **Improvement** * New default payment form template with  predefined US country  selection  and US states at the Booking > Settings > Form page  (//FixIn: 8.1.1.5) *(Personal, Business Small/Medium/Large, MultiUser)*
+	* **Fix** conflict with paid versions of Booking Calendar with "Gravity Forms" plugin, if in "Gravity Forms" plugin was used "masked input" field(s). In this case in Booking Calendar will not work masked input for start/end times text  field. Its will be used as standard text inputs.  (//FixIn: 8.1.1.5)
+	* **Fix** Removing all new lines from booking details during exporting to  CSV file,  otherwise its can  break CSV template (//FixIn: 8.1.1.3) *(Personal Business Small/Medium/Large, MultiUser)*
+	* **Fix** Issue of not showing PayPal ipn verified email at the Booking > Settings > Payment > PayPal page (after  activation  of this option) (//FixIn: 8.1.1.4) *(Business Small/Medium/Large, MultiUser)*
+	* **Fix** Issue of not ability to select  booking resources at the Calendar Overview page. Its was reseting to  all resources. (//FixIn: 8.1.1.7) *(Personal Business Small/Medium/Large, MultiUser)*
+	* **Fix** Issue of correct replacing shortcodes: [visitorbookingediturl url='some_url'], [visitorbookingcancelurl url='some_url'], [visitorbookingpayurl url='some_url'], if was used severeal  languges and in English  languge was used this shortcode without URL parameter. (//FixIn: 8.1.1.8) *(Personal Business Small/Medium/Large, MultiUser)*
+	* **Fix** Ability to search booking resources in sub tab pages (for example at the Booking > Settings > Sync > "Import Google Calendar Events" page ) (//FixIn: 8.1.1.11) *(Personal Business Small/Medium/Large, MultiUser)*
 	* *Under Hood* New constant. WP_BK_AUTO_SEND_PAY_REQUEST_IF_ADD_IN_ADMIN_PANEL - Auto send payment request, if booking was added in admin panel, and WP_BK_AUTO_APPROVE_IF_ADD_IN_ADMIN_PANEL == true
 
 = 8.1 =

@@ -590,7 +590,7 @@ class WPBC_Settings_Page_Email_NewVisitor extends WPBC_Page_Structure {
         $init_fields_values = wpbc_import6_email__new_visitor__get_fields_array_for_activation();
         
         // Get Value of first element - array of default or imported OLD data,  because need only  array  of values without key - name of options for wp_options table
-        $init_fields_values_temp = array_values( $init_fields_values );             // FixIn: 7.0.1.32
+        $init_fields_values_temp = array_values( $init_fields_values );             //FixIn: 7.0.1.32
         $init_fields_values = array_shift( $init_fields_values_temp );
                
         
@@ -1042,7 +1042,7 @@ function wpbc_send_email_new_visitor( $booking_id, $bktype, $formdata ) {       
     $init_fields_values = wpbc_import6_email__new_visitor__get_fields_array_for_activation();
 
     // Get Value of first element - array of default or imported OLD data,  because need only  array  of values without key - name of options for wp_options table
-    $init_fields_values_temp = array_values( $init_fields_values );             // FixIn: 7.0.1.32
+    $init_fields_values_temp = array_values( $init_fields_values );             //FixIn: 7.0.1.32
     $init_fields_values = array_shift( $init_fields_values_temp );               
 
     $mail_api = new WPBC_Emails_API_NewVisitor( WPBC_EMAIL_NEW_VISITOR_ID, $init_fields_values );
@@ -1058,7 +1058,7 @@ function wpbc_send_email_new_visitor( $booking_id, $bktype, $formdata ) {       
     foreach ( array( 'visitorbookingediturl', 'visitorbookingcancelurl', 'visitorbookingpayurl' ) as $url_shortcode ) {                     //FixIn: 7.0.1.8
 
         // Loop to  search  if we are having several such  shortcodes in our $mail_api->fields_values['content']  (For example,  if we have several  languges ).
-        $pos = 0;                                                               // FixIn: 7.0.1.52        
+        $pos = 0;                                                               //FixIn: 7.0.1.52        
         do {
             $shortcode_params = wpbc_get_params_of_shortcode_in_string( $url_shortcode, $mail_api->fields_values['content'] , $pos );
 
@@ -1073,7 +1073,7 @@ function wpbc_send_email_new_visitor( $booking_id, $bktype, $formdata ) {       
                 $mail_api->fields_values['content'] = str_replace( $exist_replace,  $new_replace ,$mail_api->fields_values['content'] );
 
                 $replace[ $new_replace ] = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '['.$exist_replace.']', $booking_id );
-			} else if (																								//FixIn: 8.1.8
+			} else if (																								//FixIn: 8.1.1.8
 							   ( ! empty( $shortcode_params ) )
 							&& ( isset( $shortcode_params['end'] ) )
 							&& ( $shortcode_params['end'] < strlen( $mail_api->fields_values['content'] ) )
@@ -1081,9 +1081,9 @@ function wpbc_send_email_new_visitor( $booking_id, $bktype, $formdata ) {       
 				$pos = $shortcode_params['end'];
 			} else {
 
-                $shortcode_params = false;                                      // FixIn: 7.0.1.58                           
+                $shortcode_params = false;                                      //FixIn: 7.0.1.58                           
             } 
-        } while ( ! empty( $shortcode_params ) );                               // FixIn: 7.0.1.52
+        } while ( ! empty( $shortcode_params ) );                               //FixIn: 7.0.1.52
     }
  //debuge($replace);
     $mail_api->set_replace( $replace );

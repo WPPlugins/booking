@@ -464,7 +464,7 @@ function wpbc_export_ics_feed__update() {
 	$validated_value = WPBC_Settings_API::validate_text_post_static( 'booking_export_feed1' );
 
 	$validated_value = explode( '/', $validated_value );
-	foreach ( $validated_value as $v_i => $v_val ) {                                                                    //FixIn: 8.1.9
+	foreach ( $validated_value as $v_i => $v_val ) {                                                                    //FixIn: 8.1.1.9
 		if ( strpos( $v_val, '.') !== false ) {
 			$v_val = sanitize_file_name( $v_val );
 		}

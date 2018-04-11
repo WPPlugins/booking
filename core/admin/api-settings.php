@@ -251,7 +251,7 @@ class  WPBC_Settings_API_General extends WPBC_Settings_API {
                                     , 'group'       => 'form'
                             );
 		*/
-		if ( class_exists( 'wpdev_bk_personal' ) )                                                                      //FixIn: 8.1.12
+		if ( class_exists( 'wpdev_bk_personal' ) )                                                                      //FixIn: 8.1.1.12
             $this->fields['booking_is_use_simple_booking_form'] = array(
                                 'type'          => 'checkbox'
                                 , 'default'     => $default_options_values['booking_is_use_simple_booking_form']        //'Off'
@@ -556,7 +556,7 @@ class  WPBC_Settings_API_General extends WPBC_Settings_API {
         // </editor-fold>
 
 
-        // <editor-fold     defaultstate="collapsed"                        desc=" Booking Listing "  >
+        // <editor-fold     defaultstate="collapsed"                        desc=" Booking Admin Panel "  >
         
         $field_options = array(
                                   'vm_listing' => __('Bookings Listing' ,'booking') 

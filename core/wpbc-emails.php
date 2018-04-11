@@ -112,7 +112,7 @@ function wpbc_wp_mail( $mail_recipient, $mail_subject, $mail_body, $mail_headers
 
 
 
-function wpbc_check_for_several_emails_in_form( $mail_recipients, $formdata, $bktype ) {  // FixIn: 6.0.1.9
+function wpbc_check_for_several_emails_in_form( $mail_recipients, $formdata, $bktype ) {  //FixIn: 6.0.1.9
 
     $possible_other_emails = explode('~',$formdata);
     $possible_other_emails = array_map("explode", array_fill(0,count($possible_other_emails),'^'), $possible_other_emails);

@@ -236,7 +236,7 @@ function wpbc_ajax_TRASH_RESTORE() {
         if ( $is_trash ) {
             wpbc_send_email_trash($approved_id_str, $is_send_emeils,$denyreason);
         } else {
-            wpbc_send_email_approved($approved_id_str, $is_send_emeils,$denyreason);
+            // wpbc_send_email_approved($approved_id_str, $is_send_emeils,$denyreason);									//FixIn: 8.1.2.7
         }   
         
         if ( false === $wpdb->query( "UPDATE {$wpdb->prefix}booking AS bk SET bk.trash = {$is_trash} WHERE booking_id IN ({$approved_id_str})" ) ){
@@ -540,7 +540,7 @@ if (  is_admin() && ( defined( 'DOING_AJAX' ) ) && ( DOING_AJAX )  ) {
                             ,'EXPORT_BOOKINGS_TO_CSV'       => 'admin'
                             ,'WPBC_IMPORT_GCAL_EVENTS'      => 'admin'          // Version:5.2
 							
-							, 'WPBC_IMPORT_ICS_URL'			=> 'admin'			// FixIn: 7.3
+							, 'WPBC_IMPORT_ICS_URL'			=> 'admin'			//FixIn: 7.3
                          );
           
     $actions_list = apply_filters( 'wpbc_ajax_action_list', $actions_list );

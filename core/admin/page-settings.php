@@ -100,7 +100,7 @@ class WPBC_Page_SettingsGeneral extends WPBC_Page_Structure {
                                                 );
         
         $subtabs['wpbc-settings-booking-listing'] = array(  'type' => 'goto-link'                               
-                                                    , 'title' => __('Booking Listing','booking')            
+                                                    , 'title' => __('Booking Admin Panel','booking')
                                                     , 'show_section' => 'wpbc_general_settings_booking_listing_metabox'
                                                 );
         if ( class_exists('wpdev_bk_biz_s') ) { 
@@ -215,7 +215,7 @@ class WPBC_Page_SettingsGeneral extends WPBC_Page_Structure {
                     <?php wpbc_close_meta_box_section(); ?>
 
                     
-                    <?php wpbc_open_meta_box_section( 'wpbc_general_settings_booking_listing', __('Booking Listing', 'booking') );  ?>
+                    <?php wpbc_open_meta_box_section( 'wpbc_general_settings_booking_listing', __('Booking Admin Panel', 'booking') );  ?>
 
                     <?php $this->settings_api()->show( 'booking_listing' ); ?>                                      
                     

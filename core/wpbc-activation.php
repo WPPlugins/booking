@@ -670,7 +670,7 @@ function wpbc_booking_activate() {
             $wp_queries[]  = "ALTER TABLE {$wpdb->prefix}booking ADD sync_gid varchar(200) NOT NULL default '' AFTER booking_id";            
         }
 
-        // FixIn: 6.1.1.10
+        //FixIn: 6.1.1.10
         if  (wpbc_is_field_in_table_exists('booking','trash') == 0) {
             $wp_queries[]  = "ALTER TABLE {$wpdb->prefix}booking ADD trash bigint(10) NOT NULL default 0 AFTER booking_id";            
         }
@@ -1069,7 +1069,7 @@ function wpbc_get_default_options( $option_name = '', $is_get_multiuser_general_
 
     if ( class_exists( 'wpdev_bk_personal' ) ) {
 
-        $default_options['booking_is_use_simple_booking_form'] = 'Off';                                              //FixIn: 8.1.12
+        $default_options['booking_is_use_simple_booking_form'] = 'Off';                                              //FixIn: 8.1.1.12
      $mu_option4delete[]='booking_is_use_simple_booking_form';
 
         $default_options['booking_form']        = str_replace( '\\n\\', '', wpbc_get_default_booking_form() );

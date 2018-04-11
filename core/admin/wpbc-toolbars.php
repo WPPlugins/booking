@@ -951,7 +951,7 @@ function wpbc_toolbar_btn__approve_reject( $user_bk_id ) {
                                         )
                                         , array(                                                 
                                               'type' => 'button' 
-                                            , 'title' => __('Reject', 'booking') . '&nbsp;&nbsp;'    // Title of the button
+                                            , 'title' => __('Pending', 'booking') . '&nbsp;&nbsp;'    // Title of the button
                                             , 'hint' => array( 'title' => __('Set selected bookings as pending' ,'booking') , 'position' => 'top' ) // Hint
                                             , 'link' => 'javascript:void(0)'        // Direct link or skip  it
                                             , 'action' => "if ( wpbc_are_you_sure('" . esc_js(__('Do you really want to set booking as pending ?' ,'booking')) . "') )
@@ -2122,7 +2122,7 @@ function wpbc_toolbar_search_by_id__top_form( $params ) {
         
     
     $exclude_params         = array();                                          //array('page_num', 'orderby', 'order');  - if using "only_these_parameters",  then this parameter does NOT require
-    $only_these_parameters  = array( 'page', 'tab', 'subtab', $params[ 'search_get_key' ] );        //FixIn: 8.1.11	-	added , 'subtab'	- ability to  search  booking resources in sub tab  pages in settings
+    $only_these_parameters  = array( 'page', 'tab', 'subtab', $params[ 'search_get_key' ] );        //FixIn: 8.1.1.11	-	added , 'subtab'	- ability to  search  booking resources in sub tab  pages in settings
     $wpbc_admin_url = wpbc_get_params_in_url( wpbc_get_bookings_url( false, false ), $exclude_params, $only_these_parameters );
     
     

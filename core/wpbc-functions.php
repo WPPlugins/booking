@@ -869,7 +869,7 @@ $is_old = false;
                 $all_fields_array[ str_replace('[]','',(string) $element_name) ] = $value;
                 $all_fields_array_without_types[ substr(   str_replace('[]','',(string) $element_name), 0 , -1*strlen( $bktype ) )   ] = $value;
             }
-            $is_skip_replace = false;                                           // FixIn: 7.0.1.45
+            $is_skip_replace = false;                                           //FixIn: 7.0.1.45
             if ( ( $type == 'radio' ) && empty( $value ) )        
                     $is_skip_replace = true;
             if( ! $is_skip_replace )
@@ -1118,11 +1118,11 @@ $is_old = false;
         if ( (! empty($wpdb->prefix) ) && ( strpos($tablename, $wpdb->prefix) === false ) ) 
             $tablename = $wpdb->prefix . $tablename ;
         
-        $sql_check_table = $wpdb->prepare("SHOW TABLES LIKE %s" , $tablename ); //FixIn 5.4.3
+        $sql_check_table = $wpdb->prepare("SHOW TABLES LIKE %s" , $tablename ); //FixIn: 5.4.3
         
         $res = $wpdb->get_results( $sql_check_table );
         
-        return count($res);                                                     //FixIn 5.4.3
+        return count($res);                                                     //FixIn: 5.4.3
         /*
         $sql_check_table = $wpdb->prepare("
             SELECT COUNT(*) AS count
@@ -1436,7 +1436,7 @@ $is_old = false;
                 
         // Clean SQL injection    
         $value = esc_sql( $value );		
-		$value = esc_textarea( $value );																				// FixIn 7.1.1.2
+		$value = esc_textarea( $value );																				//FixIn: 7.1.1.2
 		
         return $value; 
     }
@@ -2083,7 +2083,7 @@ function wpbc_get_params_in_url( $page_param , $exclude_params = array(), $only_
     $url = admin_url( add_query_arg(  $get_paramaters , 'admin.php' ) );
 
     if ( $is_escape_url )
-    	$url = esc_url_raw( $url );							//FixIn: 8.1.7
+    	$url = esc_url_raw( $url );							//FixIn: 8.1.1.7
         // $url = esc_url( $url );
     
     return $url;
@@ -2630,9 +2630,9 @@ function wpbc_welcome_panel_content() {
 
                     <li><div class="welcome-icon"><?php
                             printf( __( 'Check %show todo%s that and what %sshortcodes%s are available.','booking'),
-                                '<a href="https://wpbookingcalendar.com/help/inserting-booking-form/" target="_blank">',
+                                '<a href="https://wpbookingcalendar.com/faq/inserting-booking-form/" target="_blank">',
                                 '</a>',
-                                '<a href="https://wpbookingcalendar.com/help/booking-calendar-shortcodes/" target="_blank">',
+                                '<a href="https://wpbookingcalendar.com/faq/booking-calendar-shortcodes/" target="_blank">',
                                 '</a>' );
                     ?></div></li>
                     <li><div class="welcome-icon"><?php 

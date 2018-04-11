@@ -322,7 +322,7 @@ class WPBC_Booking_Listing_Table {
                     </div><?php 
                     
                     // Labels
-                  ?><div class="wpbc-no-margin col-sm-<?php echo $is_free ? '6' : '8'; ?> col-xs-10 text-left field-labels booking-labels wpbc_column_3" >	<?php // FixIn: 8.0.2.5    $is_free ? '6' : '7' ?>
+                  ?><div class="wpbc-no-margin col-sm-<?php echo $is_free ? '6' : '8'; ?> col-xs-10 text-left field-labels booking-labels wpbc_column_3" >	<?php //FixIn: 8.0.2.5    $is_free ? '6' : '7' ?>
                         <?php make_bk_action('wpbc_booking_listing_show_label_resource', $row_data['resource_name'], $this->url['request'] .'&wh_booking_type='. $row_data['resource'] );  ?>
                         <span class="label label-default label-pending <?php if ($row_data['is_approved']) echo ' hidden_items '; ?> "><?php _e('Pending' ,'booking'); ?></span>
                         <span class="label label-default label-approved <?php if (! $row_data['is_approved']) echo ' hidden_items '; ?>"><?php _e('Approved' ,'booking'); ?></span>
@@ -417,7 +417,7 @@ class WPBC_Booking_Listing_Table {
                    ?><a href="javascript:void(0)"
                         onclick="javascript:if ( wpbc_are_you_sure('<?php echo esc_js(__('Do you really want to set booking as pending ?' ,'booking')); ?>') ) approve_unapprove_booking(<?php echo $row_data[ 'id' ]; ?>,0, <?php echo $this->user_id; ?>, '<?php echo wpbc_get_booking_locale(); ?>' , 1  );"
                         class="tooltip_top pending_bk_link button-secondary button <?php if (! $row_data['is_approved']) echo ' hidden_items '; ?> "
-                        title="<?php _e('Reject' ,'booking'); ?>" 
+                        title="<?php _e('Pending' ,'booking'); ?>"
                     ><i class="glyphicon glyphicon-ban-circle"></i></a><?php 
                 
                 ?></div><?php 

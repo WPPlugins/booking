@@ -1923,7 +1923,7 @@ function wpbc_bs_javascript_popover() {
     
     ?><script type="text/javascript">
         jQuery(document).ready( function(){
-            if ( jQuery.isFunction( jQuery(".popover_click.popover_bottom" ).popover )  ) {       // FixIn: 7.0.1.2  - 2016-12-10        
+            if ( jQuery.isFunction( jQuery(".popover_click.popover_bottom" ).popover )  ) {       //FixIn: 7.0.1.2  - 2016-12-10        
                 jQuery('.popover_click.popover_bottom').popover( {
                       placement: 'bottom'                                       //FixIn: 7.0.1.42
 //                                function (context, source) {
