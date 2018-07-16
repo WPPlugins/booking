@@ -23,7 +23,7 @@ class WPBC_Notices {
     function __construct() {
         
         $this->messages['updated_paid_to_free'] = '<strong>'. __('Warning!' ,'booking') . '</strong> ' 
-                                                . sprintf( __('Probabaly you updated your paid version of Booking Calendar by free version or update process failed. You can request the new update of your paid version at %1sthis page%2s.')
+                                                . sprintf( __('Probably you updated your paid version of Booking Calendar by free version or update process failed. You can request the new update of your paid version at %1sthis page%2s.')
                                                            , '<a href="https://wpbookingcalendar.com/request-update/" target="_blank">', '</a>' );
         $this->hooks();
     }

@@ -376,6 +376,11 @@ form.booking_form {
     color: #111;
 }
 
+/*  In Calendar Tooltip   ***********************************************/
+.wpbc_calendar_tooltip_booking_details {
+    font-weight:normal !important;
+    font-size:11px !important;
+}
 /*  Rotate Icons  for Loading   ***********************************************/
 .wpbc_spin {
   -webkit-animation: spin 2s infinite linear;

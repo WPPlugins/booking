@@ -63,7 +63,7 @@ if (typeof wpbc_global3 !== 'undefined') {
     var bk_2clicks_mode_days_max        = parseInt( wpbc_global3.bk_2clicks_mode_days_max ); 
     var bk_2clicks_mode_days_specific   = wpbc_define_var( wpbc_global3.bk_2clicks_mode_days_specific ); 
     var bk_2clicks_mode_days_start      = wpbc_define_var( wpbc_global3.bk_2clicks_mode_days_start ); 
-    var message_checkinouttime_error    = wpbc_global3.message_checkinouttime_error;                            //FixIn:6.1.1.1
+    var message_checkinouttime_error    = wpbc_global3.message_checkinouttime_error;                                    //FixIn:6.1.1.1
     var message_starttime_error         = wpbc_global3.message_starttime_error; 
     var message_endtime_error           = wpbc_global3.message_endtime_error; 
     var message_rangetime_error         = wpbc_global3.message_rangetime_error; 
@@ -71,8 +71,7 @@ if (typeof wpbc_global3 !== 'undefined') {
     var bk_highlight_timeslot_word      = wpbc_global3.bk_highlight_timeslot_word; 
     var is_booking_recurrent_time       = ( wpbc_global3.is_booking_recurrent_time  == "true" );
         is_booking_used_check_in_out_time = ( wpbc_global3.is_booking_used_check_in_out_time == "true" );
-    var bk_show_info_in_form = ( wpbc_global3.bk_show_info_in_form == "true" );
-    var bk_currency_pos                 = wpbc_global3.bk_currency_pos;         //FixIn: 7.0.1.49
+    var bk_currency_pos                 = wpbc_global3.bk_currency_pos;                                                 //FixIn: 7.0.1.49
 }
 if (typeof wpbc_global4 !== 'undefined') {
     var wpbc_available_days_num_from_today = parseInt( wpbc_global4.wpbc_available_days_num_from_today ); 
@@ -82,7 +81,7 @@ if (typeof wpbc_global4 !== 'undefined') {
     var bk_cost_depends_from_selection_line14summ   = wpbc_global4.bk_cost_depends_from_selection_line14summ;
     var bk_cost_depends_from_selection_line24summ   = wpbc_global4.bk_cost_depends_from_selection_line24summ;
     var wpdev_bk_season_filter                      = wpbc_define_var( wpbc_global4.wpdev_bk_season_filter );    
-    // wpbc_define_var( wpbc_global4.wpdev_bk_season_filter_action );    
+    var bk_show_info_in_form                        = ( wpbc_global4.bk_show_info_in_form == "true" );                  //FixIn: 8.1.3.15
 }
 if (typeof wpbc_global5 !== 'undefined') {
     var max_visitors_4_bk_res                       = wpbc_define_var( wpbc_global5.max_visitors_4_bk_res );    

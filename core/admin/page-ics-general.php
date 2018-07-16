@@ -162,6 +162,27 @@ class WPBC_API_SettingsGeneralSync extends WPBC_Settings_API  {
                                     , 'options' => $options
                                     , 'group' => 'general'
                             );
+
+        if ( class_exists( 'wpdev_bk_biz_s' ) ) {
+			//FixIn: 8.1.3.29
+			$this->fields['booking_ics_import_add_change_over_time'] = array(
+										  'type'        => 'checkbox'
+										, 'default'     => 'On'
+										, 'title'       => __('Use check in/out time', 'booking')
+										, 'label'       => __('Use check in/out time of plugin, during import .ics feeds' ,'booking')
+										, 'description' => ''
+										, 'group'       => 'import_advanced'
+								);
+			$this->fields['booking_ics_import_append_checkout_day'] = array(
+										  'type'        => 'checkbox'
+										, 'default'     => 'On'
+										, 'title'       => __('Append check out day', 'booking')
+										, 'label'       => __('Append one check out day, during import .ics feeds, if activated using check in/out times' ,'booking')
+										, 'description' => ''
+										, 'group'       => 'import_advanced'
+								);
+        }
+
         ////////////////////////////////////////////////////////////////////////
 
     }
@@ -350,6 +371,14 @@ class WPBC_Page_SettingsGeneralSync extends WPBC_Page_Structure {
 
                     wpbc_close_meta_box_section();
 
+					if ( class_exists( 'wpdev_bk_biz_s' ) ) {
+
+						wpbc_open_meta_box_section( 'wpbc_settings_general_sync_events_fields', __( 'Import', 'booking' ) . ' ' . __( 'Advanced', 'booking' ) );
+
+							$this->get_api()->show( 'import_advanced' );
+
+						wpbc_close_meta_box_section();
+					}
 					?>
 
 					<div class="clear"></div>

@@ -86,8 +86,14 @@ class WPBC_CSS extends WPBC_JS_CSS{
 
 
     public function remove_conflicts( $where_to_load ) {
-    
-        if ( wpbc_is_bookings_page() ) {            
+
+    	//FixIn: 8.1.3.12
+        if (
+        	     wpbc_is_bookings_page()
+        	  || wpbc_is_new_booking_page()
+        	  || wpbc_is_resources_page()
+        	  || wpbc_is_settings_page()
+           ) {
             if (function_exists('wp_dequeue_style')) {
                 /*
                 wp_dequeue_style( 'cs-alert' );
@@ -99,6 +105,7 @@ class WPBC_CSS extends WPBC_JS_CSS{
                 wp_dequeue_style( 'toolset-font-awesome-css' );                               // Remove this script sitepress-multilingual-cms/res/css/font-awesome.min.css?ver=3.1.6, which is load by the "sitepress-multilingual-cms"
                 wp_dequeue_style( 'toolset-font-awesome' );                          //FixIn: 5.4.5.8
                 wp_dequeue_style( 'the7-fontello-css' );
+                wp_dequeue_style( 'cs_icons_data_css_default');                      //FixIn: 8.1.3.12
             } 
         }
     }

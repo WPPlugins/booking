@@ -652,6 +652,13 @@
     text-shadow: 0 -1px 0 #BBB;
 }
 
+/* Edit buttons in timeline at popover during customer listing */
+.wpbc_timeline_frame.wpbc_timeline_front_end .popover-title a.wpbc_btn_in_timeline {
+    padding: 4px 8px 2px;
+    background: #fafafa;
+    margin: 2px 5px;
+    border: 1px solid #ccc;
+}
 /*   M O B I L E   ************************************************************/
 @media (max-width: 782px) { 
     

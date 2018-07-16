@@ -130,7 +130,22 @@ class WPBC_Page_SettingsExportFeeds extends WPBC_Page_Structure {
 
         ?><div class="clear" style="margin-bottom:0px;"></div><?php
 		
-        
+
+		if ( ! function_exists( 'mb_detect_encoding' ) ) {                      //FixIn: 2.0.5.3							//FixIn: 8.1.3.25
+			?>
+			<span class="metabox-holder">
+				<div class="clear" style="height:15px;"></div>
+				<div class="wpbc-settings-notice notice-error" style="text-align:left;font-size: 16px;padding: 5px 20px;">
+					<strong><?php _e('Warning!' ,'booking'); ?></strong> <?php
+
+						printf( __( 'This feature require %s', 'booking' ), 'PHP <strong>mbstring</strong> extension.'
+							);
+					?>
+				</div>
+				<div class="clear" style="height:25px;"></div><?php
+		}
+
+
 		$wpbm_version = wpbc_get_wpbm_version();				
 				
 		// If lower than 2,  than  show warning
@@ -426,10 +441,16 @@ function wpbc_export_ics_feed__table() {
                 <label for="booking_export_feed1" class="wpbc-form-text"><?php _e( '.ics feed URL', 'booking' ); ?></label>
 			</th>
             <td><fieldset class="wpdevelop">                
-				<legend class="screen-reader-text"><span><?php _e( '.ics feed URL', 'booking' ); ?></span></legend>                    
-				<code style="font-size:14px;background: #ddd;color:#000;"><a 
-						href="<?php echo trim( home_url(), '/' ) . '/' . trim( $resource_export, '/');  ?>" 
-						target="_blank"><?php echo home_url(); ?></a></code>				
+				<legend class="screen-reader-text"><span><?php _e( '.ics feed URL', 'booking' ); ?></span></legend>
+				<code style="font-size:12px;line-height: 2.4em;background: #ddd;color:#000;"><a
+						href="<?php echo trim( home_url(), '/' ) . '/' . trim( $resource_export, '/');  ?>"
+						target="_blank"><?php
+							$wpbc_h_u = home_url();																		//FixIn: 8.1.3.6
+							if (strlen( $wpbc_h_u ) > 23 ) {
+								echo substr( $wpbc_h_u, 0, 10 ) . '...' . substr( $wpbc_h_u, -10 );
+							} else {
+								echo $wpbc_h_u;
+							}?></a></code>
 				<input id="booking_export_feed1" 
 					   name="booking_export_feed1" 
 					   value="<?php echo $resource_export; ?>" 

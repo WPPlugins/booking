@@ -51,11 +51,14 @@ class wpdev_booking {
 	    add_shortcode( 'bookingselect', array( &$this, 'bookingselect_shortcode' ) );
 	    add_shortcode( 'bookingresource', array( &$this, 'bookingresource_shortcode' ) );
 	    add_shortcode( 'bookingtimeline', array( &$this, 'bookingtimeline_shortcode' ) );
+	    add_shortcode( 'bookingcustomerlisting', array( &$this, 'bookingcustomerlisting_shortcode' ) );					//FixIn: 8.1.3.5
+
     }
     // </editor-fold>
 
 
     // <editor-fold defaultstate="collapsed" desc="   S U P P O R T     F U N C T I O N S     ">
+
     //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     //  S U P P O R T     F U N C T I O N S        ///////////////////////////////////////////////////////////////////////////////////////////
     //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -361,7 +364,7 @@ class wpdev_booking {
         ///////////////////////////////////////////////////////////////////////////////////////////////////////
         
         if ($my_selected_dates_without_calendar == '') {
-            $start_script_code .= apply_filters('wpdev_booking_get_additional_info_to_dates', '', $bk_type);
+	        $start_script_code .= apply_filters( 'wpbc_booking_get_additional_info_to_dates', '', $bk_type );           //FixIn: 8.1.3.15
             $start_script_code .= "  init_datepick_cal('". $my_boook_type ."', date_approved_par, ".
                                         $my_boook_count ." , ". get_bk_option( 'booking_start_day_weeek' ) ;
             $start_js_month = ", false " ;
@@ -396,8 +399,9 @@ class wpdev_booking {
 
             $text_for_day_cell = ( (0)?'&nbsp;':date('d') );
             
-            $booking_legend_is_show_numbers = get_bk_option( 'booking_legend_is_show_numbers');     //FixIn:6.0.1.4            
-            if ( $booking_legend_is_show_numbers == 'Off' )
+            $booking_legend_is_show_numbers = get_bk_option( 'booking_legend_is_show_numbers');     //FixIn:6.0.1.4
+	        //FixIn: 8.1.3.8
+            if ( $booking_legend_is_show_numbers != 'On' )
                 $text_for_day_cell = '&nbsp;';
             else
                 $text_for_day_cell = date('d');
@@ -677,7 +681,7 @@ class wpdev_booking {
         }
 
         if ($bk_type == '') {
-            $my_result = __('Booking resource type is not defined. Its can be, when at the URL is wrong booking hash.' ,'booking');
+            $my_result = __('Booking resource type is not defined. This can be, when at the URL is wrong booking hash.' ,'booking');
             if ( $is_echo )            echo $my_result;
             else                       return $my_result;
             return;
@@ -948,6 +952,67 @@ class wpdev_booking {
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     //   S H O R T    C O D E S
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+	//FixIn: 8.1.3.5
+	/** Listing customners bookings in timeline view
+	 *
+	 * @param $attr	- The same parameters as for bookingtimeline shortcode (function)
+	 *
+	 * @return mixed|string|void
+	 */
+	function bookingcustomerlisting_shortcode( $attr ){
+
+		if ( ( isset( $_GET['booking_hash'] ) ) || ( isset( $attr['booking_hash'] ) ) ) {
+
+
+			if ( isset( $_GET['booking_hash'] ) ) {
+				$my_booking_id_type = apply_bk_filter( 'wpdev_booking_get_hash_to_id', false, $_GET['booking_hash'] );
+				$attr['booking_hash'] = $_GET['booking_hash'];
+			} else {
+				$my_booking_id_type = apply_bk_filter( 'wpdev_booking_get_hash_to_id', false, $attr['booking_hash'] );
+			}
+
+			if ( $my_booking_id_type !== false ) {
+
+				if ( ! isset( $attr['type' ] ) ) {																		// 8.1.3.5.2
+
+					$br_list = wpbc_get_all_booking_resources_list();
+					$br_list = array_keys( $br_list );
+					$br_list = implode(',',$br_list);
+					$attr['type' ] = $br_list;		//wpbc_get_default_resource();
+				}
+				if ( ! isset( $attr['view_days_num' ] ) ) {
+					$attr['view_days_num' ] = 30;
+				}
+				if ( ! isset( $attr['scroll_start_date' ] ) ) {
+					$attr['scroll_start_date' ] = '';
+				}
+				if ( ! isset( $attr['scroll_day' ] ) ) {
+					$attr['scroll_day' ] = 0;
+				}
+				if ( ! isset( $attr['scroll_month' ] ) ) {
+					$attr['scroll_month' ] = 0;
+				}
+				if ( ! isset( $attr['header_title' ] ) ) {
+					$attr['header_title' ] = __( 'My bookings' , 'booking');
+				}
+
+				$timeline_results = $this->bookingtimeline_shortcode( $attr );
+
+				return $timeline_results ;
+
+			} else {
+				return __( 'Wrong booking hash in URL. Probably hash is expired.', 'booking' );
+			}
+
+		} else {
+			return __( 'You do not set any parameters for booking editing', 'booking' )
+			       . ' <br/><em>'
+			       . sprintf( __( 'Please check more about configuration at  %sthis page%s', 'booking' ), '<a href="https://wpbookingcalendar.com/faq/configure-editing-cancel-payment-bookings-for-visitors/" target="_blank">', '</a>.' )
+			       . '</em>';
+		}
+	}
+
 
     /**
 	 * TimeLine shortcode

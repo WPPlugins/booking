@@ -258,10 +258,14 @@ function wpbc_get_email_help_shortcodes( $skip_shortcodes = array() , $email_exa
 	}
     
     if ( class_exists('wpdev_bk_personal') ) { 
-        // [visitorbookingediturl]
-        if ( ! in_array( 'visitorbookingediturl', $skip_shortcodes ) ) 
+
+    	//FixIn: 8.1.3.5.1
+        if ( ! in_array( 'visitorbookingslisting', $skip_shortcodes ) )
+            $fields[] = sprintf(__('%s - inserting link to the page where visitor can see listing of own bookings,  (possible to use the %s parameter for setting different %s of this page. Example: %s )' ,'booking'),'<code>[visitorbookingslisting]</code>', '"url"', 'URL', '<em>[visitorbookingslisting url="http://www.server.com/custom-page/"]</em>');
+
+        if ( ! in_array( 'visitorbookingediturl', $skip_shortcodes ) )
             $fields[] = sprintf(__('%s - inserting link to the page where visitor can edit the reservation,  (possible to use the %s parameter for setting different %s of this page. Example: %s )' ,'booking'),'<code>[visitorbookingediturl]</code>', '"url"', 'URL', '<em>[visitorbookingediturl url="http://www.server.com/custom-page/"]</em>');
-        
+
         // [visitorbookingcancelurl]
         if ( ! in_array( 'visitorbookingcancelurl', $skip_shortcodes ) ) 
             $fields[] = sprintf(__('%s - inserting link to the page where visitor can cancel the reservation, (possible to use the %s parameter for setting different %s of this page. Example: %s )' ,'booking'),'<code>[visitorbookingcancelurl]</code>', '"url"', 'URL', '<em>[visitorbookingcancelurl url="http://www.server.com/custom-page/"]</em>');
@@ -350,7 +354,7 @@ function wpbc_email_api_get_content_after( $email_content, $email_id , $email_ty
     
     if (  ( $email_type == 'html' ) || ( $email_type == 'multipart' )  )
        $email_content = make_clickable( $email_content );
-     
+
     return $email_content;
 }
 add_filter( 'wpbc_email_api_get_content_after', 'wpbc_email_api_get_content_after', 10, 3 );    // Hook fire in api-email.php

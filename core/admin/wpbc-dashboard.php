@@ -145,7 +145,8 @@ function wpbc_dashboard_widget_show() {
     }
     // </editor-fold>    
     
-    
+
+
     wpbc_dashboard_widget_css();
                 
    ?>        
@@ -153,18 +154,27 @@ function wpbc_dashboard_widget_show() {
        <?php 
        
        wpbc_dashboard_section_statistic( $counter );  
-       
-       ?><div style="clear:both;margin-bottom:20px;"></div><?php 
-       
-       wpbc_dashboard_section_version();
-       
-       wpbc_dashboard_section_support();
-       
-       ?><div style="clear:both;"></div><?php 
-       
-       wpbc_dashboard_section_news();
-       
-       
+
+
+
+	       ?><div style="clear:both;margin-bottom:20px;"></div><?php
+
+	       wpbc_dashboard_section_version();
+
+	       wpbc_dashboard_section_support();
+
+	       ?><div style="clear:both;"></div><?php
+
+		   //FixIn: 8.1.3.11
+		   wpbc_dashboard_section_video_f();
+		   wpbc_dashboard_section_video_p();
+
+		   ?><div style="clear:both;"></div><?php
+
+	       wpbc_dashboard_section_news();
+
+
+
        ?>
        <div style="clear:both;"></div>            
    </div>
@@ -234,6 +244,8 @@ function wpbc_dashboard_widget_css() {
             font-size: 13px;
             font-weight: 600;
             line-height: 1em;
+			/* //FixIn: 8.1.3.10	*/
+			padding:0 5px;
         }
         #wpbc_dashboard_widget_container .bk_table {
             background:transparent;
@@ -288,6 +300,9 @@ function wpbc_dashboard_widget_css() {
              font-style: italic;
              font-size:11px;
         }
+		#wpbc_dashboard_widget_container .bk_table tr:last-child td {
+			border:none;
+		}
     </style><?php
 }
 
@@ -296,11 +311,44 @@ function wpbc_dashboard_widget_css() {
 // S e c t i o n s
 ////////////////////////////////////////////////////////////////////////////////
 
+//FixIn: 8.1.3.11
+/** Dashboard Section  - Video 1 */
+function wpbc_dashboard_section_video_f() {
+    ?>
+    <div id='wpbc_dashboard_section_video_f' class="wpbc_dashboard_section bk_left">
+        <span class="bk_header"><?php _e('Video guide' ,'booking');?> (free):</span>
+		<?php  wpbc_is_dismissed( 'wpbc_dashboard_section_video_f' );        //FixIn: 8.1.3.10  ?>
+		<?php // Free ?>
+		<div style="text-align: center;margin:10px 0;"><iframe style="width:90%;height:auto;" src="https://www.youtube.com/embed/videoseries?list=PLabuVtqCh9dwLA5cpz1p2RrZOitLuVupR&amp;start=28&amp;rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+    </div>
+    <?php
+}
+
+//FixIn: 8.1.3.11
+/** Dashboard Section  - Video 2 */
+function wpbc_dashboard_section_video_p() {
+    ?>
+    <div id='wpbc_dashboard_section_video_p' class="wpbc_dashboard_section bk_right">
+		<?php  wpbc_is_dismissed( 'wpbc_dashboard_section_video_p' );        //FixIn: 8.1.3.10 ?>
+        <span class="bk_header"><?php _e('Video guide' ,'booking');?> (premium):</span>
+		<?php // Premium ?>
+		<div style="text-align: center;margin:10px 0;"><iframe style="width:90%;height:auto;" src="https://www.youtube.com/embed/videoseries?list=PLabuVtqCh9dyc_EO8L_1FKJyLpBuIv21_&amp;rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+    </div>
+    <?php
+}
+
 /** Dashboard Support Section */
 function wpbc_dashboard_section_support() {
     ?>
-    <div class="wpbc_dashboard_section bk_right">
+    <div id="wpbc_dashboard_section_support" class="wpbc_dashboard_section bk_right">
         <span class="bk_header"><?php _e('Support' ,'booking');?>:</span>
+		<?php  wpbc_is_dismissed( 'wpbc_dashboard_section_support', array( 'css' => 'padding: 0 20px;' ) );        //FixIn: 8.1.3.10  ?>
+		<?php /* ?>
+		<?php // Free ?>
+		<div style="text-align: center;margin:10px 0;"><iframe style="width:90%;height:auto;" src="https://www.youtube.com/embed/videoseries?list=PLabuVtqCh9dwLA5cpz1p2RrZOitLuVupR&amp;start=28&amp;rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+		<?php // Premium ?>
+		<div style="text-align: center;margin:10px 0;"><iframe style="width:90%;height:auto;" src="https://www.youtube.com/embed/videoseries?list=PLabuVtqCh9dyc_EO8L_1FKJyLpBuIv21_&amp;rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+		<?php */ ?>
         <table class="bk_table">
             <tr class="first">
                 <td style="text-align:center;" class="bk_spec_font"><a href="<?php echo esc_url( admin_url( add_query_arg( array( 'page' => 'wpbc-getting-started' ), 'index.php' ) ) ); ?>"
@@ -326,36 +374,45 @@ function wpbc_dashboard_section_support() {
 
 
 /** Dashboard News Section */
-function wpbc_dashboard_section_news() { 
-    
-    wp_nonce_field( 'wpbc_ajax_admin_nonce', "wpbc_admin_panel_nonce_dashboard", true, true );      // Nonce for Ajax
-    
-    ?>
-    <div style="width:95%;border:none;clear:both;margin:10px 0px;" id="bk_news_section">
-        <div style="width: 96%;margin-right:0;" >
-            <span class="bk_header">Booking Calendar News:</span><br/>
-            <div id="bk_news" class="rssSummary"> <span style="font-size:13px;text-align:center;">Loading...</span></div>
-            <div id="ajax_bk_respond" class="rssSummary" style="display:none;"></div>
-            <script type="text/javascript">
-                jQuery.ajax({
-                    url: '<?php echo admin_url( 'admin-ajax.php' ); ?>',
-                    type:'POST',
-                    success: function (data, textStatus){ if( textStatus == 'success' ) jQuery('#ajax_bk_respond').html( data ); },
-                    error: function (XMLHttpRequest, textStatus, errorThrown){ window.status = 'Ajax sending Error status:' + textStatus; },
-                    data:{
-                        action: 'CHECK_BK_NEWS',
-                        wpbc_nonce: document.getElementById('wpbc_admin_panel_nonce_dashboard').value
-                    }
-                });
-            </script>                           
-        </div>
-    </div>    
-    <?php 
+function wpbc_dashboard_section_news() {
+
+    ?><div id="wpbc_dashboard_section_news"><?php
+
+		wp_nonce_field( 'wpbc_ajax_admin_nonce', "wpbc_admin_panel_nonce_dashboard", true, true );      // Nonce for Ajax
+
+		?>
+		<div style="width:95%;border:none;clear:both;margin:10px 6px;" id="bk_news_section">
+			<div style="width: 99%;margin-right:0;" >
+				<span class="bk_header" style="padding: 0;">Booking Calendar News:</span><?php
+
+				wpbc_is_dismissed( 'wpbc_dashboard_section_news' );        //FixIn: 8.1.3.10
+
+				?><br/><br/>
+				<div id="bk_news" class="rssSummary"> <span style="font-size:13px;text-align:center;">Loading...</span></div>
+				<div id="ajax_bk_respond" class="rssSummary" style="display:none;"></div>
+				<script type="text/javascript">
+					jQuery.ajax({
+						url: '<?php echo admin_url( 'admin-ajax.php' ); ?>',
+						type:'POST',
+						success: function (data, textStatus){ if( textStatus == 'success' ) jQuery('#ajax_bk_respond').html( data ); },
+						error: function (XMLHttpRequest, textStatus, errorThrown){ window.status = 'Ajax sending Error status:' + textStatus; },
+						data:{
+							action: 'CHECK_BK_NEWS',
+							wpbc_nonce: document.getElementById('wpbc_admin_panel_nonce_dashboard').value
+						}
+					});
+				</script>
+			</div>
+		</div>
+
+	</div>
+		<?php
 }
 
 
 /** Dashboard Version Section */
 function wpbc_dashboard_section_version() {
+
 
     $version = 'free';
     $version = get_bk_version();
@@ -385,9 +442,15 @@ function wpbc_dashboard_section_version() {
     <?php } 
     */
     ?>
-    <div class="wpbc_dashboard_section" >
+    <div id="wpbc_dashboard_section_current_version" class="wpbc_dashboard_section" >
         <span class="bk_header"><?php _e('Current version' ,'booking');?>:</span>
         <table class="bk_table">
+			<?php if ( wpbc_is_this_demo() ) { ?>
+            <tr class="first">
+				<td></td>
+                <td style="font-weight: 600; text-align: left;"><?php _e('Demo' ,'booking');?></td>
+            </tr>
+			<?php } ?>
             <tr class="first">
                 <td style="width:35%;text-align: right;;" class=""><?php _e('Version' ,'booking');?>:</td>
                 <td style="color: #e50;font-size: 13px;font-weight: 600;text-align: left;text-shadow: 0 -1px 0 #eee;;" 
@@ -430,20 +493,23 @@ function wpbc_dashboard_section_version() {
                 <td style="text-align: left;  font-weight: 600;" class="bk_spec_font"><?php echo date ("d.m.Y", filemtime(WPBC_FILE)); ?></td>
             </tr>
         </table>
+		<div id="wpbc_dashboard_section_current_version_upgrade">
 
-        <table class="bk_table"style="border:none;">
-            <tr>
-                <td colspan="2" style="border:none;text-align:center;" class=""><?php 
-                    if ($version == 'free') { 
-                        ?><a class="button-primary button" style="font-weight:600;" target="_blank" href="https://wpbookingcalendar.com/overview/"><?php _e('Check Premium Features' ,'booking');?></a><?php                             
-                    } elseif  ( wpbc_get_ver_sufix() != '' )  { 
-                        ?><a class="button-primary button"  href="<?php echo wpbc_get_settings_url(); ?>&tab=upgrade"><?php _e('Upgrade' ,'booking');?></a><?php                                                             
-                    } else {
-                        ?><a class="button-primary button" target="_blank" href="https://wpbookingcalendar.com/overview/"><?php _e('Explore Premium Features' ,'booking');?></a><?php                                                             
-                    }
-              ?></td>
-            </tr>
-        </table>
+			<table class="bk_table"style="border:none;">
+				<tr>
+					<td colspan="2" style="border:none;text-align:center;" class=""><?php
+						?><?php  wpbc_is_dismissed( 'wpbc_dashboard_section_current_version_upgrade' , array( 'css' => 'padding: 0 0px;' ) );        //FixIn: 8.1.3.10  ?><?php
+						if ($version == 'free') {
+							?><a class="button-primary button" style="font-weight:600;" target="_blank" href="https://wpbookingcalendar.com/overview/"><?php _e('Check Premium Features' ,'booking');?></a><?php
+						} elseif  ( wpbc_get_ver_sufix() != '' )  {
+							?><a class="button-primary button"  href="<?php echo wpbc_get_settings_url(); ?>&tab=upgrade"><?php _e('Upgrade' ,'booking');?></a><?php
+						} else {
+							?><a class="button-primary button" target="_blank" href="https://wpbookingcalendar.com/overview/"><?php _e('Explore Premium Features' ,'booking');?></a><?php
+						}
+				  ?></td>
+				</tr>
+			</table>
+		</div>
     </div>
     
     <?php 

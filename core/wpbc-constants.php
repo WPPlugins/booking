@@ -14,33 +14,38 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;                                             // Exit if accessed directly
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-//   USERS  CONFIGURABLE  CONSTANTS           //////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-if (!defined('WP_BK_SHOW_INFO_IN_FORM'))                define('WP_BK_SHOW_INFO_IN_FORM',  false );                  // This feature can impact to the performance
-if (!defined('WP_BK_SHOW_BOOKING_NOTES'))               define('WP_BK_SHOW_BOOKING_NOTES', false );                  // Set notes of the specific booking visible by default.
-if (!defined('WP_BK_CUSTOM_FORMS_FOR_REGULAR_USERS'))   define('WP_BK_CUSTOM_FORMS_FOR_REGULAR_USERS',  false );     // Only for MultiUser version 
-if (!defined('WP_BK_SHOW_DEPOSIT_AND_TOTAL_PAYMENT'))   define('WP_BK_SHOW_DEPOSIT_AND_TOTAL_PAYMENT',  false );     // Show both deposit and total cost payment forms, after visitor submit booking. Important! Please note, in this case at admin panel for booking will be saved deposit cost and notes about deposit, do not depend from the visitor choise of this payment. So you need to check each such payment manually.
-if (!defined('WP_BK_IS_SEND_EMAILS_ON_COST_CHANGE'))    define('WP_BK_IS_SEND_EMAILS_ON_COST_CHANGE',  false );      //FixIn: 6.0.1.7   // Is send modification email, if cost  was changed in admin panel
-if (!defined('WP_BK_LAST_CHECKOUT_DAY_AVAILABLE'))      define('WP_BK_LAST_CHECKOUT_DAY_AVAILABLE',  false );        //FixIn: 6.2.3.6   // Its will remove last selected day  of booking during saving it as booking. 
-if (!defined('WP_BK_PAYMENT_FORM_ONLY_IN_REQUEST'))     define('WP_BK_PAYMENT_FORM_ONLY_IN_REQUEST', false );        // Its will show payment form  only in payment request during sending from  Booking Listing page and do not show payment form  after  visitor made the booking.
-if (!defined('WP_BK_AUTO_APPROVE_WHEN_ZERO_COST'))      define('WP_BK_AUTO_APPROVE_WHEN_ZERO_COST',  false );        // Auto  approve booking,  if the cost of booking == 0
-if (!defined('WP_BK_AUTO_APPROVE_IF_ADD_IN_ADMIN_PANEL'))           define('WP_BK_AUTO_APPROVE_IF_ADD_IN_ADMIN_PANEL',  false );            // Auto  approve booking,  if booking added in admin panel
-if (!defined('WP_BK_AUTO_SEND_PAY_REQUEST_IF_ADD_IN_ADMIN_PANEL'))  define('WP_BK_AUTO_SEND_PAY_REQUEST_IF_ADD_IN_ADMIN_PANEL',  false );   // Auto send payment request,  if booking was added in admin panel,  and WP_BK_AUTO_APPROVE_IF_ADD_IN_ADMIN_PANEL == true
-if (!defined('WP_BK_AUTO_APPROVE_WHEN_IMPORT_GCAL'))    define('WP_BK_AUTO_APPROVE_WHEN_IMPORT_GCAL', false );       // Auto  approve booking,  if imported from Google Calendar   //FixIn:7.0.1.59
-if (!defined('WP_BK_CHECK_LESS_THAN_PARAM_IN_SEARCH'))  define('WP_BK_CHECK_LESS_THAN_PARAM_IN_SEARCH',  false );    // Check in search  results custom fields parameters relative to  less than  in search  form,  and not only equal.
-if (!defined('WP_BK_CHECK_IF_CUSTOM_PARAM_IN_SEARCH'))  define('WP_BK_CHECK_IF_CUSTOM_PARAM_IN_SEARCH',  true );	 // Check in search  results custom fields parameter that  can  include to  multiple selcted options in search  form.  Logical OR
-//if (!defined('WP_BK_CHECK_OUT_MINUS_DAY_SEARCH'))       define('WP_BK_CHECK_OUT_MINUS_DAY_SEARCH',  true );	     // Define minus one day for check out search  days. Search  availability workflow for some customers.
-if (!defined('WP_BK_TIMILINE_LIMIT_HOURS'))             define('WP_BK_TIMILINE_LIMIT_HOURS',  '0,24' );              // Limit times for showing cells in Calendar Overview page in admin panel for 1 day view mode. (7.0.1.18)
+////////////////////////////////////////////////////////////
+//   USERS  CONFIGURABLE  CONSTANTS           //////////////
+////////////////////////////////////////////////////////////
+
+if ( ! defined( 'WP_BK_CHECK_LESS_THAN_PARAM_IN_SEARCH' ) ) {   define( 'WP_BK_CHECK_LESS_THAN_PARAM_IN_SEARCH', false ); }         // Its will set 'Less than' logic for numbers in search  form  for custom  fields.
+if ( ! defined( 'WP_BK_CHECK_IF_CUSTOM_PARAM_IN_SEARCH' ) ) {   define( 'WP_BK_CHECK_IF_CUSTOM_PARAM_IN_SEARCH', true ); }	        // Logical 'OR'.        Check (in search results) custom fields parameter that can include to  multiple selected options in search form.
+if ( ! defined( 'WP_BK_CHECK_OUT_MINUS_DAY_SEARCH' ) ) {        define( 'WP_BK_CHECK_OUT_MINUS_DAY_SEARCH', '0' ); }	            // Define minus or plus some day(s) for check out search days. Search availability workflow for some customers.
 
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-//   SYSTEM  CONSTANTS                        //////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-if (!defined('WP_BK_VERSION_NUM'))      define('WP_BK_VERSION_NUM',     '8.1.2' );
-if (!defined('WP_BK_MINOR_UPDATE'))     define('WP_BK_MINOR_UPDATE',     true );
-if (!defined('IS_USE_WPDEV_BK_CACHE'))  define('IS_USE_WPDEV_BK_CACHE', true );    
-if (!defined('WP_BK_DEBUG_MODE'))       define('WP_BK_DEBUG_MODE',      false );
-if (!defined('WP_BK_MIN'))              define('WP_BK_MIN',             false ); //TODO: Finish  with  this contstant, right now its not working correctly with TRUE status
-if (!defined('WP_BK_RESPONSE'))         define('WP_BK_RESPONSE',        false );
-if (!defined('WP_BK_BETA_DATA_FILL'))   define('WP_BK_BETA_DATA_FILL',  0 );    // set 0 for no filling or 2 for 241 bookings or more for more
+////////////////////////////////////////////////////////////
+//   SYSTEM  CONSTANTS                        //////////////
+////////////////////////////////////////////////////////////
+if ( ! defined( 'WP_BK_VERSION_NUM' ) ) {       define( 'WP_BK_VERSION_NUM',    '8.2' ); }
+if ( ! defined( 'WP_BK_MINOR_UPDATE' ) ) {      define( 'WP_BK_MINOR_UPDATE',   ! true ); }
+if ( ! defined( 'WP_BK_RESPONSE' ) ) {          define( 'WP_BK_RESPONSE',       false ); }
+if ( ! defined( 'WP_BK_BETA_DATA_FILL' ) ) {    define( 'WP_BK_BETA_DATA_FILL', 0 ); }                                  // Set 0 for no filling or 2 for 241 bookings or more for more
+
+
+////////////////////////////////////////////////////////////
+//   Deprecated
+////////////////////////////////////////////////////////////
+// 'WP_BK_SHOW_INFO_IN_FORM'                            -   deprecated   -   configure this option at Booking > Settings General page       //FixIn: 8.1.3.2x   // This feature can impact to the performance
+// 'WP_BK_CUSTOM_FORMS_FOR_REGULAR_USERS'               -   deprecated   -   configure this option at Booking > Settings General page       //FixIn: 8.1.3.2x   // Only for MultiUser version
+// 'WP_BK_PAYMENT_FORM_ONLY_IN_REQUEST'                 -   deprecated   -   configure this option at Booking > Settings > Payment page     //FixIn: 8.1.3.2x   // Its will show payment form  only in payment request during sending from  Booking Listing page and do not show payment form  after  visitor made the booking.
+// 'WP_BK_AUTO_SEND_PAY_REQUEST_IF_ADD_IN_ADMIN_PANEL'  -   deprecated   -   configure this option at Booking > Settings > Payment page     //FixIn: 8.1.3.2x   // Auto send payment request,  if booking was added in admin panel,  and WP_BK_AUTO_APPROVE_IF_ADD_IN_ADMIN_PANEL == true
+// 'WP_BK_SHOW_DEPOSIT_AND_TOTAL_PAYMENT'               -   deprecated   -   configure this option at Booking > Settings > Payment page     //FixIn: 8.1.3.2x   // Show both deposit and total cost payment forms, after visitor submit booking. Important! Please note, in this case at admin panel for booking will be saved deposit cost and notes about deposit, do not depend from the visitor choise of this payment. So you need to check each such payment manually.
+// 'WP_BK_AUTO_APPROVE_WHEN_IMPORT_GCAL'                -   deprecated   -   configure this option at Booking > Settings General page       //FixIn: 8.1.3.2x   // Auto  approve booking,  if imported from Google Calendar   //FixIn:7.0.1.59
+// 'WP_BK_AUTO_APPROVE_WHEN_ZERO_COST'                  -   deprecated   -   configure this option at Booking > Settings General page       //FixIn: 8.1.3.2x   // Auto  approve booking,  if the cost of booking == 0
+// 'WP_BK_AUTO_APPROVE_IF_ADD_IN_ADMIN_PANEL'           -   deprecated   -   configure this option at Booking > Settings General page       //FixIn: 8.1.3.2x   // Auto  approve booking,  if booking added in admin panel
+// 'WP_BK_LAST_CHECKOUT_DAY_AVAILABLE'                  -   deprecated   -   configure this option at Booking > Settings General page       //FixIn: 8.1.3.28   // Its will remove last selected day  of booking during saving it as booking.   //FixIn: 6.2.3.6
+// 'WP_BK_IS_SEND_EMAILS_ON_COST_CHANGE'                -   deprecated   -   configure this option at Booking > Settings > Payment page     //FixIn: 8.1.3.30   // Send modification email, if cost  was changed in admin panel
+// 'WP_BK_TIMILINE_LIMIT_HOURS'                         -   deprecated   -   configure this option at Booking > Settings General page       //FixIn: 8.1.3.31   // Limit times for showing cells in Calendar Overview page in admin panel for 1 day view mode. (7.0.1.18)
+// 'WP_BK_SHOW_BOOKING_NOTES'                           -   deprecated   -   configure this option at Booking > Settings General page       //FixIn: 8.1.3.32   // Set notes of the specific booking visible by default.
+
+// booking_is_days_always_available - only for specific booking resources.

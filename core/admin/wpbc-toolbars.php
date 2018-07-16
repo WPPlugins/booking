@@ -367,7 +367,7 @@ function wpbc_toolbar_is_send_emails_btn() {
         <fieldset>
             <label for="is_send_email_for_pending" style="display: inline-block;"    >
                 <input style="margin:0 4px 2px;"
-                    type="checkbox" checked="CHECKED" id="is_send_email_for_pending" name="is_send_email_for_pending" class="tooltip_top"  
+                    type="checkbox"  checked="CHECKED" id="is_send_email_for_pending" name="is_send_email_for_pending" class="tooltip_top"
                     title="<?php echo esc_js( __( 'Send email notification to customer after approval, cancellation or deletion of bookings', 'booking' ) ); ?>"
                 /><?php _e( 'Emails sending', 'booking' ) ?>
             </label>
@@ -433,10 +433,12 @@ function wpbc_bs_dropdown_menu_help() {
                                              , array( 'type' => 'link', 'title' => __('FAQ', 'booking'), 'url' => 'https://wpbookingcalendar.com/faq/' )
                                              , array( 'type' => 'link', 'title' => __('Technical Support', 'booking'), 'url' => 'https://wpbookingcalendar.com/support/' )
                                              , array( 'type' => 'divider' )
-                                             , array( 'type' => 'link', 'title' => __('About Booking Calendar', 'booking'), 'url' => wpbc_up_link()
+                                             , array( 'type' => 'link', 'title' => __('About Booking Calendar', 'booking')
+																		// , 'url' => wpbc_up_link()
+																		, 'url' =>  esc_url( admin_url( add_query_arg( array( 'page' => 'wpbc-about-premium' ), 'index.php' ) ) )
                                                                         , 'attr' => array(
-                                                                              'target' => '_blank'
-                                                                            , 'style' => 'font-weight: 600;font-size: 1em;'
+                                                                            //  'target' => '_blank'
+                                                                            'style' => 'font-weight: 600;font-size: 1em;'
                                                                         ) 
                                                     )
                                         )
@@ -973,7 +975,7 @@ function wpbc_toolbar_btn__approve_reject( $user_bk_id ) {
 
 /** Delete | Reason   -   B u t t o n s */
 function wpbc_toolbar_btn__delete_reason( $user_bk_id ) {
-    
+
     $params = array(  
                   'label_for' => 'denyreason'                               // "For" parameter  of label element
                 , 'label' => ''                                             // Label above the input group
@@ -1802,7 +1804,7 @@ function wpbc_toolbar_is_send_emails_btn_duplicated() {
             <label for="is_send_email_for_new_booking" style="display: inline-block;"  >
                 <input  onchange="javascript:document.getElementById('is_send_email_for_pending').checked = this.checked;"
                         type="checkbox" 
-                        checked="CHECKED" 
+                        checked="CHECKED"
                         id="is_send_email_for_new_booking" 
                         name="is_send_email_for_new_booking" 
                         class="tooltip_top"  
@@ -1868,7 +1870,7 @@ function wpbc_btn_add_booking_to_google_calendar( $booking_data, $button_attr = 
 	
 	// Fields
 	$fields = array( 'title' => '', 'description' => '', 'where' => '' );
-	
+
 	foreach ( $fields as $key_name => $field_value ) {
 
 		if ( ! empty( $booking_gcal_events_form_fields[ $key_name ] ) ) {
@@ -1882,10 +1884,21 @@ function wpbc_btn_add_booking_to_google_calendar( $booking_data, $button_attr = 
 				&& (! empty($booking_data['form_data']['_all_fields_']))
 				&& (! empty($booking_data['form_data']['_all_fields_'][ $field_name ]))
 				) {
-				$fields[ $key_name ] = str_replace(   array( ' ', '"' )
-												, array( '+',  '' )
-												, $booking_data['form_data']['_all_fields_'][ $field_name ] 
-									);			
+
+					if ( 'description' === $key_name ) {                                                                //FixIn: 8.1.3.2
+						$fields[ $key_name ] = str_replace(   array( ' ', '"' )
+														, array( '+',  '' )
+														, esc_html( strip_tags( $booking_data['form_show'] ) )
+											);
+
+					} else {
+						$fields[ $key_name ] = str_replace(   array( ' ', '"' )
+														, array( '+',  '' )
+														, $booking_data['form_data']['_all_fields_'][ $field_name ]
+											);
+
+					}
+
 			}
 		}
 	}

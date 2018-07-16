@@ -28,10 +28,16 @@ function wpdev_check_nonce_in_admin_panel( $action_check = 'wpbc_ajax_admin_nonc
     if ( ! wp_verify_nonce( $nonce, $action_check ) ) {                         // This nonce is not valid.     
         ?>
         <script type="text/javascript">
-           jQuery("#ajax_respond").after( "<div class='wpdevelop'><div class='alert alert-warning alert-danger'><?php 
-            printf(__('%sError!%s Request do not pass security check! Please refresh the page and try one more time.' ,'booking'),'<strong>','</strong>');
-            ?></div></div>" );  
-           if ( jQuery("#ajax_message").length )     
+			if (jQuery("#ajax_respond").length > 0 ){
+				jQuery( "#ajax_respond" ).after( "<div class='wpdevelop'><div class='alert alert-warning alert-danger'><?php
+					printf( __( '%sError!%s Request do not pass security check! Please refresh the page and try one more time.', 'booking' ), '<strong>', '</strong>' );
+					?></div></div>" );
+			} else if (jQuery(".ajax_respond_insert").length > 0 ){
+				jQuery( ".ajax_respond_insert" ).after( "<div class='wpdevelop'><div class='alert alert-warning alert-danger'><?php
+					printf( __( '%sError!%s Request do not pass security check! Please refresh the page and try one more time.', 'booking' ), '<strong>', '</strong>' );
+					?></div></div>" );
+			}
+           if ( jQuery("#ajax_message").length )
             jQuery("#ajax_message").slideUp();
         </script>
         <?php
@@ -234,9 +240,13 @@ function wpbc_ajax_TRASH_RESTORE() {
         $approved_id_str = wpbc_clean_like_string_for_db( $approved_id_str );
 
         if ( $is_trash ) {
-            wpbc_send_email_trash($approved_id_str, $is_send_emeils,$denyreason);
+        	if ( ! empty( $is_send_emeils ) ) {    //FixIn: 8.1.3.35
+		        wpbc_send_email_trash( $approved_id_str, $is_send_emeils, $denyreason );
+	        }
         } else {
-            // wpbc_send_email_approved($approved_id_str, $is_send_emeils,$denyreason);									//FixIn: 8.1.2.7
+        	if ( ! empty( $is_send_emeils ) ) {    //FixIn: 8.1.3.35
+		        // wpbc_send_email_approved($approved_id_str, $is_send_emeils,$denyreason);									//FixIn: 8.1.2.7
+	        }
         }   
         
         if ( false === $wpdb->query( "UPDATE {$wpdb->prefix}booking AS bk SET bk.trash = {$is_trash} WHERE booking_id IN ({$approved_id_str})" ) ){
@@ -302,7 +312,9 @@ function wpbc_ajax_DELETE_APPROVE() {
         $approved_id_str = join( ',', $approved_id);
         $approved_id_str = wpbc_clean_like_string_for_db( $approved_id_str );
 
-        wpbc_send_email_deleted($approved_id_str, $is_send_emeils,$denyreason);
+		if ( ! empty( $is_send_emeils ) ) {    //FixIn: 8.1.3.35
+			wpbc_send_email_deleted( $approved_id_str, $is_send_emeils, $denyreason );
+		}
 
         if ( false === $wpdb->query( "DELETE FROM {$wpdb->prefix}bookingdates WHERE booking_id IN ({$approved_id_str})" ) ){
             ?> <script type="text/javascript"> 

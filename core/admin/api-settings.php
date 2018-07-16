@@ -729,7 +729,11 @@ class  WPBC_Settings_API_General extends WPBC_Settings_API {
 
         //  Divider  ///////////////////////////////////////////////////////////////       
         $this->fields['hr_booking_listing_before_is_use_hints_at_admin_panel'] = array( 'type' => 'hr', 'group' => 'booking_listing' );
-         
+
+
+        // Show hide Notes
+        $this->fields = apply_filters( 'wpbc_settings_booking_show_hide_options', $this->fields, $default_options_values );         //FixIn: 8.1.3.32
+
         // Is show help hints on the admin panel ///////////////////////////////
         $this->fields['booking_is_use_hints_at_admin_panel'] = array(   
                                 'type'          => 'checkbox'
@@ -880,6 +884,7 @@ class  WPBC_Settings_API_General extends WPBC_Settings_API {
                                 , 'description' => ''
                                 , 'group'       => 'advanced'
                                 , 'tr_class'    => 'wpbc_is_show_powered_by_notice wpbc_sub_settings_grayed hidden_items'
+	                            , 'is_demo_safe' => wpbc_is_this_demo()                                                 //FixIn: 8.1.3.9
             );       
         
         // </editor-fold>
@@ -1025,8 +1030,34 @@ class  WPBC_Settings_API_General extends WPBC_Settings_API {
                                                                         . '&system_info=show#wpbc_general_settings_system_info_metabox">' 
                                                                                 . 'Booking System ' . __('Info' ,'booking') 
                                                         . '</a></center>';
+
+            if (  $_SERVER['HTTP_HOST'] === 'beta'  ) {
+	            // // Link: http://server.com/wp-admin/admin.php?page=wpbc-settings&system_info=show&pot=1#wpbc_general_settings_system_info_metabox
+	            $this->fields['help_translation_section_after_legend_items']['value'][] =
+		            '<div class="clear"></div><hr/><center><a class="button button" href="'
+		            . wpbc_get_settings_url()
+		            . '&system_info=show&pot=1#wpbc_general_settings_system_info_metabox">'
+		            . 'Generate POT file'
+		            . '</a></center>';
+	            // Link: http://server.com/wp-admin/admin.php?page=wpbc-settings&system_info=show&reset=custom_forms#wpbc_general_settings_system_info_metabox
+	            $this->fields['help_translation_section_after_legend_items']['value'][] =
+		            '<div class="clear"></div><hr/><center><a class="button button" href="'
+		            . wpbc_get_settings_url()
+		            . '&system_info=show&reset=custom_forms#wpbc_general_settings_system_info_metabox">'
+		            . 'Reset custom forms'
+		            . '</a></center>';
+            }
         }
-        
+        if ( 0 ) { // ! wpbc_is_this_demo() ) {
+
+            $this->fields['help_translation_section_after_legend_items']['value'][] =
+                '<div class="clear"></div><hr/><center><a class="button button" href="'
+                                                                        . wpbc_get_settings_url()
+                                                                        . '&restore_dismissed=On#wpbc_general_settings_restore_dismissed_metabox">'
+                                                                                . __('Restore all dismissed windows' ,'booking')
+                                                        . '</a></center>';
+        }
+
         // </editor-fold>
         
 //debuge($this->fields);die;                

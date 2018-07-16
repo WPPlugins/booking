@@ -103,7 +103,8 @@ class WPBC_Page_SettingsGeneral extends WPBC_Page_Structure {
                                                     , 'title' => __('Booking Admin Panel','booking')
                                                     , 'show_section' => 'wpbc_general_settings_booking_listing_metabox'
                                                 );
-        if ( class_exists('wpdev_bk_biz_s') ) { 
+
+        if ( class_exists('wpdev_bk_biz_s') ) {
             
 
             $subtabs['wpbc-settings-auto-cancelation-approval'] = array(  'type' => 'goto-link'                               
@@ -272,7 +273,16 @@ class WPBC_Page_SettingsGeneral extends WPBC_Page_Structure {
                     
                 </div>                
                 <div class="clear"></div>
-                <input type="submit" value="<?php _e('Save Changes','booking'); ?>" class="button button-primary wpbc_submit_button" />  
+                <input type="submit" value="<?php _e('Save Changes','booking'); ?>" class="button button-primary wpbc_submit_button" />
+				<?php
+						if ( ! wpbc_is_this_demo() ) {
+
+							echo  '<a style="margin:0 2em;" class="button button" href="' . wpbc_get_settings_url()
+								  									     . '&restore_dismissed=On#wpbc_general_settings_restore_dismissed_metabox">'
+								  										 . __('Restore all dismissed windows' ,'booking')
+								. '</a>';
+						}
+				?>
             </form>
             <?php if ( ( isset( $_GET['system_info'] ) ) && ( $_GET['system_info'] == 'show' ) ) { ?>
                 
@@ -285,7 +295,34 @@ class WPBC_Page_SettingsGeneral extends WPBC_Page_Structure {
                 <?php wpbc_close_meta_box_section(); ?>                    
 
             <?php } ?>
-            
+
+            <?php if ( ( isset( $_GET['restore_dismissed'] ) ) && ( $_GET['restore_dismissed'] == 'On' ) ) {            //FixIn: 8.1.3.10
+
+
+				update_bk_option( 'booking_is_show_powered_by_notice' , 'On' );
+
+				update_bk_option( 'booking_wpdev_copyright_adminpanel' , 'On'  );
+
+            	global $wpdb;
+				// Delete all users booking windows states
+				if ( false === $wpdb->query( "DELETE FROM {$wpdb->usermeta} WHERE meta_key LIKE '%booking_win_%'" ) ){    // All users data
+					debuge_error('Error during deleting user meta at DB',__FILE__,__LINE__);
+					die();
+				} else {
+					?><div class="clear" style="height:30px;"></div><?php
+					wpbc_open_meta_box_section( 'wpbc_general_settings_restore_dismissed', 'Info' );
+
+						?><h2>All dismissed windows have been resored.</h2><?php
+
+						echo '<div class="clear"></div><hr/><center><a class="button button" href="' . wpbc_get_settings_url() . '">'
+                                                                                . 'Reload Page'
+                                                        . '</a></center>';
+
+					wpbc_close_meta_box_section();
+				}
+            }
+			?>
+
         </span>
     <?php 
 

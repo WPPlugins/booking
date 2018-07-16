@@ -170,7 +170,10 @@ function wpdev_bk_insert_new_booking() {
 
         } else {
 
-        	if (  ( defined( 'WP_BK_AUTO_APPROVE_IF_ADD_IN_ADMIN_PANEL' ) ) && ( WP_BK_AUTO_APPROVE_IF_ADD_IN_ADMIN_PANEL )  ){
+        	make_bk_action('check_multiuser_params_for_client_side',  $bktype );        // Activate working with specific user in WP MU
+
+        	// if (  ( defined( 'WP_BK_AUTO_APPROVE_IF_ADD_IN_ADMIN_PANEL' ) ) && ( WP_BK_AUTO_APPROVE_IF_ADD_IN_ADMIN_PANEL )  ){
+        	if ( get_bk_option( 'booking_auto_approve_bookings_if_added_in_admin_panel' ) == 'On' ) {					//FixIn: 8.1.3.27
 				if ( strpos($_SERVER['HTTP_REFERER'], $admin_uri ) !== false ) {
 					global $wpdb;
 					$is_approve_or_pending = "1";
@@ -181,15 +184,23 @@ function wpdev_bk_insert_new_booking() {
 					}
 					wpbc_send_email_approved( $result_bk_id, 1, "" );
 
-					if (  ( defined( 'WP_BK_AUTO_SEND_PAY_REQUEST_IF_ADD_IN_ADMIN_PANEL' ) ) && ( WP_BK_AUTO_SEND_PAY_REQUEST_IF_ADD_IN_ADMIN_PANEL )  ){
-						if ( function_exists( 'wpbc_send_email_payment_request' ) ) {
-							$formdata = escape_any_xss( $_POST[ "form" ] );
-							$payment_reason = '';
-							$is_send = wpbc_send_email_payment_request( $result_bk_id , $bktype , $formdata , $payment_reason );
-						}
-					}
 				}
             }
+
+			//if (  ( defined( 'WP_BK_AUTO_SEND_PAY_REQUEST_IF_ADD_IN_ADMIN_PANEL' ) ) && ( WP_BK_AUTO_SEND_PAY_REQUEST_IF_ADD_IN_ADMIN_PANEL )  ){
+			if ( get_bk_option( 'booking_payment_request_auto_send_in_bap' ) == 'On' ) {								//FixIn: 8.1.3.24
+				if ( strpos($_SERVER['HTTP_REFERER'], $admin_uri ) !== false ) {
+					if ( function_exists( 'wpbc_send_email_payment_request' ) ) {
+						$formdata = escape_any_xss( $_POST[ "form" ] );
+						$payment_reason = '';
+						$is_send = wpbc_send_email_payment_request( $result_bk_id , $bktype , $formdata , $payment_reason );
+					}
+				}
+			}
+
+			make_bk_action('finish_check_multiuser_params_for_client_side', $bktype );  // Deactivate working with  specific user in WP MU
+
+
             ?> setReservedSelectedDates('<?php echo $bktype; ?>'); <?php
         }
 
@@ -363,8 +374,11 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
     
         if ( $is_send_emeils != 0 ) {
             // wpbc_send_email_new_REPLACED( $booking_id, $bktype, $formdata ) ;         // Old Sending emails.
-            wpbc_send_email_new_admin( $booking_id, $bktype, $formdata ) ;            
-            wpbc_send_email_new_visitor( $booking_id, $bktype, $formdata ) ;
+
+            $email_content = str_replace( array("\r\n","\r","\n","\\r","\\n","\\r\\n"), "<br/>", $formdata );			//FixIn: 8.1.3.4
+
+            wpbc_send_email_new_admin( $booking_id, $bktype, $email_content ) ;
+            wpbc_send_email_new_visitor( $booking_id, $bktype, $email_content ) ;
       
         }
         
@@ -382,9 +396,10 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
 
     } else { 
         
-        if ($is_send_emeils != 0 )
-            wpbc_send_email_modified($booking_id, $bktype, $formdata  );
-        
+        if ($is_send_emeils != 0 ) {
+        	$email_content = str_replace( array("\r\n","\r","\n","\\r","\\n","\\r\\n"), "<br/>", $formdata );			//FixIn: 8.1.3.4
+            wpbc_send_email_modified($booking_id, $bktype, $email_content  );
+        }
         $admin_uri = ltrim( str_replace( get_site_url( null, '', 'admin' ), '', admin_url('admin.php?') ), '/' ) ;    
         
         if ( strpos($_SERVER['HTTP_REFERER'], $admin_uri ) === false ) {
@@ -404,7 +419,9 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
     else                                                        $skip_page_checking_for_updating = true; 
     make_bk_action('wpdev_booking_reupdate_bk_type_to_childs', $booking_id, $bktype, $str_dates__dd_mm_yyyy,  array($start_time, $end_time ) , $formdata , $skip_page_checking_for_updating );    
 
-    if (  ( defined( 'WP_BK_AUTO_APPROVE_WHEN_ZERO_COST' ) ) && ( WP_BK_AUTO_APPROVE_WHEN_ZERO_COST )  ){   // Auto  approve booking if cost = 0.        
+    //if ( ( wpbc_is_new_booking_page( 'HTTP_REFERER' ) ) ||
+    //if (   ( ( defined( 'WP_BK_AUTO_APPROVE_WHEN_ZERO_COST' ) ) && ( WP_BK_AUTO_APPROVE_WHEN_ZERO_COST ) )  ){   		// Auto  approve booking if cost = 0.
+    if ( get_bk_option( 'booking_auto_approve_bookings_when_zero_cost' ) == 'On' ) {									//FixIn: 8.1.3.27
         $booking_cost = apply_bk_filter('get_booking_cost_from_db', '', $booking_id);
         if  ( ( empty( $booking_cost ) ) || ( intval( $booking_cost ) === 0 ) ) {
             $is_approve_or_pending = "1";

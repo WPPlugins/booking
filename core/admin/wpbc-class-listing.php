@@ -383,28 +383,28 @@ class WPBC_Booking_Listing_Table {
                     wpbc_btn_add_booking_to_google_calendar( $row_data );												//FixIn: 7.1.2.5					
 					
                     ?><span class="wpbc-buttons-separator"></span><?php
-                                        
-                                                                                //FixIn: 6.1.1.10             
+
+                                                                                //FixIn: 6.1.1.10
                     // Trash
-                   ?><a href="javascript:void(0)" 
+                   ?><a href="javascript:void(0)"
                         onclick="javascript:if ( wpbc_are_you_sure('<?php echo esc_js(__('Do you really want to do this ?' ,'booking')); ?>') ) trash__restore_booking( 1, <?php echo $row_data[ 'id' ]; ?>, <?php echo $this->user_id; ?>, '<?php echo wpbc_get_booking_locale(); ?>' , 1   );"
-                        class="tooltip_top button-secondary button trash_bk_link <?php if ( $row_data['is_trash'] ) echo ' hidden_items '; ?>" 
-                        title="<?php _e('Move to trash' ,'booking'); ?>"                        
-                    ><i class="glyphicon glyphicon-trash"></i></a><?php 
+                        class="tooltip_top button-secondary button trash_bk_link <?php if ( $row_data['is_trash'] ) echo ' hidden_items '; ?>"
+                        title="<?php _e('Move to trash' ,'booking'); ?>"
+                    ><i class="glyphicon glyphicon-trash"></i></a><?php
                     // Restore
-                   ?><a href="javascript:void(0)" 
+                   ?><a href="javascript:void(0)"
                         onclick="javascript:if ( wpbc_are_you_sure('<?php echo esc_js(__('Do you really want to do this ?' ,'booking')); ?>') ) trash__restore_booking( 0, <?php echo $row_data[ 'id' ]; ?>, <?php echo $this->user_id; ?>, '<?php echo wpbc_get_booking_locale(); ?>' , 1   );"
-                        class="tooltip_top button-secondary button restore_bk_link <?php if ( ! $row_data['is_trash'] ) echo ' hidden_items '; ?>" 
-                        title="<?php _e('Restore' ,'booking'); ?>"                        
-                    ><i class="glyphicon glyphicon-repeat"></i></a><?php 
+                        class="tooltip_top button-secondary button restore_bk_link <?php if ( ! $row_data['is_trash'] ) echo ' hidden_items '; ?>"
+                        title="<?php _e('Restore' ,'booking'); ?>"
+                    ><i class="glyphicon glyphicon-repeat"></i></a><?php
                     // Delete
-                   ?><a href="javascript:void(0)" 
+                   ?><a href="javascript:void(0)"
                         onclick="javascript:if ( wpbc_are_you_sure('<?php echo esc_js(__('Do you really want to delete this booking ?' ,'booking')); ?>') ) delete_booking(<?php echo $row_data[ 'id' ]; ?>, <?php echo $this->user_id; ?>, '<?php echo wpbc_get_booking_locale(); ?>' , 1   );"
-                        class="tooltip_top button-secondary button delete_bk_link <?php if ( ! $row_data['is_trash'] ) echo ' hidden_items '; ?>" 
-                        title="<?php _e('Completely Delete' ,'booking'); ?>"                        
-                    ><i class="glyphicon glyphicon-remove"></i></a><?php 
-                                                                                //End FixIn: 6.1.1.10         
-                                        
+                        class="tooltip_top button-secondary button delete_bk_link <?php if ( ! $row_data['is_trash'] ) echo ' hidden_items '; ?>"
+                        title="<?php _e('Completely Delete' ,'booking'); ?>"
+                    ><i class="glyphicon glyphicon-remove"></i></a><?php
+                                                                                //End FixIn: 6.1.1.10
+
                     
                     // Approve
                    ?><a href="javascript:void(0)" 

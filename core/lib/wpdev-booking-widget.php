@@ -170,6 +170,9 @@ class BookingWidget extends WP_Widget {
 } // class BookingWidget
 
 // register widget - New, since WordPress - 2.8
-add_action('widgets_init', create_function('', 'return register_widget("BookingWidget");'));
-
-?>
+//add_action('widgets_init', create_function('', 'return register_widget("BookingWidget");'));
+//FixIn: 8.1.3.18
+function register_wpbc_widget() {
+    register_widget("BookingWidget");
+}
+add_action( 'widgets_init', 'register_wpbc_widget' );

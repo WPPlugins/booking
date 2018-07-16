@@ -1718,7 +1718,10 @@ Parameters for possible usage of shortcode:
                                                                                                           'bookingedit'     => array(   'title' => __('Edit Booking' ,'booking') 
                                                                                                                                       , 'attr'  => array( 'id' => 'wpbc_shortcode__bookingedit' )
                                                                                                                                     )
-                                                                                                        , 'bookingresource' => array(   'title' => __('Show info about Booking Resource' ,'booking') 
+                                                                                                        , 'bookingcustomerlisting' => array(   'title' => __('Show listing of customer bookings' ,'booking')
+                                                                                                                                      , 'attr'  => array( 'id' => 'wpbc_shortcode__bookingcustomerlisting' )
+                                                                                                                                    )
+                                                                                                        , 'bookingresource' => array(   'title' => __('Show info about Booking Resource' ,'booking')
                                                                                                                                       , 'attr'  => array( 'id' => 'wpbc_shortcode__bookingresource' )
                                                                                                                                     )
                                                                                                     )
@@ -1743,6 +1746,23 @@ Parameters for possible usage of shortcode:
                                                                   , 'tr_class'      => 'wpbc_shortcode_bookingedit wpbc_shortcode_bookingother'
                                                                 )
                                             );            
+                    ////////////////////////////////////////////////////////////////////
+                    // Customer bookings listing
+                    ////////////////////////////////////////////////////////////////////
+                    WPBC_Settings_API::field_html_row_static( 'wpbc_bookingcustomerlisting'
+                                                            , array(
+                                                                    'type' => 'html'
+                                                                  , 'html'  => wpbc_show_message_in_settings(
+                                                                                                sprintf( __( 'This shortcode %s is used on a page, where visitors can %sview listing%s of their own booking(s)', 'booking' ), '<code>[bookingcustomerlisting]</code>', '<strong>', '</strong>', '<strong>', '</strong>', '<strong>', '</strong>' )
+                                                                                    . '<br/>' . sprintf( __( 'The content of field %sURL of page for customer bookings listing%s on the %sgeneral booking settings page%s must link to this page', 'booking' ), '<i>"', '"</i>', '<a href="' . wpbc_get_settings_url() . '">', '</a>' )
+                                                                                    . '<br/>' . sprintf( __( 'Email templates, which use shortcodes: %s, will be linked to this page', 'booking' ), '<code>[visitorbookingslisting]</code>' )
+                                                                                    . '<br/>' . sprintf( __( '%s You can use in this shortcode the same parameters as for %s shortcode', 'booking' ), '<strong>' . __('Trick', 'booking') . '.</strong> ', '<code>[bookingtimeline ... ]</code>' )
+                                                                                    , 'info', '' , false )
+                                                                  , 'cols'  => 1
+                                                                  , 'group' =>  $shortcode_section_key
+                                                                  , 'tr_class'      => 'wpbc_shortcode_bookingcustomerlisting wpbc_shortcode_bookingother'
+                                                                )
+                                            );
                     ////////////////////////////////////////////////////////////////////
                     // Booking Resource 
                     ////////////////////////////////////////////////////////////////////            
@@ -1960,7 +1980,7 @@ Parameters for possible usage of shortcode:
                 
 
                 <?php $shortcode_section_key = 'bookingother'; ?>
-                jQuery( '#wpbc_shortcode__bookingedit,#wpbc_shortcode__bookingresource,#wpbc_bookingresource_type,#wpbc_bookingresource_show').on( 'change', function(){ 
+                jQuery( '#wpbc_shortcode__bookingedit,#wpbc_shortcode__bookingcustomerlisting,#wpbc_shortcode__bookingresource,#wpbc_bookingresource_type,#wpbc_bookingresource_show').on( 'change', function(){
                            
                     wpbc_set_shortcode();
                 });                     
@@ -2270,7 +2290,8 @@ Parameters for possible usage of shortcode:
                 ////////////////////////////////////////////////////////////////
                 if (
                        ( wpbc_shortcode_type == 'bookingother' ) 
-                    || ( wpbc_shortcode_type == 'bookingedit' ) 
+                    || ( wpbc_shortcode_type == 'bookingedit' )
+					|| ( wpbc_shortcode_type == 'bookingcustomerlisting' )
                     || ( wpbc_shortcode_type == 'bookingresource' ) 
                     ) {                       
                     
@@ -2298,6 +2319,15 @@ Parameters for possible usage of shortcode:
                         if ( jQuery( '#wpbc_bookingresource_show' ).val().trim() != 'title' )
                             wpbc_shortcode += ' show=\'' + jQuery( '#wpbc_bookingresource_show' ).val().trim() + '\'';
                     } 
+
+                    if ( jQuery('#wpbc_shortcode__bookingcustomerlisting').is(':checked') ) {
+                        jQuery('.wpbc_shortcode_bookingother').hide();
+                        jQuery('.wpbc_shortcode_bookingcustomerlisting').show();
+                        wpbc_shortcode_type = 'bookingcustomerlisting';
+                        jQuery( '#wpbc_shortcode_type' ).val( 'bookingcustomerlisting' );
+
+                        wpbc_shortcode += wpbc_shortcode_type;
+                    }
                 }
                 ////////////////////////////////////////////////////////////////
                 ////////////////////////////////////////////////////////////////

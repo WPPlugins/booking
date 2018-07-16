@@ -1027,7 +1027,7 @@ function wpbc_get_default_options( $option_name = '', $is_get_multiuser_general_
         $default_options['booking_legend_text_for_item_partially'] = __( 'Partially booked', 'booking' );
      $mu_option4delete[]='booking_legend_text_for_item_partially';
     }
-    $default_options['booking_legend_is_show_numbers'] = 'On';                    //FixIn:6.0.1.4
+    $default_options['booking_legend_is_show_numbers'] = 'Off';                    //FixIn:6.0.1.4						//FixIn: 8.1.3.8
  $mu_option4delete[]='booking_legend_is_show_numbers';
     
     /*
@@ -1069,13 +1069,18 @@ function wpbc_get_default_options( $option_name = '', $is_get_multiuser_general_
 
     if ( class_exists( 'wpdev_bk_personal' ) ) {
 
-        $default_options['booking_is_use_simple_booking_form'] = 'Off';                                              //FixIn: 8.1.1.12
+        $default_options['booking_is_use_simple_booking_form'] = 'Off';                                              	//FixIn: 8.1.1.12
      $mu_option4delete[]='booking_is_use_simple_booking_form';
 
         $default_options['booking_form']        = str_replace( '\\n\\', '', wpbc_get_default_booking_form() );
         $default_options['booking_form_show']   = str_replace( '\\n\\', '', wpbc_get_default_booking_form_show() );
+
         $default_options['booking_url_bookings_edit_by_visitors'] = site_url();
-     $mu_option4delete[]='booking_url_bookings_edit_by_visitors'; 
+     $mu_option4delete[]='booking_url_bookings_edit_by_visitors';
+
+        $default_options['booking_url_bookings_listing_by_customer'] = site_url();										//FixIn: 8.1.3.5.1
+     $mu_option4delete[]='booking_url_bookings_listing_by_customer';
+
         $default_options['booking_default_booking_resource'] = '';                  // All resources
      $mu_option4delete[]='booking_default_booking_resource'; 
         $default_options['booking_is_change_hash_after_approvement'] = 'Off';
@@ -1089,12 +1094,21 @@ function wpbc_get_default_options( $option_name = '', $is_get_multiuser_general_
      $mu_option4delete[]='booking_resourses_num_per_page';         
         $default_options['booking_default_title_in_day_for_calendar_view_mode'] = '[id]:[name]';
      $mu_option4delete[]='booking_default_title_in_day_for_calendar_view_mode';
+
+	//FixIn: 8.1.3.31
+        $default_options['booking_calendar_overview_start_time'] = '0';
+     $mu_option4delete[]='booking_calendar_overview_start_time';
+        $default_options['booking_calendar_overview_end_time'] = '24';
+     $mu_option4delete[]='booking_calendar_overview_end_time';
+
         $default_options['booking_default_title_in_day_for_timeline_front_end'] = '[name] [secondname]';
      $mu_option4delete[]='booking_default_title_in_day_for_timeline_front_end';
         $default_options['booking_is_show_popover_in_timeline_front_end'] = ($is_demo) ? 'On' : 'Off';
      $mu_option4delete[]='booking_is_show_popover_in_timeline_front_end';
         $default_options['booking_csv_export_separator'] = ';';
      $mu_option4delete[]='booking_csv_export_separator';   
+        $default_options['booking_listing_show_notes'] = 'Off';															//FixIn: 8.1.3.32
+     $mu_option4delete[]='booking_listing_show_notes';
     }
     
     
@@ -1103,14 +1117,30 @@ function wpbc_get_default_options( $option_name = '', $is_get_multiuser_general_
     ////////////////////////////////////////////////////////////////////////////
     if ( class_exists( 'wpdev_bk_biz_s' ) ) {
         
-     //$mu_option4delete[]='booking_paypal_price_period';                         // ???
-        
+     //$mu_option4delete[]='booking_paypal_price_period';                         // No need to  delete,  this option, because different users can  have different settings. During init defined at ../booking/inc/gateways/page-gateways.php
+
+		//FixIn: 8.1.3.29
+		$default_options['booking_ics_import_add_change_over_time'] = 'On';
+	//$mu_option4delete[]='booking_ics_import_add_change_over_time';        	// No need to delete ^
+		$default_options['booking_ics_import_append_checkout_day'] = 'On';
+	//$mu_option4delete[]='booking_ics_import_append_checkout_day';   			// No need to delete ^
+
         $default_options['booking_recurrent_time'] = 'Off';
      $mu_option4delete[]='booking_recurrent_time';
         $default_options['booking_highlight_timeslot_word'] = __( 'Booked Times:', 'booking' );
-     $mu_option4delete[]='booking_highlight_timeslot_word';                
+     $mu_option4delete[]='booking_highlight_timeslot_word';
+
         $default_options['booking_auto_approve_new_bookings_is_active'] = 'Off';
-     $mu_option4delete[]='booking_auto_approve_new_bookings_is_active';        
+     $mu_option4delete[]='booking_auto_approve_new_bookings_is_active';
+
+	//FixIn: 8.1.3.27
+        $default_options['booking_auto_approve_bookings_when_import'] = 'Off';
+     $mu_option4delete[]='booking_auto_approve_bookings_when_import';
+        $default_options['booking_auto_approve_bookings_when_zero_cost'] = 'Off';
+     $mu_option4delete[]='booking_auto_approve_bookings_when_zero_cost';
+        $default_options['booking_auto_approve_bookings_if_added_in_admin_panel'] = 'Off';
+     $mu_option4delete[]='booking_auto_approve_bookings_if_added_in_admin_panel';
+
         $default_options['booking_auto_cancel_pending_unpaid_bk_is_active'] = 'Off';
      $mu_option4delete[]='booking_auto_cancel_pending_unpaid_bk_is_active';      
         $default_options['booking_auto_cancel_pending_unpaid_bk_time'] = '24';
@@ -1140,9 +1170,14 @@ function wpbc_get_default_options( $option_name = '', $is_get_multiuser_general_
         $default_options['booking_range_selection_end_time'] = '10:00';
      $mu_option4delete[]='booking_range_selection_end_time';
         $default_options['booking_change_over_days_triangles'] = ($is_demo) ? 'On' : 'Off';         					//FixIn: 7.0.1.24
+
+     $mu_option4delete[]='booking_last_checkout_day_available';
+        $default_options['booking_last_checkout_day_available'] = 'Off';         										//FixIn: 8.1.3.28
+
      $mu_option4delete[]='booking_change_over_days_triangles';     
         $default_options['booking_time_format'] = 'H:i';
      $mu_option4delete[]='booking_time_format';
+
         $default_options['booking_email_payment_request_adress'] = htmlspecialchars( '"Booking system" <' . get_option( 'admin_email' ) . '>' );
         $default_options['booking_email_payment_request_subject'] = __( 'You need to make payment for this reservation', 'booking' );
         $default_options['booking_email_payment_request_content'] = htmlspecialchars( sprintf( __( 'You need to make payment %s for reservation %s at %s. %s Please make payment on this page: %s  Thank you, %s', 'booking' ), '[cost]', '[bookingtype]', '[dates]', '<br/><br/>[paymentreason]<br/><br/>[content]<br/><br/>', '[visitorbookingpayurl]<br/><br/>', $blg_title . '<br/>[siteurl]' ) );
@@ -1155,7 +1190,13 @@ function wpbc_get_default_options( $option_name = '', $is_get_multiuser_general_
     // BM
     ////////////////////////////////////////////////////////////////////////////
     if ( class_exists( 'wpdev_bk_biz_m' ) ) {   
-        
+
+	    //FixIn: 8.1.3.15
+        $default_options['booking_is_show_booked_data_in_tooltips'] = 'Off';
+     $mu_option4delete[]='booking_is_show_booked_data_in_tooltips';
+        $default_options['booking_booked_data_in_tooltips'] =  '[name] [secondname]';
+     $mu_option4delete[]='booking_booked_data_in_tooltips';
+
         $default_options['booking_available_days_num_from_today'] = '';
      $mu_option4delete[]='booking_available_days_num_from_today';
         $default_options['booking_unavailable_extra_in_out'] = '';
@@ -1205,7 +1246,7 @@ function wpbc_get_default_options( $option_name = '', $is_get_multiuser_general_
      $mu_option4delete[]='booking_auto_cancel_pending_bookings_for_approved_date';                 
         $default_options['booking_is_use_visitors_number_for_availability'] = 'Off';
      $mu_option4delete[]='booking_is_use_visitors_number_for_availability';                 
-        $default_options['booking_is_show_availability_in_tooltips'] = 'Off';
+        $default_options['booking_is_show_availability_in_tooltips'] = 'On';                                            //FixIn: 8.1.3.8
      $mu_option4delete[]='booking_is_show_availability_in_tooltips';                 
         $default_options['booking_highlight_availability_word'] = __( 'Available: ', 'booking' );
      $mu_option4delete[]='booking_highlight_availability_word';                 
@@ -1231,7 +1272,12 @@ function wpbc_get_default_options( $option_name = '', $is_get_multiuser_general_
     ////////////////////////////////////////////////////////////////////////////
     // MU
     ////////////////////////////////////////////////////////////////////////////
-    // if ( class_exists( 'wpdev_bk_multiuser' ) ) {  }
+	if ( class_exists( 'wpdev_bk_multiuser' ) ) {
+
+		//FixIn: 8.1.3.19
+			$default_options['booking_is_custom_forms_for_regular_users'] = 'Off';
+		$mu_option4delete[]='booking_is_custom_forms_for_regular_users';
+	}
     
     
     if ( ! $is_get_multiuser_general_options ) { 

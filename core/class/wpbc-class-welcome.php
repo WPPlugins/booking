@@ -379,13 +379,34 @@ class WPBC_Welcome {
             
             $this->maintence_section();
 
+			////////////////////////////////////////////////////////////////////////////////////////////////////////////
+			// 8.2
+			////////////////////////////////////////////////////////////////////////////////////////////////////////////
+            ?>
+			<h2 style='font-size: 2.1em;'>What's New in Booking Calendar <span style="font-size: 1.1em;font-weight: 600;font-family: Consolas,Monaco,monospace;padding-left: 10px;color: #5F5F5F;"
+				>8.2</span></h2><?php
+			$this->show_separator();
+//							   <!--iframe width="560" height="315" src="https://www.youtube.com/embed/kLrI7zqKeQQ?rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe-->
+			?><div style="text-align: center;"><iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?list=PLabuVtqCh9dzBEZCIqayAfvarrngZuqUl&amp;start=0&amp;rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><?php
 
-
+			?><div style="width:100%;font-size:0.8em;margin:2em 1em;text-align: center;">
+				<?php
+				printf( 'For more information about current update, see %srelease notes%s',
+						'<a class="" href="https://wpbookingcalendar.com/changelog/" target="_blank">', '</a>.' );
+				?>
+			</div><?php
 
 			////////////////////////////////////////////////////////////////////////////////////////////////////////////
 			// 8.1
 			////////////////////////////////////////////////////////////////////////////////////////////////////////////
 			?>
+			<div class="clear" style="margin-top:20px;"></div>
+			<a id="wpbc_show_advanced_section_link_show" class="wpbc_expand_section_link" href="javascript:void(0)"
+			   onclick="javascript:jQuery( '.version_update_8_1' ).toggle();"
+		    >+ Show changes in version update <span style="font-size: 1.35em;font-weight: 600;color: #079;font-family: Consolas,Monaco,monospace;padding-left:12px;">8.1</span></a>
+
+			<div class="version_update_8_1" style="display:none;">
+
 			<h2 style='font-size: 2.1em;'>What's New in Booking Calendar <span style="font-size: 1.1em;
 							font-weight: 600;font-family: Consolas,Monaco,monospace;padding-left: 10px;color: #5F5F5F;">8.1</span></h2><?php
 			$this->show_separator();
@@ -471,13 +492,20 @@ class WPBC_Welcome {
 		    )
 	    );
 	    $this->show_separator();
-
+		?></div><?php
 
 	    //--
 			////////////////////////////////////////////////////////////////////////////////////////////////////////////
 			// 8.0
 			////////////////////////////////////////////////////////////////////////////////////////////////////////////
-			?>						
+			?>
+			<div class="clear" style="margin-top:20px;"></div>
+			<a id="wpbc_show_advanced_section_link_show" class="wpbc_expand_section_link" href="javascript:void(0)"
+			   onclick="javascript:jQuery( '.version_update_8_0' ).toggle();"
+		    >+ Show changes in version update <span style="font-size: 1.35em;font-weight: 600;color: #079;font-family: Consolas,Monaco,monospace;padding-left:12px;">8.0</span></a>
+
+			<div class="version_update_8_0" style="display:none;">
+
 			<h2 style='font-size: 2.1em;'>What's New in Booking Calendar <span style="font-size: 1.1em;
 						font-weight: 600;font-family: Consolas,Monaco,monospace;padding-left: 10px;color: #5F5F5F;">8.0</span></h2><?php 
 			$this->show_separator();
@@ -614,7 +642,10 @@ class WPBC_Welcome {
                                 ) 
                             );  
 			$this->show_separator();			
-			
+			?></div><?php
+
+
+
 			////////////////////////////////////////////////////////////////////////////////////////////////////////////
 			// 7.1 - 7.2
 			////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -1207,12 +1238,7 @@ class WPBC_Welcome {
             <table class="about-text" style="margin-bottom:30px;height:auto;font-size:1em;width:100%;" >
                 <tr>
                     <td>
-                        <em>
-                            <?php
-                            printf( 'For more information about current update, see %srelease notes%s', 
-                                    '<a class="" href="https://wpbookingcalendar.com/changelog/" target="_blank">', '</a>' );
-                            ?>
-                        </em>
+
                     </td>
                     <td style="width:10%">
                         <a  href="<?php echo esc_url( admin_url( add_query_arg( array( 'page' => 'wpbc-getting-started' ), 'index.php' ) ) ); ?>"

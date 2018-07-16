@@ -38,7 +38,8 @@ function wpbc_get_insert_sql_for_dates( $dates_in_diff_formats , $is_approved_da
 	
     $my_dates = $dates_in_diff_formats['array'];
     
-    if ( WP_BK_LAST_CHECKOUT_DAY_AVAILABLE )
+    //if ( WP_BK_LAST_CHECKOUT_DAY_AVAILABLE )
+	if ( get_bk_option( 'booking_last_checkout_day_available' ) === 'On' )                                              //FixIn: 8.1.3.28
         if ( count($my_dates)>1 ) { unset( $my_dates[ ( count($my_dates)-1 ) ] ); }   // Remove LAST selected day in calendar //FixIn: 6.2.3.6
     
     $start_time = $dates_in_diff_formats['start_time'];

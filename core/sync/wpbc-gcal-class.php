@@ -537,7 +537,8 @@ class WPBC_Google_Calendar {
                 
                 $this->events[$key]['id'] = $booking_id;
 
-                if (  ( defined( 'WP_BK_AUTO_APPROVE_WHEN_IMPORT_GCAL' ) ) && ( WP_BK_AUTO_APPROVE_WHEN_IMPORT_GCAL )  ){   // Auto  approve booking if imported
+                //if (  ( defined( 'WP_BK_AUTO_APPROVE_WHEN_IMPORT_GCAL' ) ) && ( WP_BK_AUTO_APPROVE_WHEN_IMPORT_GCAL )  ){   // Auto  approve booking if imported
+				if ( get_bk_option( 'booking_auto_approve_bookings_when_import' ) == 'On' ) {		//FixIn: 8.1.3.27
                     // Auto  approve booking,  when  imported.                                      //FixIn:7.0.1.59
                     global $wpdb;
                     if ( false === $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->prefix}bookingdates SET approved = %s WHERE booking_id IN ({$booking_id})", '1' ) ) ){                

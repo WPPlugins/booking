@@ -214,7 +214,7 @@ function wpbc_load_locale( $locale = '' ) {
 //debuge(1,$domain, false, $plugin_rel_path )	;		
             return load_plugin_textdomain( $domain, false, $plugin_rel_path ) ;
 			
-        } elseif ( file_exists( $mofile_local_short ) ) {
+        } elseif ( ( ! empty( $mofile_local_short ) ) && ( file_exists( $mofile_local_short ) ) ) {                     //FixIn: 8.1.3.13
 //debuge(2,$domain, $mofile_local_short)       ;     
 			// Direct  load of this short MO file		booking-en.mo
             return load_textdomain( $domain, $mofile_local_short ); 

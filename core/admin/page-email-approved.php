@@ -476,6 +476,7 @@ class WPBC_Emails_API_Approved extends WPBC_Emails_API  {                       
                               , 'moderatelink'
                               , 'paymentreason'
                               , 'visitorbookingediturl'
+		 					  //, 'visitorbookingslisting'             //FixIn: 8.1.3.5.1
                               , 'visitorbookingcancelurl'
                               , 'visitorbookingpayurl'
                           );
@@ -822,6 +823,7 @@ class WPBC_Settings_Page_Email_Approved extends WPBC_Page_Structure {
             $replace['content'] = '<h2>Test Email</h2><div class="payment-content-form"> <strong>Times</strong>:<span class="fieldvalue">10:00 - 12:00</span><br/> <strong>First Name</strong>:<span class="fieldvalue">John</span><br/> <strong>Last Name</strong>:<span class="fieldvalue">Smith</span><br/> <strong>Email</strong>:<span class="fieldvalue">smith@your-server.com</span><br/> <strong>Phone</strong>:<span class="fieldvalue">57835873656</span><br/> <strong>Address</strong>:<span class="fieldvalue">Baker stt, 10</span><br/> <strong>City</strong>:<span class="fieldvalue">London</span><br/> <strong>Post code</strong>:<span class="fieldvalue">243</span><br/> <strong>Country</strong>:<span class="fieldvalue">GB</span><br/> <strong>Adults</strong>:<span class="fieldvalue"> 1</span><br/> <strong>Children</strong>:<span class="fieldvalue"> 1</span><br/> <strong>Details</strong>:<br /><span class="fieldvalue"> Test data.</span> </div>';
             $replace['moderatelink'] = 'http://your-server.com/';
             $replace['visitorbookingediturl'] = 'http://your-server.com/';
+            $replace['visitorbookingslisting'] = 'http://your-server.com/';	 //FixIn: 8.1.3.5.1
             $replace['visitorbookingcancelurl'] = 'your-server.com/';
             $replace['visitorbookingpayurl'] = 'your-server.com/';
             $replace['bookinghash'] = '17854sdgfdsgdff3044786da105fe5650b29';                   
@@ -1035,6 +1037,7 @@ function wpbc__get_replace_shortcodes__email_approved( $booking_id, $bktype, $fo
                                                         //    . '">' . __('here', 'booking') . '</a>'  
                                                         );    
     $replace[ 'visitorbookingediturl' ]     = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[visitorbookingediturl]', $booking_id );
+    $replace[ 'visitorbookingslisting' ]     = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[visitorbookingslisting]', $booking_id );	//FixIn: 8.1.3.5.1
     $replace[ 'visitorbookingcancelurl' ]   = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[visitorbookingcancelurl]', $booking_id );
     $replace[ 'visitorbookingpayurl' ]      = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[visitorbookingpayurl]', $booking_id );
     $replace[ 'bookinghash' ]               = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[bookinghash]', $booking_id );
@@ -1110,8 +1113,8 @@ function wpbc_send_email_approved( $approved_id_str, $is_send_emeils, $denyreaso
 	    if ( ! empty( $res->remark ) )                                    //FixIn: 8.1.2.6
 			$replace[ 'remark' ] = $res->remark;                                    //FixIn: 7.2.1.19
 
-        // Replace shortcodes with  custom URL parameter,  like: 'visitorbookingediturl', 'visitorbookingcancelurl', 'visitorbookingpayurl' 
-        foreach ( array( 'visitorbookingediturl', 'visitorbookingcancelurl', 'visitorbookingpayurl' ) as $url_shortcode ) {                     //FixIn: 7.0.1.8
+        // Replace shortcodes with  custom URL parameter,  like: 'visitorbookingediturl', 'visitorbookingcancelurl', 'visitorbookingpayurl'
+        foreach ( array( 'visitorbookingediturl', 'visitorbookingcancelurl', 'visitorbookingpayurl' , 'visitorbookingslisting' ) as $url_shortcode ) {                     //FixIn: 7.0.1.8	//FixIn: 8.1.3.5.1
             
             // Loop to  search  if we are having several such  shortcodes in our $mail_api->fields_values['content']  (For example,  if we have several  languges ).
             $pos = 0;                                                               //FixIn: 7.0.1.52

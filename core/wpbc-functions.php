@@ -47,17 +47,180 @@ function wpbc_get_slug_format_4_option_name( $value ) {
 
 
 
+/**
+ * Check if this demo website
+ *
+ * @return bool
+ */
+function wpbc_is_this_demo() {
+
+//return false;
+
+	//FixIn: 7.2.1.17
+	if  (
+				(  ( isset( $_SERVER['SCRIPT_FILENAME'] ) ) && ( strpos( $_SERVER['SCRIPT_FILENAME'], 'wpbookingcalendar.com' ) !== false ) )
+			||  (  ( isset( $_SERVER['HTTP_HOST'] ) ) && ( strpos( $_SERVER['HTTP_HOST'], 'wpbookingcalendar.com' ) !== false )  )
+		)
+		  return true;
+		else
+		  return false;
+}
+
+
 ////////////////////////////////////////////////////////////////////////////////
 //  B o o k i n g    f u n c t i o n s        
 ////////////////////////////////////////////////////////////////////////////////
 
+//FixIn: 8.1.3.5
+/** Check, if exist booking for this hash. If exist, get Email of this booking
+ *
+ * @param string $booking_hash		- booking hash.
+ * @param string $booking_data_key	- booking field key - default 'email'.
+ *
+ * @return bool | booking data field
+ */
+function wpbc_check_hash_get_booking_details( $booking_hash, $booking_data_key = 'email' ){
 
-/**
-	 * Get Booking parameters
- * 
+	$return_val = false;
+
+	// $booking_hash = '0d55671fd055fd64423294f89d6b58e6';        	// debugging
+
+	if ( ! empty( $booking_hash ) ) {
+
+
+		$my_booking_id_type = apply_bk_filter( 'wpdev_booking_get_hash_to_id', false, $booking_hash );
+//debuge($my_booking_id_type);
+
+		if ( ! empty( $my_booking_id_type ) ) {
+
+			list( $booking_id, $resource_id ) = $my_booking_id_type;
+
+			$booking_data = wpbc_get_booking_details( $booking_id );
+//debuge('$booking_data',$booking_data);
+
+			if ( ! empty( $booking_data ) ) {
+
+				$booking_details = wpbc_get_booking_params( $booking_id, $booking_data->form, $resource_id );
+//debuge( '$booking_details', $booking_details );
+
+				if ( isset( $booking_details[ $booking_data_key ] ) ) {
+					$return_val = $booking_details[ $booking_data_key ];
+				}
+			}
+		}
+	}
+	return $return_val;
+}
+
+
+//FixIn: 8.1.3.5
+/** Get booking details
+ *
+ * @param $booking_id - int
+ *
+ * @return mixed - booking details or false if not found
+ * Example:
+ stdClass Object
+(
+	[booking_id] => 26
+	[trash] => 0
+	[sync_gid] =>
+	[is_new] => 0
+	[status] =>
+	[sort_date] => 2018-02-27 00:00:00
+	[modification_date] => 2018-02-18 12:49:30
+	[form] => text^selected_short_dates_hint3^02/27/2018 - 03/02/2018~text^days_number_hint3^4~text^cost_hint3^40.250&nbsp;&#36;~text^name3^Victoria~text^secondname3^vica~email^email3^vica@wpbookingcalendar.com~text^phone3^test booking ~select-one^visitors3^1
+	[hash] => 0d55671fd055fd64423294f89d6b58e6
+	[booking_type] => 3
+	[remark] =>
+	[cost] => 40.25
+	[pay_status] => 151895097121.16
+	[pay_request] => 0
+)
+ */
+function wpbc_get_booking_details( $booking_id ){
+
+	global $wpdb;
+
+	$slct_sql = $wpdb->prepare( "SELECT * FROM {$wpdb->prefix}booking WHERE booking_id = %d LIMIT 0,1", $booking_id );
+
+	$sql_results  = $wpdb->get_row( $slct_sql );
+
+	if ( ! empty( $sql_results ) ) {
+		return $sql_results;
+	} else
+    	return false;
+}
+
+
+/** Get Booking Details
+ *
  * @param int $booking_id - ID of booking                                       // 999
  * @param string $formdata         - booking form data content                  // select-one^rangetime4^10:00 - 12:00~text^name4^Jo~text^secondname4^Smith~email^email4^smith@wpbookingcalendar.com~...
  * @param int $booking_resource_id - booking resource type                      // 4
+ *
+ * @return array
+ * Example:
+  Array
+        (
+            [booking_id] => 26
+            [id] => 26
+            [days_input_format] => 01.03.2018,02.03.2018,27.02.2018,28.02.2018
+            [days_only_sql] => 2018-02-27,2018-02-28,2018-03-01,2018-03-02
+            [dates_sql] => 2018-02-27 00:00:00, 2018-02-28 00:00:00, 2018-03-01 00:00:00, 2018-03-02 00:00:00
+            [check_in_date_sql] => 2018-02-27 00:00:00
+            [check_out_date_sql] =>  2018-03-02 00:00:00
+            [dates] => 02/27/2018 - 03/02/2018
+            [check_in_date] => 02/27/2018
+            [check_out_date] => 03/02/2018
+            [check_out_plus1day] => 03/03/2018
+            [dates_count] => 4
+            [days_count] => 4
+            [nights_count] => 3
+            [check_in_date_hint] => 02/27/2018
+            [check_out_date_hint] => 03/02/2018
+            [start_time_hint] => 00:00
+            [end_time_hint] => 00:00
+            [selected_dates_hint] => 02/27/2018, 02/28/2018, 03/01/2018, 03/02/2018
+            [selected_timedates_hint] => 02/27/2018, 02/28/2018, 03/01/2018, 03/02/2018
+            [selected_short_dates_hint] => 02/27/2018 - 03/02/2018
+            [selected_short_timedates_hint] => 02/27/2018 - 03/02/2018
+            [days_number_hint] => 4
+            [nights_number_hint] => 3
+            [siteurl] => http://beta
+            [resource_title] => Apartment A
+            [bookingtype] => Apartment A
+            [remote_ip] => 127.0.0.1
+            [user_agent] => Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:58.0) Gecko/20100101 Firefox/58.0
+            [request_url] => http://beta/wp-admin/post.php?post=1473&action=edit
+            [current_date] => 02/18/2018
+            [current_time] => 14:11
+            [cost_hint] => 40.250 $
+            [name] => Victoria
+            [secondname] => vica
+            [email] => vica@wpbookingcalendar.com
+            [phone] => test booking
+            [visitors] => 1
+            [booking_resource_id] => 3
+            [resource_id] => 3
+            [type_id] => 3
+            [type] => 3
+            [resource] => 3
+		 	[content] => '........'
+ 			[moderatelink] => http://beta/wp-admin/admin.php?page=wpbc&view_mode=vm_listing&tab=actions&wh_booking_id=26
+            [visitorbookingediturl] => http://beta/?booking_hash=0d55671fd055fd64423294f89d6b58e6
+            [visitorbookingcancelurl] => http://beta/?booking_hash=0d55671fd055fd64423294f89d6b58e6&booking_cancel=1
+            [visitorbookingpayurl] => http://beta/?booking_hash=0d55671fd055fd64423294f89d6b58e6&booking_pay=1
+            [bookinghash] => 0d55671fd055fd64423294f89d6b58e6
+            [db_cost] => 40.25
+            [db_cost_hint] => 40.250 $
+            [modification_date] =>  2018-02-18 12:49:30
+            [modification_year] => 2018
+            [modification_month] => 02
+            [modification_day] => 18
+            [modification_hour] => 12
+            [modification_minutes] => 49
+            [modification_seconds] => 30
  */
 function wpbc_get_booking_params( $booking_id, $formdata, $booking_resource_id = 1 ) { 
     
@@ -205,6 +368,7 @@ $replace['selected_short_dates_hint']     = wpbc_get_dates_short_format( $sql_da
                                                         //    . '">' . __('here', 'booking') . '</a>'  
                                                         );    
     $replace[ 'visitorbookingediturl' ]     = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[visitorbookingediturl]', $booking_id );
+    $replace[ 'visitorbookingslisting' ]     = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[visitorbookingslisting]', $booking_id );	//FixIn: 8.1.3.5.1
     $replace[ 'visitorbookingcancelurl' ]   = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[visitorbookingcancelurl]', $booking_id );
     $replace[ 'visitorbookingpayurl' ]      = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[visitorbookingpayurl]', $booking_id );
     $replace[ 'bookinghash' ]               = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[bookinghash]', $booking_id );
@@ -352,12 +516,12 @@ function wpbc_replace_booking_shortcodes( $subject, $replace_array , $replace_un
     
     /**
 	 * Get absolute URL to  relative plugin path.
-     *  Depend from the WP_BK_MIN contant can  be load minified version of file,  if its exist
+     *  Possibly to load minified version of file,  if its exist
      * @param string $path    - path
      * @return string
      */
     function wpbc_plugin_url( $path ) {
-        
+        /*
         if ( ( defined( 'WP_BK_MIN' ) ) && ( WP_BK_MIN ) ){
             $path_min = $path;
             if ( substr( $path_min , -3 ) === '.js' ) {
@@ -369,6 +533,7 @@ function wpbc_replace_booking_shortcodes( $subject, $replace_array , $replace_un
             if (  file_exists( trailingslashit( WPBC_PLUGIN_DIR ) . ltrim( $path_min, '/\\' ) )  )  // check if this file exist
                 return trailingslashit( WPBC_PLUGIN_URL ) . ltrim( $path_min, '/\\' );
         }
+        */
         return trailingslashit( WPBC_PLUGIN_URL ) . ltrim( $path, '/\\' );
     }
    
@@ -763,18 +928,8 @@ $is_old = false;
                     if ( ( $my_booking_form_name != 'standard' ) && ( ! empty( $my_booking_form_name ) ) )
                         $booking_form_show = apply_bk_filter( 'wpdev_get_booking_form_content', $booking_form_show, $my_booking_form_name );
 
-                    //MU :: if resource of "Regular User" - then  GET STANDARD user form ( if WP_BK_CUSTOM_FORMS_FOR_REGULAR_USERS == false )
-                    if ( class_exists('wpdev_bk_multiuser') ) {
-
-                        $booking_resource_user_id = apply_bk_filter('get_user_of_this_bk_resource', false, $bktype );
-
-                        $is_booking_resource_user_super_admin = apply_bk_filter('is_user_super_admin',  $booking_resource_user_id );
-
-                        if (  ( ! $is_booking_resource_user_super_admin ) && ( ! WP_BK_CUSTOM_FORMS_FOR_REGULAR_USERS )  ){
-
-                            $booking_form_show = get_user_option( 'booking_form_show', $booking_resource_user_id );                   // Get Form of Regular User
-                        }   
-                    }                    
+                    //MU :: if resource of "Regular User" - then  GET STANDARD user form ( if ( get_bk_option( 'booking_is_custom_forms_for_regular_users' ) !== 'On' ) )
+					$booking_form_show = apply_bk_filter( 'wpbc_multiuser_get_booking_form_show_of_regular_user',  $booking_form_show, $bktype, $my_booking_form_name );	//FixIn: 8.1.3.19
                 }                
             }
                 
@@ -939,7 +1094,7 @@ $is_old = false;
         $booking_forms[] = array( 'name' => 'standard', 'form' => get_bk_option( 'booking_form' ), 'content' => get_bk_option( 'booking_form_show' ) );
 
         $is_can = apply_bk_filter('multiuser_is_user_can_be_here', true, 'only_super_admin');
-        if ( ($is_can) || (WP_BK_CUSTOM_FORMS_FOR_REGULAR_USERS) ) {    
+        if ( ( $is_can ) || ( get_bk_option( 'booking_is_custom_forms_for_regular_users' ) === 'On' ) ) {
             $booking_forms_extended = get_bk_option( 'booking_forms_extended');
             if ($booking_forms_extended !== false) {
                 if ( is_serialized( $booking_forms_extended ) ) {
@@ -1253,7 +1408,7 @@ $is_old = false;
             if ( empty( $booking_form )  )  
                 $booking_form  = get_bk_option( 'booking_form' );
             
-            $types = 'select[*]?|checkbox[*]?|radio';
+            $types = 'select[*]?|checkbox[*]?|radio[*]?';                                                                //FixIn: 8.1.3.7
             $regex = '%\[\s*(' . $types . ')(\s+[a-zA-Z][0-9a-zA-Z:._-]*)([-0-9a-zA-Z:#_/|\s]*)?((?:\s*(?:"[^"]*"|\'[^\']*\'))*)?\s*\]%';
             
             $fields_count = preg_match_all($regex, $booking_form, $fields_matches) ;
@@ -1617,25 +1772,6 @@ $is_old = false;
                 die();
             }
         }
-    }
-
-
-    
-    /**
-	 * Check if this demo website
-     * 
-     * @return bool
-     */
-    function wpbc_is_this_demo() {
-//return ! true;     //TODO: comment it. 2016-09-27    // Replaced!   
-		//FixIn: 7.2.1.17
-        if  (     
-                    (  ( isset( $_SERVER['SCRIPT_FILENAME'] ) ) && ( strpos( $_SERVER['SCRIPT_FILENAME'], 'wpbookingcalendar.com' ) !== false ) )
-                ||  (  ( isset( $_SERVER['HTTP_HOST'] ) ) && ( strpos( $_SERVER['HTTP_HOST'], 'wpbookingcalendar.com' ) !== false )  )
-            )
-              return true;
-            else
-              return false;
     }
 
 
@@ -2437,6 +2573,23 @@ function wpbc_redirect( $url ) {
 }
 
 
+/** Check  if user defined to  not show up_news section.
+ *
+ */
+function wpbc_is_show_up_news(){                                                                                        //FixIn: 8.1.3.9
+
+	$wpdev_copyright_adminpanel  = get_bk_option( 'booking_wpdev_copyright_adminpanel' );             // check
+	if ( 	( $wpdev_copyright_adminpanel === 'Off' )
+		 && ( ! wpbc_is_this_demo() )
+		 && ( class_exists('wpdev_bk_personal') )
+	) {
+		return false;
+	} else {
+		return true;
+	}
+}
+
+
 /**
 	 * Show Welcome Panel with  links
  * 
@@ -2597,6 +2750,48 @@ function wpbc_welcome_panel() {
             wpbc_welcome_panel_content();
         
     ?>  </div> </div> <?php
+}
+
+//FixIn: 8.1.3.10
+/** Show dismiss close button  for specific HTML section
+ *
+ * @param  string $element_html_id   - ID of HTML selection  to  dismiss
+ * @param  array  $params			 - array( 'title' => 'Dismiss', 'is_apply_in_demo' => false ) )
+ *
+ * @return bool
+ */
+function wpbc_is_dismissed( $element_html_id, $params = array() ){
+
+    $defaults = array(
+						  'title' => '&times;'
+						, 'hint' => __( 'Dismiss' ,'booking')
+						, 'is_apply_in_demo' => ! wpbc_is_this_demo()
+						, 'class' => ''									// CSS class of  close X element
+						, 'css' => ''									// Style class of  close X element
+				);
+    $params = wp_parse_args( $params, $defaults );
+
+
+    $params['css'] = 'text-decoration: none;font-weight: 600;float:right;' . $params['css'];							// Append CSS instead of replace it
+
+	if ( ( class_exists( 'WPBC_Dismiss' )) && ( $params[ 'is_apply_in_demo' ] ) ) {
+
+		global $wpbc_Dismiss;
+
+		$is_panel_visible = $wpbc_Dismiss->render(
+													array(
+															  'id' => $element_html_id
+															, 'title' => $params['title']
+															, 'hint' => $params['hint']
+															, 'class' => $params['class']
+															, 'css' => $params['css']
+													)
+											 );
+	} else {
+		$is_panel_visible = false;
+	}
+
+	return $is_panel_visible;
 }
 
 
@@ -2802,14 +2997,26 @@ function wpbc_system_info() {
     if ( wpbc_is_this_demo() ) return;
         
     if ( current_user_can( 'activate_plugins' ) ) {                                // Only for Administrator or Super admin. More here: https://codex.wordpress.org/Roles_and_Capabilities
-       
+
+		// Link: http://server.com/wp-admin/admin.php?page=wpbc-settings&system_info=show&pot=1#wpbc_general_settings_system_info_metabox
         if ( ( isset( $_GET['pot'] ) ) && ( $_GET['pot'] == '1' ) ) {
             
             wpbc_pot_to_php();
             
             return;
         }
-        
+
+        // Link: http://server.com/wp-admin/admin.php?page=wpbc-settings&system_info=show&reset=custom_forms#wpbc_general_settings_system_info_metabox
+        if ( ( isset( $_GET['reset'] ) ) && ( $_GET['reset'] == 'custom_forms' ) ) {                                    //FixIn: 8.1.3.21
+
+        	// Reset Custom Booking Forms to  NONE
+			update_bk_option( 'booking_forms_extended' , serialize( array() ) );
+
+			wpbc_show_message_in_settings( '<strong>Custom  forms</strong> have been reseted!' , 'info' );
+            return;
+        }
+
+
         global $wpdb, $wp_version;
         
         $all_plugins = get_plugins();

@@ -486,9 +486,11 @@ abstract class WPBC_Emails_API extends WPBC_Settings_API  {
         
         $is_send_email = apply_filters( 'wpbc_email_api_is_allow_send', $is_send_email, $this->id, $this->fields_values );
         
-        if ( $is_send_email )
-            $return  = wp_mail( $to, $subject, $message, $headers, $attachments );
-        
+        if ( $is_send_email ) {
+        	$to = apply_filters( 'wpbc_email_api_send_field_to', $to );                                                 //FixIn: 8.1.3.1
+	        $return = wp_mail( $to, $subject, $message, $headers, $attachments );
+        }
+
         $this->sending = false;
 
         // Send Copy to admin email
@@ -553,8 +555,10 @@ if ( ! empty( $this->fields_values['to'] ) ) {
 
             $is_send_email = apply_filters( 'wpbc_email_api_is_allow_send_copy', $is_send_email, $this->id, $this->fields_values );
             
-            if ( $is_send_email )            
-                $return_copy = wp_mail( $to, $subject, $message, $headers, $attachments );
+            if ( $is_send_email ) {
+            	$to = apply_filters( 'wpbc_email_api_send_copy_field_to', $to );                                        //FixIn: 8.1.3.1
+	            $return_copy = wp_mail( $to, $subject, $message, $headers, $attachments );
+            }
             
             $this->sending = false;
         }

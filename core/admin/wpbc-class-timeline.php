@@ -43,7 +43,13 @@ class WPBC_Timeline {
         $this->current_user_id = 0;
         
         $this->is_frontend = false;
-        
+
+	    //FixIn: 8.1.3.31
+        $calendar_overview_start_time = get_bk_option( 'booking_calendar_overview_start_time' );
+        $calendar_overview_end_time   = get_bk_option( 'booking_calendar_overview_end_time' );
+		$hours_limit = ( empty( $calendar_overview_start_time ) ? '0' : $calendar_overview_start_time )
+					   . ','
+                       . ( empty( $calendar_overview_end_time ) ? '24' : $calendar_overview_end_time );
         $this->request_args = array(                                     
                                       'wh_booking_type' => '1'            
                                     , 'is_matrix' => false
@@ -52,8 +58,10 @@ class WPBC_Timeline {
                                     , 'scroll_day' => 0
                                     , 'scroll_month' => 0
                                     , 'wh_trash' => ''    
-                                    , 'limit_hours' => WP_BK_TIMILINE_LIMIT_HOURS       // '0,24'      //FixIn: 7.0.1.14  if ( ! ( ( $tt >= $start_hour_for_1day_view ) && ( $tt <= $end_hour_for_1day_view ) ) ) continue;
+                                    , 'limit_hours' => $hours_limit        									// '0,24'      //FixIn: 7.0.1.14  if ( ! ( ( $tt >= $start_hour_for_1day_view ) && ( $tt <= $end_hour_for_1day_view ) ) ) continue;
                                     , 'only_booked_resources' => ( isset( $_REQUEST['only_booked_resources'] ) ) ? 1 : 0              //FixIn: 7.0.1.51
+                                    , 'booking_hash' => ( isset( $_REQUEST['booking_hash'] ) ) ? $_REQUEST['booking_hash'] : ''              //FixIn: 8.1.3.5
+
         ); 
         
         $this->timeline_titles = array( 
@@ -111,19 +119,19 @@ class WPBC_Timeline {
                                 );        
      */
     public function client_init( $attr ) {
-        
+
         $this->is_frontend = true;
-        
+
         //FixIn:7.0.1.50
         if ( isset( $attr['options'] ) ) {
-            
+
             $bk_otions = $attr['options'];
             $custom_params = array();
             if (! empty($bk_otions)) {
                 $param ='\s*([^\s]+)=[\'"]{1}([^\'"]+)[\'"]{1}\s*';      // Find all possible options
                 $pattern_to_search='%\s*{([^\s]+)' . $param .'}\s*[,]?\s*%';
                 preg_match_all($pattern_to_search, $bk_otions, $matches, PREG_SET_ORDER);
-                //debuge($matches);  
+                //debuge($matches);
                 /**
 	 * [bookingtimeline  ... options='{resource_link 3="http://beta/resource-apartment3-id3/"},{resource_link 4="http://beta/resource-3-id4/"}' ... ]
                     [0] => {resource_link 3="http://beta/resource-apartment3-id3/"},
@@ -132,27 +140,27 @@ class WPBC_Timeline {
                     [3] => http://beta/resource-apartment3-id3/                 // Value
                  */
                 foreach ( $matches as $matche_value ) {
-                    
+
                     if ( ! isset( $this->options[ $matche_value[1] ] ) ) {
                         $this->options[ $matche_value[1] ] = array();
                     }
                     $this->options[ $matche_value[1] ][ $matche_value[2] ] = $matche_value[3];
                 }
-            }            
+            }
 
 //debuge($this->options);
         }
         //FixIn:7.0.1.50
-        
-        
+
+
         //Ovverride some parameters
         if ( isset( $attr['type'] ) ) {
             $attr['wh_booking_type'] = $attr['type'];                           //Instead of 'wh_booking_type' paramter  in shortcode is used 'type' parameter
         }
-        
+
         // Get paramaters from shortcode paramaters
         $this->define_request_view_params_from_params( $attr );
-        
+
         if ( ! $this->request_args['is_matrix'] )
             $this->timeline_titles['header_column1'] = '';
 
@@ -161,6 +169,35 @@ class WPBC_Timeline {
 
         // Get clean parameters to  request booking data
         $args = $this->wpbc_get_clean_paramas_from_request_for_timeline();
+
+
+		//FixIn: 8.1.3.5
+		/**	Client - Page first load
+		 *
+		 * If provided valid request_args['booking_hash']
+		 *		- Firstly  defined in constructor in $_REQUEST['booking_hash']
+		 * 		- or overwrited in 		define_request_view_params_from_params		from  parameters in shortcode 'booking_hash'
+		 * then check, if exist booking for this hash.
+		 * If exist, get Email of this booking,  and
+		 * filter getting all  other bookings by email keyword.
+		 * Addtionly set param ['only_booked_resources'] for showing only booking resources with  exist bookings.
+		 */
+		if ( isset( $this->request_args['booking_hash'] ) ) {
+
+			// Get booking details by HASH,  and then  return Email (or other data of booking,  or false if error
+			$booking_details_email = wpbc_check_hash_get_booking_details( $this->request_args['booking_hash'] , 'email' );
+
+			if ( ! empty( $booking_details_email ) ) {
+
+				// Do  not show booking resources with  no bookings
+				$this->request_args['only_booked_resources'] = 1;
+
+				//Set keyword for showing bookings ony  relative to this email
+				$args['wh_keyword'] = $booking_details_email;															// 'jo@wpbookingcalendar.com';
+			}
+		}
+		//FixIn: 8.1.3.5 	-	End
+
 
         // Get booking data
         $bk_listing = wpbc_get_bookings_objects( $args );   
@@ -182,8 +219,9 @@ class WPBC_Timeline {
 
         return $this->html_client_id;
     }
-    
-    
+
+
+
     /**
 	 * Init parameters after Ajax Navigation actions
      * 
@@ -191,29 +229,29 @@ class WPBC_Timeline {
      * @return string html_client_id - exist  from input parameters
      */
     public function ajax_init( $attr ) {
-        
+
         $this->is_frontend = (bool) $attr['is_frontend'];;
-        
+
         //Ovverride some parameters
         if ( isset( $attr['type'] ) ) {
             $attr['wh_booking_type'] = $attr['type'];                           //Instead of 'wh_booking_type' paramter  in shortcode is used 'type' parameter
         }
-        
+
         // Get paramaters from shortcode paramaters
         $this->define_request_view_params_from_params( $attr );
-        
-                
-        if ( ! $this->request_args['is_matrix'] ) {  
+
+
+        if ( ! $this->request_args['is_matrix'] ) {
 
             switch ( $this->request_args['view_days_num'] ) {
                 case '90':
-                case '30':    
+                case '30':
                     if ( isset( $this->request_args['scroll_day'] ) ) $scroll_day = intval( $this->request_args['scroll_day'] );
                     else                                              $scroll_day = 0;
-                    
-                    if ( $attr['nav_step'] == '-1' )    $this->request_args['scroll_day'] = intval( $scroll_day - 7 );                    
+
+                    if ( $attr['nav_step'] == '-1' )    $this->request_args['scroll_day'] = intval( $scroll_day - 7 );
                     if ( $attr['nav_step'] == '1' )     $this->request_args['scroll_day'] = intval( $scroll_day + 7 );
-                    
+
                     /*
                     $scroll_params = array( '&scroll_day='.intval($scroll_day-4*7),
                                             '&scroll_day='.intval($scroll_day-7),
@@ -229,8 +267,8 @@ class WPBC_Timeline {
                 default:  // 365
                     if ( !isset( $this->request_args['scroll_month'] ) )    $this->request_args['scroll_month'] = 0;
                     $scroll_month = intval( $this->request_args['scroll_month'] );
-                    
-                    if ( $attr['nav_step'] == '-1' )    $this->request_args['scroll_month'] = intval( $scroll_month - 1 );                    
+
+                    if ( $attr['nav_step'] == '-1' )    $this->request_args['scroll_month'] = intval( $scroll_month - 1 );
                     if ( $attr['nav_step'] == '1' )     $this->request_args['scroll_month'] = intval( $scroll_month + 1 );
                     /*
                     $scroll_params = array( '&scroll_month='.intval($scroll_month-3),
@@ -251,8 +289,8 @@ class WPBC_Timeline {
                 case '1': //Day
                     if ( isset( $this->request_args['scroll_day'] ) )   $scroll_day = intval( $this->request_args['scroll_day'] );
                     else                                                $scroll_day = 0;
-                    
-                    if ( $attr['nav_step'] == '-1' )    $this->request_args['scroll_day'] = intval( $scroll_day - 1 );                    
+
+                    if ( $attr['nav_step'] == '-1' )    $this->request_args['scroll_day'] = intval( $scroll_day - 1 );
                     if ( $attr['nav_step'] == '1' )     $this->request_args['scroll_day'] = intval( $scroll_day + 1 );
                     /*
                     $scroll_params = array( '&scroll_day='.intval($scroll_day-7),
@@ -268,11 +306,11 @@ class WPBC_Timeline {
                     break;
 
                 case '7': //Week
-                    
+
                     if ( isset( $this->request_args['scroll_day'] ) )   $scroll_day = intval( $this->request_args['scroll_day'] );
                     else                                                $scroll_day = 0;
-                    
-                    if ( $attr['nav_step'] == '-1' )    $this->request_args['scroll_day'] = intval( $scroll_day - 7 );                    
+
+                    if ( $attr['nav_step'] == '-1' )    $this->request_args['scroll_day'] = intval( $scroll_day - 7 );
                     if ( $attr['nav_step'] == '1' )     $this->request_args['scroll_day'] = intval( $scroll_day + 7 );
                     /*
                     $scroll_params = array( '&scroll_day='.intval($scroll_day-4*7),
@@ -288,13 +326,13 @@ class WPBC_Timeline {
                     break;
 
                 case '30':
-                case '60':    
+                case '60':
                 case '90': //3 months
-                                     
+
                     if ( !isset( $this->request_args['scroll_month'] ) )    $this->request_args['scroll_month'] = 0;
                     $scroll_month = intval( $this->request_args['scroll_month'] );
-                    
-                    if ( $attr['nav_step'] == '-1' )    $this->request_args['scroll_month'] = intval( $scroll_month - 1 );                    
+
+                    if ( $attr['nav_step'] == '-1' )    $this->request_args['scroll_month'] = intval( $scroll_month - 1 );
                     if ( $attr['nav_step'] == '1' )     $this->request_args['scroll_month'] = intval( $scroll_month + 1 );
                     /*
                     $scroll_params = array( '&scroll_month='.intval($scroll_month-3),
@@ -312,8 +350,8 @@ class WPBC_Timeline {
                 default:  // 30, 60, 90...
                     if ( !isset( $this->request_args['scroll_month'] ) )    $this->request_args['scroll_month'] = 0;
                     $scroll_month = intval( $this->request_args['scroll_month'] );
-                    
-                    if ( $attr['nav_step'] == '-1' )    $this->request_args['scroll_month'] = intval( $scroll_month - 1 );                    
+
+                    if ( $attr['nav_step'] == '-1' )    $this->request_args['scroll_month'] = intval( $scroll_month - 1 );
                     if ( $attr['nav_step'] == '1' )     $this->request_args['scroll_month'] = intval( $scroll_month + 1 );
                     /*
                     $scroll_params = array( '&scroll_month='.intval($scroll_month-3),
@@ -328,9 +366,9 @@ class WPBC_Timeline {
                                              __('Next 3 months' ,'booking') );
                      */
                     break;
-            }                
+            }
         }
-        
+
                 // Titles
                 if ( ! $this->request_args['is_matrix'] )
                     $this->timeline_titles['header_column1'] = '';
@@ -338,13 +376,38 @@ class WPBC_Timeline {
                 //Override any possible titles from shortcode paramaters
                 $this->timeline_titles = wp_parse_args( $attr, $this->timeline_titles );
 
-                
+
         // Get clean parameters to  request booking data
         $args = $this->wpbc_get_clean_paramas_from_request_for_timeline();
 
+
+		//FixIn: 8.1.3.5
+	    /**
+	     * If provided valid ['booking_hash'] in timeline_obj in JavaScript param during Ajax request,
+	     * then check, if exist booking for this hash. If exist, get Email of this booking,  and
+	     * filter getting all  other bookings by email keyword.
+		 * Addtionly set param ['only_booked_resources'] for showing only booking resources with  exist bookings
+	     */
+		if ( isset( $attr['booking_hash'] ) ) {
+
+			// Get booking details by HASH,  and then  return Email (or other data of booking,  or false if error
+			$booking_details_email = wpbc_check_hash_get_booking_details( $attr['booking_hash'] , 'email' );
+
+			if ( ! empty( $booking_details_email ) ) {
+
+				// Do  not show booking resources with  no bookings
+				$this->request_args['only_booked_resources'] = 1;
+
+				//Set keyword for showing bookings ony  relative to this email
+				$args['wh_keyword'] = $booking_details_email;															// 'jo@wpbookingcalendar.com';
+			}
+		}
+		//FixIn: 8.1.3.5 	-	End
+
+
         // Get booking data
         $bk_listing = wpbc_get_bookings_objects( $args );   
-		
+
         $this->bookings = $bk_listing['bookings'];
         $this->booking_types = $bk_listing['resources'];
 
@@ -411,6 +474,7 @@ class WPBC_Timeline {
                                       , 'limit_hours': "<?php           echo esc_js( $this->request_args['limit_hours'] ); ?>"                //FixIn: 7.0.1.14
                                       , 'only_booked_resources': "<?php echo esc_js( $this->request_args['only_booked_resources'] ); ?>"      //FixIn: 7.0.1.51
 									  , 'options': '<?php echo  maybe_serialize( $this->options ) ; ?>'			//FixIn: 7.2.1.14
+				  				      , 'booking_hash': "<?php          echo esc_js( $this->request_args['booking_hash'] ); ?>"				//FixIn: 8.1.3.5
                                     };
         </script>
         <div class="wpbc_tl_nav">
@@ -682,6 +746,7 @@ class WPBC_Timeline {
         if ( isset( $param['wh_trash'] ) )           $this->request_args['wh_trash'] = $param['wh_trash'];
         if ( isset( $param['limit_hours'] ) )        $this->request_args['limit_hours'] = $param['limit_hours'];                                //FixIn: 7.0.1.14
         if ( isset( $param['only_booked_resources'] ) )  $this->request_args['only_booked_resources'] = $param['only_booked_resources'];        //FixIn: 7.0.1.14
+        if ( isset( $param['booking_hash'] ) )  	 $this->request_args['booking_hash'] = $param['booking_hash'];        						//FixIn: 8.1.3.5
 		if ( ( empty( $this->options ) ) && ( isset( $param['options'] ) )  ) {
 			$this->options = maybe_unserialize( wp_unslash( $param['options'] ) );        //FixIn: 7.2.1.14
         }
@@ -1187,9 +1252,17 @@ class WPBC_Timeline {
                                        $style_width = 'width:' . floatval( floor( round( 100 / $limit_hours , 2 ) * 10 ) / 10 - 0.2 ) . '%;';
                                        echo $style_width;
                                     }
-                                    ?>" ><?php 
-                                                echo ( ( $view_days_num < 31 ) ? ( ( ($tt*$tm) < 10?'0':'') . ($tt*$tm) . '<sup>:00</sup>' ) : '' ); ?>
-                                    </div><?php                                 
+                                    ?>" ><?php
+
+	                                //FixIn: 8.1.3.34
+									$bc_time_format = get_bk_option( 'booking_time_format');
+									if( ! empty( $bc_time_format ) ){                            //FixIn: 8.2.1.2
+										$time_show = date_i18n( str_replace( ':i', '', get_bk_option( 'booking_time_format' ) ), mktime( $tt * $tm , 0, 0 ) );
+										echo ( $view_days_num < 31 ) ? $time_show : '';
+									} else {
+										echo ( ( $view_days_num < 31 ) ? ( ( ($tt*$tm) < 10?'0':'') . ($tt*$tm) . '<sup>:00</sup>' ) : '' );
+									}
+                                    ?></div><?php
                                 }
                                 
                       ?></div><?php        
@@ -1445,11 +1518,9 @@ class WPBC_Timeline {
 
                                 // Show the circle with  bk ID(s) in a day
                                 if ( ! empty($title_in_day ) ) {
-                                    
-                                    $is_show_popover_in_timeline = true;
-                                    if ( $this->is_frontend )
-                                        $is_show_popover_in_timeline  =  ( get_bk_option( 'booking_is_show_popover_in_timeline_front_end' ) == 'On' ) ? true : false ;
-                              
+
+                                    $is_show_popover_in_timeline  = wpbc_is_show_popover_in_timeline( $this->is_frontend, $this->request_args['booking_hash'] );    	//FixIn: 8.1.3.5
+
                                     if ( $is_show_popover_in_timeline )
                                         echo '<a                                        
                                                     href="javascript:void(0)" 
@@ -1556,10 +1627,8 @@ class WPBC_Timeline {
                                         // Show the circle with  bk ID(s) in a day
                                         if ( ! empty($title_in_day ) ) {
                                             
-                                            $is_show_popover_in_timeline = true;
-                                            if ( $this->is_frontend )
-                                                $is_show_popover_in_timeline  =  ( get_bk_option( 'booking_is_show_popover_in_timeline_front_end' ) == 'On' ) ? true : false ;
-                                            
+											$is_show_popover_in_timeline  = wpbc_is_show_popover_in_timeline( $this->is_frontend, $this->request_args['booking_hash'] );    	//FixIn: 8.1.3.5
+
                                             if ( $is_show_popover_in_timeline )
                                                 $my_bkid_title = '<a  
                                                                     href="javascript:void(0)" 
@@ -2020,7 +2089,7 @@ class WPBC_Timeline {
     ////////////////////////////////////////////////////////////////////////////
     // T O O L T I P 
     ////////////////////////////////////////////////////////////////////////////
-    
+
     /**
 	 * Get Booking Date for PopOver and inday cell text.
      * 
@@ -2038,11 +2107,9 @@ class WPBC_Timeline {
 		if ( isset( $bookings[ $bk_id ] ) ) {
 			$bookings[ $bk_id ]->form_show = str_replace( "&amp;", '&', $bookings[ $bk_id ]->form_show );				//FixIn:7.1.2.12
 		}
-		
-        $is_show_popover_in_timeline = true;
-        if ( $this->is_frontend )
-            $is_show_popover_in_timeline  =  ( get_bk_option( 'booking_is_show_popover_in_timeline_front_end' ) == 'On' ) ? true : false ;
-        
+
+		$is_show_popover_in_timeline  = wpbc_is_show_popover_in_timeline( $this->is_frontend, $this->request_args['booking_hash'] );    	//FixIn: 8.1.3.5
+
         if ( count( $bookings[$bk_id]->dates ) > 0 )
              $is_approved = $bookings[$bk_id]->dates[0]->approved;
         else $is_approved = 0;
@@ -2129,6 +2196,28 @@ class WPBC_Timeline {
             
             
         }
+
+        else if ( ( $this->is_frontend ) && ( ! empty( $this->request_args['booking_hash'] ) ) ) {							//FixIn: 8.1.3.5
+        	// Valid or not valid hasg  we was checked at begining of function.
+
+            //Edit
+            if ( class_exists( 'wpdev_bk_personal' ) ) {
+
+				// $edit_booking_url_admin = wpbc_get_bookings_url( true, false ).'&wh_booking_id='.$bk_id.'&view_mode=vm_listing&tab=actions';
+				// $trash_booking_url_admin = wpbc_get_bookings_url( true, false ).'&wh_booking_id='.$bk_id.'&view_mode=vm_listing&tab=actions';
+
+				if ( ! $is_approved ) {
+					$visitorbookingediturl   = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[visitorbookingediturl]', $bk_id );
+					$visitorbookingcancelurl = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[visitorbookingcancelurl]', $bk_id );
+					$visitorbookingpayurl    = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[visitorbookingpayurl]', $bk_id );
+
+					$header_title .= '<a class=\'btn btn-default wpbc_btn_in_timeline\' title=\''. esc_js( __( 'Edit', 'booking' ) ).'\' href=\'' . $visitorbookingediturl . '\' ><i class=\'glyphicon glyphicon-edit\'></i></a>';
+					$header_title .= '<a class=\'btn btn-default wpbc_btn_in_timeline\' title=\''. esc_js( __( 'Decline', 'booking' ) ).'\'  href=\'' . $visitorbookingcancelurl . '\' ><i class=\'glyphicon glyphicon-trash\'></i></a>';
+					$header_title .= '<a class=\'btn btn-default wpbc_btn_in_timeline\' title=\''. esc_js( __( 'Pay', 'booking' ) ).'\'  href=\'' . $visitorbookingpayurl . '\' ><i class=\'glyphicon glyphicon-credit-card\'></i></a>';
+				}
+            }
+        }
+
         $header_title .= '</div>';
         
         
@@ -2187,7 +2276,7 @@ class WPBC_Timeline {
             }
         $content_text .= '</div>';          
         
-        if ( class_exists( 'wpdev_bk_biz_s' ) ) {
+        if ( ( class_exists( 'wpdev_bk_biz_s' ) ) ) {	//&& ( ! $this->is_frontend )  ){
             
             // Cost    
             $booking_cost = wpbc_get_cost_with_currency_for_user( $bookings[$bk_id]->cost, $bookings[$bk_id]->booking_type );
@@ -2277,10 +2366,8 @@ function wpbc_ajax_timeline() {
     //echo '<div class="wpbc_timeline_ajax_replace">';                          // Replace content of this container
         $timeline->show_timeline();
 
-        
-        $is_show_popover_in_timeline = true;
-        if ( $attr['is_frontend'] == '1' ) 
-            $is_show_popover_in_timeline  =  ( get_bk_option( 'booking_is_show_popover_in_timeline_front_end' ) == 'On' ) ? true : false ;
+
+        $is_show_popover_in_timeline  = wpbc_is_show_popover_in_timeline( $attr['is_frontend'], $attr['booking_hash'] );    	//FixIn: 8.1.3.5
 
         if ( $is_show_popover_in_timeline ) {                                   // Update New Popovers
             
@@ -2308,3 +2395,40 @@ function wpbc_ajax_timeline() {
     echo  $timeline_results ;    
 }
 add_bk_action('wpbc_ajax_timeline', 'wpbc_ajax_timeline');
+
+
+
+/** Check if we are showing booking details or not
+ *  Admin panel - always show
+ *  Timeline - show if activated setting option
+ *  Customer listing - show always,  if valid hash.
+ *
+ * @param $is_frontend
+ * @param $booking_hash
+ *
+ * @return bool
+ */
+function wpbc_is_show_popover_in_timeline( $is_frontend, $booking_hash ){
+
+	// Default for admin
+	$is_show_popover_in_timeline = true;
+
+	// For client Timeline
+	if ( $is_frontend )
+		$is_show_popover_in_timeline  =  ( get_bk_option( 'booking_is_show_popover_in_timeline_front_end' ) == 'On' ) ? true : false ;
+
+	// For customer booking listing with  ability to  edit
+	//FixIn: 8.1.3.5
+	if ( ( $is_frontend ) && ( ! empty( $booking_hash ) ) ) {
+
+		//In case if we have valid valid hash  then  show booking details
+		$my_booking_id_type = apply_bk_filter( 'wpdev_booking_get_hash_to_id', false, $booking_hash );
+
+		if ( ! empty( $my_booking_id_type ) ) {
+			$is_show_popover_in_timeline = true;
+		} else {
+			$is_show_popover_in_timeline = false;
+		}
+	}
+	return $is_show_popover_in_timeline;
+}
