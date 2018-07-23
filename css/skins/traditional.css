@@ -196,7 +196,30 @@ td.timespartly.check_in_time.check_out_time.check_out_time_date_approved.check_i
 td.timespartly.check_in_time.check_out_time.check_in_time_date_approved.check_out_time_date2approve span, 
 td.timespartly.check_in_time.check_out_time.check_out_time_date_approved.check_in_time_date2approve span, 
 td.timespartly.check_in_time.check_out_time.check_in_time_date2approve.check_out_time_date_approved span, 
-td.timespartly.check_in_time.check_out_time.check_out_time_date2approve.check_in_time_date_approved span {    
+td.timespartly.check_in_time.check_out_time.check_out_time_date2approve.check_in_time_date_approved span {
     font-weight: 600;
     text-shadow: none;
+}
+
+/* Show partially (time-slots) booked days with Background color as for available days ********************************/
+/** //FixIn: 8.2.1.27   Updated 2018-07-04   ****/
+/* Color as in this section A V A I L A B L E - BACKGROUND */
+.wpbc_timeslot_day_bg_as_available .datepick-inline .times_clock {
+    background-color: #f5f5f5;
+}
+/* Same as in this Section above --- A V A I L A B L E  - Text A  */
+.wpbc_timeslot_day_bg_as_available .datepick-inline .times_clock.date_available a {
+    color:#89a;
+    font-weight: 600;
+    text-shadow: 0 1px 0 #fff;
+}
+/*  Same as in this Section above --- S E L E C T E D   Dates - Text color */
+.wpbc_timeslot_day_bg_as_available .datepick-inline .datepick-one-month .datepick .times_clock.date_available.datepick-current-day a{
+    color: #EEEEEE;
+    text-shadow: 0 -1px 0 #000000;
+}
+/*   Same as in this Section above --- A V A I L A B L E  and UNSELECTABLE - Text */
+.wpbc_timeslot_day_bg_as_available .datepick-inline .date_available {
+  color: #CCCCCC;                                                               /* This style for the uvailbale date, when we are select the dates */
+  text-shadow: 0 1px 0 #FFFFFF;                                                 /* This style for the uvailbale date, when we are select the dates */
 }

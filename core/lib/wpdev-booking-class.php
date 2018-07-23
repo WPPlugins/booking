@@ -172,7 +172,7 @@ class wpdev_booking {
                      ". (($skip_booking_id != '') ? " AND dt.booking_id NOT IN ( ".$skip_booking_id." ) ":"") ."
 
                      ORDER BY dt.booking_date", $bk_type_additional, $approved, $skip_booking_id );
-
+//$sql_req = str_replace( 'dt.booking_date >= CURDATE()  AND', '' , $sql_req);	//Show past bookings,  as well
             $dates_approve = apply_bk_filter('get_bk_dates', $wpdb->get_results( $sql_req ), $approved, 0,$bk_type );
         }
 
@@ -183,9 +183,9 @@ class wpdev_booking {
             foreach ($dates_approve as $my_date) {
             
                 $blocked_days_range = array( $my_date->booking_date );    
-
+//debuge( 'before', $blocked_days_range, $prior_check_out_date );
                 list( $blocked_days_range, $prior_check_out_date ) = apply_filters( 'wpbc_get_extended_block_dates_filter', array( $blocked_days_range, $prior_check_out_date ) );
-
+//debuge( 'after', $blocked_days_range, $prior_check_out_date );
                 // Define booked dates and times
                 foreach ( $blocked_days_range as $in_date) {
                     
@@ -299,6 +299,7 @@ class wpdev_booking {
         $start_script_code .= "  date2approve[". $bk_type. "] = [];";
         
         $booking_is_days_always_available = get_bk_option( 'booking_is_days_always_available' );
+//        if ( strpos($_SERVER['REQUEST_URI'],'page=wpbc-new') !== false ) { $booking_is_days_always_available = 'On'; }
         // if ( in_array( $bk_type, array( '12', '15', '17' ) ) ) $booking_is_days_always_available = 'On';     // Set  dates in calendar always available only  for specific resources with specific ID
         if ( $booking_is_days_always_available == 'On' ) {
            // No Booked days
@@ -485,9 +486,14 @@ class wpdev_booking {
                         '}'.
                      '</style>';
         else $style= '';
-        
+
+        //FixIn: 8.2.1.27
+        $booking_timeslot_day_bg_as_available = get_bk_option( 'booking_timeslot_day_bg_as_available' );
+
+        $booking_timeslot_day_bg_as_available = ( $booking_timeslot_day_bg_as_available === 'On' ) ? ' wpbc_timeslot_day_bg_as_available' : '';
+
         $calendar  = $style. 
-                     '<div class="bk_calendar_frame months_num_in_row_'.$months_num_in_row.' cal_month_num_'.$cal_count.'" style="'.$width.'">'.
+                     '<div class="bk_calendar_frame months_num_in_row_'.$months_num_in_row.' cal_month_num_'.$cal_count . $booking_timeslot_day_bg_as_available . '" style="'.$width.'">'.
                         '<div id="calendar_booking'.$bk_type.'">'.
                             __('Calendar is loading...' ,'booking').
                         '</div>'.
@@ -773,7 +779,8 @@ class wpdev_booking {
         // $calendar  .= $this->get_legend();                                  // Get Legend code here
 
 
-        $form = '<a name="bklnk'.$my_boook_type.'"></a><div id="booking_form_div'.$my_boook_type.'" class="booking_form_div">';
+	    //FixIn: 8.2.1.1
+        $form = '<a name="bklnk'.$my_boook_type.'" id="bklnk'.$my_boook_type.'"></a><div id="booking_form_div'.$my_boook_type.'" class="booking_form_div">';
         //FixIn:6.0.1.5
         $custom_params = array();
         if (! empty($bk_otions)) {
@@ -868,7 +875,7 @@ class wpdev_booking {
                                 });
                             </script>';
         } else {
-            if (0)                                                              //FixIn:6.1.1.16
+            if (1)                                                              //FixIn:6.1.1.16	//FixIn: 8.2.1.13
             $return_form .= '<script type="text/javascript">
                                 jQuery(document).ready( function(){            
                                     if(typeof( showCostHintInsideBkForm ) == "function") {

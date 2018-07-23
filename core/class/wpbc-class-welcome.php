@@ -180,7 +180,13 @@ class WPBC_Welcome {
                             echo wpbc_recheck_strong_symbols( $section[ 'text' ] );
 
                         if ( isset( $section[ 'img' ] ) ) {                         
-                            echo '<img src="' . $this->asset_path . $section[ 'img' ] . '" ';
+
+							$is_full_link = strpos( $section[ 'img' ], 'http' );
+							if ( false === $is_full_link ) {
+								echo '<img src="' . $this->asset_path . $section['img'] . '" ';
+							} else {
+								echo '<img src="' . $section[ 'img' ] . '" ';
+							}
                             if ( isset( $section[ 'img_style' ] ) ) 
                                 echo ' style="'. $section[ 'img_style' ] .'" ';
                             echo ' class="wpbc-section-image" />' ;    
@@ -196,7 +202,14 @@ class WPBC_Welcome {
 
         
         public function get_img( $img, $img_style = '' ) {
-            $img_result = '<img src="' . $this->asset_path . $img  . '" ';
+
+			$is_full_link = strpos( $img, 'http' );
+			if ( false === $is_full_link ) {
+				$img_result = '<img src="' . $this->asset_path . $img  . '" ';
+			} else {
+				$img_result = '<img src="' . $img  . '" ';
+			}
+
             if ( ! empty( $img_style ) ) 
                 $img_result .= ' style="'. $img_style .'" ';
             $img_result .= ' class="wpbc-section-image" />' ;    
@@ -378,17 +391,16 @@ class WPBC_Welcome {
             <?php 
             
             $this->maintence_section();
-
+//
 			////////////////////////////////////////////////////////////////////////////////////////////////////////////
-			// 8.2
+			// 8.3
 			////////////////////////////////////////////////////////////////////////////////////////////////////////////
             ?>
 			<h2 style='font-size: 2.1em;'>What's New in Booking Calendar <span style="font-size: 1.1em;font-weight: 600;font-family: Consolas,Monaco,monospace;padding-left: 10px;color: #5F5F5F;"
-				>8.2</span></h2><?php
+				>8.3</span></h2><?php
 			$this->show_separator();
 //							   <!--iframe width="560" height="315" src="https://www.youtube.com/embed/kLrI7zqKeQQ?rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe-->
-			?><div style="text-align: center;"><iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?list=PLabuVtqCh9dzBEZCIqayAfvarrngZuqUl&amp;start=0&amp;rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><?php
-
+			?><div style="text-align: center;margin-top:2em;"><iframe width="560" height="315" src="https://www.youtube.com/embed/-pOTMiyp6Q8?rel=0&amp;start=0&amp;rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><?php
 			?><div style="width:100%;font-size:0.8em;margin:2em 1em;text-align: center;">
 				<?php
 				printf( 'For more information about current update, see %srelease notes%s',
@@ -396,6 +408,28 @@ class WPBC_Welcome {
 				?>
 			</div><?php
 
+            ?>
+			<div class="clear" style="margin-top:20px;"></div>
+			<a id="wpbc_show_advanced_section_link_show" class="wpbc_expand_section_link" href="javascript:void(0)"
+			   onclick="javascript:jQuery( '.version_update_8_2' ).toggle();"
+		    >+ Show changes in version update <span style="font-size: 1.35em;font-weight: 600;color: #079;font-family: Consolas,Monaco,monospace;padding-left:12px;">8.2</span></a>
+
+			<div class="version_update_8_2" style="display:none;">
+
+				<h2 style='font-size: 2.1em;'>What's New in Booking Calendar <span style="font-size: 1.1em;font-weight: 600;font-family: Consolas,Monaco,monospace;padding-left: 10px;color: #5F5F5F;"
+					>8.2</span></h2><?php
+				$this->show_separator();
+	//							   <!--iframe width="560" height="315" src="https://www.youtube.com/embed/kLrI7zqKeQQ?rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe-->
+				?><div style="text-align: center;margin-top:2em;"><iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?list=PLabuVtqCh9dzBEZCIqayAfvarrngZuqUl&amp;start=0&amp;rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><?php
+
+				?><div style="width:100%;font-size:0.8em;margin:2em 1em;text-align: center;">
+					<?php
+					printf( 'For more information about current update, see %srelease notes%s',
+							'<a class="" href="https://wpbookingcalendar.com/changelog/" target="_blank">', '</a>.' );
+					?>
+				</div><?php
+
+			?></div><?php
 			////////////////////////////////////////////////////////////////////////////////////////////////////////////
 			// 8.1
 			////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -1526,11 +1560,13 @@ at the popup configuration dialog, during inserting booking shortcode into post 
 //'You can edit the exist bookings, add notes to the bookings, print and export bookings to the CSV format, etc...' 
 '<ul>
     <li style="margin-left: 1em;">**Edit** your bookings by changing details or dates of specific booking</li>
+    <li style="margin-left: 1em;">**Duplicate** booking in other booking resource</li>
+    <li style="margin-left: 1em;">**Change resource** for exist booking</li>
     <li style="margin-left: 1em;">Add **notes** to bookings for do not forget important info</li>
     <li style="margin-left: 1em;">**Print** booking listings</li>
     <li style="margin-left: 1em;">**Export** bookings to the **CSV format**</li>
     <li style="margin-left: 1em;">**Import** bookings from **Google Calendar**</li>
-
+    <li style="margin-left: 1em;">**Sync bookings via .ics feeds**, as well</li>
     <li style="margin-left: 1em;">And much more...</li>
 </ul>'                                               
                                               ) 
@@ -1558,16 +1594,16 @@ at the popup configuration dialog, during inserting booking shortcode into post 
             
             
             $this->show_col_section( array( 
-                                          array( 'h4'   => 'Hourly Bookings',
+                                          array( 'h4'   => 'Advanced Hourly Bookings',
                                                  'text' => 
-  '<p>Add ability to make bookings for specific **timeslots** *(like in <a href="http://bs.wpbookingcalendar.com/" targe="_blank">this live demo</a>)*.</p>'                                              
+  '<p>Add ability to make bookings for specific **times** *(in addition to timeslots bookings, the bookings for specific start time and time duration or start time and end time, as well)*.</p>'
 . '<p>Configure selections or entering any times interval *(several hours or few minutes)* at the Booking > Settings > Fields page:'
 .'<ul>
     <li style="margin-left: 1em;">Start time and end **time entering** in *"time text fields"*</li>
-    <li style="margin-left: 1em;">Selections specific time in **timeslot** list</li>
     <li style="margin-left: 1em;">Selections **start time and end time**</li>
     <li style="margin-left: 1em;">Selections **start time and duration** of time</li>
-</ul></p>'                                               
+    <li style="margin-left: 1em;">Selections specific time in **timeslot** list</li>
+</ul></p>'
                                               
 .'<p>**Please note**, if you will make the booking for specific timeslot, this timeslot become unavailable for the other visitors for this selected date.</p>'
 
@@ -1583,14 +1619,16 @@ at the popup configuration dialog, during inserting booking shortcode into post 
     '<p>' . 'You can set cost per specific booking resource and activate online payments' . '</p>'                                              
   . '<p>' . 'Suport Payment Gateways:'
   .'<ul>
-      <li style="margin-left: 1em;">Direct/wire bank transfer</li>
-      <li style="margin-left: 1em;">Cash payments</li>
+      <li style="margin-left: 1em;">**Stripe**</li>
       <li style="margin-left: 1em;">PayPal Standard</li>
       <li style="margin-left: 1em;">PayPal Pro Hosted Solution *(note, its doesn\'t PayPal Pro)*</li>
       <li style="margin-left: 1em;">Authorize.Net *(Server Integration Method (SIM))*</li>
       <li style="margin-left: 1em;">Sage Pay</li>
+      <li style="margin-left: 1em;">iDEAL via Sisow</li>
       <li style="margin-left: 1em;">iPay88</li>
-  </ul></p>'                                               
+      <li style="margin-left: 1em;">Direct/wire bank transfer</li>
+      <li style="margin-left: 1em;">Cash payments</li>
+  </ul></p>'
   .'<p>' . 'You can activate and configure these gateways at Booking > Settings > Payment page.' . '</p>'
   .'<p>' . '*You can even send payment request by email for specific booking*.' . '</p>'
                                                )
@@ -1611,6 +1649,8 @@ at the popup configuration dialog, during inserting booking shortcode into post 
 
   . '<p>' . 'To activate this feature you need select *range days selection* or *multiple days selections* mode on the *General Booking Settings* page in calendar  section.'
           . ' After  this you can activate the *"Use check in/out time"* option  and configure the check in/out times. For example, check in time as 14:00 and check out time as 12:00.' . '</p>'
+
+  . '<p>' . '**Tip**. You can also activate to show change-over days as triangles (diagonal lines), instead of showing them via vertical lines.' . '</p>'
                                                )
                                         , array(  'img'  => 'premium/change-over-days2.png', 'img_style'=>'margin:20px 0;width:99%;' ) 
                                         ) 
@@ -1678,7 +1718,21 @@ at the popup configuration dialog, during inserting booking shortcode into post 
                                         ) 
                                     );              
                                               
-            $this->show_col_section( array( 
+            $this->show_col_section( array(
+                                          array( 'h4'   => 'Set available days interval depending from today date',
+                                                 'text' =>
+  '<p>' . '**Limit available days from today** - defining specific number of available days, that start from today. All other future days will be unavailable. Also in any versions of Booking Calendar possible to define **Unavailable days from today** - defining specific number of unavailable days in calendar start from today. Its means that with these 2 options you can set interval of available days, that depending from today date.' . '</p>'
+                                              )
+                                        , array( 'h4'   => 'Set unavailable minutes/hours/days before or after booking date/time',
+                                                 'text' =>
+   '<p>' . 'This option is useful, if you need to define some unavailable time/days for cleaning or any other srvices before or after booking.' . '</p>'
+.  '<p>' . 'Important! This feature is applying only for bookings for specific timeslots, or if activated change-over days feature. Its does not work for full booked days.' . '</p>'
+                                              )
+                                        )
+                                    );
+
+
+            $this->show_col_section( array(
                                           array( 'h4'   => 'Set Rates for different Seasons',
                                                  'text' => 
  '<p>' . 'Set different **daily cost (rates) for** different **seasons**.' . '</p>'
@@ -1711,7 +1765,21 @@ at the popup configuration dialog, during inserting booking shortcode into post 
                                         ) 
                                     );              
                                               
-            $this->show_col_section( array( 
+
+            $this->show_col_section( array(
+                                          array( 'h4'   => 'Early booking / Last minute booking discounts',
+                                                 'text' =>
+  '<p>' . '**Last minute booking discounts.**' . '</p>'
+. '<p>' . 'Set discount, if difference between "today" and "check in" day **LESS** than N days.' . '</p>'
+. '<p>' . '**Early booking discount.**' . '</p>'
+. '<p>' . 'Set discount, if difference between "today" and "check in" day **MORE** than N days.' . '</p>'
+. '<p>' . 'You can set discounts as fixed cost or as percent from original cost of booking resource.' . '</p>'
+. '<p>' . '* **Configuration.** You can set these discounts for your booking resources at Booking > Resources > **Cost and rates** page by clicking on **Early / Late** button.*' . '</p>'
+                                              )
+                                        , array(  'img'  => 'https://wpbookingcalendar.com/wp-content/uploads/2018/06/booking-calendar-early-booking-last-minute-discounts.png', 'img_style'=>'margin:20px 0;width:99%;' )
+                                        )
+                                    );
+            $this->show_col_section( array(
                                           array( 'h4'   => 'Cost depends from selection options in booking form',
                                                  'text' => 
   '<p>' . 'You can set additional costs, like tax or some other additional charges *(cleaning, breakfast,  etc...)*, or just increase the cost of booking depends from the visitor number selection in your booking form.' . '</p>'
@@ -1749,7 +1817,7 @@ at the popup configuration dialog, during inserting booking shortcode into post 
 . '<p>' . 'You can also set specific custom form  as **default booking form to** each  of your **booking resources** at Booking > Resources page.' . '</p>'
 . '<p>' . '* **Configuration.** You can create several custom booking forms at the Booking > Settings > **Fields** page by clicking on **"Add new Custom Form"** button.*' . '</p>'                                                                                           
                                               )
-                                        , array(  'img'  => 'premium/custom-booking-forms.png', 'img_style'=>'margin:20px 0;width:99%;' ) 
+                                        , array(  'img'  => 'https://wpbookingcalendar.com/wp-content/uploads/2018/01/custom-booking-forms.png', 'img_style'=>'margin:20px 0;width:99%;' )
                                         ) 
                                     );              
                                               

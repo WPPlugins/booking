@@ -53,6 +53,14 @@ var wpbc_message_deleting               = wpbc_global1.wpbc_message_deleting;
 var wpbc_message_updating               = wpbc_global1.wpbc_message_updating;
 var wpbc_message_saving                 = wpbc_global1.wpbc_message_saving;
 
+//FixIn: 8.2.1.99
+var message_checkinouttime_error    = wpbc_global1.message_checkinouttime_error;                                        //FixIn:6.1.1.1
+var message_starttime_error         = wpbc_global1.message_starttime_error;
+var message_endtime_error           = wpbc_global1.message_endtime_error;
+var message_rangetime_error         = wpbc_global1.message_rangetime_error;
+var message_durationtime_error      = wpbc_global1.message_durationtime_error;
+var bk_highlight_timeslot_word      = wpbc_global1.bk_highlight_timeslot_word;
+
 if (typeof wpbc_global2 !== 'undefined') {
     var message_time_error              = wpbc_global2.message_time_error;
 }
@@ -63,12 +71,8 @@ if (typeof wpbc_global3 !== 'undefined') {
     var bk_2clicks_mode_days_max        = parseInt( wpbc_global3.bk_2clicks_mode_days_max ); 
     var bk_2clicks_mode_days_specific   = wpbc_define_var( wpbc_global3.bk_2clicks_mode_days_specific ); 
     var bk_2clicks_mode_days_start      = wpbc_define_var( wpbc_global3.bk_2clicks_mode_days_start ); 
-    var message_checkinouttime_error    = wpbc_global3.message_checkinouttime_error;                                    //FixIn:6.1.1.1
-    var message_starttime_error         = wpbc_global3.message_starttime_error; 
-    var message_endtime_error           = wpbc_global3.message_endtime_error; 
-    var message_rangetime_error         = wpbc_global3.message_rangetime_error; 
-    var message_durationtime_error      = wpbc_global3.message_durationtime_error; 
-    var bk_highlight_timeslot_word      = wpbc_global3.bk_highlight_timeslot_word; 
+    //FixIn: 8.2.1.99
+    bk_highlight_timeslot_word          = wpbc_global3.bk_highlight_timeslot_word;
     var is_booking_recurrent_time       = ( wpbc_global3.is_booking_recurrent_time  == "true" );
         is_booking_used_check_in_out_time = ( wpbc_global3.is_booking_used_check_in_out_time == "true" );
     var bk_currency_pos                 = wpbc_global3.bk_currency_pos;                                                 //FixIn: 7.0.1.49

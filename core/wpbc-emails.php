@@ -122,8 +122,9 @@ function wpbc_check_for_several_emails_in_form( $mail_recipients, $formdata, $bk
                 //&& ( $possible_emails[1] != 'email' . $bktype ) 
                 && ( ! empty($possible_emails[2]) ) 
             )
-                $other_emails[]=$possible_emails[2];
+                $other_emails[]= trim( $possible_emails[2] );				//FixIn: 8.2.1.6
     }
+    $other_emails = array_unique( $other_emails );							//FixIn: 8.2.1.6
     if ( count( $other_emails ) > 1 ) {
         $other_emails = implode(',',$other_emails);
         $mail_recipients =  $other_emails;

@@ -434,6 +434,18 @@ function wpbc_replace_params_for_booking_func( $replace, $booking_id, $bktype, $
 	if ( ! isset( $replace['modification_seconds'] ) ) {
 		$replace['modification_seconds'] = date_i18n( 's', strtotime( $modification_date ) );
 	}
+//	$booking_id
+
+	//FixIn: 8.2.1.25
+	$booking_data = wpbc_get_booking_details( $booking_id );
+
+	if ( ! empty( $booking_data ) ) {
+		foreach ( $booking_data as $booking_key => $booking_data ) {
+			if ( ! isset( $replace[ $booking_key ] ) ) {
+				$replace[ $booking_key ] = $booking_data;
+			}
+		}
+	}
 
 	return $replace;
 }
@@ -976,6 +988,13 @@ $is_old = false;
             if ( ($type_name == 'name') || ($type == 'name')  )                 $name_of_person = $value;
             if ( ($type_name == 'secondname') || ($type == 'secondname')  )     $secondname_of_person = $value;
             if ( ($type_name == 'visitors') || ($type == 'visitors')  )         $visitors_count = $value;
+
+            //FixIn: TimeFreeGenerator //FixIn: 8.2.1.26 - only for Booking Calendar Free version  show times in AM/PM fomrat  or other depend from  time format  at the WordPress > Settings > General  page.
+            if ( ! class_exists('wpdev_bk_personal') ) {
+	            if ( ( $type_name == 'rangetime' ) || ( $type == 'rangetime' ) ) {
+	            	$value = wpbc_time_slot_in_format(  $value );
+	            }
+            }
 
             if ($type == 'checkbox') {
 //debuge($type_name , $type,   $element_name, $value);
@@ -1761,7 +1780,7 @@ $is_old = false;
             
 //debuge($id_of_new_bookings);           
             if ($id_of_new_bookings == 'all') {
-                $update_sql = "UPDATE {$wpdb->prefix}booking AS bk SET bk.is_new = {$is_new} ";   
+                $update_sql = "UPDATE {$wpdb->prefix}booking AS bk SET bk.is_new = {$is_new}  WHERE bk.is_new != {$is_new} ";    //FixIn: 8.2.1.18
 //debuge($update_sql);                
                 $update_sql = apply_bk_filter('update_sql_for_checking_new_bookings', $update_sql, 0 , $user_id );
             } else
@@ -3192,7 +3211,7 @@ function wpbc_system_info() {
  suhosin.request.max_varname_length = 256
  suhosin.request.max_array_depth = 1000</code></pre> 
 </div>
-<?php 
+<?php
         // phpinfo();        
     }
 }

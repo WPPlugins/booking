@@ -13,6 +13,9 @@
 if ( ! defined( 'ABSPATH' ) ) exit;                                             // Exit if accessed directly
 
 
+require_once( WPBC_PLUGIN_DIR . '/core/admin/page-form-timeslots.php' );         // Timeslots Generator
+
+
 /**
 	 * Show Content
  *  Update Content
@@ -34,7 +37,7 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
         
         
         /**
-	 * We need to  update these fields after  usual update process :
+	 	 * We need to  update these fields after  usual update process :
          * 'booking_form'
          * 'booking_form_show'
          * 'booking_form_visual'
@@ -91,8 +94,9 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
         $this->css();
 
         // Checking ////////////////////////////////////////////////////////////
-        
-        do_action( 'wpbc_hook_settings_page_header', 'form_field_free_settings');       // Define Notices Section and show some static messages, if needed
+
+		// Define Notices Section and show some static messages, if needed
+        do_action( 'wpbc_hook_settings_page_header', 'form_field_free_settings');
         
         if ( ! wpbc_is_mu_user_can_be_here('activated_user') ) return false;    // Check if MU user activated, otherwise show Warning message.
    
@@ -134,6 +138,10 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
             $this->toolbar_reset_booking_form();                                // Reset button
 
 			$this->toolbar_select_form_structure();								// Select Form structure
+
+			if ( function_exists( 'toolbar_use_simple_booking_form' ) ) {
+				toolbar_use_simple_booking_form();
+			}
 
             $save_button = array( 'title' => __('Save Changes', 'booking'), 'form' => 'wpbc_form_field_free' );
             $this->toolbar_save_button( $save_button );                         // Save Button 
@@ -191,7 +199,8 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
         </span>
     <?php   
     
-    
+
+		// Define templates and write  JavaScript for Timeslots in ../core/admin/page-form-timeslots.php
         do_action( 'wpbc_hook_settings_page_footer', 'form_field_free_settings' );
 
     }
@@ -218,6 +227,8 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
 
         $skip_obligatory_field_types = array( 'calendar', 'submit', 'captcha', 'email' );
 
+        $if_exist_required = array( 'rangetime' );																		//FixIn:  TimeFreeGenerator
+
         $visual_form_structure = array();
 
         $visual_form_structure[] = array(
@@ -235,7 +246,17 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                                             , 'name'     => esc_attr( $field_name )
                                             , 'obligatory' => ( ( in_array( esc_attr( $_POST['form_field_type'][ $field_key ] ), $skip_obligatory_field_types  ) ) ? 'On' : 'Off' )
                                             , 'active'   => ( ( in_array( esc_attr( $_POST['form_field_type'][ $field_key ] ), $skip_obligatory_field_types  ) ) ? 'On' : ( isset($_POST['form_field_active'][ $field_key ] ) ? 'On': 'Off' ) )         //FixIn: 7.0.1.22
-                                            , 'required' => ( ( in_array( esc_attr( $_POST['form_field_type'][ $field_key ] ), $skip_obligatory_field_types  ) ) ? 'On' : ( isset($_POST['form_field_required'][ $field_key ] ) ? 'On': 'Off' ) )       //FixIn: 7.0.1.22
+											//FixIn:  TimeFreeGenerator
+                                            , 'required' => (
+                                            					( in_array( esc_attr( $_POST['form_field_type'][ $field_key ] ), $skip_obligatory_field_types  ) )
+																? 'On'
+																: (
+																	( in_array( esc_attr( $field_name ), $if_exist_required  ) )
+																	? 'On'
+																	: ( isset($_POST['form_field_required'][ $field_key ] ) ? 'On': 'Off' )
+																  )
+															)       //FixIn: 7.0.1.22
+											, 'if_exist_required' => ( ( in_array( esc_attr( $field_name ), $if_exist_required  ) ) ? 'On': 'Off' ) 	//FixIn:  TimeFreeGenerator
                                             , 'label'    => WPBC_Settings_API::validate_text_post_static( 'form_field_label', $field_key )
                                             , 'value'    => WPBC_Settings_API::validate_text_post_static( 'form_field_value', $field_key ) 
                                         );
@@ -259,7 +280,7 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                                     , 'required' => 'On'
                                     , 'label'    => __('Send', 'booking')
                                 );
-
+//debuge($visual_form_structure);
         update_bk_option( 'booking_form_visual',  $visual_form_structure  );
                         
         update_bk_option( 'booking_form',      str_replace( '\\n\\', '', $this->get_form_in__shortcodes( $visual_form_structure ) ) );
@@ -413,28 +434,13 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
 
 	    $my_form = '<div class="wpbc_booking_form_structure '. $booking_form_structure . '">' . "\n";
 
-//if ( 'wpbc_wizard' === $booking_form_structure ) {
-//	$my_form .= '  <div class="wpbc-form-header-section well">' . "\n";
-//	$my_form .= '    <span>1.</span> ' . __( 'Please select day(s) in calendar',  'booking' ) . "\n";
-//	$my_form .= '  </div>' . "\n";
-//}
 
 	    $my_form .= '  <div class="wpbc_structure_calendar">' . "\n";
         $my_form .= '    [calendar]' . "\n";
 
-//if ( 'wpbc_wizard' === $booking_form_structure ) {
-//	$my_form .= '    <div class="wpbc-form-btn-section">' . "\n";
-//	$my_form .= '      <a href="javascript:void(0)" class="wpbc_wizard_btn wpbc_wizard_btn_1 btn btn-standard">' . __( 'Next', 'booking' ) . '</a>' . "\n";
-//	$my_form .= '    </div>' . "\n";
-//}
 	    $my_form .= '  </div>' . "\n";
 	    $my_form .= '  <div class="wpbc_structure_form">' . "\n";
 
-//if ( 'wpbc_wizard' === $booking_form_structure ) {
-//	$my_form .= '  <div class="wpbc-form-header-section well">' . "\n";
-//	$my_form .= '    <span>2.</span> ' . __( 'Please fill the booking form fields',  'booking' ) . "\n";
-//	$my_form .= '  </div>' . "\n";
-//}
 
         $skip_already_exist_field_types = array( 'calendar', 'submit', 'captcha' );
       
@@ -455,7 +461,6 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                        ( ! in_array( $form_field['type'], $skip_already_exist_field_types  ) ) 
                    &&  (  ( $form_field['active'] != 'Off' ) || ( $form_field['obligatory'] == 'On' )  )
                 ){
-
 
                     // Label ///////////////////////////////////////////////////
                     
@@ -487,6 +492,7 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                                       .'" />';
 
                     if ( $form_field['type'] == 'select' ) {
+
                         $my_form.='   <select name="'. $form_field['name'] . $my_boook_type.'" id="'. $form_field['name'] . $my_boook_type.'" class="input-xlarge'
                                     . ( ( $form_field['required'] == 'On' ) ? ' wpdev-validates-as-required' : '' )
                                     . '" >';																			//FixIn: 8.1.1.4
@@ -503,8 +509,23 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                                                                                         , $select_option );
                                                                                             // //FixIn: 7.0.1.21
                                     $select_option = str_replace(array("'",'"'), '', $select_option);
-                                    
-                                    $my_form.='  <option value="' . $select_option . '">' . $select_option . '</option>';    
+
+                                    																					//FixIn:  TimeFreeGenerator
+	                                if ( strpos( $select_option, '@@' ) !== false ) {
+		                                $select_option_title = explode( '@@', $select_option );
+		                                $select_option_val = esc_attr( $select_option_title[1] );
+		                                $select_option_title = trim( $select_option_title[0] );
+	                                } else {
+		                                $select_option_val = esc_attr( $select_option );
+		                                $select_option_title = trim( $select_option );
+
+		                                if ( 'rangetime' == $form_field['name'] ) {
+		                                	$select_option_title = wpbc_time_slot_in_format(  $select_option_title );
+										}
+	                                }
+                                    $my_form.='  <option value="' . $select_option_val . '">' . $select_option_title . '</option>';
+
+                                    // $my_form.='  <option value="' . $select_option . '">' . $select_option . '</option>';
                                 }
 
                         $my_form.='     </select>'; 
@@ -532,36 +553,12 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                         $my_form.='</textarea>'; 
                     }
                     
-                    $my_form.='</div></div>'; 
-                                
+                    $my_form.='</div></div>';
             }            
         }
 
-//if ( 'wpbc_wizard' === $booking_form_structure ) {
-//	$my_form .= '    <div class="wpbc-form-btn-section">' . "\n";
-//	$my_form .= '      <a href="javascript:void(0)" class="wpbc_wizard_btn wpbc_wizard_btn_2 btn btn-standard">' . __( 'Back', 'booking' ) . '</a> ' . "\n";
-//	$my_form .= '      <a href="javascript:void(0)" class="wpbc_wizard_btn wpbc_wizard_btn_3 btn btn-standard">' . __( 'Next', 'booking' ) . '</a>' . "\n";
-//	$my_form .= '    </div>' . "\n";
-//	$my_form .= '  </div>' . "\n";		// .wpbc_structure_form
-//	$my_form .= '  <div class="wpbc_structure_submit">' . "\n";
-//	$my_form .= '    <div class="wpbc-form-header-section well">' . "\n";
-//	$my_form .= '      <span>3.</span> ' . __( 'Check booking details and submit form',  'booking' ) . "\n";
-//	$my_form .= '    </div>' . "\n";
-//	$my_form .= '    <div class="wpbc_structure_summary">' . "\n";
-//	$my_form .= '      <strong>' . __('Summary', 'booking') . '</strong>' . "\n";
-//	$my_form .= '    </div>' . "\n";
-//}
-
-
         $my_form.='<div class="form-group">[captcha]</div>' . "\n";
-//if ( 'wpbc_wizard' === $booking_form_structure ) {
-//	$my_form .= '    <div class="wpbc-form-btn-section">' . "\n";
-//	$my_form .= '      <a href="javascript:void(0)" class="wpbc_wizard_btn wpbc_wizard_btn_4 btn btn-standard">' . __( 'Back', 'booking' ) . '</a> ' . "\n";
-//	$my_form .= '      <button class="btn btn-default" type="button" onclick="mybooking_submit(this.form,'.$my_boook_type.',\''.wpbc_get_booking_locale().'\');" >'.__('Send' ,'booking').'</button>' . "\n";
-//	$my_form .= '    </div>' . "\n";
-//} else {
 		$my_form.='<div class="form-group"><button class="btn btn-default" type="button" onclick="mybooking_submit(this.form,'.$my_boook_type.',\''.wpbc_get_booking_locale().'\');" >'.__('Send' ,'booking').'</button></div>' . "\n";
-//}
 
 	    //FixIn: 8.0.1.5
 	    $my_form .= '  </div>' . "\n";		// .wpbc_structure_form					|| .wpbc_structure_submit
@@ -707,7 +704,7 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
         $booking_form_show = '<div style="text-align:left;word-wrap: break-word;">'  . "\n";
         
         $skip_already_exist_field_types = array( 'calendar', 'submit', 'captcha' );
-      
+
         foreach ( $visual_form_structure as $key => $form_field ) {
 
             $defaults = array(
@@ -857,6 +854,7 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
     /** Show selectbox for selection Field Elements in Toolbar */
     private function toolbar_select_field() {
 
+
             $params = array(
                           'label_for' => 'min_cost'                             // "For" parameter  of label element
                         , 'label' => '' //__('Add New Field', 'booking')        // Label above the input group
@@ -954,6 +952,18 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                                                                         , 'close'  => false
                                                                         , 'title'  => '&nbsp;' . __('Advanced Fields' ,'booking')
                                                                     )
+				            																							//FixIn: TimeFreeGenerator
+                                                        , 'rangetime' => array(
+                                                                        'title' => __('Time Slots', 'booking')
+                                                                        , 'id' => ''
+                                                                        , 'name' => ''
+                                                                        , 'style' => ''
+                                                                        , 'class' => ''
+                                                                        , 'disabled' => false
+                                                                        , 'selected' => false
+                                                                        , 'attr' => array()
+                                                                    )
+
                                                         , 'info_advanced' => array(
                                                                         'title' => __('Info', 'booking')
                                                                         , 'id' => ''
@@ -973,6 +983,16 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                                 )
                         )
                     );
+
+
+		//FixIn:  TimeFreeGenerator
+		//If the 'rangetime' already  exist  in the booking form,  so  we do NOT show it as add new field in generator,  because it can exist  only  once in booking form.
+        $visual_form_structure = $this->get_booking_form_structure_for_visual();
+        $visual_form_structure = maybe_unserialize( $visual_form_structure );
+
+        // Update Field Type Selector in Toolbar
+        $params = apply_filters( 'wpbc_form_gen_free_fields_selection', $params,  $visual_form_structure );
+
         ?>
         <?php
         ?><div class="control-group wpbc-no-padding"><?php
@@ -1156,15 +1176,25 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                                         placeholder="' . esc_attr( $form_field['label'] ) . '" 
                                         autocomplete="off"
                                     /> '                            
-                            .'</td>';        
+                            .'</td>';
+
+                    																									//FixIn:  TimeFreeGenerator
+                    $is_show_required_checkbox = true;
+                    if ( $form_field['obligatory'] == 'On' ) {
+                    	$is_show_required_checkbox = false;
+					}
+                    if (  isset( $form_field['if_exist_required'] ) &&  ( $form_field['if_exist_required'] == 'On' )  ) {
+                    	$is_show_required_checkbox = false;
+					}
+
                     $row .= '<td class="field_required">'
-                                . ( ( $form_field['obligatory'] != 'On' ) ?
-                                 '<input    type="checkbox" 
+                                . ( $is_show_required_checkbox
+									? '<input    type="checkbox" 
                                             name="form_field_required[' . $i . ']"
                                             value="' . esc_attr( $form_field['required'] ) . '" 
                                             ' . checked(  $form_field['required'], 'On'  , false ) . '
-                                            autocomplete="off"
-                                />' : '' )                        
+                                            autocomplete="off" />'
+							        : '' )
                             .'</td>';                                                                
                     $row .= '<td class="field_options"> '
                                 . '<input type="text" disabled="DISABLED" value="'. '' . $form_field['type']. ' | ' . $form_field['name'] . '"  autocomplete="off" />'
@@ -1315,70 +1345,22 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
             }
         </style>
         <?php
+		wpbc_timeslots_free_css();																						//FixIn: TimeFreeGenerator
     }
 
-    
+
+//TODO: Refacttor this function.
+//TODO: Transfer some  JavaScript realtive timeslots to the booking/core/admin/page-form-timeslots.php and finish it.
+//TODO: 2018-05-27
     /** JS for Sorting, removing form fields */
     private function js() {
         ?>
         <script type="text/javascript">
+
+			/**
+			 *  Add 'last_selected', 'current' CSS classes  on FOCUS to table rows
+			 */
             ( function( $ ){
-//                jQuery('#wpbc_bank_transfer_accounts').on( 'click', 'a.add', function(){
-//
-//                    var size = jQuery('#wpbc_bank_transfer_accounts tbody .account').size();
-//
-//                    jQuery('<tr class="account">\
-//                                <td class="sort"></td>\
-//                                <td><legend class="wpbc_mobile_legend"><?php echo esc_js( 'text' ); ?>:</legend><input type="text" name="bank_transfer_account_name[' + size + ']" /></td>\                                     
-//                                <td></td>\                                                        
-//                                <td></td>\                                                        
-//                                <td></td>\                                                        
-//                                <td></td>\                                                        
-//                                <td></td>\                                                        
-//                            </tr>').appendTo('#wpbc_bank_transfer_accounts table tbody');
-//
-//                    jQuery('.wpbc_input_table tbody th, #wpbc_bank_transfer_accounts tbody td').css('cursor','move');
-//                    return false;
-//                });
-
-                $( document ).ready(function(){
-
-                    $('.wpbc_input_table tbody th').css('cursor','move');
-
-                    $('.wpbc_input_table tbody td.sort').css('cursor','move');
-
-                    $('.wpbc_input_table.sortable tbody').sortable({
-                            items:'tr',
-                            cursor:'move',
-                            axis:'y',
-                            scrollSensitivity:40,
-                            forcePlaceholderSize: true,
-                            helper: 'clone',
-                            opacity: 0.65,
-                            placeholder: '.wpbc_input_table .sort',
-                            start:function(event,ui){
-                                    ui.item.css('background-color','#f6f6f6');
-                            },
-                            stop:function(event,ui){
-                                    ui.item.removeAttr('style');
-                            }
-                    });
-                });
-
-                // Delete Row
-                $('.wpbc_input_table .delete_bk_link').click(function() {
-                    if ( wpbc_are_you_sure('<?php echo esc_js(__('Do you really want to do this ?' ,'booking')); ?>') ) {
-                        var $current = $(this).closest('tr');
-                        if ( $current.size() > 0 ) {
-                            $current.each(function(){
-                                    $(this).remove();
-                            });
-                            return true;
-                        }
-                    }
-                    return false;
-                });
-
                 var controlled = false;
                 var shifted = false;
                 var hasFocus = false;
@@ -1430,13 +1412,124 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
             }( jQuery ) );
 
 
+			// Make Table sortable
+			function wpbc_make_table_sortable(){
+
+				jQuery('.wpbc_input_table tbody th').css('cursor','move');
+
+				jQuery('.wpbc_input_table tbody td.sort').css('cursor','move');
+
+				jQuery('.wpbc_input_table.sortable tbody').sortable({
+						items:'tr',
+						cursor:'move',
+						axis:'y',
+						scrollSensitivity:40,
+						forcePlaceholderSize: true,
+						helper: 'clone',
+						opacity: 0.65,
+						placeholder: '.wpbc_input_table .sort',
+						start:function(event,ui){
+								ui.item.css('background-color','#f6f6f6');
+						},
+						stop:function(event,ui){
+								ui.item.removeAttr('style');
+						}
+				});
+			}
+
+
+			// Activate row delete
+			function wpbc_activate_table_row_delete( del_btn_css_class, is_confirm ){
+
+				// Delete Row
+				jQuery( del_btn_css_class ).click(function() {
+
+					if ( true === is_confirm ){
+						if ( ! wpbc_are_you_sure( '<?php echo esc_js( __( 'Do you really want to do this ?', 'booking' ) ); ?>' ) ){
+							return false;
+						}
+					}
+
+					var $current = jQuery(this).closest('tr');
+					if ( $current.size() > 0 ) {
+						$current.each(function(){
+								jQuery(this).remove();
+						});
+						return true;
+					}
+
+					return false;
+				});
+
+			}
+
+
+		//////////////////////////////////////////////////////////
+		// Fields Generator Section
+		//////////////////////////////////////////////////////////
+
+
             /**
-	 * Show selected Add New Field form, and reset fields in this form
+	 		 * Check  Name  in  "field form" about possible usage of this name and about  any Duplicates in Filds Table
+             * @param {string} field_name
+             */
+            function wpbc_check_typed_name( field_name ){
+
+                // Set Name only Letters
+                if (    ( jQuery('#' + field_name + '_name').val() != '' )
+                     && ( ! jQuery('#' + field_name + '_name').is(':disabled') )
+                    ){
+                    var p_name = jQuery('#' + field_name + '_name').val();
+                    p_name = p_name.replace(/[^A-Za-z0-9_-]*[0-9]*$/g,'').replace(/[^A-Za-z0-9_-]/g,'');
+                    p_name = p_name.toLowerCase();
+
+
+                    jQuery('input[name^=form_field_name]').each(function(){
+                        var text_value = jQuery(this).val();
+                        if( text_value == p_name ) {                            // error element with this name exist
+
+                            p_name +=  '_' + Math.round( new Date().getTime()  ) + '_rand';         //Add random sufix
+                        }
+                    });
+
+                    jQuery('#' + field_name + '_name').val( p_name );
+                }
+            }
+
+
+            /** Reset to default values all Form  fields for creation new fields */
+            function wpbc_reset_all_forms(){
+
+                jQuery('.wpbc_table_form_free tr').removeClass('highlight');
+                jQuery('.wpbc_add_field_row').hide();
+                jQuery('.wpbc_edit_field_row').hide();
+
+                var field_type_array = [ 'text', 'textarea', 'select', 'checkbox' , 'rangetime'];						//FixIn: TimeFreeGenerator
+                var field_type;
+
+                for (i = 0; i < field_type_array.length; i++) {
+                    field_type = field_type_array[i];
+
+                    if ( ! jQuery('#' + field_type + '_field_generator_name').is(':disabled') ){						//FixIn: TimeFreeGenerator
+						jQuery( '#' + field_type + '_field_generator_active' ).prop( 'checked', true );
+						jQuery( '#' + field_type + '_field_generator_required' ).prop( 'checked', false );
+						jQuery( '#' + field_type + '_field_generator_label' ).val( '' );
+
+						jQuery( '#' + field_type + '_field_generator_name' ).prop( 'disabled', false );
+						jQuery( '#' + field_type + '_field_generator_name' ).val( '' );
+						jQuery( '#' + field_type + '_field_generator_value' ).val( '' );
+					}
+                }
+            }
+
+
+            /**
+	 		 * Show selected Add New Field form, and reset fields in this form
              *  
              * @param string selected_field_value
              */
             function wpbc_show_fields_generator( selected_field_value ) {
-                wpbc_reset_all_forms();
+            	wpbc_reset_all_forms();
                 if (selected_field_value == 'selector_hint') { 
                     jQuery('.metabox_wpbc_form_field_free_generator').hide();
                 } else {
@@ -1458,40 +1551,25 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
             }
 
 
-            /** Reset to default values all Form  fields for creation new fields */
-            function wpbc_reset_all_forms(){
-
-                jQuery('.wpbc_table_form_free tr').removeClass('highlight');
-                jQuery('.wpbc_add_field_row').hide();
-                jQuery('.wpbc_edit_field_row').hide();
-
-                var field_type_array = [ 'text', 'textarea', 'select', 'checkbox' ];
-                var field_type;
-                
-                for (i = 0; i < field_type_array.length; i++) {
-                    field_type = field_type_array[i];
-
-                    jQuery( '#' + field_type + '_field_generator_active' ).prop( 'checked', true );
-                    jQuery( '#' + field_type + '_field_generator_required' ).prop( 'checked', false );
-                    jQuery( '#' + field_type + '_field_generator_label' ).val( '' );
-
-                    jQuery( '#' + field_type + '_field_generator_name' ).prop('disabled' , false);
-                    jQuery( '#' + field_type + '_field_generator_name' ).val( '' );
-                    jQuery( '#' + field_type + '_field_generator_value' ).val( '' );
-                }
-            }
-                
-
             /**
-	 * Add New Row with  new Field to Table and Submit Saving chages.
-            * 
-
+	 		 * Add New Row with new Field to Table and Submit Saving changes.
+             *
              * @param {string} field_name
              * @param {string} field_type
              */
             function wpbc_add_field ( field_name, field_type ) {
             
-                
+//FixIn: TimeFreeGenerator
+if ( 'rangetime_field_generator' == field_name ) {
+	var replaced_result = wpbc_get_saved_value_from_timeslots_table();
+	if ( false === replaced_result ){
+		wpbc_hide_fields_generators();
+		//TOO: Show warning at  the top of page,  about error during saving timeslots
+		console.log( 'error during parsing timeslots tbale and savig it.' )
+		return;
+	}
+}
+
                 if ( jQuery('#' + field_name + '_name').val() != '' ) { 
                     
                     wpbc_check_typed_name( field_name );
@@ -1545,7 +1623,11 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                     ////////////////////////////////////////////////////////////
                     row += '<td class="field_required">';
 
-                    row +=      '<input type="checkbox" name="form_field_required['+ row_num +']" value="' + row_required + '" ' + row_required_checked + ' autocomplete="off" />';
+//FixIn:  TimeFreeGenerator
+if ( 'rangetime' == field_name ) {
+	row +=      '<input type="checkbox" disabled="DISABLED" name="form_field_required['+ row_num +']" value="' + 'On' + '" ' + ' checked="checked" ' + ' autocomplete="off" />';
+} else
+	row +=      '<input type="checkbox" name="form_field_required['+ row_num +']" value="' + row_required + '" ' + row_required_checked + ' autocomplete="off" />';
                     
                     row += '</td>'; 
                     
@@ -1578,75 +1660,90 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                 }
             }
              
-             
-            /**
-	 * Check  Name  in  "field form" about possible usage of this name and about  any Duplicates in Filds Table
-             * @param {string} field_name
-             */     
-            function wpbc_check_typed_name( field_name ){
 
-                // Set Name only Letters
-                if (    ( jQuery('#' + field_name + '_name').val() != '' ) 
-                     && ( ! jQuery('#' + field_name + '_name').is(':disabled') )  
-                    ){
-                    var p_name = jQuery('#' + field_name + '_name').val();
-                    p_name = p_name.replace(/[^A-Za-z0-9_-]*[0-9]*$/g,'').replace(/[^A-Za-z0-9_-]/g,'');
-                    p_name = p_name.toLowerCase();
-                    
-                                        
-                    jQuery('input[name^=form_field_name]').each(function(){
-                        var text_value = jQuery(this).val();
-                        if( text_value == p_name ) {                            // error element with this name exist                            
-                                                        
-                            p_name +=  '_' + Math.round( new Date().getTime()  ) + '_rand';         //Add random sufix
-                        }
-                    });
-                    
-                    jQuery('#' + field_name + '_name').val( p_name );                    
-                }
-            }
-            
-            
-                     
-            //TODO: Finish here.
-            function wpbc_start_edit_form_field( row_number ) {
-                
-                wpbc_reset_all_forms();
-                jQuery('.wpbc_edit_field_row').show();
+			/**
+			 * Prepare Edit section for editing specific field.
+			 * @param row_number
+			 */
+			function wpbc_start_edit_form_field( row_number ) {
+
+                wpbc_reset_all_forms();																					// Reset Fields in all generator rows (text,select,...) to init (empty) values
+                jQuery('.wpbc_edit_field_row').show();																	// Show row with edit btn
                 
                 jQuery('.wpbc_table_form_free tr').removeClass('highlight');
-                jQuery('input[name="form_field_name['+row_number+']"]').closest('tr').addClass('highlight');
-       
-//console.log(row_number);
+                jQuery('input[name="form_field_name['+row_number+']"]').closest('tr').addClass('highlight');			//Highlight row
 
+				// Get exist data from EXIST fields Table
                 var field_active = jQuery('input[name="form_field_active['+row_number+']"]').is( ":checked" );
                 var field_required = jQuery('input[name="form_field_required['+row_number+']"]').is( ":checked" );
                 var field_label = jQuery('input[name="form_field_label['+row_number+']"]').val();
                 var field_value = jQuery('input[name="form_field_value['+row_number+']"]').val();
                 var field_name = jQuery('input[name="form_field_name['+row_number+']"]').val();
                 var field_type = jQuery('input[name="form_field_type['+row_number+']"]').val();
+//console.log( 'field_active, field_required, field_label, field_value, field_name, field_type', field_active, field_required, field_label, field_value, field_name, field_type );
 
-//console.log(field_type, field_name, field_value, field_label, field_required, field_active );                
-                
-                jQuery('.metabox_wpbc_form_field_free_generator').show();
-                jQuery('.wpbc_field_generator').hide();
-                jQuery('.wpbc_field_generator_' + field_type ).show();
+				jQuery('.metabox_wpbc_form_field_free_generator').show();												// Show Generator section
+                jQuery('.wpbc_field_generator').hide();																	// Hide inside of generator sub section  relative to fields types
+
+
+
+//FixIn: TimeFreeGenerator	- Exception - field with  name 'rangetime, have type 'rangetype' in Generator BUT, it have to  be saved as 'select' type'
+if ( 'rangetime' == field_name ) {
+/**
+ *  Field 'rangetime_field_generator' have DIV section, which have CSS class 'wpbc_field_generator_rangetime',
+ *  but its also  defined with  type 'select'  for adding this field via    javascript:wpbc_add_field ( 'rangetime_field_generator', 'select' );
+ */
+
+	field_type = 'rangetime';
+
+/**
+ * During editing 'field_required' == false,  because this field does not exist  in the Table with exist fields,  but we need to  set it to  true and disabled.
+ */
+
+}
+
+                jQuery('.wpbc_field_generator_' + field_type ).show();													// Show specific generator sub section  relative to selected Field Type
                 jQuery('#wpbc_form_field_free_generator_metabox h3.hndle span').html( '<?php echo __('Edit', 'booking') . ': '  ?>' + field_name );
                 //jQuery('#wpbc_form_field_free_generator_metabox h3.hndle span').html( this.options[this.selectedIndex].text )
-
 
                 jQuery( '#' + field_type + '_field_generator_active' ).prop( 'checked', field_active );
                 jQuery( '#' + field_type + '_field_generator_required' ).prop( 'checked', field_required );
                 jQuery( '#' + field_type + '_field_generator_label' ).val( field_label );
                 jQuery( '#' + field_type + '_field_generator_name' ).val( field_name );
                 jQuery( '#' + field_type + '_field_generator_value' ).val( field_value );
-
                 jQuery( '#' + field_type + '_field_generator_name' ).prop('disabled' , true);
+
+//FixIn: TimeFreeGenerator
+if ( 'rangetime' == field_name ) {
+	jQuery( '#' + field_type + '_field_generator_required' ).prop( 'checked',  true ).prop( 'disabled', true );			// Set Disabled and Checked -- Required field
+	wpbc_check_typed_values( field_name + '_field_generator' );															// Update Options and Titles for TimeSlots
+	wpbc_timeslots_table__fill_rows();
+}
 
                 wpbc_scroll_to('#wpbc_form_field_free_generator_metabox' );
             }
-            
-            function wpbc_finish_edit_form_field( field_name, field_type ) {
+
+
+			/**
+			 * Prepare fields data, and submit Edited field by clicking "Save changes" btn.
+			 *
+			 * @param field_name
+			 * @param field_type
+			 */
+			function wpbc_finish_edit_form_field( field_name, field_type ) {
+
+
+//FixIn: TimeFreeGenerator
+if ( 'rangetime_field_generator' == field_name ) {
+	var replaced_result = wpbc_get_saved_value_from_timeslots_table();
+	if ( false === replaced_result ){
+		wpbc_hide_fields_generators();
+		//TOO: Show warning at  the top of page,  about error during saving timeslots
+		console.log( 'error during parsing timeslots tbale and savig it.' )
+		return;
+	}
+}
+
 
                 // Get Values in  Edit Form ////////////////////////////////////
                 
@@ -1698,7 +1795,69 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                 document.forms['wpbc_form_field_free'].submit();                // Submit form
                 
             }
-        </script>                    
+
+
+            /**
+	 		 * Check  Value and parse it to Options and Titles
+             * @param {string} field_name
+             */
+            function wpbc_check_typed_values( field_name ){
+
+            	var t_options_titles_arr = wpbc_get_titles_options_from_values( '#' + field_name + '_value' );
+
+            	if ( false !== t_options_titles_arr ) {
+
+					var t_options = t_options_titles_arr[0].join( "\n" );
+                    var t_titles  = t_options_titles_arr[1].join( "\n" );
+					jQuery('#' + field_name + '_options_options').val( t_options );
+					jQuery('#' + field_name + '_options_titles').val( t_titles );
+
+				}
+            }
+
+
+			/**
+			 * Get array  with  Options and Titles from  Values,  if in values was defined constrution  like this 			' Option @@ Title '
+			 * @param field_id string
+			 * @returns array | false
+			 */
+			function wpbc_get_titles_options_from_values( field_id ){
+                if (    ( jQuery( field_id ).val() != '' )
+                     && ( ! jQuery( field_id ).is(':disabled') )
+                    ){
+
+                    var tslots = jQuery( field_id ).val();
+                    tslots = tslots.split('\n');
+                    var t_options = [];
+                    var t_titles  = [];
+                    var slot_t = '';
+
+                    if ( ( typeof tslots !== 'undefined' ) && ( tslots.length > 0 ) ){
+
+                    	for ( var i=0; i < tslots.length; i++ ) {
+
+                    		slot_t = tslots[ i ].split( '@@' );
+
+							if ( slot_t.length > 1 ){
+								t_options.push( slot_t[ 1 ].trim() );
+								t_titles.push(  slot_t[ 0 ].trim() );
+							} else {
+								t_options.push( slot_t[ 0 ].trim() );
+								t_titles.push(  '' );
+							}
+						}
+
+					}
+					var t_options_titles_arr = [];
+                    t_options_titles_arr.push( t_options );
+                    t_options_titles_arr.push( t_titles );
+
+					return t_options_titles_arr;
+                }
+                return false;
+			}
+
+        </script>
         <?php
     }
     
@@ -1792,6 +1951,43 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                                 );        
         ?>
         </div>
+		<?php
+																														//FixIn: TimeFreeGenerator
+		?>
+        <div class="wpbc_field_generator wpbc_field_generator_rangetime">
+        <?php
+
+            $this->generate_field(
+                                    'rangetime_field_generator'
+                                    , array(
+                                          'active' 	 => true
+                                        , 'required' => true
+                                        , 'label' 	 => true
+                                        , 'name' 	 => true
+                                        , 'value' 	 => true
+                                        , 'type' 	 => 'select'
+
+										, 'required_attr' 	=> array( 'disabled' => true
+																	, 'value' => 'On'
+																)
+										, 'label_attr' 		=> array( 'placeholder' => __( 'Time Slots', 'booking' )
+																	, 'value' 		=> __( 'Time Slots', 'booking' )
+																)
+										, 'name_attr' 		=> array( 'disabled' 	=> true
+																	, 'placeholder' => 'rangetime'
+																	, 'value' 		=> 'rangetime'
+																)
+										, 'value_attr' 		=> array( 'value' => "10:00 AM - 12:00 PM@@10:00 - 12:00\n12:00 PM - 02:00 PM@@12:00 - 14:00\n13:00 - 14:00\n11:00 - 15:00\n14:00 - 16:00\n16:00 - 18:00\n18:00 - 20:00"
+																	, 'attr' => array(
+																						'placeholder' => "10:00 AM - 12:00 PM@@10:00 - 12:00\n12:00 PM - 02:00 PM@@12:00 - 14:00\n13:00 - 14:00\n11:00 - 15:00\n14:00 - 16:00\n16:00 - 18:00\n18:00 - 20:00"
+																					)
+																	, 'rows' => 5
+																	, 'cols' => 37
+																)
+                                    )
+                                );
+        ?>
+        </div>
         <div class="wpbc_field_generator wpbc_field_generator_info_advanced">
             <?php  $this->show_pro_notice(); ?>
         </div>        
@@ -1808,7 +2004,23 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                   , 'label'    => true
                   , 'name'     => true
                   , 'value'    => true
-        );        
+																														//FixIn: TimeFreeGenerator 	(inside of form fields edited,  as well)
+				  , 'required_attr' => array( 	  'disabled' => false
+												, 'value' => 'Off'
+										)
+				  , 'label_attr' 	=> array( 	  'placeholder' => __('First Name', 'booking')
+												, 'value' => ''
+										)
+				  , 'name_attr' 	=> array( 	  'disabled' => false
+												, 'placeholder' => 'first_name'
+												, 'value' => ''
+										)
+				  , 'value_attr' 	=> array( 	  'value' => ''
+												, 'attr' => array( 'placeholder' => "1\n2\n3\n4" )
+												, 'rows' => 2
+												, 'cols' => 37
+										)
+				  );
         $field_options = wp_parse_args( $field_options, $defaults );
         
         ?><table class="form-table"><?php 
@@ -1840,7 +2052,7 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                                                                 'type'              => 'checkbox'
                                                                 , 'title'             => __('Required', 'booking')
                                                                 , 'label'             => __('Set field as required', 'booking')
-                                                                , 'disabled'          => false
+                                                                , 'disabled'          => $field_options[ 'required_attr' ][ 'disabled' ]				//false
                                                                 , 'class'             => ''
                                                                 , 'css'               => ''
                                                                 , 'type'              => 'checkbox'
@@ -1851,7 +2063,7 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                                                                 , 'only_field'        => false
                                                                 , 'is_new_line'       => true
                                                                 , 'description_tag'   => 'span'
-                                                                , 'value' => 'Off'
+                                                                , 'value' 			  => $field_options[ 'required_attr' ][ 'value' ]				//'Off'
                                                         )
                                                         , true
                                                     );
@@ -1863,13 +2075,13 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                                                                 , 'disabled'          => false
                                                                 , 'class'             => ''
                                                                 , 'css'               => ''
-                                                                , 'placeholder'       => 'First Name'                                                                    
+                                                                , 'placeholder'       => $field_options[ 'label_attr' ][ 'placeholder' ]				//'First Name'
                                                                 , 'description'       => ''//__('Enter field label', 'booking')                                                                
                                                                 , 'group'             => 'general'
                                                                 , 'tr_class'          => ''
                                                                 , 'only_field'        => false
                                                                 , 'description_tag'   => 'p'
-                                                                , 'value' => ''
+                                                                , 'value' 			  => $field_options[ 'label_attr' ][ 'value' ]				//''
                                                                 , 'attr'              => array(
                                                                       'oninput'   => "javascript:this.onchange();" 
                                                                     , 'onpaste'   => "javascript:this.onchange();" 
@@ -1879,21 +2091,21 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                                                         )
                                                         , true
                                                     );
-            if ( $field_options['name'] )    
-                WPBC_Settings_API::field_text_row_static(   $field_name . '_name'
+		if ( $field_options['name'] )
+			WPBC_Settings_API::field_text_row_static(   $field_name . '_name'
                                                         , array(
                                                                 'type'              => 'text'
                                                                 , 'title'             => __('Name', 'booking') . '  *'
-                                                                , 'disabled'          => false
+                                                                , 'disabled'          => $field_options[ 'name_attr' ][ 'disabled' ]				//false
                                                                 , 'class'             => ''
                                                                 , 'css'               => ''
-                                                                , 'placeholder'       => 'first_name'                                                                    
+                                                                , 'placeholder'       => $field_options[ 'name_attr' ][ 'placeholder' ]				//'first_name'
                                                                 , 'description'       => sprintf( __('Type only %sunique field name%s, that is not using in form', 'booking'), '<strong>', '</strong>' )
                                                                 , 'group'             => 'general'
                                                                 , 'tr_class'          => ''
                                                                 , 'only_field'        => false
                                                                 , 'description_tag'   => 'p'
-                                                                , 'value' => ''
+                                                                , 'value' 			  => $field_options[ 'name_attr' ][ 'value' ]					//''
                                                                 , 'attr'              => array(
                                                                       'oninput'   => "javascript:this.onchange();" 
                                                                     , 'onpaste'   => "javascript:this.onchange();" 
@@ -1905,8 +2117,8 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                                                         )
                                                         , true
                                                     );
-            if ( $field_options['value'] )    
-                WPBC_Settings_API::field_textarea_row_static(   $field_name . '_value'
+		if ( $field_options['value'] )
+			WPBC_Settings_API::field_textarea_row_static(   $field_name . '_value'
                                                         , array(
                                                                 
                                                                  'title'             => __('Values', 'booking')
@@ -1919,17 +2131,23 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                                                                 , 'tr_class'          => ''
                                                                 , 'only_field'        => false
                                                                 , 'description_tag'   => 'p'
-                                                                , 'value' => ''
-                                                                , 'attr'              => array(
-                                                                                                'placeholder' => "1\n2\n3\n4"   //Override Placeholder value, because of escaping \n symbols
-                                                                                        )
-                                                                , 'rows'              => 2 
-                                                                , 'cols'              => 37
+                                                                , 'value' 			  => $field_options[ 'value_attr' ][ 'value' ]					// ''
+                                                                , 'attr'              => $field_options[ 'value_attr' ][ 'attr' ]					//array( 'placeholder' => "1\n2\n3\n4" )   //Override Placeholder value, because of escaping \n symbols
+                                                                , 'rows'              => $field_options[ 'value_attr' ][ 'rows' ]					//2
+                                                                , 'cols'              => $field_options[ 'value_attr' ][ 'cols' ]					//37
                                                                 , 'show_in_2_cols'    => false
+                                                                , 'attr'              => array(
+                                                                      'oninput'   => "javascript:this.onchange();"
+                                                                    , 'onpaste'   => "javascript:this.onchange();"
+                                                                    , 'onkeypress'=> "javascript:this.onchange();"
+                                                                    , 'onchange'  => "javascript:wpbc_check_typed_values('".$field_name."');"
+                                                                )
                                                         )
                                                         , true
                                                     );
-            
+
+			do_action( 'wpbc_settings_form_page_after_values', $field_name, $field_options );                            //FixIn: TimeFreeGenerator
+
             ?>
             <tr><th colspan="2" style="border-bottom:1px solid #eee;padding:10px 0 0;"></th></tr>
             
@@ -1952,7 +2170,7 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                     <a onclick="javascript:wpbc_finish_edit_form_field ( '<?php echo $field_name; ?>', '<?php echo $field_options['type']; ?>' );" 
                        href="javascript:void(0)" 
                        style="" 
-                       class="button button"><i class="menu_icon icon-1x glyphicon glyphicon-edit"></i>&nbsp;&nbsp;<?php _e( 'Edit' ,'booking'); ?></a>
+                       class="button button"><i class="menu_icon icon-1x glyphicon glyphicon-edit"></i>&nbsp;&nbsp;<?php _e( 'Save Changes' ,'booking'); ?></a>
                     &nbsp;&nbsp;
                     <a onclick="javascript:wpbc_hide_fields_generators();" 
                        href="javascript:void(0)" 
@@ -1961,10 +2179,10 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                 </th>
             </tr>
                         
-        </table><?php   
+        </table><?php
     }
-    
-    
+
+
     //                                                                              <editor-fold   defaultstate="collapsed"   desc=" Activate | Deactivate " >    
     
     public function activate() {

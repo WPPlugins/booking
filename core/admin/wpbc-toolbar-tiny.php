@@ -317,6 +317,8 @@ class WPBC_TinyMCE_Buttons {
         
         //$resource_options = $params['resources'];
 
+		$resource_options = array();    //FixIn: 8.2.1.12
+
         foreach ( $resource_objects as $br) {
 
             $br_option = array();
@@ -2111,8 +2113,13 @@ Parameters for possible usage of shortcode:
                     
                     wpbc_shortcode += wpbc_shortcode_type;
                             
-                    if ( jQuery( '#wpbc_booking_type' ).length > 0 ) { 
-                        wpbc_shortcode += ' type=' + jQuery( '#wpbc_booking_type' ).val().trim();
+                    if ( jQuery( '#wpbc_booking_type' ).length > 0 ) {
+						if ( jQuery( '#wpbc_booking_type' ).val() === null ) {											//FixIn: 8.2.1.12
+							jQuery( '#wpbc_text_put_in_shortcode' ).val( '<?php esc_js( __( 'No booking resources', 'booking' )) ?>' );
+							return;
+						} else {
+							wpbc_shortcode += ' type=' + jQuery( '#wpbc_booking_type' ).val().trim();
+						}
                     }
                     if ( jQuery( '#wpbc_booking_form_type' ).length > 0 ) { 
                         var form_type_temp = jQuery( '#wpbc_booking_form_type' ).val().trim();
@@ -2149,8 +2156,13 @@ Parameters for possible usage of shortcode:
                     
                     wpbc_shortcode += wpbc_shortcode_type;
                             
-                    if ( jQuery( '#wpbc_bookingcalendar_type' ).length > 0 ) { 
-                        wpbc_shortcode += ' type=' + jQuery( '#wpbc_bookingcalendar_type' ).val().trim();
+                    if ( jQuery( '#wpbc_bookingcalendar_type' ).length > 0 ) {
+						if ( jQuery( '#wpbc_bookingcalendar_type' ).val() === null ) {											//FixIn: 8.2.1.12
+							jQuery( '#wpbc_text_put_in_shortcode' ).val( '<?php esc_js( __( 'No booking resources', 'booking' )) ?>' );
+							return;
+						} else {
+							wpbc_shortcode += ' type=' + jQuery( '#wpbc_bookingcalendar_type' ).val().trim();
+						}
                     }
                     
                     if ( parseInt( jQuery( '#wpbc_bookingcalendar_nummonths' ).val().trim() ) > 1 )
@@ -2228,8 +2240,13 @@ Parameters for possible usage of shortcode:
                     
                     wpbc_shortcode += wpbc_shortcode_type;
                             
-                    if ( jQuery( '#wpbc_bookingform_type' ).length > 0 ) { 
-                        wpbc_shortcode += ' type=' + jQuery( '#wpbc_bookingform_type' ).val().trim();
+                    if ( jQuery( '#wpbc_bookingform_type' ).length > 0 ) {
+						if ( jQuery( '#wpbc_bookingform_type' ).val() === null ) {											//FixIn: 8.2.1.12
+							jQuery( '#wpbc_text_put_in_shortcode' ).val( '<?php esc_js( __( 'No booking resources', 'booking' )) ?>' );
+							return;
+						} else {
+							wpbc_shortcode += ' type=' + jQuery( '#wpbc_bookingform_type' ).val().trim();
+						}
                     }
                     if ( jQuery( '#wpbc_bookingform_form_type' ).length > 0 ) { 
                         var form_type_temp = jQuery( '#wpbc_bookingform_form_type' ).val().trim();
@@ -2312,8 +2329,13 @@ Parameters for possible usage of shortcode:
                         
                         wpbc_shortcode += wpbc_shortcode_type;
                         
-                        if ( jQuery( '#wpbc_bookingresource_type' ).length > 0 ) { 
-                            wpbc_shortcode += ' type=' + jQuery( '#wpbc_bookingresource_type' ).val().trim();
+                        if ( jQuery( '#wpbc_bookingresource_type' ).length > 0 ) {
+							if ( jQuery( '#wpbc_bookingresource_type' ).val() === null ) {											//FixIn: 8.2.1.12
+								jQuery( '#wpbc_text_put_in_shortcode' ).val( '<?php esc_js( __( 'No booking resources', 'booking' )) ?>' );
+								return;
+							} else {
+								wpbc_shortcode += ' type=' + jQuery( '#wpbc_bookingresource_type' ).val().trim();
+							}
                         }
 
                         if ( jQuery( '#wpbc_bookingresource_show' ).val().trim() != 'title' )

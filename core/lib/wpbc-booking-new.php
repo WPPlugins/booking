@@ -264,9 +264,30 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     // Get Dates
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    
+
     $dates_in_diff_formats = wpbc_get_dates_in_diff_formats( $params[ "dates" ], $bktype, $formdata  );
+
+    // SET LAST CHECK OUT DAY AS AVAILABLE  - REMOVE IT
+	if ( get_bk_option( 'booking_last_checkout_day_available' ) === 'On' ){                                             //FixIn: 8.2.1.15
+		 if ( ! empty( $dates_in_diff_formats['array'] ) ) {
+			if ( count( $dates_in_diff_formats['array'] ) > 1 ) {
+			  unset( $dates_in_diff_formats['array'][ ( count( $dates_in_diff_formats['array'] )-1 ) ] );    				// Remove LAST selected day in calendar //FixIn: 6.2.3.6
+			}
+		 }
+		$only_days  = array();
+		foreach ( $dates_in_diff_formats[ "array" ] as $new_day) {
+
+			if ( ! empty($new_day) ) {
+				$new_day = explode( '-', $new_day);
+
+				$only_days[] = sprintf( "%02d.%02d.%04d", intval( $new_day[2] ), intval( $new_day[1] ), intval( $new_day[0] ) );
+			}
+		}
+		$only_days = implode(',', $only_days );
+		$dates_in_diff_formats = wpbc_get_dates_in_diff_formats( $only_days, $bktype, $formdata  );
+    }
 //debuge($dates_in_diff_formats);
+
     $str_dates__dd_mm_yyyy = $dates_in_diff_formats['string'];
     // $my_dates   = $dates_in_diff_formats['array'];
     $start_time = $dates_in_diff_formats['start_time'];
@@ -300,7 +321,11 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
     
     $auto_approve_new_bookings_is_active = trim( get_bk_option( 'booking_auto_approve_new_bookings_is_active' ) );
     $is_approved_dates = ( $auto_approve_new_bookings_is_active == 'On' ) ? '1' : '0';   
-    
+
+//    // Auto  approve if number of visitors < 10
+//    $booking_form_show = get_form_content ( $formdata, $bktype );
+//	if (  ( ! empty( $booking_form_show['_all_fields_']['visitors'] ) ) && ( intval( $booking_form_show['_all_fields_']['visitors'] ) < 10 ) ) { $is_approved_dates = 1; }
+
     $additional_fields = $additional_fields_vlaues = '';
     if ( isset( $params["sync_gid"] ) ) {
        $additional_fields = ", sync_gid" ;

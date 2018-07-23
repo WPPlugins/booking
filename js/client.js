@@ -44,7 +44,7 @@ function init_datepick_cal(bk_type,  date_approved_par, my_num_month, start_day_
 
         var is_this_admin = false;
         if (   ( location.href.indexOf('page=wpbc-new') != -1 )
-            && ( location.href.indexOf('booking_hash') != -1 )                  // Comment this line for ability to add  booking in past days at  Booking > Add booking page. 
+            && ( location.href.indexOf('booking_hash') != -1 )                  // Comment this line for ability to add  booking in past days at  Booking > Add booking page.
             ){
             is_this_admin = true; 
             bkMinDate = null;
@@ -67,14 +67,14 @@ function init_datepick_cal(bk_type,  date_approved_par, my_num_month, start_day_
 				return false;
 			}																											//FixIn: 8.0.1.2 end
 
-			//if ( typeof( bkRangeDaysSelection ) == 'function' ){ 			//FixIn: TimeFree											// Check if this minimum BS version, and then proced
-				if ( jQuery.isFunction( jQuery( ".datepick-days-cell" ).popover ) )     								//FixIn: 7.0.1.2  - 2016-12-10
-					jQuery( '.datepick-days-cell' ).popover( 'hide' );
-			//}
+			//console.log( jQuery.fn.popover.Constructor.VERSION );   // Check if this minimum BS version, and then proced
+            if ( jQuery.isFunction( jQuery( ".datepick-days-cell" ).popover ) ){    								    //FixIn: 7.0.1.2  - 2016-12-10
+                jQuery( '.datepick-days-cell' ).popover( 'hide' );
+            }
 
 			jQuery( '#date_booking' + bk_type ).val( date );
 
-			if ( typeof( bkDisableBookedTimeSlots ) == 'function' ){                                                    //FixIn: TimeFree
+			if ( typeof( bkDisableBookedTimeSlots ) == 'function' ){
                 if(typeof( prepare_tooltip ) == 'function') {setTimeout("prepare_tooltip("+bk_type+");",1000);}
 				// HERE WE WILL DISABLE ALL OPTIONS IN RANGE TIME INTERVALS FOR SINGLE DAYS SELECTIONS FOR THAT DAYS WHERE HOURS ALREADY BOOKED
 				bkDisableBookedTimeSlots( jQuery( '#date_booking' + bk_type ).val(), bk_type );
@@ -112,6 +112,14 @@ function init_datepick_cal(bk_type,  date_approved_par, my_num_month, start_day_
         function applyCSStoDays(date ){
             var class_day = (date.getMonth()+1) + '-' + date.getDate() + '-' + date.getFullYear();
             var additional_class = ' wpbc_weekday_' + date.getDay() + '  ';
+
+            //Block today date if current today  time older than  18:00
+            if ( ( false ) && ( date.getDate() == (wpdev_bk_today[2] )  ) && ( date.getMonth() == (wpdev_bk_today[1]-1)  ) &&( date.getFullYear() == (wpdev_bk_today[0])  ) ){
+				var my_test_date1 = new Date( wpdev_bk_today[ 0 ], (wpdev_bk_today[ 1 ] - 1), wpdev_bk_today[ 2 ], wpdev_bk_today[ 3 ], wpdev_bk_today[ 4 ], 0 );  //Get today
+				var my_test_date2 = new Date( wpdev_bk_today[ 0 ], (wpdev_bk_today[ 1 ] - 1), wpdev_bk_today[ 2 ], 18, 0, 0 );      //Today 18:00
+				if ( my_test_date2.getTime() < my_test_date1.getTime() )
+					return [ false, 'cal4date-' + class_day + ' date_user_unavailable' ];
+			}
 
             if(typeof( prices_per_day  ) !== 'undefined')
                 if(typeof(  prices_per_day[bk_type] ) !== 'undefined')
@@ -216,6 +224,8 @@ function init_datepick_cal(bk_type,  date_approved_par, my_num_month, start_day_
                           if ( is_booking_used_check_in_out_time === true ) {
                               if (ts == '1')  additional_class += ' check_in_time' + ' check_in_time_date2approve';         //FixIn: 6.0.1.2
                               if (ts == '2')  additional_class += ' check_out_time'+ ' check_out_time_date2approve';        //FixIn: 6.0.1.2
+                          } else {
+                              additional_class += ' times_clock';                                                           //FixIn: 8.2.1.27
                           }
                           time_return_value = [true, 'date_available cal4date-' + class_day +' date2approve timespartly' + additional_class]; // Times
                           if(typeof( isDayFullByTime ) == 'function') {
@@ -245,6 +255,8 @@ function init_datepick_cal(bk_type,  date_approved_par, my_num_month, start_day_
                           if ( is_booking_used_check_in_out_time === true ) {
                               if (ts == '1')  additional_class += ' check_in_time' + ' check_in_time_date_approved';        //FixIn: 6.0.1.2
                               if (ts == '2')  additional_class += ' check_out_time'+ ' check_out_time_date_approved';       //FixIn: 6.0.1.2
+                          } else {
+                              additional_class += ' times_clock';                                                           //FixIn: 8.2.1.27
                           }
                         time_return_value = [true,  'date_available cal4date-' + class_day +' date_approved timespartly' + additional_class]; // Times
                         if(typeof( isDayFullByTime ) == 'function') {
@@ -341,11 +353,10 @@ function init_datepick_cal(bk_type,  date_approved_par, my_num_month, start_day_
         }
 
         function changeMonthYear(year, month){ 
-            //if(typeof( bkRangeDaysSelection ) == 'function') { // Check if this minimum BS version, and then proced   //FixIn: TimeFree
-                if(typeof( prepare_tooltip ) == 'function') {
-                    setTimeout("prepare_tooltip("+bk_type+");",1000);
-                }
-            //}
+
+            if(typeof( prepare_tooltip ) == 'function') {
+                setTimeout("prepare_tooltip("+bk_type+");",1000);
+            }
             if(typeof( prepare_highlight ) == 'function') {
              setTimeout("prepare_highlight();",1000);
             }
@@ -402,10 +413,9 @@ function init_datepick_cal(bk_type,  date_approved_par, my_num_month, start_day_
             jQuery.datepick._updateDatepick(inst);
         }
 
-
-        //if(typeof( bkRangeDaysSelection ) == 'function') { // Check if this minimum BS version, and then proced       //FixIn: TimeFree
-            if(typeof( prepare_tooltip ) == 'function') {setTimeout("prepare_tooltip("+bk_type+");",1000);}
-        //}
+	if ( typeof( prepare_tooltip ) == 'function' ){
+		setTimeout( "prepare_tooltip(" + bk_type + ");", 1000 );
+	}
 }
 
 
@@ -664,11 +674,24 @@ function mybooking_submit( submit_form , bk_type, wpdev_active_locale){
             // Make validation  only  for visible elements
             if ( jQuery( element ).is( ':visible' ) ) {                                             //FixIn: 7.2.1.12.2
                 // Recheck for max num. available visitors selection
-                if ( element.name == ('visitors'+bk_type) )
-                    if( typeof( is_max_visitors_selection_more_than_available ) == 'function' )
-                        if ( is_max_visitors_selection_more_than_available( bk_type, inp_value, element ) )
-                            return;
+                if ( element.name == ('visitors'+bk_type) ){
+					if ( typeof(is_max_visitors_selection_more_than_available) == 'function' ){
 
+						//FixIn: 8.2.1.28
+					    if (    ( wpbc_is_time_field_in_booking_form( bk_type, submit_form.elements ) )
+					         && ( ! wpdev_in_array( parent_booking_resources, bk_type ) )
+                           ) {
+
+					        // We are having timeslots and this is single booking resource,  so  skip checking for max number of visitors
+
+                        }  else {
+
+							if ( is_max_visitors_selection_more_than_available( bk_type, inp_value, element ) ){
+								return;
+							}
+						}
+					}
+				}
                 // Phone validation
                 /*if ( element.name == ('phone'+bk_type) ) {
                     // we validate a phone number of 10 digits with no comma, no spaces, no punctuation and there will be no + sign in front the number - See more at: http://www.w3resource.com/javascript/form/phone-no-validation.php#sthash.U9FHwcdW.dpuf

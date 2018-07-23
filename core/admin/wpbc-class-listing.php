@@ -243,7 +243,8 @@ class WPBC_Booking_Listing_Table {
 
                 
                 if ( $row_data['is_paid'] ) {
-                    $row_data['pay_print_status'] = __( 'Paid OK', 'booking' );
+                    //$row_data['pay_print_status'] = __( 'Paid OK', 'booking' );
+                    $row_data['pay_print_status'] = $row_data['pay_status'];			//Payment status with  payment system description,  like PayPal:Ok	//FixIn: 8.2.1.25
                     if ( $row_data['current_payment_status_titles'] == 'Completed' )
                         $row_data['pay_print_status'] = $row_data['current_payment_status_titles'];
                 } else if ( ( is_numeric( $row_data['pay_status'] ) ) || ( $row_data['pay_status'] == '' ) ) {
@@ -405,7 +406,7 @@ class WPBC_Booking_Listing_Table {
                     ><i class="glyphicon glyphicon-remove"></i></a><?php
                                                                                 //End FixIn: 6.1.1.10
 
-                    
+
                     // Approve
                    ?><a href="javascript:void(0)" 
                         onclick="javascript:approve_unapprove_booking(<?php echo $row_data[ 'id' ]; ?>,1,<?php echo $this->user_id; ?>,'<?php echo wpbc_get_booking_locale(); ?>',1);" 

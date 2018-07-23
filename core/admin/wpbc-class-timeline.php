@@ -777,6 +777,8 @@ class WPBC_Timeline {
                 $dt->booking_date = trim( $dt->booking_date );
                 $dta = explode( ' ', $dt->booking_date );
                 $tms = $dta[1];
+//FixIn: 8.2.1.21
+//if ( substr( $dta[1], - 1 ) == '2' ) { continue; }
                 $tms = explode( ':', $tms );                                        // array('13','30','40')
                 $dta = $dta[0];
                 $dta = explode( '-', $dta );                                        // array('2012','12','30')
@@ -2206,7 +2208,7 @@ class WPBC_Timeline {
 				// $edit_booking_url_admin = wpbc_get_bookings_url( true, false ).'&wh_booking_id='.$bk_id.'&view_mode=vm_listing&tab=actions';
 				// $trash_booking_url_admin = wpbc_get_bookings_url( true, false ).'&wh_booking_id='.$bk_id.'&view_mode=vm_listing&tab=actions';
 
-				if ( ! $is_approved ) {
+				if ( ( ! $is_approved ) || ( true ) ) {                                                                 //FixIn: 8.2.1.14
 					$visitorbookingediturl   = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[visitorbookingediturl]', $bk_id );
 					$visitorbookingcancelurl = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[visitorbookingcancelurl]', $bk_id );
 					$visitorbookingpayurl    = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[visitorbookingpayurl]', $bk_id );
@@ -2323,7 +2325,10 @@ class WPBC_Timeline {
         $content_text .= '</div>';                
         
         $content_text .= '</div>';
-        
+
+//        if (  ( $this->is_frontend ) && ( ! $is_approved )  ) {
+//        	$text_in_day_cell = '';
+//		}
         return  array( 
                           $text_in_day_cell
                         , $header_title

@@ -896,7 +896,11 @@ function wpbc_get_default_options( $option_name = '', $is_get_multiuser_general_
     $default_options['booking_pages_for_load_js_css'] = '';
  $mu_option4delete[]='booking_pages_for_load_js_css';
     $default_options['booking_type_of_day_selections'] = ( ( get_bk_option( 'booking_range_selection_is_active' ) == 'On' ) && ( ! $is_demo ) ) ?  'range' : 'multiple';
- $mu_option4delete[]='booking_type_of_day_selections';                
+ $mu_option4delete[]='booking_type_of_day_selections';
+
+    $default_options['booking_timeslot_day_bg_as_available'] = (  ( class_exists( 'wpdev_bk_personal' ) ) ? 'Off' : 'On' );                                                   //FixIn: 8.2.1.27
+ $mu_option4delete[]='booking_timeslot_day_bg_as_available';
+
     $default_options['booking_form_is_using_bs_css'] = 'On';
  $mu_option4delete[]='booking_form_is_using_bs_css';  
     $default_options['booking_form_format_type'] = 'vertical';

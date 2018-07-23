@@ -16,6 +16,10 @@
  $wpbc_all_translations[] = __('Single day', 'booking'); 
  $wpbc_all_translations[] = __('Multiple days', 'booking'); 
  $wpbc_all_translations[] = __('Type of days selection in calendar', 'booking'); 
+ $wpbc_all_translations[] = __('Do not change background color for partially booked days', 'booking'); 
+ $wpbc_all_translations[] = __('Show partially booked days with same background as in legend item', 'booking'); 
+ $wpbc_all_translations[] = __('Note', 'booking'); 
+ $wpbc_all_translations[] = __('Partially booked item - day, which is booked for the specific time-slot(s).', 'booking'); 
  $wpbc_all_translations[] = __('Unavailable week days', 'booking'); 
  $wpbc_all_translations[] = __('Check unavailable days in calendars. This option will overwrite all other settings.', 'booking'); 
  $wpbc_all_translations[] = __('Unavailable days from today', 'booking'); 
@@ -29,7 +33,6 @@
  $wpbc_all_translations[] = __('Check the box to activate auto-fill form fields for logged in users.', 'booking'); 
  $wpbc_all_translations[] = __('Use CSS BootStrap', 'booking'); 
  $wpbc_all_translations[] = __('Using BootStrap CSS for the form fields', 'booking'); 
- $wpbc_all_translations[] = __('Note', 'booking'); 
  $wpbc_all_translations[] = __('You must not deactivate loading BootStrap files at advanced section of these settings!', 'booking'); 
  $wpbc_all_translations[] = __('Show legend below calendar', 'booking'); 
  $wpbc_all_translations[] = __('Check this box to display a legend of dates below the booking calendar.', 'booking'); 
@@ -45,7 +48,6 @@
  $wpbc_all_translations[] = __('Partially booked item', 'booking'); 
  $wpbc_all_translations[] = __('Partially booked', 'booking'); 
  $wpbc_all_translations[] = __('Activate and type your %stitle of partially booked%s item in legend', 'booking'); 
- $wpbc_all_translations[] = __('Partially booked item - day, which is booked for the specific time-slot(s).', 'booking'); 
  $wpbc_all_translations[] = __('Show date number in legend', 'booking'); 
  $wpbc_all_translations[] = __('Check this box to display today date number in legend cells. ', 'booking'); 
  $wpbc_all_translations[] = __('Show "Thank You" message', 'booking'); 
@@ -240,6 +242,7 @@
  $wpbc_all_translations[] = __('Textarea', 'booking'); 
  $wpbc_all_translations[] = __('Checkbox', 'booking'); 
  $wpbc_all_translations[] = __('Advanced Fields', 'booking'); 
+ $wpbc_all_translations[] = __('Time Slots', 'booking'); 
  $wpbc_all_translations[] = __('View', 'booking'); 
  $wpbc_all_translations[] = __('Standard Forms', 'booking'); 
  $wpbc_all_translations[] = __('Form under calendar', 'booking'); 
@@ -256,6 +259,7 @@
  $wpbc_all_translations[] = __('Please read more about the booking form fields configuration %shere%s.', 'booking'); 
  $wpbc_all_translations[] = __('Default Form Templates', 'booking'); 
  $wpbc_all_translations[] = __('You can reset your active form template by selecting default %sform template%s at the top toolbar. Please select the form template and click on %sReset%s button for resetting only active form (Booking Form or Content of Booking Fields form). Click  on %sBoth%s button if you want to reset both forms: Booking Form and Content of Booking Fields form.', 'booking'); 
+ $wpbc_all_translations[] = __('First Name', 'booking'); 
  $wpbc_all_translations[] = __('Show / hide field in booking form', 'booking'); 
  $wpbc_all_translations[] = __('Set field as required', 'booking'); 
  $wpbc_all_translations[] = __('Label', 'booking'); 
@@ -264,6 +268,17 @@
  $wpbc_all_translations[] = __('Enter dropdown options. One option per line.', 'booking'); 
  $wpbc_all_translations[] = __('Close', 'booking'); 
  $wpbc_all_translations[] = __('Cancel', 'booking'); 
+ $wpbc_all_translations[] = __('in 24 hour format', 'booking'); 
+ $wpbc_all_translations[] = __('One option per line', 'booking'); 
+ $wpbc_all_translations[] = __('Titles', 'booking'); 
+ $wpbc_all_translations[] = __('One title per line', 'booking'); 
+ $wpbc_all_translations[] = __('Visible options in selectbox', 'booking'); 
+ $wpbc_all_translations[] = __('Reset times by', 'booking'); 
+ $wpbc_all_translations[] = __('hours', 'booking'); 
+ $wpbc_all_translations[] = __('hour', 'booking'); 
+ $wpbc_all_translations[] = __('minutes', 'booking'); 
+ $wpbc_all_translations[] = __('Processing', 'booking'); 
+ $wpbc_all_translations[] = __('+ Add Time Slot', 'booking'); 
  $wpbc_all_translations[] = __('Sync', 'booking'); 
  $wpbc_all_translations[] = __('Import', 'booking'); 
  $wpbc_all_translations[] = __('Export', 'booking'); 
@@ -316,8 +331,6 @@
  $wpbc_all_translations[] = __('Done', 'booking'); 
  $wpbc_all_translations[] = __('Activate auto import', 'booking'); 
  $wpbc_all_translations[] = __('Check this box to %sactivate%s auto import events and creation bookings from them', 'booking'); 
- $wpbc_all_translations[] = __('hour', 'booking'); 
- $wpbc_all_translations[] = __('hours', 'booking'); 
  $wpbc_all_translations[] = __('day', 'booking'); 
  $wpbc_all_translations[] = __('days', 'booking'); 
  $wpbc_all_translations[] = __('Import events every', 'booking'); 
@@ -340,7 +353,6 @@
  $wpbc_all_translations[] = __('Offset', 'booking'); 
  $wpbc_all_translations[] = __('Enter date / time', 'booking'); 
  $wpbc_all_translations[] = __('seconds', 'booking'); 
- $wpbc_all_translations[] = __('minutes', 'booking'); 
  $wpbc_all_translations[] = __('You can specify an additional offset from you chosen start point. The offset can be negative.', 'booking'); 
  $wpbc_all_translations[] = __('Type your date in format %s. Example: %s', 'booking'); 
  $wpbc_all_translations[] = __('The end of time', 'booking'); 
@@ -383,7 +395,6 @@
  $wpbc_all_translations[] = __('Show ALL dates of booking', 'booking'); 
  $wpbc_all_translations[] = __('Show only check in/out dates', 'booking'); 
  $wpbc_all_translations[] = __('Resource not exist', 'booking'); 
- $wpbc_all_translations[] = __('Paid OK', 'booking'); 
  $wpbc_all_translations[] = __('Unknown', 'booking'); 
  $wpbc_all_translations[] = __('Move to trash', 'booking'); 
  $wpbc_all_translations[] = __('Restore', 'booking'); 
@@ -509,6 +520,7 @@
  $wpbc_all_translations[] = __('Trick', 'booking'); 
  $wpbc_all_translations[] = __('Capacity', 'booking'); 
  $wpbc_all_translations[] = __('Select type of info to show.', 'booking'); 
+ $wpbc_all_translations[] = __('No booking resources', 'booking'); 
  $wpbc_all_translations[] = __('Filters', 'booking'); 
  $wpbc_all_translations[] = __('Expand Advanced Toolbar', 'booking'); 
  $wpbc_all_translations[] = __('Collapse Advanced Toolbar', 'booking'); 
@@ -605,6 +617,7 @@
  $wpbc_all_translations[] = __('Updated successfully', 'booking'); 
  $wpbc_all_translations[] = __('Error!', 'booking'); 
  $wpbc_all_translations[] = __('Probably these date(s) just was booking by other visitor. Please reload this page and make booking again.', 'booking'); 
+ $wpbc_all_translations[] = __('Paid OK', 'booking'); 
  $wpbc_all_translations[] = __('Email is sent to Visitor after Canceling of booking (moved to  trash).', 'booking'); 
  $wpbc_all_translations[] = __('Probabaly you updated your paid version of Booking Calendar by free version or update process failed. You can request the new update of your paid version at %1sthis page%2s.', 'booking'); 
  $wpbc_all_translations[] = __('Copy to admin', 'booking'); 
@@ -728,7 +741,6 @@
  $wpbc_all_translations[] = __('Incorrect email field', 'booking'); 
  $wpbc_all_translations[] = __('Your emails do not match', 'booking'); 
  $wpbc_all_translations[] = __('Please, select booking date(s) at Calendar.', 'booking'); 
- $wpbc_all_translations[] = __('Processing', 'booking'); 
  $wpbc_all_translations[] = __('Deleting', 'booking'); 
  $wpbc_all_translations[] = __('Updating', 'booking'); 
  $wpbc_all_translations[] = __('Saving', 'booking'); 
@@ -1144,7 +1156,6 @@
  $wpbc_all_translations[] = __('Form Template', 'booking'); 
  $wpbc_all_translations[] = __('Standard Templates', 'booking'); 
  $wpbc_all_translations[] = __('Columns', 'booking'); 
- $wpbc_all_translations[] = __('Time Slots', 'booking'); 
  $wpbc_all_translations[] = __('Advanced Templates', 'booking'); 
  $wpbc_all_translations[] = __('Wizard (several steps)', 'booking'); 
  $wpbc_all_translations[] = __('Time slots for different weekdays', 'booking'); 
@@ -1163,9 +1174,7 @@
  $wpbc_all_translations[] = __('Default value', 'booking'); 
  $wpbc_all_translations[] = __('One Value from %sOptions%s list or term %s for selection of all checkboxes', 'booking'); 
  $wpbc_all_translations[] = __('required', 'booking'); 
- $wpbc_all_translations[] = __('One option per line', 'booking'); 
  $wpbc_all_translations[] = __('Titles of options', 'booking'); 
- $wpbc_all_translations[] = __('One title per line', 'booking'); 
  $wpbc_all_translations[] = __('One Value from %sOptions%s list', 'booking'); 
  $wpbc_all_translations[] = __('Allow %smultiple%s selections', 'booking'); 
  $wpbc_all_translations[] = __('Set as %srequired%s', 'booking'); 
@@ -1361,7 +1370,6 @@
  $wpbc_all_translations[] = __('night(s)', 'booking'); 
  $wpbc_all_translations[] = __('Full cost of the booking', 'booking'); 
  $wpbc_all_translations[] = __('Visitors', 'booking'); 
- $wpbc_all_translations[] = __('First Name', 'booking'); 
  $wpbc_all_translations[] = __('Last Name', 'booking'); 
  $wpbc_all_translations[] = __('Email', 'booking'); 
  $wpbc_all_translations[] = __('Address', 'booking'); 
@@ -1699,4 +1707,16 @@
  $wpbc_all_translations[] = __('Send email on cost changes', 'booking'); 
  $wpbc_all_translations[] = __('Check this box if you want to send booking modification email, if cost of booking was edited in booking listing page.', 'booking'); 
  $wpbc_all_translations[] = __('Payment Options', 'booking'); 
+ $wpbc_all_translations[] = __('Times:', 'booking'); 
+ $wpbc_all_translations[] = __('Set Early / Late Booking', 'booking'); 
+ $wpbc_all_translations[] = __('%sEarly booking discount%s for booking resource', 'booking'); 
+ $wpbc_all_translations[] = __('Discount', 'booking'); 
+ $wpbc_all_translations[] = __('Apply discount, only if difference between %stoday%s and %scheck in%s day %smore%s than', 'booking'); 
+ $wpbc_all_translations[] = __('Apply discount, only if %scheck in%s day inside of this %sseason filter%s', 'booking'); 
+ $wpbc_all_translations[] = __('%sLast minute booking discount%s for booking resource', 'booking'); 
+ $wpbc_all_translations[] = __('Apply discount, only if difference between %stoday%s and %scheck in%s day %sless%s than', 'booking'); 
+ $wpbc_all_translations[] = __('Early / Late Booking', 'booking'); 
+ $wpbc_all_translations[] = __('Set Early / Late Booking Amount', 'booking'); 
+ $wpbc_all_translations[] = __('Set Early / Late booking discount', 'booking'); 
+ $wpbc_all_translations[] = __('Early / Late', 'booking'); 
  } 

@@ -970,6 +970,7 @@ function wpbc__get_replace_shortcodes__email_new_visitor( $booking_id, $bktype, 
     $replace[ 'check_in_date' ] = $my_check_in_date;
     $replace[ 'check_out_date' ]    = $my_check_out_date;
     $replace[ 'check_out_plus1day'] = $my_check_out_plus1day;                   //FixIn: 6.0.1.11
+	// $replace[ 'current_date_plus2days'] = wpbc_change_dates_format( date_i18n( 'Y-m-d H:i:s', strtotime( "+2 days" ) ) );
     $replace[ 'check_out_minus1day'] = $my_check_out_minus1day;                   //FixIn: 7.2.1.6
     $replace[ 'dates_count' ]   = count( $my_dates4emeil_check_in_out );
     $replace[ 'cost' ]          = $booking_cost;

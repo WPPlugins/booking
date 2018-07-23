@@ -1,11 +1,11 @@
-=== Booking Calendar ===
+﻿=== Booking Calendar ===
 Contributors: wpdevelop, oplugins
 Donate link: https://wpbookingcalendar.com/buy/
 Tags: booking calendar, booking system, availability calendar, events calendar, appointments , booking form, reservation, availability, oplugins, calendar, Booking Calendar, ical
 Requires at least: 4.0
 Requires PHP: 5.2.4
 Tested up to: 4.9
-Stable tag: 8.2
+Stable tag: 8.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,7 +23,6 @@ Your website visitors can **check availability** of **property** *(like apartmen
 
 [youtube https://www.youtube.com/embed/videoseries?list=PLabuVtqCh9dwLA5cpz1p2RrZOitLuVupR&rel=0]
 > Overview of Booking Calendar, start receive bookings in 60 seconds
-
 
 **Your Customers will be able to:**
 
@@ -51,6 +50,7 @@ Booking Calendar is built to work out of the box. Just activate it and insert bo
 **Make New Bookings on Client side.**
 
 - Make bookings in **friendly booking interface** - select the date(s) and fill booking form fields.
+- **New**. **Timeslots bookings** in Booking Calendar Free version, as well. Ability to receive simple bookings for specific timeslots (times during selected day).
 - **Prevent of double booking** for already reserved days (1 booking per 1 day) or **allow multiple (unlimited) bookings per same day** in same calendar.
 - **New**. **Timeline** - Glance booking checking for a year (3 months or month), at front-end side of your website.
 - Booking form and calendar support fully **responsive design** that looks great on any device.
@@ -153,51 +153,50 @@ If you're unclear about the installation process, check out our [HELP](https://w
 - WordPress 4.0 or newer,
 - jQuery 1.9.1 or newer
 
-
 == Frequently Asked Questions ==
 
 Please see [FAQ](https://wpbookingcalendar.com/faq/).
 
 = Privacy Notices =
 
-* Please note, Booking Calendar plugin saving all booking details at your WordPress database at your server. Its does not transfer your booking details to our servers and does not store such info about booking details at our server(s). Please check more detail about this [here](https://wpbookingcalendar.com/faq/where-is-saving-booking-data-gdpr/) 
+* Please note, Booking Calendar plugin saving all booking details at your WordPress database at your server. Its does not transfer your booking details to our servers and does not store such info about booking details at our server(s). Please check more detail about this [here](https://wpbookingcalendar.com/faq/where-is-saving-booking-data-gdpr/)
 * Additionally please note, you can add the "required checkbox" to your booking form at the Booking > Settings > Form page, to accept your terms and conditions.
 
 = Support Languages =
 
 - English
-- German [97% Completed]
-- Spanish [97% Completed]
-- Italian [97% Completed]
-- Swedish [97% Completed]
-- Danish [96% Completed]
-- Portugal [96% Completed]
-- Galician (Spanish) [95% Completed]
-- Dutch [95% Completed]
-- Finnish [95% Completed]
-- Slovenian [95% Completed]
-- Thai [95% Completed]
-- Norwegian [92% Completed]
-- Brazilian Portuguese [92% Completed]
-- Hebrew [92% Completed]
-- Hungarian [92% Completed]
-- Ukrainian [92% Completed]
-- Russian [96% Completed]
-- Chinese [92% Completed]
-- Chinese (Taiwan) [92% Completed]
-- French [92% Completed]
-- Polish [90% Completed]
-- Greece [78% Completed]
-- Czech [78% Completed]
-- Slovak [78% Completed]
-- Croatian [78% Completed]
-- Turkish [78% Completed]
-- Catalan [78% Completed]
-- Bulgarian [78% Completed]
+- German [100% Completed]
+- Dutch [100% Completed]
+- Danish [100% Completed]
+- Greek [100% Completed]
+- Bulgarian [100% Completed]
+- Hungarian [100% Completed]
+- Turkish [100% Completed]
+- Italian [98% Completed]
+- Swedish [98% Completed]
+- Spanish [96% Completed]
+- Russian [95% Completed]
+- Portugal [94% Completed]
+- Galician (Spanish) [94% Completed]
+- Finnish [94% Completed]
+- Slovenian [94% Completed]
+- Thai [94% Completed]
+- Norwegian [91% Completed]
+- Brazilian Portuguese [91% Completed]
+- Hebrew [91% Completed]
+- Ukrainian [91% Completed]
+- Chinese [91% Completed]
+- Chinese (Taiwan) [91% Completed]
+- French [91% Completed]
+- Polish [89% Completed]
+- Czech [77% Completed]
+- Slovak [77% Completed]
+- Croatian [77% Completed]
+- Catalan [77% Completed]
 - Arabic [77% Completed]
 - Belarussian [9% Completed]
 
-Please recheck the status of each translation, before using plugin. 
+Please recheck the status of each translation, before using plugin.
 We open for your help in new translations or correcting existing ones. You can translate to new language or update exist one, using this [tutorial of translation](https://wpbookingcalendar.com/faq/make-translation-of-wp-plugin/)
 = Tech support =
 
@@ -221,8 +220,54 @@ Please see [Video Guides](https://wpbookingcalendar.com/help/).
 10. **Emails**. Configure email templates for different booking actions.
 11. **Calendar Skins**. Select calendar skin for better fitting to your web-site design.
 12. **Timeline**. Glance booking checking for a year (3 months or month), at front-end side of your website.
+13. **Time Slots**. Simple configuration of **time slots** selection in booking form.
 
 == Changelog ==
+= 8.3 =
+- Changes in **all** versions:
+	* **New** **Timeslots bookings !** On many requests of users we have added ability to receive simple bookings for specific timeslots (times during selected day). *Advanced times booking is still available in the  Booking Calendar Business Small or higher versions.*
+	* **New** Simple configuration of **timeslots** selection in booking form  at the Booking > Settings > Form page via Sortable times table. *Advanced configuration of times is still available in the  Booking Calendar Business Small or higher versions.*
+	* **New** Fast configuration of booking form  with predefined timeslots seletion for 1 hour, 2 hours, 30 minutes, 15 minutes or 5 minutes time intervals.
+	* **New** Ability to not change background color for partially booked days. Show partially booked days with same background as in legend item. Partially booked days, which was booked for the specific time-slot(s).(8.2.1.27)
+	* **Improvement** process "unread" bookings in database when using the "read all" feature only for bookings with "unread" status (8.2.1.18)
+	* **Improvement** only for Booking Calendar Free version  show times in AM/PM fomrat  or other depend from  time format  at the WordPress > Settings > General  page (8.2.1.26)
+	* *Under Hood* Added new wpbc-migrate.js script for ability to  use jQuery.browser property for support some legacy JavaScript files (basically its needed for do not use jquery-migrate script in a future). Updated to load jquery-migrate to version 1.4.1, if WordPess was not loaded it. (8.2.1.29)
+	* **Translation** Turkish translation [100% completed] by Basar Okke
+	* **Translation** German translation [100% completed] by Basar Okke
+	* **Translation** Danish translation [100% completed] by Claus Kofoed Nielsen
+	* **Translation** Dutch translation [100% completed] by Boris Hoekmeijer
+	* **Translation** Greek translation [100% completed] by Ilias Moutzouris
+	* **Translation** Hungarian translation [100% completed] by István Vincze
+	* **Translation** Bulgarian translation [100% completed] by Martin Dimitrov
+	* **Fix** conflict with theme 'the7' ( 8.2.1.10 )
+	* **Fix** conflict  issue in some themes that load fontello css file and broke icons in Booking Calendar admin panel  (8.2.1.22)
+- Changes in **Personal / Business Small / Business Medium / Business Large / MultiUser** versions:
+	* **New** Early booking discount. Apply discount, if difference between "today" and "check in" day MORE than X days (8.2.1.17) *(Business Medium/Large, MultiUser)*
+	* **New** Last minute booking discount. Apply discount, if difference between "today" and "check in" day LESS than X days (8.2.1.17) *(Business Medium/Large, MultiUser)*
+	* **Improvement** Ability to save using "simple booking form" from  Booking > Settings > Form page by  checking checkbox in top toolbar. (8.2.1.23) *(Personal Business Small/Medium/Large, MultiUser)*
+	* **Improvement** Showing dates placeholders in search form in check  in/out fields (8.2.1.4) *(Business Large, MultiUser)*
+	* **Improvement** Ability to edit and cancel even approved bookings,  if used [bookingcustomerlisting ...] shortcode. Usefull for GDPR. (8.2.1.14)
+	* **Improvement** Ability to use in email templates additional shortcodes, like [pay_status], [remark] (8.2.1.25) *(Business Small/Medium/Large, MultiUser)*
+	* **Improvement** Showing in the booking list page the Payment status with payment description, like PayPal:Ok. Useful, in case if was activated several payment gateways. (8.2.1.25) *(Business Small/Medium/Large, MultiUser)*
+	* **Improvement** Prevent of showing warning message, if was activated "Set capacity based on number of visitors" option and we are having timeslot booking for single booking resource (8.2.1.28)
+	* **Fix** Showing correct cost in [cost_hint] shortcode, the same cost  as its willl be showing in payment form (cost minus one day), if was activated this option "Set check out date as available" at the Booking > Settings General page. Please note,  in this case,  you will  need to  activate the cost  per 1 day  at the Booking > Settings > Payment page (cost  per 1 night in this case,  have no sense). (8.2.1.28)
+	* **Fix** correct rounding of cost during saving to  DB and showing in payment forms (sometimes its was show 3 decimal points in payment form,  istead of 2,  if was set  so  in the Booking > Settings > Payment page ) (8.2.1.24) *(Business Small/Medium/Large, MultiUser)*
+	* **Fix** issue of showing notices in some PHP versions, during editing bookings, if form customization was changed after saving booking (8.2.1.3) *(Personal Business Small/Medium/Large, MultiUser)*
+	* **Fix** scrolling links in "multi step" booking form customization,  when clicking on "Back to step 1" button (8.2.1.1) *(Personal Business Small/Medium/Large, MultiUser)*
+	* **Fix** mistake in code relative to booking hash. (8.2.1.5) *(Personal Business Small/Medium/Large, MultiUser)*
+	* **Fix** additional checking of not sending duplicated emails, and possible issue of having double emails in Subject of email (sending copy  to  admin) during approving booking, if in booking form  was verification second email  field. (8.2.1.6) *(Personal Business Small/Medium/Large, MultiUser)*
+	* **Fix** issue of not marked as unavailable some dates in calendar, if using option "Unavailable time before / after booking" Together with  "start" and "end times" in booking form (8.2.1.7) *(Business Medium/Large, MultiUser)*
+	* **Fix** issue of checking only  about numbers in search  form,  if was configured to TRUE this constant WP_BK_CHECK_LESS_THAN_PARAM_IN_SEARCH (8.2.1.8) *(Business Large, MultiUser)*
+	* **Fix** issue of incorrectly showing order of times in mouse over tooltip,  if start  and end times the same for 2 different timeslots in the same day. (8.2.1.9)
+	* **Fix** issue of incorrectly showing deposit hint if was selected days starting from  Today date(8.2.1.11)  *(Business Medium/Large, MultiUser)*
+	* **Fix** issue of not working buttons at  the editor toolbar in edit posts/pages, when  all  booking resources was deleted (8.2.1.12) *(Personal Business Small/Medium/Large, MultiUser)*
+	* **Fix** show booking cost in [cost_hint] shortcode in booking form for booking form (only) shortcode in page/post (8.2.1.13) *(Business Large, MultiUser)*
+	* **Fix** issue of incorrectly  working feature "Set check out date as available" for booking resources with  specific capacity (8.2.1.15) *(Business Large, MultiUser)*
+	* **Fix** issue of correctly  showing amount to pay in JPY currency  for Stripe payment gateway (divided to 100,  because no "cents" here) (8.2.1.16) *(Business Small/Medium/Large, MultiUser)*
+	* **Fix** issue of decreasing usage of coupon codes,  if the coupon code was entered with  CAPITAL letters. (8.2.1.19) *(Business Large, MultiUser)*
+	* **Fix** issue of not showing booking details near each  specific timeslots,  if was booked several  days in calendar,  if was activated option "Use time selections as recurrent time slots" and also activated this option "Show booking details in tooltip", as well (8.2.1.20)  *(Business Medium/Large, MultiUser)*
+	* *Under Hood* Ability to set  as available check  out days of bookings in Timeline and in Calendar Overview page,  if the booking was made by using change/over days or if was made for specific time-slots! P.S. Need to  uncomment specific line: ( FixIn: 8.2.1.21 ) *(Business Small/Medium/Large, MultiUser)*
+
 = 8.2 =
 - Changes in **all** versions:
 	* **Translation** Danish translation [96% completed] by Claus Kofoed Nielsen
@@ -384,5 +429,5 @@ Please see [Video Guides](https://wpbookingcalendar.com/help/).
 For more information, see the [full release notes](https://wpbookingcalendar.com/changelog/).
 
 == Upgrade Notice ==
-= 8.2 =
-Free version: Many improvements of functionality. Paid versions: Customers can view and manage own previous bookings. Ability to show who made booking near timeslots in calendar. Arithmetic expressions for advanced costs. Many other improvements.
+= 8.3 =
+Free version: Timeslots bookings. Simple configuration of timeslots selection in booking form. Paid versions: Early booking / Last minute bookings. Apply discount, if difference between "today" and "check in" day MORE / LESS than X days. Many other improvements.

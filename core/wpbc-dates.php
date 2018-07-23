@@ -39,8 +39,9 @@ function wpbc_get_insert_sql_for_dates( $dates_in_diff_formats , $is_approved_da
     $my_dates = $dates_in_diff_formats['array'];
     
     //if ( WP_BK_LAST_CHECKOUT_DAY_AVAILABLE )
-	if ( get_bk_option( 'booking_last_checkout_day_available' ) === 'On' )                                              //FixIn: 8.1.3.28
-        if ( count($my_dates)>1 ) { unset( $my_dates[ ( count($my_dates)-1 ) ] ); }   // Remove LAST selected day in calendar //FixIn: 6.2.3.6
+//FixIn: 8.2.1.15
+//	if ( get_bk_option( 'booking_last_checkout_day_available' ) === 'On' )                                              //FixIn: 8.1.3.28
+//        if ( count($my_dates)>1 ) { unset( $my_dates[ ( count($my_dates)-1 ) ] ); }   // Remove LAST selected day in calendar //FixIn: 6.2.3.6
     
     $start_time = $dates_in_diff_formats['start_time'];
     $end_time = $dates_in_diff_formats['end_time'];
@@ -191,7 +192,7 @@ function wpbc_get_times_in_form( $booking_form_data, $booking_type ){
 
     $is_time_exist = false;
 
-//if ( false )                                                                                                            //FixIn: 8.0.1.4        //FixIn:  TimeFree
+if ( false )  //2018-04-21 - if use times in paid so comment it                                 //FixIn: 8.0.1.4        //FixIn:  TimeFree 2    //UnComment it for  Free version
         if ( ! class_exists('wpdev_bk_biz_s') )
             return $is_time_exist;
 
@@ -316,6 +317,11 @@ function wpbc_change_dates_format( $dates_in_sql_format ) {
     if ( $time_format !== false  )  $time_format = ' ' . $time_format;
     else                            $time_format = '';
 
+    //FixIn: TimeFreeGenerator //FixIn: 8.2.1.26 - only for Booking Calendar Free version  show times in AM/PM fomrat  or other depend from  time format  at the WordPress > Settings > General  page.
+	if ( empty( $time_format ) ) {
+		$time_format = ' ' . get_option( 'time_format' );				// Get  WordPress default
+	}
+
     if ( $date_format == '' )       $date_format = "d.m.Y";
 
     foreach ( $dates_array_in_sql_format as $dt ) {
@@ -335,6 +341,35 @@ function wpbc_change_dates_format( $dates_in_sql_format ) {
     }
 
     return substr( $mydates_result, 0, -2 );
+}
+
+																														//FixIn: TimeFreeGenerator
+/**
+ * Convert timeslot "10:00 - 12:00" to  specfic timeformat,  like "10:00 AM - 12:00 PM"
+ * @param string $timeslot 		- "10:00 - 12:00"
+ * @param string $time_format	= "g:i A"
+ */
+function wpbc_time_slot_in_format( $timeslot, $time_format = false ){
+
+	if ( empty( $time_format ) ) {
+		$time_format = get_bk_option( 'booking_time_format' );    	// get  from  Booking Calendar
+		if ( empty( $time_format ) ) {
+			$time_format = get_option( 'time_format' );				// Get  WordPress default
+		}
+	}
+
+	$value_times = explode( '-', $timeslot );
+	$value_times[0] = trim( $value_times[0] );
+	$value_times[1] = trim( $value_times[1] );
+
+	$s_tm = explode( ':', $value_times[0] );
+	$e_tm = explode( ':', $value_times[1] );
+
+	$s_tm = date_i18n( $time_format, mktime( intval( $s_tm[0] ), intval( $s_tm[1] ) ) );
+	$e_tm = date_i18n( $time_format, mktime( intval( $e_tm[0] ), intval( $e_tm[1] ) ) );
+	$t_delimeter = ' - ';
+
+	return $s_tm . $t_delimeter . $e_tm ;
 }
 
 
@@ -416,8 +451,7 @@ function wpbc_get_time_in_24_hours_format( $time_str ) {
  * @return int - number of days
  */
 function wpbc_get_difference_in_days( $day1, $day2 ) {
-    
-    return round( ( strtotime( $day1 ) - strtotime( $day2 ) ) / 86400 );
+    return floor( ( strtotime( $day1 ) - strtotime( $day2 ) ) / 86400 );        //FixIn: 8.2.1.11
 }
 
 
@@ -641,7 +675,7 @@ function wpbc_get_date_in_correct_format( $dt, $date_format = false, $time_forma
     if ( empty( $date_format ) )    $date_format = "m / d / Y, D";
     
     if ( $time_format === false )   $time_format = get_bk_option( 'booking_time_format');        
-    if ( empty( $time_format ) )    $time_format = 'h:i a';
+    if ( empty( $time_format ) )    $time_format = get_option( 'time_format' );       //'h:i a';                        //FixIn:  TimeFree 2    -  in Booking Calendar Free version  show by  default times hints in AM/PM format
     
     $my_time = date( 'H:i:s' , mysql2date( 'U', $dt ) );    
     if ( $my_time == '00:00:00' )   $time_format = '';

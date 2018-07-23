@@ -55,6 +55,8 @@ require_once( WPBC_PLUGIN_DIR . '/core/admin/page-new.php' );                   
 require_once( WPBC_PLUGIN_DIR . '/core/admin/page-settings.php' );              // Settings page 
     require_once( WPBC_PLUGIN_DIR . '/core/admin/api-settings.php' );           // Settings API
 
+require_once( WPBC_PLUGIN_DIR . '/core/admin/wpbc-gutenberg.php' );              // Settings page
+
 ////////////////////////////////////////////////////////////////////////////////
 
 if ( file_exists( WPBC_PLUGIN_DIR.'/inc/_ps/personal.php' ) ){   

@@ -153,6 +153,23 @@ class  WPBC_Settings_API_General extends WPBC_Settings_API {
         $this->fields = apply_filters( 'wpbc_settings_calendar_check_in_out_times',   $this->fields, $default_options_values );      // Check In/Out Times
         $this->fields = apply_filters( 'wpbc_settings_calendar_showing_info_in_cal',  $this->fields, $default_options_values );      // Showing Cost, Availability in calendar...
         $this->fields = apply_filters( 'wpbc_settings_calendar_title_for_timeslots',  $this->fields, $default_options_values );      // Showing Title near timeslots in tooltip at calendar...
+
+
+		//FixIn: 8.2.1.27
+	    $this->fields['booking_timeslot_day_bg_as_available'] = array(
+	                            'type'          => 'checkbox'
+	                            , 'default'     => $default_options_values['booking_timeslot_day_bg_as_available']   //'Off'
+	                            , 'title'       => __('Do not change background color for partially booked days' ,'booking')
+	                            , 'label'       => __('Show partially booked days with same background as in legend item' ,'booking')
+	                            , 'description' => '<span class="description0" style="line-height: 1.7em;margin: 0 0 0 -10px;"><strong>' . __('Note' ,'booking') .':</strong> '
+                                                        . sprintf(__('Partially booked item - day, which is booked for the specific time-slot(s).' ,'booking'),'<b>','</b>')
+                                                   . '</span>'
+
+	                            , 'group'       => 'calendar'
+	                            , 'tr_class'    => 'wpbc_timeslot_day_bg_as_available'
+	        );
+
+
         // </editor-fold>
         
         

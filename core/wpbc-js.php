@@ -66,6 +66,7 @@ class WPBC_JS extends WPBC_JS_CSS {
                 wp_dequeue_script( 'chosen' );
                 wp_dequeue_script( 'cs-framework' );
                 wp_dequeue_script( 'cgmp-jquery-tools-tooltip' );                               // Remove this script jquery.tools.tooltip.min.js, which is load by the "Comprehensive Google Map Plugin"
+	            wp_dequeue_script( 'bootstrap-script' );
             }
         }        
                         
@@ -82,7 +83,7 @@ function wpbc_js_load_vars( $where_to_load ) {
     ////////////////////////////////////////////////////////////////////////////
 
     wp_enqueue_script( 'wpbc-global-vars', wpbc_plugin_url( '/js/wpbc_vars.js' ), array( 'jquery' ), WP_BK_VERSION_NUM );        // Blank JS File
-        
+
     wp_localize_script( 'wpbc-global-vars'
                       , 'wpbc_global1', array(
           'wpbc_ajaxurl'                        => admin_url( 'admin-ajax.php' )
@@ -119,13 +120,25 @@ function wpbc_js_load_vars( $where_to_load ) {
         , 'new_booking_title_time'              => get_bk_option('booking_title_after_reservation_time')
         , 'type_of_thank_you_message'           => esc_js( get_bk_option( 'booking_type_of_thank_you_message' ) )        
         , 'thank_you_page_URL'                  => wpbc_make_link_absolute( apply_bk_filter('wpdev_check_for_active_language', get_bk_option( 'booking_thank_you_page_URL' ) ) )        
-        , 'is_am_pm_inside_time'                => ( ( (strpos(get_bk_option('booking_time_format'), 'a')!== false) || (strpos(get_bk_option('booking_time_format'), 'A')!== false) ) ?  'true': 'false' )
+        , 'is_am_pm_inside_time'                => (
+        	                                            ( (strpos(get_bk_option('booking_time_format'), 'a')!== false) || (strpos(get_bk_option('booking_time_format'), 'A')!== false)
+	                                                 || (     ( (strpos(get_option('time_format'), 'a')!== false) || (strpos(get_option('time_format'), 'A')!== false) )
+	                                                 	   && ( ! class_exists( 'wpdev_bk_personal' ) )
+	                                                      )
+                                                    ) ?  'true': 'false' )                                              //FixIn:  TimeFree 2    -  in Booking Calendar Free version  show by  default times hints in AM/PM format
         , 'is_booking_used_check_in_out_time'   => 'false'
         , 'wpbc_active_locale'                  => wpbc_get_booking_locale()  
         , 'wpbc_message_processing'             => esc_js( __('Processing' ,'booking') )
         , 'wpbc_message_deleting'               => esc_js( __('Deleting' ,'booking') )
         , 'wpbc_message_updating'               => esc_js( __('Updating' ,'booking') )
         , 'wpbc_message_saving'                 => esc_js( __('Saving' ,'booking') )
+	    //FixIn: 8.2.1.99
+		, 'message_checkinouttime_error'        => esc_js(__('Error! Please reset your check-in/check-out dates above.' ,'booking') )  //FixIn:6.1.1.1
+		, 'message_starttime_error'             => esc_js(__('Start Time is invalid. The date or time may be booked, or already in the past! Please choose another date or time.' ,'booking') )
+		, 'message_endtime_error'               => esc_js(__('End Time is invalid. The date or time may be booked, or already in the past. The End Time may also be earlier that the start time, if only 1 day was selected! Please choose another date or time.' ,'booking') )
+		, 'message_rangetime_error'             => esc_js(__('The time(s) may be booked, or already in the past!' ,'booking') )
+		, 'message_durationtime_error'          => esc_js(__('The time(s) may be booked, or already in the past!' ,'booking') )
+		, 'bk_highlight_timeslot_word'          => esc_js( __( 'Times:', 'booking' ) )
     ));
         
 }
@@ -140,7 +153,7 @@ function wpbc_js_load_libs( $where_to_load ) {
     $version = wpbc_get_registered_jquery_version();
 
 	$schema = is_ssl() ? 'https://' : 'http://'; // set_url_scheme() is not defined yet									//FixIn: 7.2.1.4
-	
+
     if ( $version !== false ) {
         
         if ( version_compare( $version, '1.9.1', '<' ) ) {                      // load jQuery 1.7.1, if "Theme" load older jQuery      //FixIn: 7.0.1.3 
@@ -149,21 +162,21 @@ function wpbc_js_load_libs( $where_to_load ) {
             // wp_register_script('jquery', $schema . 'code.jquery.com/jquery-latest.min.js', false, false);                
             wp_enqueue_script('jquery');
             
-            wp_register_script('jquery-migrate', $schema . 'code.jquery.com/jquery-migrate-1.0.0.js', false, '1.0.0' );       //FixIn: 7.0.1.3  
-            wp_enqueue_script( 'jquery-migrate' );                                                                         //FixIn: 7.0.1.3  
+            wp_register_script('jquery-migrate', $schema . 'code.jquery.com/jquery-migrate-1.4.1.min.js', false, '1.4.1' ); //FixIn: 8.2.1.29      //FixIn: 7.0.1.3
+            wp_enqueue_script( 'jquery-migrate' );                                                                          //FixIn: 7.0.1.3
         }
 
         ////////////////////////////////////////////////////////////////////////
         // jQuery Migrate 
-        if ( version_compare( $version, '1.9', '>=' ) ) {                       // if the jQuery newer then 1.9,  then  need to  load this jquery-migrate-1.0.0 and NOT the jquery-migrate-3.0.0.min.js
-            wp_register_script('jquery-migrate', $schema . 'code.jquery.com/jquery-migrate-1.0.0.js', false, '1.0.0' );
+        if ( version_compare( $version, '1.9', '>=' ) ) {                       // if the jQuery newer then 1.9,  then  need to  load this jquery-migrate-1.4.1 and NOT the jquery-migrate-3.0.0.min.js
+            wp_register_script('jquery-migrate', $schema . 'code.jquery.com/jquery-migrate-1.4.1.min.js', false, '1.4.1' ); //FixIn: 8.2.1.29
             wp_enqueue_script( 'jquery-migrate' );
         }
     } else {
-          do_action( 'wpbc_jquery_unknown' );                                   //FixIn: 7.0.1.33 - new hook  for sitation,  when we can  not identificate version of jQuery,  sometimes,  need manually to  load  jquery-migrate             
+          do_action( 'wpbc_jquery_unknown' );                                   //FixIn: 7.0.1.33 - new hook  for sitation,  when we can  not identificate version of jQuery,  sometimes,  need manually to  load  jquery-migrate
     }
     
-    
+
     // Default Admin Libs 
     if (     ( $where_to_load == 'admin' ) 
          // || (  is_admin() && ( defined( 'DOING_AJAX' ) ) && ( DOING_AJAX )  )
@@ -178,10 +191,13 @@ function wpbc_js_load_libs( $where_to_load ) {
 		wp_enqueue_style(  'wp-color-picker' );                                 // Color Picker
         wp_enqueue_script( 'wp-color-picker' ); 
         wp_enqueue_script( 'jquery-ui-sortable' );                              // UI Sortable
+
+	    wp_enqueue_script( 'wp-utils' );                                        // WP Utils,  that  support wp.teplate,  based on undescore _.template system       //FixIn: TimeFreeGenerator
+
 //        if ( wpbc_is_bookings_page()  )
 //            wp_enqueue_script( 'jquery-ui-dialog' );                            // UI Dialog -  for payment request dialog                                     
     }   
-    
+
 }
 
 
@@ -194,7 +210,10 @@ function wpbc_js_load_files( $where_to_load ) {
        ) {
         wp_enqueue_script( 'wpdevelop-bootstrap', wpbc_plugin_url( '/assets/libs/bootstrap/js/bootstrap.js' ), array( 'wpbc-global-vars' ), '3.3.5.1');
     }
-     
+
+    //Add backward compatibility for having jQuery.browser (basically  the same as in jquery-migrate
+    wp_enqueue_script( 'wpbc-migrate', wpbc_plugin_url( '/js/wpbc-migrate.js'), array( 'jquery-core' ), '1.1' );        //FixIn: 8.2.1.29
+
     // Datepicker    
     wp_enqueue_script( 'wpbc-datepick', wpbc_plugin_url( '/js/datepick/jquery.datepick.js'), array( 'wpbc-global-vars' ), '1.1');
 
@@ -208,7 +227,9 @@ function wpbc_js_load_files( $where_to_load ) {
         
         // Client
         wp_enqueue_script( 'wpbc-main-client', wpbc_plugin_url( '/js/client.js'),       array( 'wpbc-datepick' ), WP_BK_VERSION_NUM);
-        // wp_enqueue_script( 'wpbc-times',       wpbc_plugin_url( '/js/wpbc_times.js'),   array( 'wpbc-main-client' ), WP_BK_VERSION_NUM);         //FixIn: TimeFree
+
+		wp_enqueue_script( 'wpbc-times',       wpbc_plugin_url( '/js/wpbc_times.js'),   array( 'wpbc-main-client' ), WP_BK_VERSION_NUM);         //FixIn: TimeFree 2 //UnComment it for Booking Calendar Free version
+
     }
     
     if ( $where_to_load == 'admin' ) {
@@ -346,7 +367,7 @@ add_filter( 'wpbc_is_load_script_on_this_page', 'wpbc_is_load_css_js_on_client_p
  */
 function wpbc_jquery_unknown_force_jquery_migrate(){
 	$schema = is_ssl() ? 'https://' : 'http://'; // set_url_scheme() is not defined yet									//FixIn: 7.2.1.4
-	wp_register_script('jquery-migrate', $schema . 'code.jquery.com/jquery-migrate-1.0.0.js', false, '1.0.0' );
+	wp_register_script('jquery-migrate', $schema . 'code.jquery.com/jquery-migrate-1.4.1.min.js', false, '1.4.1' );     //FixIn: 8.2.1.29
 	wp_enqueue_script( 'jquery-migrate' );
 }
 add_action( 'wpbc_jquery_unknown', 'wpbc_jquery_unknown_force_jquery_migrate' );

@@ -105,7 +105,15 @@ class WPBC_CSS extends WPBC_JS_CSS{
                 wp_dequeue_style( 'toolset-font-awesome-css' );                               // Remove this script sitepress-multilingual-cms/res/css/font-awesome.min.css?ver=3.1.6, which is load by the "sitepress-multilingual-cms"
                 wp_dequeue_style( 'toolset-font-awesome' );                          //FixIn: 5.4.5.8
                 wp_dequeue_style( 'the7-fontello-css' );
-                wp_dequeue_style( 'cs_icons_data_css_default');                      //FixIn: 8.1.3.12
+					wp_dequeue_style( 'dt-awsome-fonts-back-css' );                 //FixIn: 8.2.1.10           fix conflict  with https://the7.io/
+	                wp_dequeue_style( 'dt-awsome-fonts-css' );
+	                wp_dequeue_style( 'dt-fontello-css' );
+                wp_dequeue_style( 'cs_icons_data_css_default');                         //FixIn: 8.1.3.12
+	            wp_dequeue_style( 'icons-style' );                                      //FixIn: 8.2.1.22
+	            wp_dequeue_style( 'fontawesome-style' );                                //FixIn: 8.2.1.22
+	            wp_dequeue_style( 'bootstrap-style' );                                  //FixIn: 8.2.1.22
+	            wp_dequeue_style( 'bootstrap-theme-style' );                            //FixIn: 8.2.1.22
+
             } 
         }
     }
