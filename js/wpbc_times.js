@@ -805,7 +805,7 @@ function wpbc_is_time_field_in_booking_form( resource_id, form_elements ){						
 			ampm = null
 		}
 
-		if ( hour < 0 || hour > 23 ){
+		if ( hour < 0 || hour > 24 ){		//FixIn: 8.3.1.1
 			return false; //("<?php _e('Hour must be between 1 and 12. (or 0 and 23 for military time)'); ?>");
 		}
 		if ( hour > 12 && ampm != null ){

@@ -5,7 +5,7 @@ Tags: booking calendar, booking system, availability calendar, events calendar, 
 Requires at least: 4.0
 Requires PHP: 5.2.4
 Tested up to: 4.9
-Stable tag: 8.3
+Stable tag: 8.3.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -223,6 +223,14 @@ Please see [Video Guides](https://wpbookingcalendar.com/help/).
 13. **Time Slots**. Simple configuration of **time slots** selection in booking form.
 
 == Changelog ==
+= 8.3.1 =
+- Changes in **all** versions:
+	* **Translation** Polish translation [100% completed] by R.
+	* **Fix** comment loading "wpbc-migrate.js" script which  can  make issues in some systems ( depend from jQuery library) (8.3.1.3)
+- Changes in **Personal / Business Small / Business Medium / Business Large / MultiUser** versions:
+	* **Fix** Add ability to use 24:00 time in the time-slots,  for ability to  book entire day (00:00 - 24:00),  and correct  cost  calculation. Such  fix will  prevent of showing warning message about not ability to  submit the booking,  because time booked or already  in the past. (8.3.1.1)
+	* **Fix** issue of correctly  checking if the booking approved or not during payment process. (8.3.1.2)  *(Business Small/Medium/Large, MultiUser)*
+
 = 8.3 =
 - Changes in **all** versions:
 	* **New** **Timeslots bookings !** On many requests of users we have added ability to receive simple bookings for specific timeslots (times during selected day). *Advanced times booking is still available in the  Booking Calendar Business Small or higher versions.*

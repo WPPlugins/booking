@@ -212,7 +212,7 @@ function wpbc_js_load_files( $where_to_load ) {
     }
 
     //Add backward compatibility for having jQuery.browser (basically  the same as in jquery-migrate
-    wp_enqueue_script( 'wpbc-migrate', wpbc_plugin_url( '/js/wpbc-migrate.js'), array( 'jquery-core' ), '1.1' );        //FixIn: 8.2.1.29
+    // wp_enqueue_script( 'wpbc-migrate', wpbc_plugin_url( '/js/wpbc-migrate.js'), array( 'jquery-core' ), '1.1' );     //FixIn: 8.3.1.3    //FixIn: 8.2.1.29
 
     // Datepicker    
     wp_enqueue_script( 'wpbc-datepick', wpbc_plugin_url( '/js/datepick/jquery.datepick.js'), array( 'wpbc-global-vars' ), '1.1');
