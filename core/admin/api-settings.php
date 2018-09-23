@@ -781,7 +781,19 @@ class  WPBC_Settings_API_General extends WPBC_Settings_API {
                                 , 'description' => ''
                                 , 'group'       => 'advanced'
             );      
-        
+
+        //FixIn: 8.3.2.2
+        if ( ! class_exists('wpdev_bk_biz_l') )
+		    $this->fields['booking_is_show_pending_days_as_available'] = array(
+		                            'type'          => 'checkbox'
+		                            , 'default'     => $default_options_values['booking_is_show_pending_days_as_available']   //_'Off'
+		                            , 'title'       =>  __('Use pending days as available' ,'booking')
+		                            , 'label'       => sprintf(__('Check this box if you want to show the pending days as available in calendars' ,'booking') )
+		                            , 'description' => ''
+		                            , 'group'       => 'advanced'
+		                            , 'tr_class'    => ''
+		        );
+
         $this->fields = apply_filters( 'wpbc_settings_pending_days_as_available', $this->fields, $default_options_values ); 
         
         $this->fields['booking_check_on_server_if_dates_free'] = array(   
@@ -943,7 +955,7 @@ class  WPBC_Settings_API_General extends WPBC_Settings_API {
                                                             <th scope="row" colspan="2">
                                                                 <hr/><p><strong>' . wp_kses_post(  __('User permissions for plugin menu pages' ,'booking') )  . ':</strong></p>
                                                             </th>
-                                                        </tr'
+                                                        </tr>'
                             );        
         
         $field_options = array();
@@ -1207,7 +1219,21 @@ class  WPBC_Settings_API_General extends WPBC_Settings_API {
                                     this.checked = false; 
                                 } 
                             }                            
-                        } ); ";   
+                        } ); ";
+
+        //FixIn: 8.3.2.2
+	    if ( ! class_exists('wpdev_bk_biz_l') ) {
+	    	// Click on "Use pending days as available"
+	        $js_script .= " jQuery('#set_gen_booking_is_show_pending_days_as_available').on( 'change', function(){            
+                            if ( this.checked ) { 
+                                jQuery('#set_gen_booking_check_on_server_if_dates_free').prop('checked', false );
+                                jQuery('#set_gen_booking_is_days_always_available').prop('checked', false );
+                            } else {
+
+                            }
+                        } ); ";
+        }
+        //FixIn: 8.3.2.2
         // Click on "Checking to prevent double booking, during submitting booking"
         $js_script .= " jQuery('#set_gen_booking_check_on_server_if_dates_free').on( 'change', function(){    
                             if ( this.checked ) { 
@@ -1218,6 +1244,7 @@ class  WPBC_Settings_API_General extends WPBC_Settings_API {
                                 if ( answer) { 
                                     this.checked = true;   
                                     jQuery('#set_gen_booking_is_days_always_available').prop('checked', false );
+                                    jQuery('#set_gen_booking_is_show_pending_days_as_available').prop('checked', false );
                                 } else { 
                                     this.checked = false; 
                                 } 

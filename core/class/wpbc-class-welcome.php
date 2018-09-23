@@ -1912,10 +1912,10 @@ at the popup configuration dialog, during inserting booking shortcode into post 
                                     );              
                                               
             $this->show_col_section( array( 
-                                          array( 'h4'   => 'Pending days as available',
+                                          array( 'h4'   => 'Automatic cancelation of pending bookings',
                                                  'text' => 
-  '<p>' . 'Set **pending days as available** in booking form to prevent from SPAM bookings.' . '</p>'
-. '<p>' . 'Activate **automatic cancelation** of **pending bookings** for specific date(s), if you **approved booking** on these date(s) at same booking resource.' . '</p>'
+//  '<p>' . 'Set **pending days as available** in booking form to prevent from SPAM bookings.' . '</p>'
+  '<p>' . 'Activate **automatic cancelation** of **pending bookings** for specific date(s), if you **approved booking** on these date(s) at same booking resource.' . '</p>'
 . '<p>' . '*You can activate this feature at the General Booking Settings page in "Advanced" section.*' . '</p>'
                                               )
                                         , array(  'img'  => 'premium/pending-available.png', 'img_style'=>'margin:40px 0;width:99%;' ) 

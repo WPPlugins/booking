@@ -5,7 +5,7 @@ Tags: booking calendar, booking system, availability calendar, events calendar, 
 Requires at least: 4.0
 Requires PHP: 5.2.4
 Tested up to: 4.9
-Stable tag: 8.3.1
+Stable tag: 8.3.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,7 @@ Booking Calendar is built to work out of the box. Just activate it and insert bo
 - Make bookings in **friendly booking interface** - select the date(s) and fill booking form fields.
 - **New**. **Timeslots bookings** in Booking Calendar Free version, as well. Ability to receive simple bookings for specific timeslots (times during selected day).
 - **Prevent of double booking** for already reserved days (1 booking per 1 day) or **allow multiple (unlimited) bookings per same day** in same calendar.
+- **New** Set **pending days as available** in booking form. You can receive as many bookings as you need to and stop receiving bookings on specific date(s), when you approve some booking on specific date(s).
 - **New**. **Timeline** - Glance booking checking for a year (3 months or month), at front-end side of your website.
 - Booking form and calendar support fully **responsive design** that looks great on any device.
 
@@ -223,6 +224,13 @@ Please see [Video Guides](https://wpbookingcalendar.com/help/).
 13. **Time Slots**. Simple configuration of **time slots** selection in booking form.
 
 == Changelog ==
+= 8.3.2 =
+- Changes in **all** versions:
+	* **New** Set pending days as available in booking form. You can receive as many bookings as you need to and stop receiving bookings on specific date(s), when you approve some booking on specific date(s). ( 8.3.2.2 )
+- Changes in **Personal / Business Small / Business Medium / Business Large / MultiUser** versions:
+	* **Fix** Show pending days as available in search results during searching availability, if activated "Set pending days as available" option. (8.3.2.2) *(Business Large, MultiUser)*
+	* **Fix** correct showing booking costs, if the cost was higher than 1000. Especially this issue was in search results during search availability, if in search form was used [cost_hint] shortcode. (8.3.2.1)   *(Business Small/Medium/Large, MultiUser)*
+
 = 8.3.1 =
 - Changes in **all** versions:
 	* **Translation** Polish translation [100% completed] by R.
@@ -438,4 +446,4 @@ For more information, see the [full release notes](https://wpbookingcalendar.com
 
 == Upgrade Notice ==
 = 8.3 =
-Free version: Timeslots bookings. Simple configuration of timeslots selection in booking form. Paid versions: Early booking / Last minute bookings. Apply discount, if difference between "today" and "check in" day MORE / LESS than X days. Many other improvements.
+Free version: Timeslots bookings. Simple configuration of timeslots selection in booking form. Set pending days as available in booking form. Paid versions: Early booking / Last minute bookings. Apply discount, if difference between "today" and "check in" day MORE / LESS than X days. Many other improvements.

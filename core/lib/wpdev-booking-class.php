@@ -305,8 +305,8 @@ class wpdev_booking {
            // No Booked days
             
         } else {
-
-                if ( (class_exists('wpdev_bk_biz_l')) && (get_bk_option( 'booking_is_show_pending_days_as_available') == 'On') ){
+				if ( get_bk_option( 'booking_is_show_pending_days_as_available') == 'On' ){    							//FixIn: 8.3.2.2
+                // if ( (class_exists('wpdev_bk_biz_l')) && (get_bk_option( 'booking_is_show_pending_days_as_available') == 'On') ){
                     $dates_to_approve = array();
                     $times_to_approve = array();            
                 } else {

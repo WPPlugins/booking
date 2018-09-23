@@ -929,7 +929,12 @@ function wpbc_get_default_options( $option_name = '', $is_get_multiuser_general_
     
     
     $default_options['booking_is_days_always_available'] = 'Off';    
- $mu_option4delete[]='booking_is_days_always_available';   
+ $mu_option4delete[]='booking_is_days_always_available';
+
+	//FixIn: 8.3.2.2
+    $default_options['booking_is_show_pending_days_as_available'] = 'Off';
+ $mu_option4delete[]='booking_is_show_pending_days_as_available';
+
     $default_options['booking_check_on_server_if_dates_free'] = 'Off';
  $mu_option4delete[]='booking_check_on_server_if_dates_free';   
     $default_options['booking_unavailable_days_num_from_today'] = '0';
