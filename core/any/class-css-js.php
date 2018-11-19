@@ -5,14 +5,10 @@
  * @author wpdevelop
  *
  * @web-site https://wpbookingcalendar.com/
- * @email info@wpbookingcalendar.com
- *
+ * @email info@wpbookingcalendar.com 
+ * 
  * @modified 2015-10-28
  */
-
-if ( ! defined( 'ABSPATH' ) ) {
-	exit; // Exit if accessed directly.
-}
 
 abstract class WPBC_JS_CSS {
 
@@ -87,39 +83,34 @@ abstract class WPBC_JS_CSS {
         return $is_load;
     }
 
-	/**
-	 * Register Scripts
-	 *
-	 * @return void
-	 */
-	public function registerScripts() {
-
-		$this->remove_conflicts( ( is_admin() ? 'admin' : 'client' ) );
-
-		foreach ( $this->objects as $script ) {
-
-			if ( $this->isLoad( $script['where_to_load'] ) ) {
-
-				if ( 'css' === $this->getType() ) {
-					wp_register_style( $script['handle'], $script['src'], $script['deps'], $script['version'] );
-				} else {
-					wp_register_script( $script['handle'], $script['src'], $script['deps'], $script['version'], array( 'in_footer' => WPBC_JS_IN_FOOTER ) );
-				}
-			}
-		}
-	}
-
-
+    
+    // Register
+    public function registerScripts() {
+        
+        //if ( function_exists( 'wp_dequeue_script' ) ) 
+        $this->remove_conflicts(  ( is_admin() ? 'admin': 'client' )  );
+        
+        foreach( $this->objects as $script ) {
+                            
+            if ( $this->isLoad( $script['where_to_load'] ) ) {
+                
+                if ( $this->getType() == 'css' )
+                    wp_register_style( $script['handle'], $script['src'], $script['deps'], $script['version'] ); 
+                else
+                    wp_register_script( $script['handle'], $script['src'], $script['deps'], $script['version'] );
+            }
+        }
+    }
+        
+    
     // Load scripts or styles here
     public function load(){
         
         $is_load_scripts = true;
         
         $is_load_scripts = apply_filters( 'wpbc_is_load_script_on_this_page', $is_load_scripts );
-
-		$force = apply_filters( 'wpbc_force_client_assets', false );
-
-        if (  ! $force && ! $is_load_scripts ) return;                                       // Exist,  if on some page we do not need to  load scripts
+        
+        if ( ! $is_load_scripts ) return;                                       // Exist,  if on some page we do not need to  load scripts
         
         
         foreach( $this->objects as $num => $script ) {
@@ -140,8 +131,11 @@ abstract class WPBC_JS_CSS {
                         } else {                                                // Add additional "dynamic CSS" if the WP version older than 3.6.0 (its function  suport since WP 3.3)
                             if ( ($num-1) > -1 ) {  // Its because "wp_add_inline_style" add the CSS to the already added style. So its require that some other simple style was added before
                                 wp_enqueue_style(  $this->objects[($num-1)]['handle'] );
-								// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet
-								wp_add_inline_style( $this->objects[ ( $num - 1 ) ]['handle'], sprintf( "<!--[if " . $script['condition'] . "]>\n" . "<link rel='stylesheet' id='" . $script['handle'] . "-css' href='" . $script['src'] . "?ver=" . $script['version'] . "' type='text/css' media='all' />\n" . "<![endif]-->\n" ) );
+                                wp_add_inline_style( $this->objects[($num-1)]['handle'], 
+                                                            sprintf("<!--[if ".$script['condition']."]>\n" .
+                                                            "<link rel='stylesheet' id='".$script['handle']."-css' href='". $script['src'] ."?ver=" . $script['version'] . "' type='text/css' media='all' />\n" .
+                                                            "<![endif]-->\n")
+                                                   );
                             }
                         }                        
                     }

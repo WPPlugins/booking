@@ -56,19 +56,7 @@ class WPBC_Admin_Menus {
         if ( isset( $param['menu_title_second'] ) ) $this->menu_title_second = $param['menu_title_second'];        
         if ( isset( $param['page_header'] ) )       $this->page_header      = $param['page_header'];        
         if ( isset( $param['browser_header'] ) )    $this->browser_header   = $param['browser_header'];        
-        if ( isset( $param['in_menu'] ) )           $this->in_menu          = $param['in_menu'];
-
-		/**
-		 * Filter the parent slug used to register a Booking Calendar admin page.
-		 *
-		 * Returning false registers the controller as a hidden WordPress plugin
-		 * page. Its direct URL and capability check remain active, while WordPress
-		 * does not add the page to a native submenu.
-		 *
-		 * @param string|false $parent_menu_slug Parent menu slug, or false for a hidden page.
-		 * @param string       $menu_slug        Booking Calendar admin page slug.
-		 */
-		$this->in_menu = apply_filters( 'wpbc_admin_menu_parent_slug', $this->in_menu, $this->menu_tag );
+        if ( isset( $param['in_menu'] ) )           $this->in_menu          = $param['in_menu'];                        
         if ( isset( $param['position'] ) )          $this->root_position    = $param['position'];                        
         else                                        $this->root_position    = null;    
         
@@ -92,28 +80,6 @@ class WPBC_Admin_Menus {
     public function load_css() {
         do_action( 'wpbc_load_css_on_admin_page' );
     }
-
-
-	/**
-	 * Restore the browser title for a registered hidden plugin page.
-	 *
-	 * WordPress cannot always resolve a title for submenu pages registered with
-	 * a false parent slug. The load-hook runs before admin-header.php and keeps
-	 * PHP 8.1+ from passing null into strip_tags() while retaining the hidden
-	 * page's normal screen hook, assets, controller, and capability check.
-	 *
-	 * @return void
-	 */
-	public function set_hidden_page_title() {
-		global $title;
-
-		$page_title = ! empty( $this->browser_header ) ? $this->browser_header : $this->page_header;
-		if ( empty( $page_title ) ) {
-			$page_title = $this->menu_title;
-		}
-
-		$title = wp_strip_all_tags( (string) $page_title );
-	}
                     
     
     /**
@@ -144,10 +110,6 @@ class WPBC_Admin_Menus {
                                                , array( $this, 'content' )                  // Function for output content of page
                                              );
         }
-
-		if ( false === $this->in_menu && false !== $page ) {
-			add_action( 'load-' . $page, array( $this, 'set_hidden_page_title' ) );
-		}
         
         //do_action('wpbc_define_settings_pages', $this->menu_tag );              // Define sub classes, like: page-settings-general.php      $this->menu_tag - 'wpbc-settings' - its 'page' parameter in URL               
         
@@ -211,35 +173,13 @@ class WPBC_Admin_Menus {
          * add_menu_page( $page_title, $menu_title, $capability, $menu_slug, $function, $icon_url, $position );
          * @return string The resulting page's hook_suffix
          */
-
-
-	    // FixIn: 9.0.1.7.
-
-	    // The url to the icon to be used for this menu. Using 'none' would leave div.wp-menu-image empty so an icon can be added as background with CSS.
-
-	    if ( '<svg' == substr( $mune_icon_url, 0, 4 ) ) {
-		    /*
-			$mune_icon_url_svg = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="" viewBox="-2 -1 20 20">
-			  <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM2 2a1 1 0 0 0-1 1v1h14V3a1 1 0 0 0-1-1H2zm13 3H1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5z"/>
-			  <path d="M9 7.5a.5.5 0 0 1 .5-.5H15v2H9.5a.5.5 0 0 1-.5-.5v-1zm-2 3v1a.5.5 0 0 1-.5.5H1v-2h5.5a.5.5 0 0 1 .5.5z"/>
-			</svg>';
-			*/
-		    $mune_icon_url = sprintf( 'data:image/svg+xml;base64,%s', base64_encode( $mune_icon_url ) );
-
-	    } elseif ( $mune_icon_url == 'none' ) {
-		    $mune_icon_url = 'none';
-	    } elseif ( empty( $mune_icon_url ) ) {
-		    $mune_icon_url = '';
-	    } else {
-		    $mune_icon_url = plugins_url( $mune_icon_url, WPBC_FILE );
-	    }
-
+        
         $page = add_menu_page(  $menu_page_title,                               // The text to be displayed in the title tags of the page when the menu is selected
                                 $menu_title,                                    // The text to be used for the menu
                                 $capability,                                    // The capability required for this menu to be displayed to the user.
                                 $menu_slug,                                     // The slug name to refer to this menu by (should be unique for this menu)
                                 $page_content,                                  // The function to be called to output the content for this page.
-                                $mune_icon_url//(($mune_icon_url=='none')?'none':((empty($mune_icon_url))?'':plugins_url($mune_icon_url, WPBC_FILE)) )          // The url to the icon to be used for this menu. Using 'none' would leave div.wp-menu-image empty so an icon can be added as background with CSS.
+                                (($mune_icon_url=='none')?'none':((empty($mune_icon_url))?'':plugins_url($mune_icon_url, WPBC_FILE)) )          // The url to the icon to be used for this menu. Using 'none' would leave div.wp-menu-image empty so an icon can be added as background with CSS.
                                 , $this->root_position                          /* @param int $position The position in the menu order this one should appear
                                                                                  * Positions for Core Menu Items
                                                                                     2 Dashboard

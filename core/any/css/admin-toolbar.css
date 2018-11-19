@@ -17,18 +17,6 @@
 /* Drop Down Menu */  
 .wpdevelop ul.dropdown-menu {
     display: none;
-    /* FixIn: 10.5.2.1 */
-    /*    display: block;*/
-    /*    transition: opacity 0.1s cubic-bezier(.23,1,.73,1.3);*/
-    /*    opacity: 0;*/
-    /*    height: 0;*/
-    /*    overflow: hidden;*/
-    /*}*/
-    /*.wpdevelop .open > .dropdown-menu {*/
-    /*  display: block;*/
-    /*  transition: opacity 0.15s ease-in-out;*/
-    /*  opacity: 1;*/
-    /*  height: auto;*/
 }
 .wpdevelop .dropdown-menu li {
     padding:0;
@@ -61,6 +49,7 @@
 .wpdevelop .dropdown-menu li.active > a:hover {
     background: #08c;
     color: #fff;
+    text-decoration-color: -moz-use-text-color;
     text-decoration-line: none;
     text-decoration-style: solid;
 }
@@ -90,9 +79,8 @@
 } 
 /* button group in drop down list*/
 .wpdevelop .dropdown-menu li .btn-toolbar .btn-group {
-    margin: 0 5px;
     float: right;
-    margin-left: auto;
+    margin: 0 5px;
 }
 .wpdevelop .dropdown-menu li .btn-toolbar .btn-group a.button {
     clear:none;
@@ -114,7 +102,7 @@
     width: 100%;    
 }
 .wpdevelop .dropdown-menu li .btn-toolbar .input-group.text-group .dropdown-menu-text-element input[type=text] {
-    font-size: 13px;
+    font-size: 12px;
     width: 100%;  
 }
 /* Containers in Toolbars */
@@ -124,7 +112,7 @@
     -moz-border-left-colors: none;
     -moz-border-right-colors: none;
     -moz-border-top-colors: none;
-    background: none repeat scroll 0 0 #F5F5F5;
+    background: none repeat scroll 0 0 #EEE;
     border-color: #BBC;
     border-width: 1px;
     border-style: dashed solid solid;
@@ -144,11 +132,7 @@
     float:left;
     margin-right:15px;
     margin-top:8px;
-    min-height: 31px;
-}
-.wpdevelop .btn-toolbar > .btn,
-.wpdevelop .btn-toolbar > .btn-group {
-    min-height: 31px;
+    min-height: 29px;
 }
 .wpdevelop .control-group .dropdown-toggle label.label_in_filters {
     font-weight: 600;
@@ -191,22 +175,22 @@
     box-shadow: inset 0 0px 0 #fff,0 1px 0 rgba(0,0,0,.08);
 }
 .wpdevelop .control-group .btn-toolbar .input-group > .input-group-addon {    
-    /*text-shadow: 0 1px 1px #fff;*/    /* //FixIn: 9.5.4.7 */
-    background: transparent; /* background-color: #eee; */ /* //FixIn: 9.5.4.8 */
-    color: #555;                        /* //FixIn: 9.5.4.7 */
+    text-shadow: 0 1px 1px #fff;
+    background-color: #eee;
+    color: #444;
 }
 .wpdevelop .control-group .btn-toolbar .input-group > .input-group-addon > input {
     vertical-align: bottom;
 }
 .wpdevelop .control-group .btn-toolbar .input-group > .input-group-btn .button {
-    line-height: 28px;
+    line-height: 26px;
     font-size: 13px;
     vertical-align: middle;
     padding: 0 10px -1px;
 }
 .wpdevelop .control-group .btn-toolbar .input-group > input[type='text'] {
     padding: 4px 4px 4px 8px;
-    height: 30px;
+    height: 28px;
 }
 .wpdevelop .control-group .btn-toolbar .input-group > select {
     height: 28px;
@@ -247,13 +231,13 @@
 .wpdevelop .control-group .btn-toolbar .btn-group > select {
     border-radius: 0;
     -moz-border-radius: 0;
-    -webkit-border-radius: 0;
+    -webkit-border-radius: 0;     
 }
-.wpdevelop .control-group .btn-toolbar .input-group > input[type='text']:first-child,
-.wpdevelop .control-group .btn-toolbar .input-group > .input-group-btn:first-child .button,
-.wpdevelop .control-group .btn-toolbar .input-group > .input-group-addon:first-child,
+.wpdevelop .control-group .btn-toolbar .input-group > input[type='text']:first-child, 
+.wpdevelop .control-group .btn-toolbar .input-group > .input-group-btn:first-child .button,  
+.wpdevelop .control-group .btn-toolbar .input-group > .input-group-addon:first-child,  
 .wpdevelop .control-group .btn-toolbar .btn-group > .button:first-child,
-.wpdevelop .control-group .btn-toolbar .btn-group > input[type=text]:first-child,
+.wpdevelop .control-group .btn-toolbar .btn-group > input[type=text]:first-child, 
 .wpdevelop .control-group .btn-toolbar .btn-group > select:first-child {
     border-bottom-left-radius: 4px;
     -moz-border-radius-bottomleft: 4px;
@@ -275,10 +259,6 @@
     -moz-border-radius-topright: 4px;
     -webkit-border-top-right-radius: 4px;         
     margin-left: -1px;
-}
-.wpdevelop .control-group .btn-toolbar .input-group > select:only-child,
-.wpdevelop .control-group .btn-toolbar .btn-group > select:only-child {
-    border-radius: 4px;              /* //FixIn: 9.5.4.9 */
 }
 .wpdevelop .control-group .btn-group .dropdown-toggle label{
     margin-bottom: 3px;
@@ -417,15 +397,12 @@
     .wpdevelop .in-button-text {
         display:none;
     }
-    .wpdevelop .control-group .btn-toolbar .input-group > .input-group-btn .button {
-        line-height: 34px;
-    }
     .wpdevelop .control-group .btn-group > .button,
     .wpdevelop .control-group .btn-toolbar .btn-group > .button, 
     .wpdevelop .control-group .btn-toolbar .input-group > .input-group-btn .button {
         height: 34px;
-        /*line-height: 1.5em;          */
-    }
+        line-height: 1.5em;          
+    } 
     .wpdevelop .control-group .btn-toolbar .input-group > input[type='text']{
         height: 34px;
         padding:0 12px;
@@ -442,9 +419,9 @@
     .wpdevelop .control-group .btn-toolbar .input-group > .input-group-btn .button {
         margin:0 0 0 -1px;
     }
-    .wpdevelop .control-group .btn-toolbar .input-group > .input-group-addon {
-        /*padding-top:0;  */                    /* //FixIn: 9.5.4.9 */
-        line-height: 27px;                      /* //FixIn: 9.5.4.9 */
+    .wpdevelop .control-group .btn-toolbar .input-group > .input-group-addon {        
+        
+        padding-top:0;  
         padding-bottom:0;          
     }
 }
@@ -453,16 +430,4 @@
     .wpdevelop .wpbc-sm-100 {
         width:100% !important;
     }
-}
-
-
-.wp-core-ui .chzn-right-buttons a {
-    min-height: 31px;
-}
-
-/* The SVG is arrow-down-alt2 from Dashicons. -  it is \/   symbol in selectboxes in native wp. Basically  used for .btn-toolbar */
-.wp-core-ui .wpdevelop .control-group .btn-toolbar .input-group > select,
-.wp-core-ui .wpdevelop select.form-control {
-	background: #fff url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%206l5%205%205-5%202%201-7%207-7-7%202-1z%22%20fill%3D%22%23555%22%2F%3E%3C%2Fsvg%3E') no-repeat right 5px top 55%;
-	padding: 2px 30px 2px 10px;
 }

@@ -17,9 +17,6 @@
     position: relative;
     width: auto;
 }
-.wpdvlp-top-tabs * {
-    box-sizing: border-box;
-}
 .wpdvlp-top-tabs .wpdvlp-tabs-wrapper {
     height: 28px;
     margin-bottom: -1px;
@@ -34,23 +31,25 @@
     width: 100%;
 }
 .wpdvlp-top-tabs .nav-tab {
-    border-radius: 2px 2px 0 0;                 /* //FixIn: 9.5.4.7 */
-    -moz-border-radius: 2px 2px 0 0;
-    -webkit-border-top-left-radius: 2px;
-    -webkit-border-top-right-radius: 2px;
+    border-radius: 3px 3px 0 0;
+    -moz-border-radius: 3px 3px 0 0;
+    -webkit-border-top-left-radius: 3px;
+    -webkit-border-top-right-radius: 3px;
     border-color: #D5D5D5 #D5D5D5 #BBC #D5D5D5;
     border-style: solid;
     border-width: 1px 1px 0;
     border-bottom: none;
     display: inline-block;
-    background: none repeat scroll 0 0 #DFDFDF;
-    color: #464646;                 /*color: #464646;*/                         /* //FixIn: 9.5.4.7 */
+    background: none repeat scroll 0 0 #F4F4F4;
+    background: #DFDFDF;
+    color: #464646;
     font-weight: 600;
-    font-size: 13px;                        /* //FixIn: 9.5.4.7 */
+    font-size: 13px;
     text-decoration: none;
-    text-shadow:none;              /*text-shadow: 0 1px 0 #F1F1F1;*/            /* //FixIn: 9.5.4.7 */
-    line-height: 21px;             /*line-height: 18px; */                      /* //FixIn: 9.5.4.7 */
-    padding: 4px 15px 4px;
+    text-shadow: 0 1px 0 #F1F1F1;
+    line-height: 18px;    
+    padding: 4px 14px 6px;
+    padding: 5px 15px 5px;
     margin: 0 5px 0 0;
 }
 .wpdvlp-top-tabs .pull-right .nav-tab {
@@ -77,7 +76,7 @@
 .wpdvlp-top-tabs a.nav-tab-active:hover, 
 .wpdvlp-top-tabs a.nav-tab-active:focus {
     border-color: #777;
-    border-bottom-color: var(--wpbc_admin-active-tab-color, #707980);
+    border-bottom-color: #AAB;
     background: none repeat scroll 0 0 #7A7A88;
     text-shadow: 0 0px 0 #111;
     border-width: 1px;
@@ -97,15 +96,15 @@
 .wpdvlp-sub-tabs {
     height: auto;
     clear: both;
-    border: 1px solid #cecece;      /*border: 1px solid #BBC;*/  /* //FixIn: 9.5.4.7 */
+    border: 1px solid #BBC;
     border-top: none;
-    -moz-border-radius: 0px 0px 2px 2px;
+    -moz-border-radius: 0px 0px 3px 3px;
     -moz-box-shadow: 0 1px 1px #DDD;
-    -webkit-border-radius: 0px 0px 2px 2px;
+    -webkit-border-radius: 0px 0px 3px 3px;
     -webkit-box-shadow: 0 1px 1px #DDD;
-    border-radius: 0px 0px 2px 2px;
-    box-shadow: none; /*box-shadow: 0 1px 1px #DDD;*/   /* //FixIn: 9.5.4.7 */
-    background: #f5f5f5;/*background: #EEE;*/   /* //FixIn: 9.5.4.8 */
+    border-radius: 0px 0px 3px 3px;
+    box-shadow: 0 1px 1px #DDD;
+    background: #EEE;
     margin: 0;
     padding: 5px;    
 }
@@ -127,17 +126,17 @@
     
     background: #F5F5F5;
     color: #777;
-    font-weight: 400;       /*font-weight: 600;*/   /* //FixIn: 9.5.4.7 */
+    font-weight: 600;
     font-size:13px;
-    height: 20px;           /*height: 18px;*/   /* //FixIn: 9.5.4.7 */
-    line-height: 17px;      /*line-height: 16px;*/   /* //FixIn: 9.5.4.7 */
+    height: 18px;
+    line-height: 16px;
     
     padding: 6px 10px 4px;
     margin: 5px 2px -4px;
     border-bottom: none;
     
-    border-top-left-radius: 2px;
-    border-top-right-radius: 2px;
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
     box-sizing: content-box;
 }
 .wpdvlp-top-tabs .nav-tabs .nav-tab input[type="checkbox"], 
@@ -149,13 +148,10 @@
 .wpdvlp-sub-tabs .nav-tabs .nav-tab.wpdevelop-submenu-tab-selected:hover {
     border-color: #777;
     border-bottom-color: #AAB;
-    text-shadow: none;  /* text-shadow: 0 0px 0 #111; */    /* //FixIn: 9.5.4.7 */
+    text-shadow: 0 0px 0 #111;
     border-width: 1px;
     color: #FFF !important;
     background: none repeat scroll 0 0 #7A7A88 !important;
-}
-.wpdvlp-sub-tabs .nav-tabs .nav-tab.wpdevelop-submenu-tab-selected .menu_icon{
-    color:#777;
 }
 .wpdvlp-top-tabs .nav-tabs .nav-tab.wpdevelop-tab-disabled, 
 .wpdvlp-sub-tabs .nav-tabs .nav-tab.wpdevelop-submenu-tab-disabled {
@@ -180,63 +176,6 @@
 .wpdvlp-sub-tabs .nav-tabs .nav-tab.go-to-link span {
     border-bottom: 1px dashed;
     padding:0 2px;
-}
-.wpbc_new_label {
-	text-transform: uppercase;
-	color: #fff;
-	font-size: 9px;
-	font-weight: 600;
-	border: none;
-	background: #16a016;
-	border-radius: 2px;
-	padding: 1px 4px;
-	line-height: 1.75em;
-}
-.active .wpbc_new_label {
-	background: #25ac25;
-}
-.wpbc_settings_page_wrapper.compact .wpbc_new_label {
-	max-width: max-content;
-	margin: 10px auto 0;
-	display: block;
-}
-.wpbc_navigation_version_label {
-	margin-inline-start: 2px;
-	font-size: 0.72em;
-	font-weight: 600;
-	line-height: 1;
-}
-.wpbc_navigation_version_label--new {
-	color: #008a20;
-}
-.wpbc_navigation_version_label--legacy {
-	color: #6b7b91;
-}
-a.wpbc_pro_label,
-a.wpbc_pro_label:hover {
-	text-underline-offset: 4px;
-	padding: 2px 10px 5px !important;
-	text-decoration-style: dashed;
-}
-a.wpbc_pro_label:hover {
-	text-decoration-style: solid;
-}
-.wpbc_pro_label,
-a.wpbc_pro_label:hover,
-.wpbc_settings_navigation_column .wpbc_settings_navigation_item a span.wpbc_pro_label{
-    /*text-transform: uppercase;
-    font-size: 9px;
-    background: #9ac86d;
-    padding: 0px 5px 1px;*/
-    color: #f9ffe2;
-    font-weight: 600;
-    border: none;
-    border-radius: 2px;
-    line-height: 1.4em;
-    margin-left: auto;
-	font-size: 11px;
-	background: #3b9911;
-	padding: 0px 5px 2px;
 }
 .wpdvlp-sub-tabs .wpbc_submit_button {
     float:right;
@@ -296,7 +235,7 @@ a.wpbc_pro_label:hover,
         display:block;
     }
     .wpdevelop-submenu-tab input[type="checkbox"] {    
-        margin: -4px 0 0 8px !important;
+        margin: -4px 0 0 8px !important
         vertical-align: middle !important;
         padding:0px !important;             
     }

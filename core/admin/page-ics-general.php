@@ -13,7 +13,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;                                             // Exit if accessed directly
 
-// FixIn: 8.1.1.10.
+//FixIn: 8.1.1.10
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -57,7 +57,8 @@ class WPBC_API_SettingsGeneralSync extends WPBC_Settings_API  {
         // TODO:
         //      add_bk_option( 'booking_gcal_events_form_fields', 'a:3:{s:5:"title";s:9:"text^name";s:11:"description";s:12:"text^details";s:5:"where";s:5:"text^";}');
 
-        // Problem with  email^email  field,  previously  its was text^email  and problem with  textarea^details  field,  previously  its was text^details
+        // Problem with  email^email  field,  previously  its was text^email
+        // problem with  textarea^details  field,  previously  its was text^details
 
 
         ////////////////////////////////////////////////////////////////////////
@@ -66,8 +67,8 @@ class WPBC_API_SettingsGeneralSync extends WPBC_Settings_API  {
         $options = array();
         $options[ 'text^' ] = __('None' ,'booking');
 
-        $booking_forms = wpbc_get__in_all_forms__field_names_arr();
-
+        $booking_forms = wpbc_get_fields_list_in_booking_form();
+//debuge($booking_forms);
         foreach ( $booking_forms as $single_booking_form ) {
 
             //OPTGROUP - Open
@@ -90,7 +91,7 @@ class WPBC_API_SettingsGeneralSync extends WPBC_Settings_API  {
                                                 , 'close'    => true );
         }
         ////////////////////////////////////////////////////////////////////////
-
+//debuge($options);
 
 
         //             booking_gcal_events_form_fields                          - !!! real  name of option to  save. This option  have to  be skipped during saving and during loading need some actions.
@@ -98,8 +99,7 @@ class WPBC_API_SettingsGeneralSync extends WPBC_Settings_API  {
                                     'type' => 'select'
                                     , 'default' => ''
                                     , 'title' => __('Event Title', 'booking')
-									/* translators: 1: Open HTML strong symbol, 2:  Close HTML strong symbol. */
-                                    , 'description' => sprintf( __( 'Select field for assigning to %1$sevent property%2$s' ,'booking'), '<b>', '</b>' )
+                                    , 'description' => sprintf( __( 'Select field for assigning to %sevent property%s' ,'booking'), '<b>', '</b>' )
                                     , 'description_tag' => 'span'
                                     , 'css' => ''
                                     , 'options' => $options
@@ -109,8 +109,7 @@ class WPBC_API_SettingsGeneralSync extends WPBC_Settings_API  {
                                     'type' => 'select'
                                     , 'default' => ''
                                     , 'title' => __('Event Description (optional field)' ,'booking')
-									/* translators: 1: Open HTML strong symbol, 2:  Close HTML strong symbol. */
-                                    , 'description' => sprintf( __( 'Select field for assigning to %1$sevent property%2$s' ,'booking'), '<b>', '</b>' )
+                                    , 'description' => sprintf( __( 'Select field for assigning to %sevent property%s' ,'booking'), '<b>', '</b>' )
                                     , 'description_tag' => 'span'
                                     , 'css' => ''
                                     , 'options' => $options
@@ -120,8 +119,7 @@ class WPBC_API_SettingsGeneralSync extends WPBC_Settings_API  {
                                     'type' => 'select'
                                     , 'default' => ''
                                     , 'title' => __('Location' ,'booking')
-									/* translators: 1: Open HTML strong symbol, 2:  Close HTML strong symbol. */
-                                    , 'description' => sprintf( __( 'Select field for assigning to %1$sevent property%2$s' ,'booking'), '<b>', '</b>' )
+                                    , 'description' => sprintf( __( 'Select field for assigning to %sevent property%s' ,'booking'), '<b>', '</b>' )
                                     , 'description_tag' => 'span'
                                     , 'css' => ''
                                     , 'options' => $options
@@ -133,8 +131,7 @@ class WPBC_API_SettingsGeneralSync extends WPBC_Settings_API  {
         $options = array();
         $options[''] = __('Default' ,'booking');
 
-		// structure: $wpbc_booking_region_cities_list["Pacific"]["Fiji"] = "Fiji";
-        $wpbc_booking_region_cities_list = wpbc_get_booking_region_cities_list();										// FixIn: 8.9.4.9.
+        global $wpbc_booking_region_cities_list;                    // structure: $wpbc_booking_region_cities_list["Pacific"]["Fiji"] = "Fiji";
 
         foreach ( $wpbc_booking_region_cities_list as $region => $region_cities) {
 
@@ -166,27 +163,8 @@ class WPBC_API_SettingsGeneralSync extends WPBC_Settings_API  {
                                     , 'group' => 'general'
                             );
 
-	    	// FixIn: 9.5.4.1.
-			$this->fields['booking_ics_import_append_checkout_day'] = array(
-										  'type'        => 'checkbox'
-										, 'default'     => 'On'
-										, 'title'       => __('Append check out day', 'booking')
-										, 'label'       => __('Append one check out day, during import .ics feeds' ,'booking')
-										, 'description' => ''
-										, 'group'       => 'import_advanced'
-								);
-
-			$this->fields['booking_ics_import_append_extra_checkout_day'] = array(
-										  'type'        => 'checkbox'
-										, 'default'     => 'Off'
-										, 'title'       => __('Append extra day after imported checkout day', 'booking')
-										, 'label'       => __('Append one extra day after the imported check out day during import .ics feeds.' ,'booking')
-										, 'description' => __('This option works together with "Append check out day" and is useful only if you need to block one additional day after the checkout date from the imported calendar.' ,'booking')
-										, 'group'       => 'import_advanced'
-								);
-
         if ( class_exists( 'wpdev_bk_biz_s' ) ) {
-			// FixIn: 8.1.3.29.
+			//FixIn: 8.1.3.29
 			$this->fields['booking_ics_import_add_change_over_time'] = array(
 										  'type'        => 'checkbox'
 										, 'default'     => 'On'
@@ -195,88 +173,15 @@ class WPBC_API_SettingsGeneralSync extends WPBC_Settings_API  {
 										, 'description' => ''
 										, 'group'       => 'import_advanced'
 								);
-			// FixIn: 8.5.2.3.
-			$this->fields['booking_is_ics_export_only_approved'] = array(
+			$this->fields['booking_ics_import_append_checkout_day'] = array(
 										  'type'        => 'checkbox'
-										, 'default'     => 'Off'
-										, 'title'       => __('Export only approved bookings', 'booking')
-										, 'label'       => __('Enable of export only approved bookings in .ics feeds' ,'booking')
+										, 'default'     => 'On'
+										, 'title'       => __('Append check out day', 'booking')
+										, 'label'       => __('Append one check out day, during import .ics feeds, if activated using check in/out times' ,'booking')
 										, 'description' => ''
-										, 'group'       => 'export_advanced'
-								);
-
-			// FixIn: 8.8.3.19.
-			$this->fields['booking_is_ics_export_imported_bookings'] = array(
-										  'type' => 'select'
-										, 'default' => ''
-										, 'title' => __('Export bookings type', 'booking')
-										, 'description' => __('Select which type of bookings to export' ,'booking')
-										, 'description_tag' => 'p'
-										, 'css' => ''
-										, 'options' => array (
-												'' 			=> __('All bookings','booking'),
-												'plugin' 	=> __('Bookings created in Booking Calendar','booking'),
-												'imported' 	=> __('Imported bookings','booking'),
-											)
-										, 'group'       => 'export_advanced'
+										, 'group'       => 'import_advanced'
 								);
         }
-			// FixIn: 10.3.0.1.
-			$this->fields['booking_g_cal_export_no_data'] = array(
-										  'type'        => 'checkbox'
-										, 'default'     => 'Off'
-										, 'title'       => __('Remove Details in Google Calendar Export', 'booking')
-										, 'label'       => __('Enable this option to exclude booking summary details when exporting to Google Calendar using the \'Add to Google Calendar\' button.' ,'booking')
-										, 'description' => ''
-										, 'group'       => 'export_advanced'
-								);
-
-        // FixIn: 8.5.1.1.
-/*
-		// FixIn: 8.4.7.1.
-		$this->fields['booking_ics_force_import'] = array(
-									  'type'        => 'checkbox'
-									, 'default'     => 'Off'
-									, 'title'       => __('Force import', 'booking')
-									, 'label'       => __('Import bookings without checking, if such bookings already have been imported.' ,'booking')
-									, 'description' => ''
-									, 'group'       => 'import_advanced'
-							);
-/**/
-		//FixIn: 8.4.7.12	//FixIn: // FixIn: 9.1.2.6.
-		$this->fields['booking_ics_force_trash_before_import'] = array(
-									  'type' => 'select'
-									, 'default' => 'Off'
-									, 'title' => __('Trash / delete all imported bookings before new import', 'booking')
-									, 'description' => __('Move all previously imported bookings to trash or permanently delete before new import bookings. Its can resolve issue of updating deleted and edited events in external sources. Its work only, if you are using one source (.ics feed) for importing into specific booking resource!' ,'booking')
-									, 'description_tag' => 'p'
-									, 'css' => ''
-									, 'options' => array (                                                                // FixIn: 9.7.3.9.
-											'Off'    => __( 'Do nothing', 'booking' ),
-											'On'     => __( 'Trash imported bookings', 'booking' ),
-											'delete' => __( 'Permanently delete', 'booking' )
-										)
-									, 'group'       => 'import_advanced'
-								);
-
-
-		$this->fields['booking_condition_import_only_new'] = array(
-									  'type'        => 'checkbox'
-									, 'default'     => 'Off'
-									, 'title'       => __( 'Import conditions', 'booking' )//__('Import only new events', 'booking')
-									, 'label'       => '<strong>' . esc_html__( 'Import Only New Events', 'booking' ) . '</strong> -  ' . __( 'Import only if the event has not been imported before.', 'booking' )
-									, 'description' => ''
-									, 'group'       => 'import_advanced'
-							);
-		$this->fields['booking_condition_import_if_available'] = array(
-									  'type'        => 'checkbox'
-									, 'default'     => 'Off'
-									, 'title'       => ''//__('Import if dates available', 'booking')
-									, 'label'       => '<strong>' . esc_html__( 'Import if Dates Available', 'booking' ) . '</strong> -  ' . esc_html__( 'Import only if dates are available in the source calendar.', 'booking' )
-									, 'description' => ''
-									, 'group'       => 'import_advanced'
-							);
-
 
         ////////////////////////////////////////////////////////////////////////
 
@@ -332,7 +237,7 @@ class WPBC_Page_SettingsGeneralSync extends WPBC_Page_Structure {
                             //, 'position'  => ''                                 // 'left'  ||  'right'  ||  ''
                             //, 'css_classes'=> ''                                // CSS class(es)
                             //, 'icon'      => ''                                 // Icon - link to the real PNG img
-                            , 'font_icon' => 'wpbc_icn_sync_alt'		         // CSS definition  of forn Icon
+                            , 'font_icon' => 'glyphicon glyphicon-refresh'         // CSS definition  of forn Icon
                             //, 'default'   => false                               // Is this tab activated by default or not: true || false.
                             //, 'disabled'  => false                              // Is this tab disbaled: true || false.
                             //, 'hided'     => false                              // Is this tab hided: true || false.
@@ -344,19 +249,18 @@ class WPBC_Page_SettingsGeneralSync extends WPBC_Page_Structure {
 
         $subtabs[ 'general' ] = array(
                               'type' => 'subtab'                                  // Required| Possible values:  'subtab' | 'separator' | 'button' | 'goto-link' | 'html'
-							, 'title'      => __( 'Sync Options', 'booking' ) 												// Title of TAB
-							, 'page_title' => __( 'Sync Options', 'booking' )  	 // Title of Page
-							, 'hint'       => __( 'Configure import/export rules, timezones, and which fields to include in sync operations.', 'booking' )  		// Hint.
+							, 'title'      => __( 'General', 'booking' ) 												// Title of TAB
+							, 'page_title' => __( 'General Settings', 'booking' ) . ' - ' . __( 'Sync', 'booking' )		// Title of Page
+							, 'hint'       => __( 'General Settings', 'booking' ) . ' - ' . __( 'Sync', 'booking' )		// Hint
                             , 'link' => ''                                      // link
                             , 'position' => ''                                  // 'left'  ||  'right'  ||  ''
                             , 'css_classes' => ''                               // CSS class(es)
                             //, 'icon' => 'http://.../icon.png'                 // Icon - link to the real PNG img
-							, 'font_icon' => 'wpbc_icn_cloud_sync'
-							, 'default' =>  true                                // Is this sub tab activated by default or not: true || false.
+                            //, 'font_icon' => 'glyphicon glyphicon-envelope'   // CSS definition of Font Icon
+                            , 'default' =>  true                                // Is this sub tab activated by default or not: true || false.
                             , 'disabled' => false                               // Is this sub tab deactivated: true || false.
                             , 'checkbox'  => false                              // or definition array  for specific checkbox: array( 'checked' => true, 'name' => 'feature1_active_status' )   //, 'checkbox'  => array( 'checked' => $is_checked, 'name' => 'enabled_active_status' )
                             , 'content' => 'content'                            // Function to load as conten of this TAB
-
                         );
 
         $tabs[ 'sync' ]['subtabs'] = $subtabs;
@@ -417,7 +321,6 @@ class WPBC_Page_SettingsGeneralSync extends WPBC_Page_Structure {
 
         // $this->get_api()->validated_form_id = $submit_form_name;             // Define ID of Form for ability to  validate fields (like required field) before submit.
 
-        // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing
         if ( isset( $_POST['is_form_sbmitted_'. $submit_form_name ] ) ) {
 
             // Nonce checking    {Return false if invalid, 1 if generated between, 0-12 hours ago, 2 if generated between 12-24 hours ago. }
@@ -445,11 +348,11 @@ class WPBC_Page_SettingsGeneralSync extends WPBC_Page_Structure {
         ?>
         <div class="clear" style="margin-bottom:0px;"></div>
         <span class="metabox-holder">
-            <form  name="<?php echo esc_attr( $submit_form_name ); ?>" id="<?php echo esc_attr( $submit_form_name ); ?>" action="" method="post" autocomplete="off">
+            <form  name="<?php echo $submit_form_name; ?>" id="<?php echo $submit_form_name; ?>" action="" method="post" autocomplete="off">
                 <?php
                    // N o n c e   field, and key for checking   S u b m i t
                    wp_nonce_field( 'wpbc_settings_page_' . $submit_form_name );
-                ?><input type="hidden" name="is_form_sbmitted_<?php echo esc_attr( $submit_form_name ); ?>" id="is_form_sbmitted_<?php echo esc_attr( $submit_form_name ); ?>" value="1" /><?php
+                ?><input type="hidden" name="is_form_sbmitted_<?php echo $submit_form_name; ?>" id="is_form_sbmitted_<?php echo $submit_form_name; ?>" value="1" /><?php
                 ?><div class="clear"></div><?php
 
                 ?><div class="clear" style="height:10px;"></div><?php
@@ -468,27 +371,19 @@ class WPBC_Page_SettingsGeneralSync extends WPBC_Page_Structure {
 
                     wpbc_close_meta_box_section();
 
-                    // FixIn: 8.5.1.1.
-					// if ( class_exists( 'wpdev_bk_biz_s' ) ) {
+					if ( class_exists( 'wpdev_bk_biz_s' ) ) {
 
-						wpbc_open_meta_box_section( 'wpbc_settings_general_sync_import', __( 'Import', 'booking' ) . ' ' . __( 'Advanced', 'booking' ) );
+						wpbc_open_meta_box_section( 'wpbc_settings_general_sync_events_fields', __( 'Import', 'booking' ) . ' ' . __( 'Advanced', 'booking' ) );
 
 							$this->get_api()->show( 'import_advanced' );
 
 						wpbc_close_meta_box_section();
-
-
-						wpbc_open_meta_box_section( 'wpbc_settings_general_sync_export', __( 'Export', 'booking' ) . ' ' . __( 'Advanced', 'booking' ) );
-
-							$this->get_api()->show( 'export_advanced' );
-
-						wpbc_close_meta_box_section();
-					// }
+					}
 					?>
 
 					<div class="clear"></div>
 
-					<input type="submit" value="<?php esc_attr_e('Save Changes','booking'); ?>" class="button button-primary wpbc_submit_button" />
+					<input type="submit" value="<?php _e('Save Changes','booking'); ?>" class="button button-primary wpbc_submit_button" />
 				<?php
 
 				?>
@@ -563,7 +458,7 @@ class WPBC_Page_SettingsGeneralSync extends WPBC_Page_Structure {
             }
             /* toolbar fix */
             .wpdevelop .visibility_container .control-group {
-                margin: 2px 8px 3px 0;  /* margin: 0 8px 5px 0; */ /* FixIn:  9.5.4.8	*/
+                margin: 0 8px 5px 0;
             }
             /* Selectbox element in toolbar */
             .visibility_container select optgroup{
