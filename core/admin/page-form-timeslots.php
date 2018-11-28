@@ -504,9 +504,9 @@ function wpbc_timeslots_table_config_js() {
 
 			// Get parsed time-slots rows with labels,  if exist
 			for ( var i = 0; i < size; i++ ){
-				time_s = jQuery( "select[name='timeslotS[" + i + "]'" ).val();
-				time_e = jQuery( "select[name='timeslotE[" + i + "]'" ).val();
-				time_label = jQuery( "input[name='form_field_timeslot_label[" + i + "]'" ).val();
+				time_s = jQuery( "select[name='timeslotS[" + i + "]']" ).val();		//FixIn: 8.4.2.7
+				time_e = jQuery( "select[name='timeslotE[" + i + "]']" ).val();		//FixIn: 8.4.2.7
+				time_label = jQuery( "input[name='form_field_timeslot_label[" + i + "]']" ).val();	//FixIn: 8.4.2.7
 				time_label = time_label.trim();
 
 				if ( time_label.length > 0 ){

@@ -7,7 +7,7 @@ Author: wpdevelop, oplugins
 Author URI: https://wpbookingcalendar.com/
 Text Domain: booking 
 Domain Path: /languages/
-Version: 8.4
+Version: 8.4.2
 */
 
 /*  Copyright 2009 - 2018  www.wpbookingcalendar.com  (email: info@wpbookingcalendar.com),

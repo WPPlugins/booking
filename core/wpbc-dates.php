@@ -298,7 +298,7 @@ if ( false )  //2018-04-21 - if use times in paid so comment it                 
 
  
 /**
-	 * Change Dates format from  SQL Dates to predefined settings  Date/Time format
+ * Change Dates format from  SQL Dates to predefined settings  Date/Time format
  * 
  * @param string $dates_in_sql_format - '2015-02-29 00:00:00, 2015-02-30 00:00:00'
  * @return string - Formated Dates to show for visitor
@@ -370,6 +370,30 @@ function wpbc_time_slot_in_format( $timeslot, $time_format = false ){
 	$t_delimeter = ' - ';
 
 	return $s_tm . $t_delimeter . $e_tm ;
+}
+
+
+//FixIn: 8.4.2.11
+/**
+ * Convert timeslot "10:00" to  specfic timeformat,  like "10:00 AM"
+ * @param string $timeslot 		- "10:00"
+ * @param string $time_format	= "g:i A"
+ */
+function wpbc_time_in_format( $timeslot, $time_format = false ){
+
+	if ( empty( $time_format ) ) {
+		$time_format = get_bk_option( 'booking_time_format' );    	// get  from  Booking Calendar
+		if ( empty( $time_format ) ) {
+			$time_format = get_option( 'time_format' );				// Get  WordPress default
+		}
+	}
+
+	$timeslot = trim( $timeslot );
+	$s_tm = explode( ':', $timeslot );
+
+	$s_tm = date_i18n( $time_format, mktime( intval( $s_tm[0] ), intval( $s_tm[1] ) ) );
+
+	return $s_tm;
 }
 
 

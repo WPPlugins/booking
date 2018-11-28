@@ -543,8 +543,37 @@ function wpbc_ics_import_export__show_help_info( $is_import = true ) {
 				echo $message_ics;
 			?>
 		</div>
-		<div style="height:30px;" class="clear"></div>
 		<?php if ( $is_import ) { ?>
+		<h4 style="font-size:1.1em;">
+			<?php
+				// FixIn: 8.4.2.12
+				$message_ics = sprintf( __( 'Is it automatic process?', 'booking' ) );
+				$message_ics = str_replace( array( '.ics', 'iCalendar' ), array( '<strong>.ics</strong>', '<strong>iCalendar</strong>' ), $message_ics );
+				echo $message_ics;
+			?>
+		</h4>
+		<div class="wpbc-settings-notice notice-warning"
+			 style="text-align:left;border-top:1px solid #f0f0f0;border-right:1px solid #f0f0f0; line-height: 2em;padding: 5px 20px;"
+			 >
+			<?php
+				$message_ics = sprintf(
+						__( 'By default .ics import is not automatic process. You need to set up CRON script on your server to periodically access front-end page(s) with import .ics feeds shortcodes.', 'booking' )
+						, '<br/>' /*
+						'<br/><em>(<strong><a href="https://www.airbnb.com/help/article/99/how-do-i-sync-my-airbnb-calendar-with-another-calendar" target="_blank">Airbnb</a></strong>, '
+						. '<strong><a href="https://partnersupport.booking.com/hc/en-us/articles/213424709-How-do-I-export-my-calendar-" target="_blank">Booking.com</a></strong>, '
+						. '<strong><a href="https://help.homeaway.com/articles/How-do-I-export-my-calendar-data-to-a-Google-calendar" target="_blank">HomeAway</a></strong>, '
+						. '<strong><a href="https://rentalsupport.tripadvisor.com/articles/FAQ/noc-How-does-calendar-sync-work" target="_blank">TripAdvisor</a></strong>, '
+						. '<strong><a href="https://help.vrbo.com/articles/How-do-I-export-my-calendar-data-to-a-Google-calendar" target="_blank">VRBO</a></strong>, '
+						. '<strong><a href="https://helpcenter.flipkey.com/articles/FAQ/noc-How-does-calendar-sync-work" target="_blank">FlipKey</a></strong> '
+						. str_replace( array( '.ics', 'iCalendar' ), array( '<strong>.ics</strong>', '<strong>iCalendar</strong>' ),
+									 __( 'and any other calendar that uses .ics format', 'booking' )
+									)
+						. ')</em>.<br/>' */
+					);
+				$message_ics = str_replace( array( '.ics', 'iCalendar' , 'CRON'), array( '<strong>.ics</strong>', '<strong>iCalendar</strong>' , '<a target="_blank" href="https://wpbookingcalendar.com/faq/cron-script/"><strong>CRON</strong></a>' ), $message_ics );
+				echo $message_ics;
+			?>
+		</div>
 		<h4 style="font-size:1.1em;">
 			<?php 
 				$message_ics = sprintf( __( 'How to start import of .ics feeds (files)?', 'booking' ) );
@@ -570,7 +599,7 @@ function wpbc_ics_import_export__show_help_info( $is_import = true ) {
 					$message_ics = sprintf( __( 'Using such shortcodes in pages give a great flexibility to import from  different .ics feeds (sources) into the same resource.%sAlso  its possible to define different CRON parameters for accessing such different pages with  different time intervals.', 'booking' )
 											, '<br/>'
 											);
-					$message_ics = str_replace( array( '.ics', 'CRON' ), array( '<strong>.ics</strong>', '<a target="_blank" href="https://wpbookingcalendar.com/faq/cron/"><strong>CRON</strong></a>' ), $message_ics );
+					$message_ics = str_replace( array( '.ics', 'CRON' ), array( '<strong>.ics</strong>', '<a target="_blank" href="https://wpbookingcalendar.com/faq/cron-script/"><strong>CRON</strong></a>' ), $message_ics );
 					echo $message_ics; 					 
 				?>					
 				</div>
@@ -586,7 +615,7 @@ function wpbc_ics_import_export__show_help_info( $is_import = true ) {
 					$message_ics = sprintf( __( 'If you have inserted import shortcodes from %s, then  you can configure your CRON for periodically access these pages and import .ics feeds.', 'booking' )
 											, '<a target="_blank" href="https://wordpress.org/plugins/booking-manager/"><strong>Booking Manager</strong></a> <code>[booking-manager-import ...]</code>'
 										);
-					$message_ics = str_replace( array( '.ics', 'CRON' ), array( '<strong>.ics</strong>', '<a target="_blank" href="https://wpbookingcalendar.com/faq/cron/"><strong>CRON</strong></a>' ), $message_ics );
+					$message_ics = str_replace( array( '.ics', 'CRON' ), array( '<strong>.ics</strong>', '<a target="_blank" href="https://wpbookingcalendar.com/faq/cron-script/"><strong>CRON</strong></a>' ), $message_ics );
 					echo $message_ics; 
 				?>											
 			</li>

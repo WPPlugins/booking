@@ -436,10 +436,10 @@ html[xmlns] .clearfix-height.hidden_items {
 /* Hack  to fix checkbox height in  Firefox,  otherwise sometimes, there exist weird artefact */
 @-moz-document url-prefix() {
     .wpbc_page input[type='checkbox'] {
-        height: auto;
+        /*height: auto;*/       /* FixIn: 8.4.2.6 */
     }
     .wpbc_page input[type='radio'] {
-        height: auto;
+        /*height: auto;*/       /* FixIn: 8.4.2.6 */
         /*height: 32px;*/
     }
 }

@@ -238,12 +238,14 @@ function wpdev_bk_insert_new_booking() {
 //   )         
 //
 function wpbc_add_new_booking( $params , $is_edit_booking = false ){  
-    
+
+	$is_duplicate_booking = false; //FixIn: 8.4.2.9
+
     if ( $is_edit_booking !== false ) { // Edit booking
         
         $booking_id = $is_edit_booking['booking_id'];
         $bktype     = $is_edit_booking['booking_type'];
-        
+
     } else {                            // New booking 
         if (! isset($params[ "bktype" ]))
             return false;                                                       // Error: Unknown booking resources 
@@ -260,8 +262,21 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     global $wpdb;
     
-    $formdata = escape_any_xss( $params[ "form" ] );               
+    $formdata = escape_any_xss( $params[ "form" ] );
 
+    //FixIn: 8.4.2.9
+	if ( $is_edit_booking ) {
+
+		$formdata_array       = explode( '~', $formdata );
+		$formdata_array_count = count( $formdata_array );
+		for ( $i = 0; $i < $formdata_array_count; $i ++ ) {
+			$elemnts = explode( '^', $formdata_array[ $i ] );
+			if ( ( 'wpbc_other_action' == $elemnts[1] ) && ( 'duplicate_booking' == $elemnts[2] ) ) {
+				$is_duplicate_booking = true;
+				break;
+			}
+		}
+	}
     $my_modification_date = "'" . date_i18n( 'Y-m-d H:i:s'  ) ."'" ;            // Localize booking modification date 
        
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -334,8 +349,11 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
        $additional_fields = ", sync_gid" ;
        $additional_fields_vlaues = ", '" . wpbc_clean_parameter($params["sync_gid"]) . "'" ;        
     }
-    
-    if ( $is_edit_booking === false ) {
+
+	//FixIn: 8.4.2.9
+    if ( ( $is_edit_booking === false )
+    	|| ( true === $is_duplicate_booking )
+	) {
         
         ////////////////////////////////////////////////////////////////////////////
         // Add new booking
@@ -367,7 +385,7 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
         if ( count($slct_sql_results) > 0 ) {
             $is_approved_dates = $slct_sql_results[0]->approved;
         }
-
+//$is_approved_dates = '0';
         $delete_sql = "DELETE FROM {$wpdb->prefix}bookingdates WHERE booking_id IN ({$booking_id})";
         if ( false === $wpdb->query( $delete_sql  ) ){
             ?> <script type="text/javascript"> if ( jQuery('#submiting<?php echo $bktype; ?>' ).length ) {  document.getElementById('submiting<?php echo $bktype; ?>').innerHTML = '<div style=&quot;height:20px;width:100%;text-align:center;margin:15px auto;&quot;><?php debuge_error('Error during updating exist booking for deleting dates in DB' ,__FILE__,__LINE__); ?></div>'; }</script> <?php
@@ -398,7 +416,10 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
     else                                      $is_send_emeils = 1; 
     
     
-    if ( $is_edit_booking === false ) {
+	//FixIn: 8.4.2.9
+    if ( ( $is_edit_booking === false )
+    	|| ( true === $is_duplicate_booking )
+	) {
     
         if ( $is_send_emeils != 0 ) {
             // wpbc_send_email_new_REPLACED( $booking_id, $bktype, $formdata ) ;         // Old Sending emails.

@@ -68,7 +68,8 @@ class WPBC_TinyMCE_Buttons {
             else                                         add_filter( 'mce_buttons_' . $this->settings['tiny_btn_row'] , array( $this, 'add_tiny_button' ) );
                                                                                     
             // Add the old style button to the non-TinyMCE editor views
-            add_action( 'edit_form_advanced',   array( $this, 'add_html_button' ) );                 // Fires after 'normal' context meta boxes have been output              
+			//Fix: 8.4.2.10 - compatibility with Gutenberg 4.1- 4.3 ( or newer ) at edit post page.
+            //add_action( 'edit_form_advanced',   array( $this, 'add_html_button' ) );                 // Fires after 'normal' context meta boxes have been output
             add_action( 'edit_page_form',       array( $this, 'add_html_button' ) );
 
             add_action( 'admin_head',           array( $this, 'insert_button') );

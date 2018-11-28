@@ -259,7 +259,7 @@ class WPBC_Booking_Listing_Table {
                                             , array() 
                                             , $row_data['id']
                                             , $row_data['is_approved']
-                                            , $row_data['form_show']
+                                            , $row_data['form_show'] 	.  ( ! empty($row_data['remark'] ) ? ( "<br/>" . $row_data['remark'] ) : '' )	//FixIn: 8.4.2.2
                                             , $row_data['resource_name']
                                             , $row_data['is_paid']
                                             , $row_data['pay_print_status']
@@ -336,6 +336,7 @@ class WPBC_Booking_Listing_Table {
             // Data
             ?><div class="wpbc-listing-collumn col-sm-<?php echo ( $is_free ) ? '5' : '6'; ?> col-xs-12 wpbc-text-justify field-content wpbc_column_4">	<?php //FixIn: 7.1.2.5 ?>
                 <?php  echo $row_data['form_show'];  ?>
+				<?php //  echo ( ! empty($row_data['remark'] ) ? ( "<br/>" . $row_data['remark'] ) : '' );	//FixIn: 8.4.2.2  // Its will  add the Notes section to the listing at  Booking Listing page?>
             </div><?php 
             
             //Dates

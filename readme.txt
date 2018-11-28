@@ -5,7 +5,7 @@ Tags: booking calendar, booking system, availability calendar, events calendar, 
 Requires at least: 4.0
 Requires PHP: 5.2.4
 Tested up to: 5.0
-Stable tag: 8.4
+Stable tag: 8.4.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -167,7 +167,8 @@ Please see [FAQ](https://wpbookingcalendar.com/faq/).
 = Support Languages =
 
 - English
-- German [97% Completed]
+- German [99% Completed]
+- Finnish [99% Completed]
 - Dutch [97% Completed]
 - Danish [97% Completed]
 - Greek [97% Completed]
@@ -175,7 +176,6 @@ Please see [FAQ](https://wpbookingcalendar.com/faq/).
 - Hungarian [97% Completed]
 - Polish [97% Completed]
 - Turkish [97% Completed]
-- Finnish [97% Completed]
 - Italian [96% Completed]
 - Swedish [96% Completed]
 - Spanish [94% Completed]
@@ -187,12 +187,12 @@ Please see [FAQ](https://wpbookingcalendar.com/faq/).
 - Norwegian [89% Completed]
 - Brazilian Portuguese [89% Completed]
 - Hebrew [89% Completed]
-- Ukrainian [89% Completed]
+- Ukrainian [88% Completed]
 - Chinese [88% Completed]
 - Chinese (Taiwan) [89% Completed]
 - French [89% Completed]
-- Czech [76% Completed]
-- Slovak [76% Completed]
+- Czech [75% Completed]
+- Slovak [75% Completed]
 - Croatian [76% Completed]
 - Catalan [75% Completed]
 - Arabic [75% Completed]
@@ -225,6 +225,34 @@ Please see [Video Guides](https://wpbookingcalendar.com/help/).
 13. **Time Slots**. Simple configuration of **time slots** selection in booking form.
 
 == Changelog ==
+= 8.4.2 =
+- Changes in **all** versions:
+	* **Translation**. Finnish translation [99% completed] by Tero Janhunen
+	* **Translation**. German translation [99% completed] by Martin Klewer
+	* **Support** Fix compatibility with Gutenberg 4.1- 4.3( or newer ). Before this having JavaScript error " ReferenceError: jQuery is not defined"  at edit post page,  because of weird behavior with  'edit_form_advanced' hook, while activated Gutenberg. (8.4.2.10)
+	* **Support** Additional help info about import .ics feed by set up CRON script at your server for "pseudo" automatic import of events. (8.4.2.12)
+	* **Fix** issue of checkboxes and radio buttons  height in new Firefox updates in admin panel,  otherwise sometimes, there exist weird artefact (8.4.2.6)
+	* **Fix** issue of not ability to save time-slots in Booking Calendar Free version or during using  Simple mode for booking form, when clicking on "+Add New Field" nothing was happend.(8.4.2.7)
+- Changes in **Personal / Business Small / Business Medium / Business Large / MultiUser** versions:
+	* **New**. **Duplicate Booking**,  when  clicking on "Edit booking" button in Booking Listing page. Its useful, in case of creation of new booking from  returning customer. So  you can edit exist  booking,  and just  reselect  dates in calendar, for creation  new booking with  all filled details. (8.4.2.9) *( Personal, Business Small/Medium/Large, MultiUser)*
+	* **New**. Shortcode [estimate_day_cost_hint] for booking form at  Booking > Settings > Form page,  which  is show estimate cost  per day,  using this formula: [cost_hint] / [days_number_hint] (8.4.2.1) *( Business Small/Medium/Large, MultiUser)*
+	* **Improvement** Show timeslots in AM/PM format in Booking Listing and in email template (shortcode [content}), if was configured used AM/PM time format  at the Booking > Settings General page. (8.4.2.7)
+	* **Improvement** Add Notes section of booking to print layout during printing. (8.4.2.2) *( Business Small/Medium/Large, MultiUser)*
+	* **Improvement** During cancellation of booking by visitor,  disable all booking form  fields for showing only cancel booking button. (8.4.2.5) *(Personal Business Small/Medium/Large, MultiUser)*
+	* **Fix** issue of not changing booking HASH during deleting booking by user, who made the booking. (8.4.2.4) *(Personal Business Small/Medium/Large, MultiUser)*
+	* **Fix** issue of showing times popover hint in some themes in widgetes (8.4.2.3) *(Business Small/Medium/Large, MultiUser)*
+	* **Fix** issue of showing currency  symbols in booking pipeline in Timeline and in Calendar Overview pages,  for example,  while showing additional  cost hints or booking cost in booking pipeline (8.4.2.8) *(Business Small/Medium/Large, MultiUser)*
+	* **Fix** issue of not ability to  add additional  cost  for the rangetime,  if times format  was set  as AM/PM (8.4.2.11) *(Business Medium/Large, MultiUser)*
+	* **Under Hood** Ability to ncustomize of showing cost/days  hints,  just  after  first  click on days, if activated "range days selection  mode using 2 mouse clicks". You can customiaze it at ../inc/js/biz_m.js file / by replacing is_show_cost_after_first_click = ! true; to is_show_cost_after_first_click = true; / (8.4.2.6)
+
+= 8.4.1 =
+- Changes in **Personal / Business Small / Business Medium / Business Large / MultiUser** versions:
+	* **New**. Ability to validate booking field as Phone number, or even any Digit number field that support only specific number of digits to enter. Its require to configure shortcode in booking form field with CSS class like validate_digit_8 or validate_digit_10  Example: [text phone class:validate_digit_8] (8.4.0.2) *(Personal Business Small/Medium/Large, MultiUser)*
+	* **New**. Ability to validate field as Digit number. Configuration at Booking > Settings > Form page require CSS class for field shortcode: validate_as_digit Example: [text dignum class:validate_as_digit]  (8.4.0.2) *(Personal Business Small/Medium/Large, MultiUser)*
+	* **New**. Ability to validate field as Date. Configuration at Booking > Settings > Form page require CSS class for field shortcode: validate_as_date Example: [text mydate class:validate_as_date]  Valid values: 09-25-2018, 09/25/2018, 09-25-2018,  31-9-1918 e.g: m/d/Y, m.d.Y, m-d-Y, d/m/Y, d.m.Y, d-m-Y (8.4.0.2) *(Personal Business Small/Medium/Large, MultiUser)*
+	* **Improvement** More clever workflow of checking required fields and other form  fields validation,  if using "Wizard (several steps)" form template. Showing warning messages,  just after  clicking Next  or Previous step  buttons,  instead of showing theme at Submit of booking form. (8.4.0.2) *(Personal Business Small/Medium/Large, MultiUser)*
+	* **Fix**. Showing Stripe payment form during payment request. (Update 8.4 had issue of not ability to show Stripe payment form during payment request) (8.4.0.3) *( Business Small/Medium/Large, MultiUser)*
+
 = 8.4 =
 - Changes in **all** versions:
 	* **New**. Support Gutenberg editor. New Booking Calendar blocks for integration with new Gutenberg editor in posts and pages. ( 8.3.3.99 )
@@ -465,5 +493,5 @@ Please see [Video Guides](https://wpbookingcalendar.com/help/).
 For more information, see the [full release notes](https://wpbookingcalendar.com/changelog/).
 
 == Upgrade Notice ==
-= 8.3 =
-Free version: Timeslots bookings. Simple configuration of timeslots selection in booking form. Set pending days as available in booking form. Paid versions: Early booking / Last minute bookings. Apply discount, if difference between "today" and "check in" day MORE / LESS than X days. Many other improvements.
+= 8.4 =
+Support Gutenberg editor. New Booking Calendar blocks for integration with new Gutenberg editor in posts and pages.

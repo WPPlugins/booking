@@ -281,8 +281,9 @@ console.log( 'WPBC-Gb :: wpbc_send_text_to_gutenberg' , shortcode_text, block_se
 		//Its does not work for automatic generating "Edit" event :((( , so we make some workarround in Edit block event
 		jQuery( 'div[data-block="' + block_section_id + '"] .wpbc_gb_text_shortcode' ).focus().trigger( 'change' );
 
-		jQuery( 'div[data-block="' + block_section_id + '"]' ).parent().before(
-			'<div class="editor-block-list__block wpbc-gutenberg-update-view" style="cursor: pointer;">' +
+		//FixIn: 8.4.2.10
+		jQuery( 'div[data-block="' + block_section_id + '"]' ).parent().parent().before(
+			'<div class="editor-block-list__block wpbc-gutenberg-update-view" style="cursor: pointer;text-align: center;">' +
 			'<a href="javascript:void" class="button wpbc-gutenberg-update-preview-btn" ' +
 			'>' + wp.i18n.__( 'Click to Preview Block' ) + '</a></div>'
 		);

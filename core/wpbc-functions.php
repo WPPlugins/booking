@@ -434,6 +434,18 @@ function wpbc_replace_params_for_booking_func( $replace, $booking_id, $bktype, $
 	if ( ! isset( $replace['modification_seconds'] ) ) {
 		$replace['modification_seconds'] = date_i18n( 's', strtotime( $modification_date ) );
 	}
+
+	//FixIn: 8.4.2.11
+	if ( isset( $replace['rangetime'] ) ) {
+		$replace['rangetime'] = wpbc_time_slot_in_format( $replace['rangetime'] );
+	}
+	if ( isset( $replace['starttime'] ) ) {
+		$replace['starttime'] = wpbc_time_in_format( $replace['starttime'] );
+	}
+	if ( isset( $replace['endtime'] ) ) {
+		$replace['endtime'] = wpbc_time_in_format( $replace['endtime'] );
+	}
+
 //	$booking_id
 
 	//FixIn: 8.2.1.25
@@ -446,7 +458,7 @@ function wpbc_replace_params_for_booking_func( $replace, $booking_id, $bktype, $
 			}
 		}
 	}
-
+//debuge($replace);
 	return $replace;
 }
 add_filter( 'wpbc_replace_params_for_booking', 'wpbc_replace_params_for_booking_func', 10, 4 );
@@ -990,11 +1002,11 @@ $is_old = false;
             if ( ($type_name == 'visitors') || ($type == 'visitors')  )         $visitors_count = $value;
 
             //FixIn: TimeFreeGenerator //FixIn: 8.2.1.26 - only for Booking Calendar Free version  show times in AM/PM fomrat  or other depend from  time format  at the WordPress > Settings > General  page.
-            if ( ! class_exists('wpdev_bk_personal') ) {
-	            if ( ( $type_name == 'rangetime' ) || ( $type == 'rangetime' ) ) {
-	            	$value = wpbc_time_slot_in_format(  $value );
-	            }
-            }
+//            if ( ! class_exists('wpdev_bk_personal') ) {									//FixIn: 8.4.2.7
+//	            if ( ( $type_name == 'rangetime' ) || ( $type == 'rangetime' ) ) {			//FixIn: 8.4.2.11
+//	            	$value = wpbc_time_slot_in_format(  $value );
+//	            }
+//            }
 
             if ($type == 'checkbox') {
 //debuge($type_name , $type,   $element_name, $value);
@@ -1040,8 +1052,19 @@ $is_old = false;
 
                 $check_box_selected_items[$type_name] = $current_checkbox_value;
             } else {
-                $all_fields_array[ str_replace('[]','',(string) $element_name) ] = $value;
-                $all_fields_array_without_types[ substr(   str_replace('[]','',(string) $element_name), 0 , -1*strlen( $bktype ) )   ] = $value;
+
+            	//FixIn: 8.4.2.11
+ 				$all_fields_array_without_types[ substr(   str_replace('[]','',(string) $element_name), 0 , -1*strlen( $bktype ) )   ] = $value;
+				/**
+				   ['_all_']        => $all_fields_array,        CONVERT to  " AM/PM "
+				   ['_all_fields_'] => $all_fields_array_without_types => in " 24 hour " format - for ability correct  calculate Booking > Resources > Advanced cost page.
+				 */
+	            if ( ( $type_name == 'rangetime' ) || ( $type == 'rangetime' ) ) {
+	            	$value = wpbc_time_slot_in_format(  $value );
+	            }
+				$all_fields_array[ str_replace('[]','',(string) $element_name) ] = $value;
+	            //FixIn: 8.4.2.11
+
             }
             $is_skip_replace = false;                                           //FixIn: 7.0.1.45
             if ( ( $type == 'radio' ) && empty( $value ) )        
@@ -1050,7 +1073,7 @@ $is_old = false;
                 $booking_form_show = str_replace( '['. $type_name .']', $value ,$booking_form_show);
         }
 
-
+//debuge($all_fields_array,$all_fields_array_without_types);
         if (! isset($all_fields_array_without_types[ 'booking_resource_id'  ])) $all_fields_array_without_types[ 'booking_resource_id'  ] = $bktype;
         if (! isset($all_fields_array_without_types[ 'resource_id'  ]))         $all_fields_array_without_types[ 'resource_id'  ] = $bktype;
         if (! isset($all_fields_array_without_types[ 'type_id'  ]))             $all_fields_array_without_types[ 'type_id'  ] = $bktype;

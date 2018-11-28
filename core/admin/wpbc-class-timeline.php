@@ -1491,7 +1491,7 @@ class WPBC_Timeline {
                                             // if the booking take for the several  days, so then do not show title in the other days
                                             $my_bk_info = $this->wpbc_get_booking_info_4_tooltip( $bk_id, $bookings, $booking_types, $title_in_day, $title, $title_hint );
 
-                                            $title_in_day   = $my_bk_info[0];
+                                            $title_in_day   = htmlspecialchars_decode( $my_bk_info[0] );                //FixIn: 8.4.2.8
                                             $title          = $my_bk_info[1];
                                             $title_hint     = $my_bk_info[2];
                                             $is_approved    = $my_bk_info[3];
@@ -1604,7 +1604,7 @@ class WPBC_Timeline {
 
                                                 $my_bk_info = $this->wpbc_get_booking_info_4_tooltip( $bk_id, $bookings, $booking_types, $title_in_day, $title, $title_hint );
 
-                                                $title_in_day        = $my_bk_info[0];
+                                                $title_in_day        = htmlspecialchars_decode( $my_bk_info[0] );       //FixIn: 8.4.2.8
                                                 $title               = $my_bk_info[1];
                                                 $title_hint          = $my_bk_info[2];
                                                 $is_approved         = $my_bk_info[3];
@@ -2156,6 +2156,12 @@ class WPBC_Timeline {
                 $header_title .= '; ';                                                 // Comma separated
         }       
         $header_title .= '<div class=\'popover-title-id\' > ID: ' . $bk_id . '</div>'; // ID
+
+//$header_title .= '<div class=\'popover-title-id\' > ' .
+//(! empty($bookings[$bk_id]->form_data['_all_fields_']['name']) ? $bookings[$bk_id]->form_data['_all_fields_']['name'] : '' ) . ' '
+//. (! empty($bookings[$bk_id]->form_data['_all_fields_']['secondname']) ? $bookings[$bk_id]->form_data['_all_fields_']['secondname'] : '' )
+//. '</div>'; // ID
+
 
         // Buttons
         $header_title .= '<div class=\'control-group timeline_info_bk_actionsbar_' . $bk_id . '\' >';
