@@ -184,7 +184,8 @@ class wpdev_booking {
             
                 $blocked_days_range = array( $my_date->booking_date );    
 //debuge( 'before', $blocked_days_range, $prior_check_out_date );
-                list( $blocked_days_range, $prior_check_out_date ) = apply_filters( 'wpbc_get_extended_block_dates_filter', array( $blocked_days_range, $prior_check_out_date ) );
+				//if ( ! in_array( (string) $bk_type, array( '2', '3' ) ) )  // Skip these booking resources '2' and '3' from adding additional unavailable times before after  the booking
+					list( $blocked_days_range, $prior_check_out_date ) = apply_filters( 'wpbc_get_extended_block_dates_filter', array( $blocked_days_range, $prior_check_out_date ) );
 //debuge( 'after', $blocked_days_range, $prior_check_out_date );
                 // Define booked dates and times
                 foreach ( $blocked_days_range as $in_date) {

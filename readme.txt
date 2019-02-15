@@ -4,8 +4,8 @@ Donate link: https://wpbookingcalendar.com/buy/
 Tags: booking calendar, booking system, availability calendar, events calendar, appointments , booking form, reservation, availability, oplugins, calendar, Booking Calendar, ical
 Requires at least: 4.0
 Requires PHP: 5.2.4
-Tested up to: 5.0
-Stable tag: 8.4.2
+Tested up to: 5.1
+Stable tag: 8.4.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -167,9 +167,9 @@ Please see [FAQ](https://wpbookingcalendar.com/faq/).
 = Support Languages =
 
 - English
+- Dutch [100% Completed]
 - German [99% Completed]
 - Finnish [99% Completed]
-- Dutch [97% Completed]
 - Danish [97% Completed]
 - Greek [97% Completed]
 - Bulgarian [97% Completed]
@@ -225,6 +225,12 @@ Please see [Video Guides](https://wpbookingcalendar.com/help/).
 13. **Time Slots**. Simple configuration of **time slots** selection in booking form.
 
 == Changelog ==
+= 8.4.3 =
+- Changes in **all** versions:
+	* **Translation** Dutch translation [100% completed] by Boris Hoekmeijer
+	* **Fix** issue of not ability to  add Booking Calendar blocks,  because of error: "TypeError: wp.editor is undefined" in WordPress 5.0  or in WordPress 4.9.9 together with Gutenberg Version 4.5.1,  during adding new Booking Calendar blocks in post/page. (8.4.3.1)
+	* **Fix** CSS loyout in WordPress 5.0  for new blocks editor in Chrome browser (8.4.3.2)
+
 = 8.4.2 =
 - Changes in **all** versions:
 	* **Translation**. Finnish translation [99% completed] by Tero Janhunen
@@ -494,4 +500,4 @@ For more information, see the [full release notes](https://wpbookingcalendar.com
 
 == Upgrade Notice ==
 = 8.4 =
-Support Gutenberg editor. New Booking Calendar blocks for integration with new Gutenberg editor in posts and pages.
+Support WordPress 5.0 and new Gutenberg editor. Use new Booking Calendar blocks in posts and pages.

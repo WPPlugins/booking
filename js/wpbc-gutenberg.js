@@ -40,10 +40,12 @@
 		 */
 		var __ = wp.i18n.__;
 
+		//FixIn: 8.4.3.1
+		/*
 		var source = wp.blocks.source,
 		    RichText = wp.editor.RichText,
 			BlockControls = wp.editor.BlockControls,
-			AlignmentToolbar = wp.editor.AlignmentToolbar;
+			AlignmentToolbar = wp.editor.AlignmentToolbar;*/
 
 
 		registerBlockType( 'booking/booking', {
