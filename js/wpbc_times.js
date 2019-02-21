@@ -1137,7 +1137,7 @@ function wpbc_is_time_field_in_booking_form( resource_id, form_elements ){						
 		var time_slot_field_name = 'select[name="rangetime' + bk_type + '"]';
 		var time_slot_field_name2 = 'select[name="rangetime' + bk_type + '[]"]';
 
-		// Get rangetime element from possible conditional section                  //FixIn: 5.4.5.2
+		// Get rangetime element from possible conditional Weekdays section                  //FixIn: 5.4.5.2
 		if( typeof( wpbc_get_conditional_section_id_for_weekday ) == 'function' ) {
 			var conditional_field_element_id = wpbc_get_conditional_section_id_for_weekday( td_class, bk_type );
 			if ( conditional_field_element_id !== false ) {
@@ -1146,7 +1146,17 @@ function wpbc_is_time_field_in_booking_form( resource_id, form_elements ){						
 			}
 		}
 
-	//console.log( time_slot_field_name, time_slot_field_name2 );
+		// Get rangetime element from possible conditional Seasonal section                  //FixIn: 8.4.5.3
+		if ( typeof(wpbc_get_conditional_section_id_for_seasons) == 'function' ){
+			var conditional_field_element_id2 = wpbc_get_conditional_section_id_for_seasons( td_class, bk_type );
+
+			if ( conditional_field_element_id2 !== false ){
+				time_slot_field_name  = conditional_field_element_id2 + ' ' + 'select[name="rangetime' + bk_type + '"]';
+				time_slot_field_name2 = conditional_field_element_id2 + ' ' + 'select[name="rangetime' + bk_type + '[]"]';
+			}
+		}
+
+//console.log( time_slot_field_name, time_slot_field_name2 );
 
 	   // Get dates and time from aproved dates
 	   if(typeof(date_approved[ bk_type ]) !== 'undefined')

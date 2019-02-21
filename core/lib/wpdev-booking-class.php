@@ -970,11 +970,16 @@ class wpdev_booking {
 	 */
 	function bookingcustomerlisting_shortcode( $attr ){
 
+		//FixIn: 8.4.5.11
+		if (! is_array($attr)) {
+			$attr = array();
+		}
 		if ( ( isset( $_GET['booking_hash'] ) ) || ( isset( $attr['booking_hash'] ) ) ) {
 
 
 			if ( isset( $_GET['booking_hash'] ) ) {
 				$my_booking_id_type = apply_bk_filter( 'wpdev_booking_get_hash_to_id', false, $_GET['booking_hash'] );
+
 				$attr['booking_hash'] = $_GET['booking_hash'];
 			} else {
 				$my_booking_id_type = apply_bk_filter( 'wpdev_booking_get_hash_to_id', false, $attr['booking_hash'] );

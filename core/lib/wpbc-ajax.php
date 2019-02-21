@@ -51,29 +51,7 @@ function wpbc_check_nonce_in_admin_panel( $action_check = 'wpbc_ajax_admin_nonce
     return wpdev_check_nonce_in_admin_panel( $action_check );
 }
 
-
-// Check and (re)Load specific Locale for the Ajax request - based on "admin_init" hook
-function wpbc_check_locale_for_ajax() {
-        
-    add_bk_filter('wpdev_check_for_active_language', 'wpdev_check_for_active_language');   // Add Hook for ability  to check  the content for active lanaguges
-        
-    if  (isset($_POST['wpdev_active_locale'])) {    // Reload locale according request parameter
-        global  $l10n;
-        if (isset($l10n['booking'])) unset($l10n['booking']);
-
-        if(! defined('WPBC_LOCALE_RELOAD') ) define('WPBC_LOCALE_RELOAD', esc_js( $_POST['wpdev_active_locale'] ) );
-
-        // Reload locale settings, its required for the correct  dates format
-        if (isset($l10n['default'])) unset($l10n['default']);               // Unload locale     
-        add_filter('locale', 'wpbc_get_booking_locale',999);                       // Set filter to load the locale of the Booking Calendar
-        load_default_textdomain();                                          // Load default locale            
-        global $wp_locale;
-        $wp_locale = new WP_Locale();                                       // Reload class
-
-        wpbc_load_locale(WPBC_LOCALE_RELOAD);
-    }
-}
- 
+//FixIn: 8.4.5.1	function wpbc_check_locale_for_ajax()  moved to ../wp-content/plugins/booking/core/wpbc-translation.php
 
 ////////////////////////////////////////////////////////////////////////////////
 //    A j a x    H o o k s    f o r    s p e c i f i c    A c t i o n s    /////
@@ -118,7 +96,9 @@ function wpbc_ajax_UPDATE_READ_UNREAD () {
 
     $id_of_new_bookings  = $_POST[ "booking_id" ];
     $arrayof_bookings_id = explode('|',$id_of_new_bookings);
+    $arrayof_bookings_id = wpbc_clean_digit_or_csd( $arrayof_bookings_id );    		//FixIn: 8.4.5.15
     $user_id             = $_POST[ "user_id" ];
+    $user_id = wpbc_clean_digit_or_csd( $user_id );    //FixIn: 8.4.5.15
 
     wpbc_update_number_new_bookings( $arrayof_bookings_id, $is_new , $user_id );
 
@@ -161,6 +141,8 @@ function wpbc_ajax_UPDATE_APPROVE() {
 
     $booking_id         = $_POST[ "booking_id" ];
     $approved_id        = explode('|',$booking_id);
+    $approved_id = wpbc_clean_digit_or_csd( $approved_id );    //FixIn: 8.4.5.15
+
     if (! isset($_POST["denyreason"])) 
         $_POST["denyreason"] = '';
     $denyreason     = stripslashes( $_POST["denyreason"] );                     //FixIn: 7.0.1.46       - trasnalte words like don\'t to don't
@@ -222,6 +204,7 @@ function wpbc_ajax_TRASH_RESTORE() {
     make_bk_action('check_multiuser_params_for_client_side_by_user_id', $_POST['user_id'] );
 
     $booking_id = $_POST[ "booking_id" ];         // Booking ID
+
     if ( ! isset($_POST["denyreason"] ) ) 
         $_POST["denyreason"] = '';
     $denyreason = stripslashes( $_POST["denyreason"] );                     //FixIn: 7.0.1.46       - trasnalte words like don\'t to don't
@@ -230,7 +213,9 @@ function wpbc_ajax_TRASH_RESTORE() {
             || ( $denyreason == 'Reason of cancel here') 
         ) $denyreason = '';
     $is_send_emeils = $_POST["is_send_emeils"];
+
     $approved_id    = explode('|',$booking_id);
+	$approved_id = wpbc_clean_digit_or_csd( $approved_id );    //FixIn: 8.4.5.15
 
     $is_trash = intval( $_POST["is_trash"] );
 
@@ -306,6 +291,7 @@ function wpbc_ajax_DELETE_APPROVE() {
         ) $denyreason = '';
     $is_send_emeils = $_POST["is_send_emeils"];
     $approved_id    = explode('|',$booking_id);
+	$approved_id = wpbc_clean_digit_or_csd( $approved_id );    //FixIn: 8.4.5.15
 
     if ( (count($approved_id)>0) && ($approved_id !=false) && ($approved_id !='')) {
 

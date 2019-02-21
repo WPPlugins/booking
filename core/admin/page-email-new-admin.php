@@ -546,14 +546,14 @@ class WPBC_Settings_Page_Email_NewAdmin extends WPBC_Page_Structure {
         return $tabs;
     }
     
-    
+
     /** Show Content of Settings page */
     public function content() {
 //debuge( 'WPBC_EMAIL_NEW_ADMIN_PREFIX . WPBC_EMAIL_NEW_ADMIN_ID, get_bk_option( WPBC_EMAIL_NEW_ADMIN_PREFIX . WPBC_EMAIL_NEW_ADMIN_ID )' );
 //debuge( WPBC_EMAIL_NEW_ADMIN_PREFIX . WPBC_EMAIL_NEW_ADMIN_ID, get_bk_option( WPBC_EMAIL_NEW_ADMIN_PREFIX . WPBC_EMAIL_NEW_ADMIN_ID ) );
 //debuge( 'wpbc_import6_get_old_email_new_admin_data()' );
 //debuge( wpbc_import6_get_old_email_new_admin_data() );
-        
+
 //debuge ( wpbc_import6_email__new_admin__get_fields_array_for_activation() );
 
         $this->css();

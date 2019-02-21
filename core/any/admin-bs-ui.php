@@ -1987,7 +1987,7 @@ function wpbc_bs_javascript_popover() {
                 });
 
                 jQuery('.popover_hover.popover_bottom').popover( {
-                      placement: 'bottom auto'
+                      placement: 'bottom'		//FixIn: 8.4.5.12
                     , trigger:'hover'  
                     , delay: {show: 100, hide: 100}
                     , content: ''
@@ -2050,7 +2050,7 @@ function wpbc_bs_javascript_popover() {
             , template: '<div class="wpdevelop popover"><div class="arrow"></div><div class="popover-inner"><h3 class="popover-title"></h3><div class="popover-content"><p></p></div></div></div>'
           });
           jQuery('.popover_bottom').popover( {
-              placement: 'bottom auto'
+              placement: 'bottom'	//FixIn: 8.4.5.12
             , trigger:'manual'  
             //, delay: {show: 100, hide: 8}
             , content: ''

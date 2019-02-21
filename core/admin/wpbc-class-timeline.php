@@ -236,11 +236,11 @@ class WPBC_Timeline {
         if ( isset( $attr['type'] ) ) {
             $attr['wh_booking_type'] = $attr['type'];                           //Instead of 'wh_booking_type' paramter  in shortcode is used 'type' parameter
         }
-
+//debuge($this->request_args, $attr);
         // Get paramaters from shortcode paramaters
         $this->define_request_view_params_from_params( $attr );
 
-
+//debuge($this->request_args);
         if ( ! $this->request_args['is_matrix'] ) {
 
             switch ( $this->request_args['view_days_num'] ) {
@@ -400,6 +400,9 @@ class WPBC_Timeline {
 
 				//Set keyword for showing bookings ony  relative to this email
 				$args['wh_keyword'] = $booking_details_email;															// 'jo@wpbookingcalendar.com';
+			} else {                                                //FixIn: 8.4.5.13
+				$this->request_args['only_booked_resources'] = 1;
+				$args['wh_keyword'] = '``^`````^^````^`````````';
 			}
 		}
 		//FixIn: 8.1.3.5 	-	End
@@ -2391,7 +2394,7 @@ function wpbc_ajax_timeline() {
             ?><script type="text/javascript">   
                     if ( jQuery.isFunction( jQuery(".popover_click.popover_bottom" ).popover )  ) {      //FixIn: 7.0.1.2  - 2016-12-10
                         jQuery('.popover_click.popover_bottom').popover( {
-                              placement: 'bottom auto'
+                              placement: 'bottom'														//FixIn: 8.4.5.12
                             , trigger:'manual'  
                             //, delay: {show: 100, hide: 8}
                             , content: ''

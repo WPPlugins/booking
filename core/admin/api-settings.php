@@ -91,7 +91,7 @@ class  WPBC_Settings_API_General extends WPBC_Settings_API {
         $this->fields['booking_max_monthes_in_calendar'] = array(   
                                     'type'          => 'select'
                                     , 'default'     => $default_options_values['booking_max_monthes_in_calendar']                   // '1y'            
-                                    , 'title'       => __('Number of months', 'booking')
+                                    , 'title'       => __('Number of months to scroll', 'booking')
                                     , 'description' => __('Select the maximum number of months to show (scroll)' ,'booking')
                                     , 'options'     => $months_options
                                     , 'group'       => 'calendar'

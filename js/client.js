@@ -983,16 +983,40 @@ function showErrorMessage( element , errorMessage) {
             .animate( {opacity: 1}, 4000 )
     ;  // mark red border
     if (jQuery("[name='"+ element.name +"']").attr('type') == "radio") {
-        jQuery("[name='"+ element.name +"']").parent().parent().parent()
-                .after('<span class="wpdev-help-message alert alert-warning">'+ errorMessage +'</span>'); // Show message
+
+        if (    ( ! jQuery( "[name='" + element.name + "']" ).parent().parent().parent().next().hasClass( 'alert-warning' ))
+             || (
+                      (   jQuery( "[name='" + element.name + "']" ).parent().parent().parent().next().hasClass( 'alert-warning' ))
+                   && ( ! jQuery( "[name='" + element.name + "']" ).parent().parent().parent().next().is( ':visible' ) )
+                )
+        ){  //FixIn: 8.4.5.7
+            jQuery( "[name='" + element.name + "']" ).parent().parent().parent()
+                .after( '<span class="wpdev-help-message alert alert-warning">' + errorMessage + '</span>' ); // Show message
+        }
 
     } else if (jQuery("[name='"+ element.name +"']").attr('type') == "checkbox") {
-        jQuery("[name='"+ element.name +"']").parent()
-                .after('<span class="wpdev-help-message alert alert-warning">'+ errorMessage +'</span>'); // Show message
+
+        if (    ( ! jQuery( "[name='" + element.name + "']" ).parent().next().hasClass( 'alert-warning' ))
+             || (
+                      (   jQuery( "[name='" + element.name + "']" ).parent().next().hasClass( 'alert-warning' ))
+                   && ( ! jQuery( "[name='" + element.name + "']" ).parent().next().is( ':visible' ) )
+                )
+        ){  //FixIn: 8.4.5.7
+            jQuery( "[name='" + element.name + "']" ).parent()
+                .after( '<span class="wpdev-help-message alert alert-warning">' + errorMessage + '</span>' ); // Show message
+        }
 
     } else {
-        jQuery("[name='"+ element.name +"']")
-                .after('<span class="wpdev-help-message alert alert-warning">'+ errorMessage +'</span>'); // Show message
+
+        if (    ( ! jQuery( "[name='" + element.name + "']" ).next().hasClass( 'alert-warning' ))
+             || (
+                      (   jQuery( "[name='" + element.name + "']" ).next().hasClass( 'alert-warning' ))
+                   && ( ! jQuery( "[name='" + element.name + "']" ).next().is( ':visible' ) )
+                )
+        ){  //FixIn: 8.4.5.7
+            jQuery( "[name='" + element.name + "']" )
+                .after( '<span class="wpdev-help-message alert alert-warning">' + errorMessage + '</span>' ); // Show message
+        }
     }
     jQuery(".wpdev-help-message")
             .css( {'padding' : '5px 5px 4px', 'margin' : '2px 2px 2px 10px', 'vertical-align': 'top', 'line-height': '32px' } );
@@ -1026,16 +1050,37 @@ function showMessageUnderElement( element , errorMessage , message_type) {
      makeScroll( element );
     
      if ( jQuery( element ).attr('type') == "radio" ) {
-        jQuery( element ).parent().parent().parent()
-                .after('<span class="wpdev-help-message wpdev-element-message alert alert-warning '+ message_type +'">'+ errorMessage +'</span>'); // Show message
 
+        if (    ( ! jQuery( element ).parent().parent().parent().next().hasClass( 'alert-warning' ))
+             || (
+                      (   jQuery( element ).parent().parent().parent().next().hasClass( 'alert-warning' ))
+                   && ( ! jQuery( element ).parent().parent().parent().next().is( ':visible' ) )
+                )
+        ){  //FixIn: 8.4.5.7
+            jQuery( element ).parent().parent().parent()
+                .after( '<span class="wpdev-help-message wpdev-element-message alert alert-warning ' + message_type + '">' + errorMessage + '</span>' ); // Show message
+        }
     } else if (jQuery( element ).attr('type') == "checkbox") {
-        jQuery( element ).parent()
-                .after('<span class="wpdev-help-message wpdev-element-message alert alert-warning '+ message_type +'">'+ errorMessage +'</span>'); // Show message
 
+        if (    ( ! jQuery( element ).parent().next().hasClass( 'alert-warning' ))
+             || (
+                      (   jQuery( element ).parent().next().hasClass( 'alert-warning' ))
+                   && ( ! jQuery( element ).parent().next().is( ':visible' ) )
+                )
+        ){  //FixIn: 8.4.5.7
+            jQuery( element ).parent()
+                .after( '<span class="wpdev-help-message wpdev-element-message alert alert-warning ' + message_type + '">' + errorMessage + '</span>' ); // Show message
+        }
     } else {
-        jQuery( element )
-                .after('<span class="wpdev-help-message wpdev-element-message alert alert-warning '+ message_type +'">'+ errorMessage +'</span>'); // Show message
+        if (    ( ! jQuery( element ).next().hasClass( 'alert-warning' ))
+                     || (
+                              (   jQuery( element ).next().hasClass( 'alert-warning' ))
+                           && ( ! jQuery( element ).next().is( ':visible' ) )
+                        )
+            ){  //FixIn: 8.4.5.7
+            jQuery( element )
+                .after( '<span class="wpdev-help-message wpdev-element-message alert alert-warning ' + message_type + '">' + errorMessage + '</span>' ); // Show message
+        }
     }
     //    jQuery(".wpdev-help-message")
     //            .css( {'padding' : '5px 5px 4px', 'margin' : '10px 2px', 'vertical-align': 'middle' } );
@@ -1202,7 +1247,7 @@ function wpbc_check_errors_in_booking_form( bk_type ) {
                 if ( ( 'date_booking' + bk_type ) == jQuery( el ).attr( 'name' ) ) {
 
                     // Show Warning only  if the calendar visible ( we are at step with  calendar)
-                    if (  ( jQuery( '#calendar_booking4' ).is( ':visible' )  ) && ( '' == jQuery( el ).val() )  ) {
+                    if (  ( jQuery( '#calendar_booking' + bk_type ).is( ':visible' )  ) && ( '' == jQuery( el ).val() )  ) {            //FixIn: 8.4.4.5
 						showMessageUnderElement( '#date_booking' + bk_type, message_verif_selectdts, '' );
 						is_error_in_field = true;    // Error
                     }
@@ -1332,4 +1377,32 @@ function wpbc_check_errors_in_booking_form( bk_type ) {
 
 	}
     return is_error_in_field;
+}
+
+
+//FixIn: 8.4.4.4
+function bk_calendar_step_click( el ){
+  var br_id = jQuery( el ).closest( 'form' ).find( 'input[name^="bk_type"]' ).val();
+  var is_error = wpbc_check_errors_in_booking_form( br_id );
+  if ( is_error ) { return false; }
+  if ( br_id != undefined ) {
+    jQuery( "#booking_form" + br_id + " .bk_calendar_step" ).css({"display":"none"});
+    jQuery( "#booking_form" + br_id + " .bk_form_step" ).css({"display":"block"});
+  } else {
+    jQuery(".bk_calendar_step" ).css({"display":"none"});
+    jQuery(".bk_form_step" ).css({"display":"block"});
+  }
+}
+function bk_form_step_click( el ){
+  var br_id = jQuery( el ).closest( 'form' ).find( 'input[name^="bk_type"]' ).val();
+  var is_error = false; // wpbc_check_errors_in_booking_form( br_id );          //FixIn: 8.4.5.6
+  if ( is_error ) { return false; }
+  if ( br_id != undefined ) {
+    jQuery( "#booking_form" + br_id + " .bk_calendar_step" ).css({"display":"block"});
+    jQuery( "#booking_form" + br_id + " .bk_form_step" ).css({"display":"none"});
+    makeScroll( "#bklnk" + br_id );
+  } else {
+    jQuery(".bk_calendar_step" ).css({"display":"block"});
+    jQuery(".bk_form_step" ).css({"display":"none"});
+  }
 }

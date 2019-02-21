@@ -162,7 +162,7 @@ class WPBC_Booking_Listing_Table {
         
         foreach ( $this->bookings as $bk ) {            
             $bk_key++;
-			
+
 			$bk->form_show = str_replace( "&amp;", '&', $bk->form_show );												//FixIn:7.1.2.12
 
 			$row_data = array();                
@@ -188,6 +188,7 @@ class WPBC_Booking_Listing_Table {
             $row_data['dates_short'] = $bk->dates_short;                        // Array ( [0] => 2012-04-16 10:00:01 [1] => - [2] => 2012-04-20 12:00:02 [3] => , [4] => 2012-04-16 10:00:01 ....
             $row_data['is_approved'] = ( count( $bk->dates ) > 0 ) ? $bk->dates[0]->approved : 0;
 
+			$row_data['sync_gid'] = $bk->sync_gid ;                             //FixIn: 8.4.5.10
             //Is booking in Trash.
             $row_data['is_trash'] = $bk->trash ;                                //FixIn: 6.1.1.10     
             
@@ -328,7 +329,11 @@ class WPBC_Booking_Listing_Table {
                         <span class="label label-default label-pending <?php if ($row_data['is_approved']) echo ' hidden_items '; ?> "><?php _e('Pending' ,'booking'); ?></span>
                         <span class="label label-default label-approved <?php if (! $row_data['is_approved']) echo ' hidden_items '; ?>"><?php _e('Approved' ,'booking'); ?></span>
                         <?php make_bk_action('wpdev_bk_listing_show_payment_label', $row_data['is_paid'],  $row_data['pay_print_status'], $row_data['current_payment_status_titles']);  ?>                        
-                        <span class="label label-trash label-danger <?php if (! $row_data['is_trash']) echo ' hidden_items '; ?> "><?php _e('Trash' ,'booking'); ?></span><?php //FixIn: 6.1.1.10 ?>                  
+                        <span class="label label-trash label-danger <?php if (! $row_data['is_trash']) echo ' hidden_items '; ?> "><?php _e('Trash' ,'booking'); ?></span><?php //FixIn: 6.1.1.10 ?>
+		                <?php //FixIn: 8.4.5.10
+		                if ( ! empty ( $row_data['sync_gid'] ) ) {
+			                ?><span class="label label-imported label-primary"><?php _e( 'Imported', 'booking' ); ?></span><?php
+		                } ?>
                     </div><?php 
               ?></div>
             </div><?php 

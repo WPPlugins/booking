@@ -250,7 +250,7 @@ function wpbc_get_booking_locale() {
 }
 
 
-function wpbc_recheck_plugin_locale( $locale, $plugin_domain ) {
+function wpbc_recheck_plugin_locale( $locale, $plugin_domain = '' ) {       //FixIn: 8.4.4.2
 
     if ( $plugin_domain == 'booking' ) 
         if ( defined('WPBC_LOCALE_RELOAD') )
@@ -277,3 +277,25 @@ function wpbc_get_help_rows_about_config_in_several_languges() {
 }
 
 
+//FixIn: 8.4.5.1
+// Check and (re)Load specific Locale for the Ajax request - based on "admin_init" hook
+function wpbc_check_locale_for_ajax() {
+
+    add_bk_filter('wpdev_check_for_active_language', 'wpdev_check_for_active_language');   // Add Hook for ability  to check  the content for active lanaguges
+
+    if  (isset($_REQUEST['wpdev_active_locale'])) {    // Reload locale according request parameter
+        global  $l10n;
+        if (isset($l10n['booking'])) unset($l10n['booking']);
+
+        if(! defined('WPBC_LOCALE_RELOAD') ) define('WPBC_LOCALE_RELOAD', esc_js( $_REQUEST['wpdev_active_locale'] ) );
+
+        // Reload locale settings, its required for the correct  dates format
+        if (isset($l10n['default'])) unset($l10n['default']);               // Unload locale
+        add_filter('locale', 'wpbc_get_booking_locale',999);                       // Set filter to load the locale of the Booking Calendar
+        load_default_textdomain();                                          // Load default locale
+        global $wp_locale;
+        $wp_locale = new WP_Locale();                                       // Reload class
+
+        wpbc_load_locale(WPBC_LOCALE_RELOAD);
+    }
+}

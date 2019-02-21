@@ -5,7 +5,7 @@ Tags: booking calendar, booking system, availability calendar, events calendar, 
 Requires at least: 4.0
 Requires PHP: 5.2.4
 Tested up to: 5.1
-Stable tag: 8.4.3
+Stable tag: 8.4.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -168,6 +168,8 @@ Please see [FAQ](https://wpbookingcalendar.com/faq/).
 
 - English
 - Dutch [100% Completed]
+- Slovenian [100% Completed]
+- Italian [99% Completed]
 - German [99% Completed]
 - Finnish [99% Completed]
 - Danish [97% Completed]
@@ -176,13 +178,11 @@ Please see [FAQ](https://wpbookingcalendar.com/faq/).
 - Hungarian [97% Completed]
 - Polish [97% Completed]
 - Turkish [97% Completed]
-- Italian [96% Completed]
 - Swedish [96% Completed]
 - Spanish [94% Completed]
 - Russian [93% Completed]
 - Portugal [92% Completed]
 - Galician (Spanish) [92% Completed]
-- Slovenian [92% Completed]
 - Thai [92% Completed]
 - Norwegian [89% Completed]
 - Brazilian Portuguese [89% Completed]
@@ -225,10 +225,47 @@ Please see [Video Guides](https://wpbookingcalendar.com/help/).
 13. **Time Slots**. Simple configuration of **time slots** selection in booking form.
 
 == Changelog ==
+
+= 8.4.5 =
+- Changes in **all** versions:
+	* **Translation** Slovenian translation [100% completed] by Klemen Gaber
+	* **Translation**. Italian translation [99% completed] by 	Vittoria Toso
+	* **Translation**. German translation [99% completed] by 	Vittoria Toso
+	* **Improvement**. Show warning messages only once, near required fields, that was not filled, and do not generate several  warning messages, if clicked Send booking form button several times. (8.4.5.7)
+	* **Improvement**. Show label 'Imported' for bookings,  that  was imported from .ics feeds, at  Booking Listing  page (8.4.5.10)
+	* **Fix**. Issue during clicking on "import events from google calendar" and getting error "Warning. A non-numeric value encountered in /core/lib/wpbc-cron.php" (8.4.5.2)
+	* **Fix**. Issue of opening popover in timelines at top  direction instead of bottom,  which  in some cases reason  of not showing all booking details. (8.4.5.12)
+	* **Fix**. Authenticated SQL Injection Vulnerability (8.4.5.15)
+- Changes in **Personal / Business Small / Business Medium / Business Large / MultiUser** versions:
+	* **New**. Ability to deactivate by default option "Send email" at Add Booking page. (8.4.5.4)  *(Personal Business Small/Medium/Large, MultiUser)*
+	* **New**. Ability to deactivate by default option "Send email" at Booking Listing page (8.4.5.4) *(Personal Business Small/Medium/Large, MultiUser)*
+	* **New**. Ability to skip checking availability of new booking resource during changing booking resource of exist booking at Booking Listing page. (8.4.5.5) *(Personal Business Small/Medium/Large, MultiUser)*
+	* **Compatibility**. Add ability to use URLs in different languages via [lang=LOCALE]  shortcode. For example in return  URL after successful  payment. (8.4.5.1) *( Business Small/Medium/Large, MultiUser)*
+	* **Improvement**. Set as unavailable days in calendar after page loaded, if all  timeslots was booked for specfic date and if you was used the "conditional seasonal times" logic. Previosly  these dates was showing as partially  booked dates. (8.4.5.3) *( Business Medium/Large, MultiUser)*
+	* **Fix**. Issue of showing warning messages for required fields,  when  clicked Back button to  calendar "step", if was used several steps booking form (wizard form) configuration. (8.4.5.6) *(Personal Business Small/Medium/Large, MultiUser)*
+	* **Fix**. Issue of not loading JS / CSS files and getting error at  the Search  Results page,  if was activated this option "Load JS and CSS files only on specific pages" at  the Booking > Settings General page (8.4.5.8) *( Business Large, MultiUser)*
+	* **Fix**. Issue of showing "Duplicate booking" button,  during editing booking by visitors, who made the booking at front-end side. (8.4.5.9) *(Personal Business Small/Medium/Large, MultiUser)*
+	* **Fix**. Warning: Illegal string offset 'booking_hash'  (8.4.5.11) *(Personal Business Small/Medium/Large, MultiUser)*
+	* **Fix**. Issue of in booking customer listing shortcode in timeline during cancellation of booking and going back (8.4.5.13) *(Personal Business Small/Medium/Large, MultiUser)*
+	* **Fix**. Issue Uncaught TypeError: myURLParams[myParam].split is not a function at setDaySelectionsInCalendar (8.4.5.14) *(Business Large, MultiUser)*
+
+= 8.4.4 =
+- Changes in **all** versions:
+	* **Fix** Showing warning in PHP 7.1 during clicking on Booking System Info button  at Booking > Settings General page (8.4.4.1)
+	* **Fix** Showing error warning in PHP 7.2:  "PHP Fatal error: Uncaught ArgumentCountError: Too few arguments to function wpbm_recheck_plugin_locale(), 1 passed and exactly 2 expected in .." (8.4.4.2)
+- Changes in **Personal / Business Small / Business Medium / Business Large / MultiUser** versions:
+	* **Compatibility**. Authorize.Net is phasing out the MD5 based transHash element in favor of the SHA-512 based transHashSHA2 (at end of January 2019). That's why  previous "Transaction Key" and "MD5 Hash value" for "Relay Response" functionality  is not valid anymore in Authorize.Net. Instead of that you need to  generate new "Signature Key" at Authorize.Net, and save it to  Booking Calendar settings at Booking > Settings > Payment > Authorize.Net page. (8.4.4.8)  *( Business Small/Medium/Large, MultiUser)*
+	* **New**. Shortcode [estimate_night_cost_hint] for booking form at  Booking > Settings > Form page,  which  is show estimate cost  per day,  using this formula: [cost_hint] / [nights_number_hint] (8.4.4.7) *( Business Medium/Large, MultiUser)*
+	* **Fix**. Warning: number_format() expects at most 4 parameters, 5 given in ../inc/gateways/page-gateways.php on line 1299.  This issue was existing in updates: 8.3.2 - 8.4.3 *(Business Small/Medium/Large, MultiUser)* (8.4.4.3)
+	* **Fix**. Replace JavaScript code, which exist in the "Wizard (several steps)" form template at the Booking > Settings > Form page from inline code to  the ../js/client.js file. Its prevent from some issues of inserting Google Ads. (8.4.4.4)
+	* **Fix**. Issue of not showing warning message,  if was not selected date(s) in calendar, if was used several steps booking form (wizard form) configuration. (8.4.4.5)
+	* **Fix**. Issue of not ability to  use conditional days selection (which  is defined in option paramater  of plugin  shortcode) for "range days selection  mode using 1 mouse click",  if in condition for weekdays  was set  selection  for 1 day  only.  (8.4.4.8)  *( Business Medium/Large, MultiUser)*
+	* **Improvement**. Add one additional date, during booking editing, if activated option "Set check out date as available" (8.4.4.6)
+
 = 8.4.3 =
 - Changes in **all** versions:
 	* **Translation** Dutch translation [100% completed] by Boris Hoekmeijer
-	* **Fix** issue of not ability to  add Booking Calendar blocks,  because of error: "TypeError: wp.editor is undefined" in WordPress 5.0  or in WordPress 4.9.9 together with Gutenberg Version 4.5.1,  during adding new Booking Calendar blocks in post/page. (8.4.3.1)
+	* **Fix** issue of not ability to add Booking Calendar blocks,  because of error: "TypeError: wp.editor is undefined" in WordPress 5.0  or in WordPress 4.9.9 together with Gutenberg Version 4.5.1,  during adding new Booking Calendar blocks in post/page. (8.4.3.1)
 	* **Fix** CSS loyout in WordPress 5.0  for new blocks editor in Chrome browser (8.4.3.2)
 
 = 8.4.2 =
@@ -241,7 +278,7 @@ Please see [Video Guides](https://wpbookingcalendar.com/help/).
 	* **Fix** issue of not ability to save time-slots in Booking Calendar Free version or during using  Simple mode for booking form, when clicking on "+Add New Field" nothing was happend.(8.4.2.7)
 - Changes in **Personal / Business Small / Business Medium / Business Large / MultiUser** versions:
 	* **New**. **Duplicate Booking**,  when  clicking on "Edit booking" button in Booking Listing page. Its useful, in case of creation of new booking from  returning customer. So  you can edit exist  booking,  and just  reselect  dates in calendar, for creation  new booking with  all filled details. (8.4.2.9) *( Personal, Business Small/Medium/Large, MultiUser)*
-	* **New**. Shortcode [estimate_day_cost_hint] for booking form at  Booking > Settings > Form page,  which  is show estimate cost  per day,  using this formula: [cost_hint] / [days_number_hint] (8.4.2.1) *( Business Small/Medium/Large, MultiUser)*
+	* **New**. Shortcode [estimate_day_cost_hint] for booking form at  Booking > Settings > Form page,  which  is show estimate cost  per day,  using this formula: [cost_hint] / [days_number_hint] (8.4.2.1) *( Business Medium/Large, MultiUser)*
 	* **Improvement** Show timeslots in AM/PM format in Booking Listing and in email template (shortcode [content}), if was configured used AM/PM time format  at the Booking > Settings General page. (8.4.2.7)
 	* **Improvement** Add Notes section of booking to print layout during printing. (8.4.2.2) *( Business Small/Medium/Large, MultiUser)*
 	* **Improvement** During cancellation of booking by visitor,  disable all booking form  fields for showing only cancel booking button. (8.4.2.5) *(Personal Business Small/Medium/Large, MultiUser)*

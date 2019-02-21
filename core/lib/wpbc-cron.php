@@ -93,14 +93,14 @@ class WPBC_Cron {
                     continue;
                 
                 //2. Get and check  for next  time execution 
-                $next_time_execution = $action['last_execution'] + $action['recurrence']  * 60 * 60;  // number of hours
+                $next_time_execution = intval( $action['last_execution'] ) + intval( $action['recurrence'] )  * 60 * 60;  // number of hours    //FixIn: 8.4.5.2
                 
                 if  ( $next_time_execution > time() ) 
                     continue;
                                 
                 
                 // Update last  time executed time
-                $action['last_execution'] = time() + $action['recurrence']  * 60 * 60; // number of hours
+                $action['last_execution'] = time() + intval( $action['recurrence'] )  * 60 * 60; // number of hours     //FixIn: 8.4.5.2
                 
                 $this->update($action_name, $action);
 

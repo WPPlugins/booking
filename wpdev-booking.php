@@ -7,10 +7,10 @@ Author: wpdevelop, oplugins
 Author URI: https://wpbookingcalendar.com/
 Text Domain: booking 
 Domain Path: /languages/
-Version: 8.4.3
+Version: 8.4.5
 */
 
-/*  Copyright 2009 - 2018  www.wpbookingcalendar.com  (email: info@wpbookingcalendar.com),
+/*  Copyright 2009 - 2019  www.wpbookingcalendar.com  (email: info@wpbookingcalendar.com),
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -49,4 +49,8 @@ if ( ! defined('WPBC_PLUGIN_URL' ) )        define('WPBC_PLUGIN_URL', untrailing
 
 if ( ! defined('WP_BK_MIN_WP_VERSION' ) )   define('WP_BK_MIN_WP_VERSION',  '4.0');    //Minimum required WP version        //FixIn: 7.0.1.6
 
-require_once WPBC_PLUGIN_DIR . '/core/wpbc.php'; 
+require_once WPBC_PLUGIN_DIR . '/core/wpbc.php';
+
+/* TODO:
+   1. Auto populate booking info from exist customers into the booking form at Booking > Add booking page.
+ */

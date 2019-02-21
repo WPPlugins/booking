@@ -1120,8 +1120,19 @@ function wpbc_get_default_options( $option_name = '', $is_get_multiuser_general_
      $mu_option4delete[]='booking_is_show_popover_in_timeline_front_end';
         $default_options['booking_csv_export_separator'] = ';';
      $mu_option4delete[]='booking_csv_export_separator';   
-        $default_options['booking_listing_show_notes'] = 'Off';															//FixIn: 8.1.3.32
+        $default_options['booking_listing_show_notes'] = 'Off';															 //FixIn: 8.1.3.32
      $mu_option4delete[]='booking_listing_show_notes';
+
+        $default_options['booking_send_emails_off_addbooking'] = 'Off';												 //FixIn: 8.4.5.4
+     $mu_option4delete[]='booking_send_emails_off_addbooking';
+
+        $default_options['booking_send_emails_off_listing'] = 'Off';												 //FixIn: 8.4.5.4
+     $mu_option4delete[]='booking_send_emails_off_listing';
+
+        $default_options['booking_change_resource_skip_checking'] = 'Off';												 //FixIn: 8.4.5.4
+     $mu_option4delete[]='booking_change_resource_skip_checking';
+
+
     }
     
     

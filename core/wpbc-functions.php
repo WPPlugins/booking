@@ -852,15 +852,17 @@ $is_old = false;
 
         return $link;        
     }
-    
+
     // Get Correct Absolute URL 
     function wpbc_make_link_absolute( $link ){
             
-        if ( ( $link  != home_url() ) && ( strpos($link, 'http') !== 0 ) )                  //FixIn: 7.0.1.20
-            $link  = home_url() . '/' . trim( wp_make_link_relative( $link ), '/' );        //FixIn: 7.0.1.20
+        if ( ( $link  != home_url() ) && ( strpos($link, 'http') !== 0 ) ) {
+	        $link = apply_bk_filter( 'wpdev_check_for_active_language', $link );           //FixIn: 8.4.5.1
+	        $link = home_url() . '/' . trim( wp_make_link_relative( $link ), '/' );        //FixIn: 7.0.1.20
+        }
         return esc_js( $link ) ;
     }
-    
+
     
     function wpdev_bk_arraytolower( $array ){
         return unserialize( strtolower( serialize( $array ) ) );
@@ -2638,7 +2640,7 @@ function wpbc_is_show_up_news(){                                                
  * @global type $wpbc_Dismiss
  */
 function wpbc_welcome_panel() {
-    
+
     ?>
     <style type="text/css" media="screen">
         /*<![CDATA[*/
@@ -2842,7 +2844,7 @@ function wpbc_is_dismissed( $element_html_id, $params = array() ){
  * 
  */
 function wpbc_welcome_panel_content() {
-    
+
     ?>
     <div class="welcome-panel-content">
         <p class="about-description"><?php _e( 'We&#8217;ve assembled some links to get you started:','booking'); ?></p>
@@ -3089,8 +3091,8 @@ function wpbc_system_info() {
         $system_info = array(
             'system_info' => '',
             'php_info' => '',
-            'active_plugins' => '',
-            'inactive_plugins' => ''
+            'active_plugins' => array(),			//FixIn: 8.4.4.1
+            'inactive_plugins' => array()			//FixIn: 8.4.4.1
         );
             
         $ver_small_name = get_bk_version();
@@ -3176,7 +3178,7 @@ function wpbc_system_info() {
 
         // More here https://docs.woocommerce.com/document/problems-with-large-amounts-of-data-not-saving-variations-rates-etc/
 
-        
+
         foreach ( $all_plugins as $path => $plugin ) {
             if ( is_plugin_active( $path ) )
                 $system_info['active_plugins'][$plugin['Name']] = $plugin['Version'];

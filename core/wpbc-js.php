@@ -343,7 +343,11 @@ function wpbc_is_load_css_js_on_client_page( $is_load_scripts ) {
             $booking_pages_for_load_js_css = preg_split('/[\r\n]+/', $booking_pages_for_load_js_css, -1, PREG_SPLIT_NO_EMPTY);
 
             $request_uri = $_SERVER['REQUEST_URI'];                                 //FixIn:5.4.1
-            if ( strpos( $request_uri, 'booking_hash=') !== false ) {
+	        //FixIn: 8.4.5.8
+            if (
+            	   ( strpos( $request_uri, 'booking_hash=') !== false )
+                || ( strpos( $request_uri, 'check_in=') !== false )
+            ) {
                 $request_uri = parse_url($request_uri);
                 if (  ( ! empty($request_uri ) ) && ( isset($request_uri['path'] ) )  ){
                     $request_uri = $request_uri['path'];

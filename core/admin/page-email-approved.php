@@ -1042,6 +1042,13 @@ function wpbc__get_replace_shortcodes__email_approved( $booking_id, $bktype, $fo
     $replace[ 'visitorbookingpayurl' ]      = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[visitorbookingpayurl]', $booking_id );
     $replace[ 'bookinghash' ]               = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[bookinghash]', $booking_id );
 
+//	//FixIn: 7.1.2.5
+//	$booking_data = array( 'form_data' => $booking_form_show_array );
+//	$booking_data[ 'dates_short' ] = array( $my_dates4emeil_check_in_out[ 0 ], '-', $my_dates4emeil_check_in_out[ count( $my_dates4emeil_check_in_out ) - 1 ] );
+//	$replace[ 'add_to_google_cal_url' ]  = htmlspecialchars_decode( esc_url(
+//												wpbc_btn_add_booking_to_google_calendar( $booking_data , array( 'is_only_url' => true ), false )
+//											) );
+
     ////////////////////////////////////////////////////////////////////////////
 	// Get additional  replace paramaters to the email shortcodes
 	$replace = apply_filters( 'wpbc_replace_params_for_booking', $replace, $booking_id, $bktype, $formdata );			//FixIn: 8.0.1.7
@@ -1110,8 +1117,8 @@ function wpbc_send_email_approved( $approved_id_str, $is_send_emeils, $denyreaso
         $replace[ 'denyreason' ] = $denyreason;                                 //FixIn: 7.0.1.1
         $replace[ 'approvereason' ] = $denyreason;                              //FixIn: 7.0.1.1
         $replace[ 'reason' ] = $denyreason;                                     //FixIn: 7.0.1.1
-	    if ( ! empty( $res->remark ) )                                    //FixIn: 8.1.2.6
-			$replace[ 'remark' ] = $res->remark;                                    //FixIn: 7.2.1.19
+	    if ( ! empty( $res->remark ) )                                    							//FixIn: 8.1.2.6
+			$replace[ 'remark' ] = $res->remark;                                //FixIn: 7.2.1.19
 
         // Replace shortcodes with  custom URL parameter,  like: 'visitorbookingediturl', 'visitorbookingcancelurl', 'visitorbookingpayurl'
         foreach ( array( 'visitorbookingediturl', 'visitorbookingcancelurl', 'visitorbookingpayurl' , 'visitorbookingslisting' ) as $url_shortcode ) {                     //FixIn: 7.0.1.8	//FixIn: 8.1.3.5.1

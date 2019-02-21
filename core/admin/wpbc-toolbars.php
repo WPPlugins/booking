@@ -367,7 +367,11 @@ function wpbc_toolbar_is_send_emails_btn() {
         <fieldset>
             <label for="is_send_email_for_pending" style="display: inline-block;"    >
                 <input style="margin:0 4px 2px;"
-                    type="checkbox"  checked="CHECKED" id="is_send_email_for_pending" name="is_send_email_for_pending" class="tooltip_top"
+                    type="checkbox"
+					<?php if ( get_bk_option('booking_send_emails_off_listing') === 'On' ) { } else { //FixIn: 8.4.5.4 ?>
+					checked="CHECKED"
+					<?php } ?>
+					id="is_send_email_for_pending" name="is_send_email_for_pending" class="tooltip_top"
                     title="<?php echo esc_js( __( 'Send email notification to customer after approval, cancellation or deletion of bookings', 'booking' ) ); ?>"
                 /><?php _e( 'Emails sending', 'booking' ) ?>
             </label>
@@ -1803,8 +1807,10 @@ function wpbc_toolbar_is_send_emails_btn_duplicated() {
         <fieldset>
             <label for="is_send_email_for_new_booking" style="display: inline-block;"  >
                 <input  onchange="javascript:document.getElementById('is_send_email_for_pending').checked = this.checked;"
-                        type="checkbox" 
+                        type="checkbox"
+						<?php if ( get_bk_option('booking_send_emails_off_addbooking') === 'On' ) { } else { //FixIn: 8.4.5.4 ?>
                         checked="CHECKED"
+						<?php } ?>
                         id="is_send_email_for_new_booking" 
                         name="is_send_email_for_new_booking" 
                         class="tooltip_top"  
@@ -1815,6 +1821,15 @@ function wpbc_toolbar_is_send_emails_btn_duplicated() {
         </fieldset>
     </div>
     <script type="text/javascript">
+
+		jQuery(document).ready(function(){
+			<?php if ( get_bk_option('booking_send_emails_off_addbooking') === 'On' ) { //FixIn: 8.4.5.4 ?>
+				   document.getElementById('is_send_email_for_pending').checked = false;
+			<?php } else { ?>
+				   document.getElementById('is_send_email_for_pending').checked = true;
+			<?php } ?>
+		});
+
         jQuery( '#is_send_email_for_pending' ).change(function() {                
           if ( jQuery('#is_send_email_for_pending').attr('checked') !== undefined ) {
               document.getElementById('is_send_email_for_new_booking').checked = true;
