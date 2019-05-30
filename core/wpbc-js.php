@@ -150,32 +150,44 @@ function wpbc_js_load_libs( $where_to_load ) {
     // jQuery  
     wp_enqueue_script( 'jquery' );
 
-    $version = wpbc_get_registered_jquery_version();
+    //FixIn: 8.4.7.23
+    if ( false ) {
+	    $version = wpbc_get_registered_jquery_version();
 
-	$schema = is_ssl() ? 'https://' : 'http://'; // set_url_scheme() is not defined yet									//FixIn: 7.2.1.4
+	    $schema = is_ssl() ? 'https://' : 'http://'; // set_url_scheme() is not defined yet									//FixIn: 7.2.1.4
 
-    if ( $version !== false ) {
-        
-        if ( version_compare( $version, '1.9.1', '<' ) ) {                      // load jQuery 1.7.1, if "Theme" load older jQuery      //FixIn: 7.0.1.3 
-            wp_deregister_script('jquery');
-            wp_register_script( 'jquery', $schema . 'code.jquery.com/jquery-1.9.1.min.js', false, '1.9.1' );                   //FixIn: 7.0.1.3 
-            // wp_register_script('jquery', $schema . 'code.jquery.com/jquery-latest.min.js', false, false);                
-            wp_enqueue_script('jquery');
-            
-            wp_register_script('jquery-migrate', $schema . 'code.jquery.com/jquery-migrate-1.4.1.min.js', false, '1.4.1' ); //FixIn: 8.2.1.29      //FixIn: 7.0.1.3
-            wp_enqueue_script( 'jquery-migrate' );                                                                          //FixIn: 7.0.1.3
-        }
 
-        ////////////////////////////////////////////////////////////////////////
-        // jQuery Migrate 
-        if ( version_compare( $version, '1.9', '>=' ) ) {                       // if the jQuery newer then 1.9,  then  need to  load this jquery-migrate-1.4.1 and NOT the jquery-migrate-3.0.0.min.js
-            wp_register_script('jquery-migrate', $schema . 'code.jquery.com/jquery-migrate-1.4.1.min.js', false, '1.4.1' ); //FixIn: 8.2.1.29
-            wp_enqueue_script( 'jquery-migrate' );
-        }
-    } else {
-          do_action( 'wpbc_jquery_unknown' );                                   //FixIn: 7.0.1.33 - new hook  for sitation,  when we can  not identificate version of jQuery,  sometimes,  need manually to  load  jquery-migrate
+	    if ( $version !== false ) {
+
+		    if ( version_compare( $version, '1.9.1', '<' ) ) {                      // load jQuery 1.7.1, if "Theme" load older jQuery      //FixIn: 7.0.1.3
+			    wp_deregister_script( 'jquery' );
+			    wp_register_script( 'jquery', $schema . 'code.jquery.com/jquery-1.9.1.min.js', false, '1.9.1' );                   //FixIn: 7.0.1.3
+			    // wp_register_script('jquery', $schema . 'code.jquery.com/jquery-latest.min.js', false, false);
+			    wp_enqueue_script( 'jquery' );
+
+			    wp_register_script( 'jquery-migrate', $schema . 'code.jquery.com/jquery-migrate-1.4.1.min.js', false, '1.4.1' ); //FixIn: 8.2.1.29      //FixIn: 7.0.1.3
+			    wp_enqueue_script( 'jquery-migrate' );                                                                          //FixIn: 7.0.1.3
+		    }
+
+		    ////////////////////////////////////////////////////////////////////////
+		    // jQuery Migrate
+		    if ( version_compare( $version, '1.9', '>=' ) ) {                       // if the jQuery newer then 1.9,  then  need to  load this jquery-migrate-1.4.1 and NOT the jquery-migrate-3.0.0.min.js
+			    wp_register_script( 'jquery-migrate', $schema . 'code.jquery.com/jquery-migrate-1.4.1.min.js', false, '1.4.1' ); //FixIn: 8.2.1.29
+			    wp_enqueue_script( 'jquery-migrate' );
+		    }
+	    } else {
+		    do_action( 'wpbc_jquery_unknown' );                                   //FixIn: 7.0.1.33 - new hook  for sitation,  when we can  not identificate version of jQuery,  sometimes,  need manually to  load  jquery-migrate
+	    }
     }
-    
+
+	//Test latest version of jQuery here:   //FixIn: 8.4.7.23
+	if ( false ) {
+		wp_deregister_script( 'jquery' );
+		wp_deregister_script( 'jquery-migrate' );
+		$schema = is_ssl() ? 'https://' : 'http://';
+		//wp_register_script('jquery', $schema . 'code.jquery.com/jquery-3.4.1.min.js', false, false);
+		wp_enqueue_script( 'jquery', $schema . 'code.jquery.com/jquery-3.4.1.min.js', false, false );
+	}
 
     // Default Admin Libs 
     if (     ( $where_to_load == 'admin' ) 
@@ -187,13 +199,10 @@ function wpbc_js_load_libs( $where_to_load ) {
 			wp_enqueue_script(  'thickbox' );										// JS Thickbox
 			wp_enqueue_media();
 		}
-		
 		wp_enqueue_style(  'wp-color-picker' );                                 // Color Picker
         wp_enqueue_script( 'wp-color-picker' ); 
         wp_enqueue_script( 'jquery-ui-sortable' );                              // UI Sortable
-
 	    wp_enqueue_script( 'wp-utils' );                                        // WP Utils,  that  support wp.teplate,  based on undescore _.template system       //FixIn: TimeFreeGenerator
-
 //        if ( wpbc_is_bookings_page()  )
 //            wp_enqueue_script( 'jquery-ui-dialog' );                            // UI Dialog -  for payment request dialog                                     
     }   
@@ -212,10 +221,13 @@ function wpbc_js_load_files( $where_to_load ) {
     }
 
     //Add backward compatibility for having jQuery.browser (basically  the same as in jquery-migrate
-    // wp_enqueue_script( 'wpbc-migrate', wpbc_plugin_url( '/js/wpbc-migrate.js'), array( 'jquery-core' ), '1.1' );     //FixIn: 8.3.1.3    //FixIn: 8.2.1.29
+	wp_enqueue_script( 'wpbc-migrate', wpbc_plugin_url( '/js/wpbc-migrate.js'), array( 'jquery' ), '1.1' );     //FixIn: 8.4.7.23 //FixIn: 8.3.1.3    //FixIn: 8.2.1.29
 
     // Datepicker    
     wp_enqueue_script( 'wpbc-datepick', wpbc_plugin_url( '/js/datepick/jquery.datepick.js'), array( 'wpbc-global-vars' ), '1.1');
+
+	//wp_enqueue_script( 'wpbc-datepick-plugin', wpbc_plugin_url( '/js/datepick.5.1/jquery.plugin.js'), array( 'wpbc-global-vars' ), '5.1');
+    //wp_enqueue_script( 'wpbc-datepick', wpbc_plugin_url( '/js/datepick.5.1/jquery.datepick.js'), array( 'wpbc-global-vars' ), '5.1');
 
     // Localization
     $calendar_localization_url = wpbc_get_calendar_localization_url();

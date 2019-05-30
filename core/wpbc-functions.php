@@ -3070,7 +3070,7 @@ function wpbc_system_info() {
         if ( is_array( $mysql_info ) )  $sql_mode = $mysql_info[0]->Value;
         if ( empty( $sql_mode ) )       $sql_mode = 'Not set';
 
-        $safe_mode          = ( ini_get( 'safe_mode' ) ) ? 'On' : 'Off';
+	    //FixIn: 8.4.7.24
         $allow_url_fopen    = ( ini_get( 'allow_url_fopen' ) ) ?  'On' : 'Off';
         $upload_max_filesize = ( ini_get( 'upload_max_filesize' ) ) ? ini_get( 'upload_max_filesize' ) : 'N/A';
         $post_max_size      = ( ini_get( 'post_max_size' ) ) ? ini_get( 'post_max_size' ) : 'N/A';
@@ -3109,7 +3109,6 @@ function wpbc_system_info() {
             'Operating System' => PHP_OS,
             'Server' => $_SERVER["SERVER_SOFTWARE"],
             'PHP Version' => PHP_VERSION,
-            'PHP Safe Mode' => $safe_mode,
             'MYSQL Version' => $wpdb->get_var( "SELECT VERSION() AS version" ),
             'SQL Mode' => $sql_mode,
             'Memory usage' => $memory_usage,
@@ -3123,7 +3122,6 @@ function wpbc_system_info() {
         
         $system_info['php_info'] = array(
             'PHP Version' => PHP_VERSION,
-            'PHP Safe Mode' => $safe_mode,
                 'PHP Memory Limit'              => '<strong>' . $memory_limit . '</strong>',
                 'PHP Max Script Execute Time'   => '<strong>' . $max_execution_time . '</strong>',
                 
@@ -3365,4 +3363,130 @@ function wpbc_get_wpbm_version() {
 		return 0;
 	else 
 		return WPBM_VERSION_NUM;
+}
+
+
+//FixIn: 8.4.7.20.2
+
+/** Check if booking approved or not
+ * @param $booking_id
+ *
+ * @return bool
+ */
+function wpbc_is_booking_approved( $booking_id ){                                                                       //FixIn: 8.1.2.8
+
+	$is_booking_approved = false;
+
+    global $wpdb;
+
+    $dates_result = $wpdb->get_results( "SELECT DISTINCT approved FROM {$wpdb->prefix}bookingdates WHERE booking_id = {$booking_id} ORDER BY booking_date" );
+
+    foreach ( $dates_result as $my_date ) {
+
+	    if ( '1' == $my_date->approved ) {
+	        $is_booking_approved = true;        //FixIn: 8.3.1.2
+        }
+    }
+
+    return $is_booking_approved;
+}
+
+
+/**
+ * Approve specific booking and send email about this.
+ *
+ * @param int $booking_id - ID of booking
+ * @param string $email_reason
+ */
+function wpbc_auto_approve_booking( $booking_id , $email_reason = '' ) {
+
+    global $wpdb;
+
+    $booking_id = wpbc_clean_digit_or_csd( $booking_id );                   // Check  paramter  if it number or comma separated list  of numbers
+
+	if ( is_numeric( $booking_id ) ) {                                                                                  //FixIn: 8.1.2.8
+		if ( ! wpbc_is_booking_approved( $booking_id ) ) {
+			wpbc_send_email_approved( $booking_id, 1, $email_reason );
+		}
+	} else {
+		$booking_id_arr = explode( ',',$booking_id );
+		foreach ( $booking_id_arr as $bk_id ) {
+			if ( ! wpbc_is_booking_approved( $bk_id ) ) {
+				wpbc_send_email_approved( $bk_id, 1, $email_reason );
+			}
+
+		}
+	}
+
+    $update_sql = "UPDATE {$wpdb->prefix}bookingdates SET approved = '1' WHERE booking_id IN ({$booking_id});";
+
+    if ( false === $wpdb->query( $update_sql  ) ){
+
+        wpbc_redirect( site_url()  );
+    }
+}
+
+
+/**
+ * Set as Pending specific booking and send email about this.
+ *
+ * @param int $booking_id - ID of booking
+ * @param string $denyreason
+ */
+function wpbc_auto_pending_booking( $booking_id, $denyreason = '' ) {			 										//FixIn: 8.4.7.25
+
+    global $wpdb;
+
+    $booking_id = wpbc_clean_digit_or_csd( $booking_id );                   // Check  paramter  if it number or comma separated list  of numbers
+
+	if ( is_numeric( $booking_id ) ) {                                                                                  //FixIn: 8.1.2.8
+		if ( wpbc_is_booking_approved( $booking_id ) ) {
+			wpbc_send_email_deny( $booking_id, 1, $denyreason );
+		}
+	} else {
+		$booking_id_arr = explode( ',',$booking_id );
+		foreach ( $booking_id_arr as $bk_id ) {
+			if ( wpbc_is_booking_approved( $bk_id ) ) {
+				wpbc_send_email_deny( $bk_id, 1, $denyreason );
+			}
+
+		}
+	}
+
+    $update_sql = "UPDATE {$wpdb->prefix}bookingdates SET approved = '0' WHERE booking_id IN ({$booking_id});";
+
+    if ( false === $wpdb->query( $update_sql  ) ){
+
+        wpbc_redirect( site_url()  );
+    }
+}
+
+
+/**
+ * Cancel (move to  Trash) specific booking.
+ *
+ * @param int $booking_id - ID of booking
+ * @param string $email_reason	- 	reason  of cancellation
+ */
+function wpbc_auto_cancel_booking( $booking_id , $email_reason = '' ) {					//FixIn: 8.4.7.25
+
+    global $wpdb;
+
+    $booking_id = wpbc_clean_digit_or_csd( $booking_id );                   // Check  paramter  if it number or comma separated list  of numbers
+
+	if ( empty( $email_reason ) ) {    //FixIn: 8.4.7.25
+		// Get the reason of cancellation.
+		$email_reason  = __( 'Payment rejected', 'booking' );
+		$auto_cancel_pending_unpaid_bk_is_send_email = get_bk_option( 'booking_auto_cancel_pending_unpaid_bk_is_send_email' );
+		if ( $auto_cancel_pending_unpaid_bk_is_send_email == 'On' ) {
+			$email_reason = get_bk_option( 'booking_auto_cancel_pending_unpaid_bk_email_reason' );
+		}
+	}
+    // Send decline emails
+    wpbc_send_email_trash( $booking_id, 1, $email_reason );
+
+    if ( false === $wpdb->query( "UPDATE {$wpdb->prefix}booking AS bk SET bk.trash = 1 WHERE booking_id IN ({$booking_id})" ) ){
+
+        wpbc_redirect( site_url()  );
+    }
 }

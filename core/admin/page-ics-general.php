@@ -181,6 +181,24 @@ class WPBC_API_SettingsGeneralSync extends WPBC_Settings_API  {
 										, 'description' => ''
 										, 'group'       => 'import_advanced'
 								);
+	        //FixIn: 8.4.7.1
+			$this->fields['booking_ics_force_import'] = array(
+										  'type'        => 'checkbox'
+										, 'default'     => 'Off'
+										, 'title'       => __('Force import', 'booking')
+										, 'label'       => __('Import bookings without checking, if such bookings already have been imported.' ,'booking')
+										, 'description' => ''
+										, 'group'       => 'import_advanced'
+								);
+	        //FixIn: 8.4.7.12
+			$this->fields['booking_ics_force_trash_before_import'] = array(
+										  'type'        => 'checkbox'
+										, 'default'     => 'Off'
+										, 'title'       => __('Trash all imported bookings before new import', 'booking') . ' ' . '[Experimental Feature]'
+										, 'label'       => __('Move all previously imported bookings to trash  before new import bookings. Its can resolve issue of updating deleted and edited events in external sources. Its work only, if you are using one source (.ics feed) for importing into specific booking resource!' ,'booking')
+										, 'description' => ''
+										, 'group'       => 'import_advanced'
+								);
         }
 
         ////////////////////////////////////////////////////////////////////////

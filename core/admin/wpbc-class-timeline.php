@@ -230,6 +230,8 @@ class WPBC_Timeline {
      */
     public function ajax_init( $attr ) {
 
+	    if ( ! defined( 'WPBC_TIMELINE_AJAX' ) ) { define( 'WPBC_TIMELINE_AJAX', true ); }        //FixIn: 8.4.7.13
+
         $this->is_frontend = (bool) $attr['is_frontend'];;
 
         //Ovverride some parameters
@@ -411,7 +413,7 @@ class WPBC_Timeline {
 
 
         // Get booking data
-        $bk_listing = wpbc_get_bookings_objects( $args );   
+        $bk_listing = wpbc_get_bookings_objects( $args );
 
         $this->bookings = $bk_listing['bookings'];
         $this->booking_types = $bk_listing['resources'];
@@ -2013,10 +2015,10 @@ class WPBC_Timeline {
                     ?>
                     <tr class="wpbc_tl_table_row_bookings">
                         <td class="wpbc_tl_collumn_1"><?php
-                            
+
                                 // Title in first collumn of the each row in calendar //////
                                 if ( ( $is_matrix ) && ( isset( $bk_resources_id[$d_inc] ) ) && (isset( $booking_types[$bk_resources_id[$d_inc]] )) ) {  // Matrix - resource titles
-                                    
+
                                     $resource_value = $booking_types[$bk_resources_id[$d_inc]];
                                     $bk_admin_url = wpbc_get_params_in_url( wpbc_get_bookings_url( false, false ), array( 'wh_booking_type' ) );                                                                       
                                     
@@ -2029,7 +2031,7 @@ class WPBC_Timeline {
                                                     
 													?><a href="<?php echo $this->options['resource_link'][ $resource_value->booking_type_id ]; ?>" ><?php //FixIn: 7.2.1.14
                                                 }
-												
+
                                                 echo apply_bk_filter('wpdev_check_for_active_language', $resource_value->title );       //FixIn: 7.0.1.11
                                                 
                                                 if ( ( isset( $this->options['resource_link'] ) ) && ( isset( $this->options['resource_link'][ $resource_value->booking_type_id ] ) ) ){        //FixIn: 7.0.1.50  
@@ -2194,13 +2196,14 @@ class WPBC_Timeline {
             // Trash
             //$header_title .= '<a class=\'button button-secondary\' href=\'javascript:;\' onclick=\'javascript:delete_booking(' . $bk_id . ', ' . $this->current_user_id . ', &quot;' . wpbc_get_booking_locale() . '&quot; , 1   );\' ><i class=\'glyphicon glyphicon-trash\'></i></a>';
             //FixIn: 6.1.1.10 
-            $is_trash = $bookings[$bk_id]->trash;  
+            $is_trash = $bookings[$bk_id]->trash;
+
             // Trash                        
-            $header_title .= '<a class=\'button button-secondary trash_bk_link'.(( $is_trash)?' hidden_items ':'').'\'  href=\'javascript:;\' onclick=\'javascript:trash__restore_booking(1,' . $bk_id . ', ' . $this->current_user_id . ', &quot;' . wpbc_get_booking_locale() . '&quot; , 1   );\' ><i class=\'glyphicon glyphicon-trash\'></i></a>';
+            $header_title .= '<a class=\'button button-secondary trash_bk_link'.(( $is_trash)?' hidden_items ':'').'\'  href=\'javascript:;\' onclick=\'javascript:if ( wpbc_are_you_sure_popup() ) trash__restore_booking(1,' . $bk_id . ', ' . $this->current_user_id . ', &quot;' . wpbc_get_booking_locale() . '&quot; , 1   );\' ><i class=\'glyphicon glyphicon-trash\'></i></a>';		//FixIn: 8.4.7.14
             // Restore
             $header_title .= '<a class=\'button button-secondary restore_bk_link'.((!$is_trash)?' hidden_items ':'').'\'  href=\'javascript:;\' onclick=\'javascript:trash__restore_booking(0,' . $bk_id . ', ' . $this->current_user_id . ', &quot;' . wpbc_get_booking_locale() . '&quot; , 1   );\' ><i class=\'glyphicon glyphicon-repeat\'></i></a>';
             // Delete
-            $header_title .= '<a class=\'button button-secondary delete_bk_link'.((!$is_trash)?' hidden_items ':'').'\'  href=\'javascript:;\' onclick=\'javascript:delete_booking(' . $bk_id . ', ' . $this->current_user_id . ', &quot;' . wpbc_get_booking_locale() . '&quot; , 1   );\' ><i class=\'glyphicon glyphicon-remove\'></i></a>';
+            $header_title .= '<a class=\'button button-secondary delete_bk_link'.((!$is_trash)?' hidden_items ':'').'\'  href=\'javascript:;\' onclick=\'javascript:if ( wpbc_are_you_sure_popup() ) delete_booking(' . $bk_id . ', ' . $this->current_user_id . ', &quot;' . wpbc_get_booking_locale() . '&quot; , 1   );\' ><i class=\'glyphicon glyphicon-remove\'></i></a>';				//FixIn: 8.4.7.14
             //End FixIn: 6.1.1.10 
 
             // Approve | Decline
@@ -2291,7 +2294,7 @@ class WPBC_Timeline {
 
             }
         $content_text .= '</div>';          
-        
+
         if ( ( class_exists( 'wpdev_bk_biz_s' ) ) ) {	//&& ( ! $this->is_frontend )  ){
 
         	//FixIn: 8.3.3.9
@@ -2323,7 +2326,7 @@ class WPBC_Timeline {
         $content_text .= '<div class=\'clear\'></div>';                         // New line
         
         
-        // Notes 
+        // Notes
         if ( ! empty( $bookings[$bk_id]->remark ) ) {        
             $content_text .= '<div class=\'wpbc-popover-booking-notes\'>' . '<strong>' . esc_js( __('Note', 'booking') ). ':</strong> ' . esc_textarea( $bookings[$bk_id]->remark ) . '</div>'; //FixIn: 7.1.1.2		//FixIn: 7.1.1.3
             $content_text .= '<div class=\'clear\'></div>';                     // New line            

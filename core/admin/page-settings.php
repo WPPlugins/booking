@@ -34,7 +34,7 @@ class WPBC_Page_SettingsGeneral extends WPBC_Page_Structure {
                 ) {     // If tab  was not selected or selected default,  then  redirect  it to the "form" tab.            
                 $_REQUEST['tab'] = 'form';
             }
-            
+
         }
         else {
             parent::__construct();

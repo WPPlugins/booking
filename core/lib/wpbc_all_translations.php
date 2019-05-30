@@ -2,7 +2,7 @@
  $wpbc_all_translations[] = __('Select the skin of the booking calendar', 'booking'); 
  $wpbc_all_translations[] = __('month(s)', 'booking'); 
  $wpbc_all_translations[] = __('year(s)', 'booking'); 
- $wpbc_all_translations[] = __('Number of months', 'booking'); 
+ $wpbc_all_translations[] = __('Number of months to scroll', 'booking'); 
  $wpbc_all_translations[] = __('Select the maximum number of months to show (scroll)', 'booking'); 
  $wpbc_all_translations[] = __('Start Day of the week', 'booking'); 
  $wpbc_all_translations[] = __('Select your start day of the week', 'booking'); 
@@ -27,6 +27,8 @@
  $wpbc_all_translations[] = __('Simple', 'booking'); 
  $wpbc_all_translations[] = __('Booking Form', 'booking'); 
  $wpbc_all_translations[] = __('Check the box, if you want to use simple booking form customization from Free plugin version at Settings - Form page.', 'booking'); 
+ $wpbc_all_translations[] = __('Syntax highlighter', 'booking'); 
+ $wpbc_all_translations[] = __('Check the box, if you want to use syntax highlighter during customization booking form at Settings - Form page.', 'booking'); 
  $wpbc_all_translations[] = __('CAPTCHA', 'booking'); 
  $wpbc_all_translations[] = __('Check the box to activate CAPTCHA inside the booking form.', 'booking'); 
  $wpbc_all_translations[] = __('Auto-fill fields', 'booking'); 
@@ -306,6 +308,10 @@
  $wpbc_all_translations[] = __('Use check in/out time of plugin, during import .ics feeds', 'booking'); 
  $wpbc_all_translations[] = __('Append check out day', 'booking'); 
  $wpbc_all_translations[] = __('Append one check out day, during import .ics feeds, if activated using check in/out times', 'booking'); 
+ $wpbc_all_translations[] = __('Force import', 'booking'); 
+ $wpbc_all_translations[] = __('Import bookings without checking, if such bookings already have been imported.', 'booking'); 
+ $wpbc_all_translations[] = __('Trash all imported bookings before new import', 'booking'); 
+ $wpbc_all_translations[] = __('Move all previously imported bookings to trash  before new import bookings. Its can resolve issue of updating deleted and edited events in external sources. Its work only, if you are using one source (.ics feed) for importing into specific booking resource!', 'booking'); 
  $wpbc_all_translations[] = __('General', 'booking'); 
  $wpbc_all_translations[] = __('General Settings', 'booking'); 
  $wpbc_all_translations[] = __('Assign events fields to specific booking form field', 'booking'); 
@@ -320,6 +326,8 @@
  $wpbc_all_translations[] = __('Its useful, if you need to import/export bookings from/to external websites, like %s', 'booking'); 
  $wpbc_all_translations[] = __('and any other calendar that uses .ics format', 'booking'); 
  $wpbc_all_translations[] = __('.ics - is a file format of iCalendar standard for exchanging calendar and scheduling information between different sources %s Using a common calendar format (.ics), you can keep all your calendars updated and synchronized.', 'booking'); 
+ $wpbc_all_translations[] = __('Is it automatic process?', 'booking'); 
+ $wpbc_all_translations[] = __('By default .ics import is not automatic process. You need to set up CRON script on your server to periodically access front-end page(s) with import .ics feeds shortcodes.', 'booking'); 
  $wpbc_all_translations[] = __('How to start import of .ics feeds (files)?', 'booking'); 
  $wpbc_all_translations[] = __('Install %s plugin.', 'booking'); 
  $wpbc_all_translations[] = __('Insert %s shortcode into  some post(s) or page(s). Check more info about this %sshortcode configuration%s', 'booking'); 
@@ -398,6 +406,7 @@
  $wpbc_all_translations[] = __('Show only check in/out dates', 'booking'); 
  $wpbc_all_translations[] = __('Resource not exist', 'booking'); 
  $wpbc_all_translations[] = __('Unknown', 'booking'); 
+ $wpbc_all_translations[] = __('Imported', 'booking'); 
  $wpbc_all_translations[] = __('Move to trash', 'booking'); 
  $wpbc_all_translations[] = __('Restore', 'booking'); 
  $wpbc_all_translations[] = __('Do you really want to delete this booking ?', 'booking'); 
@@ -452,7 +461,6 @@
  $wpbc_all_translations[] = __('View mode', 'booking'); 
  $wpbc_all_translations[] = __('Select type of view format', 'booking'); 
  $wpbc_all_translations[] = __('All bookings', 'booking'); 
- $wpbc_all_translations[] = __('Number of months to scroll', 'booking'); 
  $wpbc_all_translations[] = __('Select number of months to scroll after loading', 'booking'); 
  $wpbc_all_translations[] = __('Number of days to scroll', 'booking'); 
  $wpbc_all_translations[] = __('Select number of days to scroll after loading', 'booking'); 
@@ -619,6 +627,7 @@
  $wpbc_all_translations[] = __('Updated successfully', 'booking'); 
  $wpbc_all_translations[] = __('Error!', 'booking'); 
  $wpbc_all_translations[] = __('Probably these date(s) just was booking by other visitor. Please reload this page and make booking again.', 'booking'); 
+ $wpbc_all_translations[] = __('Number of months', 'booking'); 
  $wpbc_all_translations[] = __('Paid OK', 'booking'); 
  $wpbc_all_translations[] = __('Email is sent to Visitor after Canceling of booking (moved to  trash).', 'booking'); 
  $wpbc_all_translations[] = __('Probabaly you updated your paid version of Booking Calendar by free version or update process failed. You can request the new update of your paid version at %1sthis page%2s.', 'booking'); 
@@ -1757,4 +1766,27 @@
  $wpbc_all_translations[] = __('Show Info of Booking Resource', 'booking'); 
  $wpbc_all_translations[] = __('Click to edit', 'booking'); 
  $wpbc_all_translations[] = __('This is not real preview. Its configuration block of "Booking Calendar".', 'booking'); 
+ $wpbc_all_translations[] = __('Sort search results by', 'booking'); 
+ $wpbc_all_translations[] = __('Select type of sorting search  results', 'booking'); 
+ $wpbc_all_translations[] = __('ID of booking resource', 'booking'); 
+ $wpbc_all_translations[] = __('Title of booking resource', 'booking'); 
+ $wpbc_all_translations[] = __('Priority field of booking resource', 'booking'); 
+ $wpbc_all_translations[] = __('Cost of booking resource', 'booking'); 
+ $wpbc_all_translations[] = __('Cost of booking', 'booking'); 
+ $wpbc_all_translations[] = __('Deactivate send email option at Add Booking page', 'booking'); 
+ $wpbc_all_translations[] = __('Check this box if you want to deactivate by default option "Send email" at Add Booking page.', 'booking'); 
+ $wpbc_all_translations[] = __('Deactivate send email option at Booking Listing page', 'booking'); 
+ $wpbc_all_translations[] = __('Check this box if you want to deactivate by default option "Send email" at Booking Listing page.', 'booking'); 
+ $wpbc_all_translations[] = __('Force change booking resource for exist booking', 'booking'); 
+ $wpbc_all_translations[] = __('Check this box if you want to skip checking availability of new booking resource during changing booking resource of exist booking at Booking Listing page.', 'booking'); 
+ $wpbc_all_translations[] = __('Signature Key', 'booking'); 
+ $wpbc_all_translations[] = __('Please enter the Signature Key, which you generated in the settings of Merchant Interface.', 'booking'); 
+ $wpbc_all_translations[] = __('To generate new Signature Key', 'booking'); 
+ $wpbc_all_translations[] = __('Log on to the %sMerchant Interface%s', 'booking'); 
+ $wpbc_all_translations[] = __('In the merchant interface, go to Account > Settings > Security Settings > General Security Settings > API Credential & Keys', 'booking'); 
+ $wpbc_all_translations[] = __('Answer the secret question.', 'booking'); 
+ $wpbc_all_translations[] = __('Select New Signature Key. Your signature key is displayed as a string.', 'booking'); 
+ $wpbc_all_translations[] = __('Click Copy to Clipboard.', 'booking'); 
+ $wpbc_all_translations[] = __('For more information, please check  %shere%s', 'booking'); 
+ $wpbc_all_translations[] = __('If you have no account on this system, please sign up for a %sdeveloper test account%s to obtain an API Login ID and Signature Key. These keys will authenticate requests to the payment gateway.', 'booking'); 
  } 

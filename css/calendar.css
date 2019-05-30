@@ -481,7 +481,7 @@ div#datepick-div textarea {
 /*******************************************************************************/
 @media (max-width: 480px) {
 }
-@media (max-width: 768px) {                                                     /* iPad mini and all iPhones  and other Mobile Devices */
+@media (max-width: 769px) {                                                     /* iPad mini and all iPhones  and other Mobile Devices    //FixIn: 8.4.7.17  */
     .bk_calendar_frame {                                                        /* Define the width of calendar to the 100% of the device screen*/
         width:100% !important;   
     }

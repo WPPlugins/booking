@@ -166,6 +166,10 @@
 .wpbc-listing-collumn .payment-label-error {
     background-color: #FA773D !important;
 }
+/* //FixIn: 8.4.7.2 */
+.wpbc-listing-collumn .label-imported {
+    background-color: #81A6C6 !important;
+}
 
 /* Pagination */ 
 .wpbc-pagination .button{    

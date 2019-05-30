@@ -631,4 +631,13 @@ function wpbc_import_gcal_events( us_id
 			});
 	});
     });    
-}( jQuery ) );    
+}( jQuery ) );
+
+//FixIn: 8.4.7.14
+function wpbc_are_you_sure_popup(){
+    if ( wpbc_are_you_sure( 'Do you really want to do this ?' ) ) {
+        return  true;
+    } else {
+        return  false;
+    }
+}

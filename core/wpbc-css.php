@@ -74,7 +74,10 @@ class WPBC_CSS extends WPBC_JS_CSS{
         }        
         if (  ( $where_to_load != 'admin' ) || ( wpbc_is_bookings_page() )  ){                                                                  // Client or Booking Listing / Timeline pages
             wp_enqueue_style( 'wpbc-admin-timeline',        wpbc_plugin_url( '/css/timeline.css' ),                     array(), WP_BK_VERSION_NUM);                        
-        }        
+        }
+
+        // wp_enqueue_style('wpbc-datepicker-main',   wpbc_plugin_url( '/js/datepick.5.1/css/jquery.datepick.css' ),           array(), WP_BK_VERSION_NUM);
+
         wp_enqueue_style('wpbc-calendar',   wpbc_plugin_url( '/css/calendar.css' ),                                     array(), WP_BK_VERSION_NUM);        
                                                                                                                                                 // Calendar Skins
         $calendar_skin_path = wpbc_get_calendar_skin_url();

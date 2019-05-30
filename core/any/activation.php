@@ -240,9 +240,10 @@ abstract class WPBC_Install {
     /** Run Activate */
     public function wpbc_activate() {
 
-        if ( ( function_exists( 'set_time_limit' ) ) &&                         // Try to extend script running to 15 minutes 
-             ( ! in_array( ini_get( 'safe_mode' ), array( '1', 'On' ) ) )       // It's doesn't work, if PHP have SAFE MODE ON
-            ) set_time_limit( 900 );
+    	//FixIn: 8.4.7.24
+	    if ( function_exists( 'set_time_limit' ) ) {
+		    set_time_limit( 900 );
+	    }
         
         ini_set('memory_limit','256M');                                         //FixIn:6.1.1.15
         ini_set('max_execution_time', 300);                                     //FixIn: 7.0.1.57
@@ -260,9 +261,10 @@ abstract class WPBC_Install {
     /** Run Deactivate */
     public function wpbc_deactivate() {
 
-        if ( ( function_exists( 'set_time_limit' ) ) &&                             // Try to extend script running to 15 minutes 
-             ( ! in_array( ini_get( 'safe_mode' ), array( '1', 'On' ) ) )           // It's doesn't work, if PHP have SAFE MODE ON
-            ) set_time_limit( 900 );
+    	//FixIn: 8.4.7.24
+	    if ( function_exists( 'set_time_limit' ) ) {
+		    set_time_limit( 900 );
+	    }
 
         ini_set('memory_limit','256M');                                         //FixIn:6.1.1.15
         ini_set('max_execution_time', 300);                                     //FixIn: 7.0.1.57

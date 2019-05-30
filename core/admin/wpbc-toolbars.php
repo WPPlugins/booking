@@ -1921,7 +1921,7 @@ function wpbc_btn_add_booking_to_google_calendar( $booking_data, $button_attr = 
 	
 	// Dates.
 	
-	$check_in_timestamp = $check_in_timestamp = '';
+	$check_in_timestamp = $check_out_timestamp = '';
 	if ( ! empty( $booking_data[ 'dates_short' ] ) ) {
 		
 

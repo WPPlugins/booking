@@ -493,6 +493,13 @@ class WPBC_Settings_Page_Email_NewAdmin extends WPBC_Page_Structure {
     
     
     public function in_page() {                                                 // P a g e    t a g
+//        if (
+//        	( ! wpbc_is_mu_user_can_be_here( 'only_super_admin' ) )
+//        	&& ( ! wpbc_is_current_user_have_this_role('contributor') )
+//		){            // If this User not "super admin",  then  do  not load this page at all
+//            return (string) rand(100000, 1000000);
+//        }
+
         return 'wpbc-settings';
     }
     
@@ -1070,7 +1077,14 @@ function wpbc__get_replace_shortcodes__email_new_admin( $booking_id, $bktype, $f
                                                         //    '<a href="' . 
                                                             esc_url( wpbc_get_bookings_url() . '&view_mode=vm_listing&tab=actions&wh_booking_id=' . $booking_id ) 
                                                         //    . '">' . __('here', 'booking') . '</a>'  
-                                                        );    
+                                                        );
+
+    if ( function_exists( 'wpbc_get_url_click2approve' ) ) {
+	    $replace['click2approve'] = wpbc_get_url_click2approve( $booking_id );                                              //FixIn: 8.4.7.25
+	    $replace['click2decline'] = wpbc_get_url_click2decline( $booking_id );                                              //FixIn: 8.4.7.25
+	    $replace['click2trash']   = wpbc_get_url_click2trash( $booking_id );                                                //FixIn: 8.4.7.25
+    }
+
     $replace[ 'visitorbookingediturl' ]     = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[visitorbookingediturl]', $booking_id );
     $replace[ 'visitorbookingslisting' ]    = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[visitorbookingslisting]', $booking_id );	//FixIn: 8.1.3.5.1
     $replace[ 'visitorbookingcancelurl' ]   = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[visitorbookingcancelurl]', $booking_id );

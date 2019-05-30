@@ -290,7 +290,11 @@ function init_datepick_cal(bk_type,  date_approved_par, my_num_month, start_day_
 					time_return_value[ 1 ] = time_return_value[ 1 ].replace( "date2approve", "" );
 				}
 			}
-            var is_exist_check_in_out_for_parent_resource = Math.max( checkin_days_count[0], checkout_days_count[0] );                        
+            var is_exist_check_in_out_for_parent_resource = Math.max( checkin_days_count[0], checkout_days_count[0] );
+            //FixIn: 8.4.7.29
+            if (  ! wpdev_in_array( parent_booking_resources, bk_type ) ) {
+                is_exist_check_in_out_for_parent_resource = 0;
+            }
 
             if ( ( time_return_value !== false ) && ( is_exist_check_in_out_for_parent_resource == 0 ) ) { // Check  this only for single booking resources - is_exist_check_in_out_for_parent_resource == 0
                 if ( is_booking_used_check_in_out_time === true ) {
@@ -658,7 +662,7 @@ function mybooking_submit( submit_form , bk_type, wpdev_active_locale){
                            ( element.className.indexOf('wpdev-validates-as-required') !== -1 )
                         && ( jQuery( element ).is( ':visible' ) )                                            //FixIn: 7.2.1.12.2 // Its prevent of saving hints,  and some other hidden element   
                         && ( ! jQuery(':radio[name="'+element.name+'"]', submit_form).is(":checked") ) ) {
-                        showErrorMessage( element , message_verif_requred_for_radio_box);
+                        showErrorMessage( element , message_verif_requred_for_radio_box, false );   		//FixIn: 8.5.1.3
                         return;   
                     }
                     continue;
@@ -701,25 +705,25 @@ function mybooking_submit( submit_form , bk_type, wpdev_active_locale){
                     var reg =  /^\d{10}$/;
                     var message_verif_phone = "Please enter correctly phone number";
                     if ( inp_value != '' )
-                        if(reg.test(inp_value) == false) {showErrorMessage( element , message_verif_phone);return;}
+                        if(reg.test(inp_value) == false) {showErrorMessage( element , message_verif_phone, false );return;}
                 }*/
 
                 // Validation Check --- Requred fields
                 if ( element.className.indexOf('wpdev-validates-as-required') !== -1 ){             
                     if  ((element.type =='checkbox') && ( element.checked === false)) {
                         if ( ! jQuery(':checkbox[name="'+element.name+'"]', submit_form).is(":checked") ) {
-                            showErrorMessage( element , message_verif_requred_for_check_box);
+                            showErrorMessage( element , message_verif_requred_for_check_box, false );   		//FixIn: 8.5.1.3
                             return;                            
                         }
                     }
                     if  (element.type =='radio') {
                         if ( ! jQuery(':radio[name="'+element.name+'"]', submit_form).is(":checked") ) {
-                            showErrorMessage( element , message_verif_requred_for_radio_box);
+                            showErrorMessage( element , message_verif_requred_for_radio_box, false );   		//FixIn: 8.5.1.3
                             return;                            
                         }
                     }
                     if  ( (element.type !='checkbox') && (element.type !='radio') && ( jQuery.trim(inp_value) === '')) {       //FixIn:7.0.1.39
-                        showErrorMessage( element , message_verif_requred);
+                        showErrorMessage( element , message_verif_requred, false );   		//FixIn: 8.5.1.3
                         return;
                     }
                 }
@@ -729,7 +733,10 @@ function mybooking_submit( submit_form , bk_type, wpdev_active_locale){
                     inp_value = inp_value.replace(/^\s+|\s+$/gm,'');                // Trim  white space //FixIn: 5.4.5
                     var reg = /^([A-Za-z0-9_\-\.\+])+\@([A-Za-z0-9_\-\.])+\.([A-Za-z]{2,})$/;
                     if ( inp_value != '' )
-                        if(reg.test(inp_value) == false) {showErrorMessage( element , message_verif_emeil);return;}
+                        if(reg.test(inp_value) == false) {
+                            showErrorMessage( element , message_verif_emeil, false );   		//FixIn: 8.5.1.3
+                            return;
+                        }
                 }
 
                 // Validation Check --- Same Email Field
@@ -745,7 +752,8 @@ function mybooking_submit( submit_form , bk_type, wpdev_active_locale){
 
                             // Recheck the values of the both emails, if they do  not equla show warning                    
                             if ( jQuery('[name="' + primary_email_name + bk_type + '"]').val() !== inp_value ) {
-                                showErrorMessage( element , message_verif_same_emeil );return;
+                                showErrorMessage( element , message_verif_same_emeil , false );   		//FixIn: 8.5.1.3
+                                return;
                             }
                         }
                     }
@@ -967,13 +975,16 @@ function send_ajax_submit(bk_type,formdata,captcha_chalange,user_captcha,is_send
 ////////////////////////////////////////////////////////////////////////////
 
 // Show Error Message in Booking Form  at Front End
-function showErrorMessage( element , errorMessage) {
+function showErrorMessage( element , errorMessage , isScrollStop ) {    //FixIn: 8.5.1.3
     //FixIn: 8.4.0.2
     // if(typeof( bk_form_step_click ) == 'function') {
     //     bk_form_step_click();                                                   // rollback  to 1st  step,  if system  will show warning and booking form  is using this customization: in the Exmaple #2 here: https://wpbookingcalendar.com/faq/customize-booking-form-for-having-several-steps-of-reservation/
     // }
-    
-    makeScroll( element );
+
+    //FixIn: 8.5.1.3
+    if ( ! isScrollStop ){
+        makeScroll( element );
+    }
 
     jQuery("[name='"+ element.name +"']")
             .fadeOut( 350 ).fadeIn( 300 )
@@ -1249,6 +1260,7 @@ function wpbc_check_errors_in_booking_form( bk_type ) {
                     // Show Warning only  if the calendar visible ( we are at step with  calendar)
                     if (  ( jQuery( '#calendar_booking' + bk_type ).is( ':visible' )  ) && ( '' == jQuery( el ).val() )  ) {            //FixIn: 8.4.4.5
 						showMessageUnderElement( '#date_booking' + bk_type, message_verif_selectdts, '' );
+						makeScroll('#calendar_booking' + bk_type);            // Scroll to the calendar    		//FixIn: 8.5.1.3
 						is_error_in_field = true;    // Error
                     }
                 }
@@ -1264,7 +1276,7 @@ function wpbc_check_errors_in_booking_form( bk_type ) {
 						if ( 'checkbox' == jQuery( el ).attr( 'type' ) ){
 
 							if ( !jQuery( el ).is( ':checked' ) ){
-								showErrorMessage( el, message_verif_requred_for_check_box );
+								showErrorMessage( el, message_verif_requred_for_check_box, is_error_in_field );
 								is_error_in_field = true;    // Error
 							}
 
@@ -1272,7 +1284,7 @@ function wpbc_check_errors_in_booking_form( bk_type ) {
 						} else if ( 'radio' == jQuery( el ).attr( 'type' ) ){
 
 							if ( !jQuery( ':radio[name="' + jQuery( el ).attr( 'name' ) + '"]', my_form ).is( ':checked' ) ){
-								showErrorMessage( el, message_verif_requred_for_radio_box );
+								showErrorMessage( el, message_verif_requred_for_radio_box, is_error_in_field );
 								is_error_in_field = true;    // Error
 							}
 
@@ -1282,7 +1294,7 @@ function wpbc_check_errors_in_booking_form( bk_type ) {
 							var inp_value = jQuery( el ).val();
 
 							if ( '' === jQuery.trim( inp_value ) ){
-								showErrorMessage( el, message_verif_requred );
+								showErrorMessage( el, message_verif_requred, is_error_in_field );
 								is_error_in_field = true;    // Error
 							}
 						}
@@ -1294,7 +1306,7 @@ function wpbc_check_errors_in_booking_form( bk_type ) {
 						inp_value = inp_value.replace( /^\s+|\s+$/gm, '' );                // Trim  white space //FixIn: 5.4.5
 						var reg = /^([A-Za-z0-9_\-\.\+])+\@([A-Za-z0-9_\-\.])+\.([A-Za-z]{2,})$/;
 						if ( (inp_value != '') && (reg.test( inp_value ) == false) ){
-							showErrorMessage( el, message_verif_emeil );
+							showErrorMessage( el, message_verif_emeil, is_error_in_field );
 							is_error_in_field = true;    // Error
 						}
 					}
@@ -1322,7 +1334,7 @@ function wpbc_check_errors_in_booking_form( bk_type ) {
                                 var inp_value = jQuery( el ).val();
 
                                 if (  ( inp_value != '' ) && ( regex.test( inp_value ) == false )  ){
-                                    showErrorMessage( el, message_verif_phone );
+                                    showErrorMessage( el, message_verif_phone, is_error_in_field );
                                     is_error_in_field = true;    // Error
                                 }
                             }
@@ -1337,7 +1349,7 @@ function wpbc_check_errors_in_booking_form( bk_type ) {
                                 var inp_value = jQuery( el ).val();
 
                                 if (  ( inp_value != '' ) && ( regex.test( inp_value ) == false )  ){
-                                    showErrorMessage( el, message_verif_phone );
+                                    showErrorMessage( el, message_verif_phone, is_error_in_field );
                                     is_error_in_field = true;    // Error
                                 }
                             }
@@ -1361,7 +1373,7 @@ function wpbc_check_errors_in_booking_form( bk_type ) {
                                     var inp_value = jQuery( el ).val();
 
 									if (  ( inp_value != '' ) && ( regex.test( inp_value ) == false )  ){
-                                        showErrorMessage( el, message_verif_phone );
+                                        showErrorMessage( el, message_verif_phone, is_error_in_field );
                                         is_error_in_field = true;    // Error
                                     }
                                 }

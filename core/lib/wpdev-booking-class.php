@@ -409,6 +409,7 @@ class wpdev_booking {
                 $text_for_day_cell = date('d');
             
             $my_result .= '<div class="block_hints datepick">';
+            //$my_result .= '<div class="wpdev_hint_with_text"><div class="block_free datepick-days-cell datepick-unselectable" style="background-color: #fff;"><a>'.$text_for_day_cell.'</a></div><div class="block_text">- '. 'Unavailable' .'</div></div>';
             if ($booking_legend_is_show_item_available  == 'On') // __('Available' ,'booking')
                 $my_result .= '<div class="wpdev_hint_with_text"><div class="block_free datepick-days-cell"><a>'.$text_for_day_cell.'</a></div><div class="block_text">- '. $booking_legend_text_for_item_available.'</div></div>';
             if ($booking_legend_is_show_item_approved  == 'On') // __('Booked' ,'booking') 
@@ -1244,7 +1245,17 @@ class wpdev_booking {
     function bookingedit_shortcode($attr) {
         
         //if ( function_exists( 'wpbc_br_cache' ) ) $br_cache = wpbc_br_cache();  // Init booking resources cache
-        
+
+	    if ( isset( $_GET['wpbc_hash'] ) ) {
+
+	    	if ( function_exists( 'wpbc_parse_one_way_hash' ) ) {
+
+			    $one_way_hash_response = wpbc_parse_one_way_hash( $_GET['wpbc_hash'] );
+
+			    return $one_way_hash_response;
+		    }
+	    }
+
         $my_boook_count = get_bk_option( 'booking_client_cal_count' );
         $my_boook_type = 1;
         $my_booking_form = 'standard';
@@ -1260,12 +1271,14 @@ class wpdev_booking {
             $additional_bk_types = $attr['aggregate'];
             $my_boook_type .= ';'.$additional_bk_types;
         }
+		if ( isset( $attr['options'] ) ) { $bk_otions = $attr['options']; }
+
 
         if (isset($_GET['booking_hash'])) {
             $my_booking_id_type = apply_bk_filter('wpdev_booking_get_hash_to_id',false, $_GET['booking_hash'] );
             if ($my_booking_id_type !== false) {
-                $my_edited_bk_id = $my_booking_id_type[0];
-                $my_boook_type        = $my_booking_id_type[1];
+	            $my_edited_bk_id = $my_booking_id_type[0];
+	            $my_boook_type   = $my_booking_id_type[1];
                 if ($my_boook_type == '') return __('Wrong booking hash in URL. Probably hash is expired.' ,'booking');
             } else {
                 return __('Wrong booking hash in URL. Probably hash is expired.' ,'booking');
@@ -1274,18 +1287,17 @@ class wpdev_booking {
         } else {
             return __('You do not set any parameters for booking editing' ,'booking')
                     . ' <br/><em>' 
-                        . sprintf( __('Please check more about configuration at  %sthis page%s' ,'booking') , '<a href="https://wpbookingcalendar.com/faq/configure-editing-cancel-payment-bookings-for-visitors/" target="_blank">' , '</a>.') 
+                        . sprintf( __('Please check more about configuration at  %sthis page%s' ,'booking')
+									, '<a href="https://wpbookingcalendar.com/faq/configure-editing-cancel-payment-bookings-for-visitors/" target="_blank">' , '</a>.')
                     . '</em>';
         }
-        if ( isset( $attr['options'] ) ) { $bk_otions = $attr['options']; }
+
 
         $res = $this->add_booking_form_action($my_boook_type,$my_boook_count, 0 , $my_booking_form, '', false, $bk_otions );
 
         if (isset($_GET['booking_pay'])) {
-//debuge($_GET);                    
             // Payment form
             $res .= apply_bk_filter('wpdev_get_payment_form',$my_edited_bk_id, $my_boook_type );
-
         }
 
         return $res;

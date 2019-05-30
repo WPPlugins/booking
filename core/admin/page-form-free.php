@@ -482,7 +482,8 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
                     // Fields //////////////////////////////////////////////////
                     if ( $form_field['type'] == 'text' )
                         $my_form.='   <input type="text" name="'. $form_field['name'] . $my_boook_type.'" id="'. $form_field['name'] . $my_boook_type.'" class="input-xlarge'
-                                        . ( ( $form_field['required'] == 'On' ) ? ' wpdev-validates-as-required' : '' ) 
+                                        . ( ( $form_field['required'] == 'On' ) ? ' wpdev-validates-as-required' : '' )
+                                        //. ( ( strpos( $form_field['name'], 'phone' ) !== false ) ? ' validate_as_digit' : '' )
                                       .'" />';
 
                     if ( $form_field['type'] == 'email' )

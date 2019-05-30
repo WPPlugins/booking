@@ -276,7 +276,20 @@ class  WPBC_Settings_API_General extends WPBC_Settings_API {
                                 , 'label'       => __('Check the box, if you want to use simple booking form customization from Free plugin version at Settings - Form page.' ,'booking')
                                 , 'description' => ''
                                 , 'group'       => 'form'
-            );       
+            );
+		if ( class_exists( 'wpdev_bk_personal' ) )                                                                      //FixIn: 8.1.1.12
+            $this->fields['booking_is_use_codehighlighter_booking_form'] = array(
+                                'type'          => 'checkbox'
+                                , 'default'     => $default_options_values['booking_is_use_codehighlighter_booking_form']        //'Off'
+                                , 'title'       => __('Syntax highlighter' ,'booking')
+                                , 'label'       => __('Check the box, if you want to use syntax highlighter during customization booking form.' ,'booking')
+                                , 'description' => ''
+                                , 'group'       => 'form'
+            );
+
+
+
+
         $this->fields['booking_is_use_captcha'] = array(
                                 'type'          => 'checkbox'
                                 , 'default'     => $default_options_values['booking_is_use_captcha']           //'Off'
@@ -1076,6 +1089,14 @@ class  WPBC_Settings_API_General extends WPBC_Settings_API {
 		            . 'Reset custom forms'
 		            . '</a></center>';
             }
+
+	        //FixIn: 8.4.7.19
+            $this->fields['help_translation_section_after_legend_items']['value'][] =
+	            '<div class="clear"></div><hr/><center><a class="button button" href="'
+	            . wpbc_get_bookings_url()
+	            . '&wh_booking_datenext=1&wh_booking_dateprior=1&wh_booking_date=3&wh_trash=any&wh_modification_dateprior=1&wh_modification_date=3&wh_pay_status=all&view_mode=vm_listing&wh_booking_type">'
+	            . 'Find Lost Bookings'
+	            . '</a></center>';
         }
         if ( 0 ) { // ! wpbc_is_this_demo() ) {
 

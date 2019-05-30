@@ -661,7 +661,7 @@ function wpbc_get_bookings_objects( $args ){
     // Initial  variables //////////////////////////////////////////////////////
 
     $sql_boking_listing = wpbc_get_sql_for_booking_listing( $args );
-    
+
     $sql_start_count    = $sql_boking_listing[ 'sql_start_count' ];
     $sql_start_select   = $sql_boking_listing[ 'sql_start_select' ];
     $sql                = $sql_boking_listing[ 'sql' ];
@@ -1028,7 +1028,7 @@ function wpbc_get_sql_for_booking_listing( $args ){
 
 
     $sql_limit = $wpdb->prepare( " LIMIT %d, %d ", $page_start, $page_items_count );
-    
+
     return array( 
                       'sql_start_count'  => $sql_start_count
                     , 'sql_start_select' => $sql_start_select
@@ -1064,7 +1064,7 @@ function wpbc_set_sql_where_for_dates( $wh_booking_date, $wh_booking_date2, $pre
 
     } else  if ($wh_booking_date  === '1') {                                    // Today								//FixIn: 7.1.2.8
         $sql_where  =               $and_pre."( ".$pref."booking_date <= ( CURDATE() + INTERVAL '23:59:59' HOUR_SECOND ) ) ".$and_suf ;
-        $sql_where .=               $and_pre."( ".$pref."booking_date >= ( CURDATE() + INTERVAL '00:00:01' HOUR_SECOND ) ) ".$and_suf ;
+        $sql_where .=               $and_pre."( ".$pref."booking_date >= ( CURDATE() - INTERVAL '00:00:01' HOUR_SECOND ) ) ".$and_suf ;     //FixIn: 8.4.7.21
 
 
     } else if ($wh_booking_date  === '2') {                                     // Previous
@@ -1130,8 +1130,8 @@ function wpbc_set_sql_where_for_modification_date( $wh_modification_date, $wh_mo
     else                 { $and_pre = ''; $and_suf = ' AND '; }
 
     if ($wh_modification_date  === '1') {                                       // Today
-        $sql_where  =               $and_pre."( ".$pref."modification_date <= ( CURDATE() + INTERVAL 1 DAY ) ) ".$and_suf ;
-        $sql_where .=               $and_pre."( ".$pref."modification_date >= ( CURDATE() - INTERVAL 1 DAY ) ) ".$and_suf ;
+        $sql_where  =               $and_pre."( ".$pref."modification_date <= ( CURDATE() + INTERVAL '23:59:59' HOUR_SECOND ) ) ".$and_suf ;    //FixIn: 8.4.7.22
+        $sql_where .=               $and_pre."( ".$pref."modification_date >= ( CURDATE() - INTERVAL '00:00:01' HOUR_SECOND ) ) ".$and_suf ;    //FixIn: 8.4.7.22
 
     } else if ($wh_modification_date  === '3') {                                // All
         $sql_where =  '';

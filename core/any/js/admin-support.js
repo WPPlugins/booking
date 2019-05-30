@@ -673,16 +673,25 @@ jQuery(window).load(function(){
  * @param {string} editor_textarea_content - Content
  */
 function wpbc_reset_wp_editor_content( editor_textarea_id, editor_textarea_content ) {
-    if( typeof tinymce != "undefined" ) {
-        var editor = tinymce.get( editor_textarea_id );
-        if( editor && editor instanceof tinymce.Editor ) {
-            editor.setContent( editor_textarea_content );
-            editor.save( { no_events: true } );
+
+        //FixIn: 8.4.7.18
+
+    if  ( (typeof WPBC_CM !== 'undefined') && ( WPBC_CM.is_defined( '#' + editor_textarea_id ) ) ){
+
+        WPBC_CM.set_codemirror_value( '#' + editor_textarea_id , editor_textarea_content );
+    } else {
+
+        if( typeof tinymce != "undefined" ) {
+            var editor = tinymce.get( editor_textarea_id );
+            if( editor && editor instanceof tinymce.Editor ) {
+                editor.setContent( editor_textarea_content );
+                editor.save( { no_events: true } );
+            } else {
+                jQuery( '#' + editor_textarea_id ).val( editor_textarea_content );
+            }
         } else {
             jQuery( '#' + editor_textarea_id ).val( editor_textarea_content );
         }
-    } else {
-        jQuery( '#' + editor_textarea_id ).val( editor_textarea_content );
     }
 }
 

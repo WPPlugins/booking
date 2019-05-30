@@ -366,7 +366,7 @@ function wpbc_is_time_field_in_booking_form( resource_id, form_elements ){						
 				var my_element = element.name; //.toString();
 				if ( my_element.indexOf( 'rangetime' ) !== -1 ){                       	// Range Time
 					if ( element.value == '' ){                                 										//FixIn: 7.0.Beta.19
-						showErrorMessage( element, message_verif_requred );
+						showErrorMessage( element, message_verif_requred , false );		//FixIn: 8.5.1.3
 						return true;
 					}
 					var my_rangetime = element.value.split( '-' );
@@ -818,6 +818,7 @@ function wpbc_is_time_field_in_booking_form( resource_id, form_elements ){						
 	}
 
 
+	//FixIn: 8.4.7.6
 	// Disable Booked Time Slots in selectbox
 	function bkDisableBookedTimeSlots( all_dates, bk_type ){
 
@@ -830,6 +831,10 @@ function wpbc_is_time_field_in_booking_form( resource_id, form_elements ){						
 		var start_time_slot_field_name = 'select[name="starttime' + bk_type + '"]';
 		var start_time_slot_field_name2 = 'select[name="starttime' + bk_type + '[]"]';
 
+		var end_time_slot_field_name = 'select[name="endtime' + bk_type + '"]';
+		var end_time_slot_field_name2 = 'select[name="endtime' + bk_type + '[]"]';
+
+
 		// HERE WE WILL DISABLE ALL OPTIONS IN RANGE TIME INTERVALS FOR SINGLE DAYS SELECTIONS FOR THAT DAYS WHERE HOURS ALREADY BOOKED
 		//here is not range selections
 		all_dates = get_first_day_of_selection( all_dates );
@@ -839,8 +844,14 @@ function wpbc_is_time_field_in_booking_form( resource_id, form_elements ){						
 			td_class = (current_single_day_selections[ 1 ] * 1) + '-' + (current_single_day_selections[ 0 ] * 1) + '-' + (current_single_day_selections[ 2 ] * 1);
 			var times_array = [];
 
-			jQuery( time_slot_field_name + ' option:disabled,' + time_slot_field_name2 + ' option:disabled,' + start_time_slot_field_name + ' option:disabled,' + start_time_slot_field_name2 + ' option:disabled' ).removeClass( 'booked' );   // Remove class "booked"
-			jQuery( time_slot_field_name + ' option:disabled,' + time_slot_field_name2 + ' option:disabled,' + start_time_slot_field_name + ' option:disabled,' + start_time_slot_field_name2 + ' option:disabled' ).removeAttr( 'disabled' );  // Make active all times
+			jQuery(   time_slot_field_name + ' option:disabled,' + time_slot_field_name2 + ' option:disabled,'
+					+ start_time_slot_field_name + ' option:disabled,' + start_time_slot_field_name2 + ' option:disabled,'
+					+ end_time_slot_field_name + ' option:disabled,' + end_time_slot_field_name2 + ' option:disabled'
+				  ).removeClass( 'booked' );   // Remove class "booked"
+			jQuery( time_slot_field_name + ' option:disabled,' + time_slot_field_name2 + ' option:disabled,'
+					+ start_time_slot_field_name + ' option:disabled,' + start_time_slot_field_name2 + ' option:disabled,'
+					+ end_time_slot_field_name + ' option:disabled,' + end_time_slot_field_name2 + ' option:disabled'
+			      ).removeAttr( 'disabled' );  // Make active all times
 
 
 			if ( jQuery( time_slot_field_name + ',' + time_slot_field_name2 + ',' + start_time_slot_field_name + ',' + start_time_slot_field_name2 ).length == 0 ) return;  // WE DO NOT HAVE RANGE SELECTIONS AT THIS FORM SO JUST RETURN
@@ -899,36 +910,57 @@ function wpbc_is_time_field_in_booking_form( resource_id, form_elements ){						
 				}
 			}
 
-			var removed_time_slots = is_time_slot_booked_for_this_time_array( bk_type, times_array, td_class );
-			var my_time_value = jQuery( time_slot_field_name + ' option,' + time_slot_field_name2 + ' option,' + start_time_slot_field_name + ' option,' + start_time_slot_field_name2 + ' option' );
 
-			for ( j = 0; j < my_time_value.length; j++ ){
-				if ( wpdev_in_array( removed_time_slots, j ) ){
-					jQuery( time_slot_field_name + ' option:eq(' + j + '),' + time_slot_field_name2 + ' option:eq(' + j + '),' + start_time_slot_field_name + ' option:eq(' + j + '),' + start_time_slot_field_name2 + ' option:eq(' + j + ')' ).attr( 'disabled', 'disabled' ); // Make disable some options
-					jQuery( time_slot_field_name + ' option:eq(' + j + '),' + time_slot_field_name2 + ' option:eq(' + j + '),' + start_time_slot_field_name + ' option:eq(' + j + '),' + start_time_slot_field_name2 + ' option:eq(' + j + ')' ).addClass( 'booked' );           // Add "booked" CSS class
-					if ( jQuery( time_slot_field_name + ' option:eq(' + j + '),' + time_slot_field_name2 + ' option:eq(' + j + '),' + start_time_slot_field_name + ' option:eq(' + j + '),' + start_time_slot_field_name2 + ' option:eq(' + j + ')' ).attr( 'selected' ) ){  // iF THIS ELEMENT IS SELECTED SO REMOVE IT FROM THIS TIME
-						jQuery( time_slot_field_name + ' option:eq(' + j + '),' + time_slot_field_name2 + ' option:eq(' + j + '),' + start_time_slot_field_name + ' option:eq(' + j + '),' + start_time_slot_field_name2 + ' option:eq(' + j + ')' ).removeAttr( 'selected' );
+			var check_times_fields=[
+									[ time_slot_field_name, time_slot_field_name2 ],
+									[ start_time_slot_field_name, start_time_slot_field_name2 ],
+									[ end_time_slot_field_name, end_time_slot_field_name2 ]
+							];
 
-						if ( IEversion_4_bk == 7 ){ // Emulate disabling option in selectboxes for IE7 - its set selected option, which is not disabled
 
-							var rangetime_element = document.getElementsByName( "rangetime" + bk_type );
-							if ( typeof(rangetime_element) != 'undefined' && rangetime_element != null ){
-								set_selected_first_not_disabled_option_IE7( document.getElementsByName( "rangetime" + bk_type )[ 0 ] );
+			for ( var ctf= 0; ctf < check_times_fields.length; ctf++ ){
+
+				var time_field_to_check = check_times_fields[ ctf ];
+
+				//TODO: continue here with  time_field_to_check
+				var removed_time_slots = is_time_slot_booked_for_this_time_array( bk_type, times_array, td_class , time_field_to_check );
+//console.log( 'removed_time_slots', removed_time_slots );
+
+				var my_time_value = jQuery( time_field_to_check[ 0 ] + ' option,' + time_field_to_check[ 1 ] + ' option' );
+
+				for ( j = 0; j < my_time_value.length; j++ ){
+					if ( wpdev_in_array( removed_time_slots, j ) ){
+						jQuery( time_field_to_check[ 0 ] + ' option:eq(' + j + '),' + time_field_to_check[ 1 ] + ' option:eq(' + j + ')' ).attr( 'disabled', 'disabled' ); // Make disable some options
+						jQuery( time_field_to_check[ 0 ] + ' option:eq(' + j + '),' + time_field_to_check[ 1 ] + ' option:eq(' + j + ')' ).addClass( 'booked' );           // Add "booked" CSS class
+
+						if (
+							jQuery( time_field_to_check[ 0 ] + ' option:eq(' + j + '),' + time_field_to_check[ 1 ] + ' option:eq(' + j + ')' ).attr( 'selected' )
+						){  // iF THIS ELEMENT IS SELECTED SO REMOVE IT FROM THIS TIME
+							jQuery( time_field_to_check[ 0 ] + ' option:eq(' + j + '),' + time_field_to_check[ 1 ] + ' option:eq(' + j + ')' ).removeAttr( 'selected' );
+
+							if ( IEversion_4_bk == 7 ){ // Emulate disabling option in selectboxes for IE7 - its set selected option, which is not disabled
+
+								var rangetime_element = document.getElementsByName( "rangetime" + bk_type );
+								if ( typeof (rangetime_element) != 'undefined' && rangetime_element != null ){
+									set_selected_first_not_disabled_option_IE7( document.getElementsByName( "rangetime" + bk_type )[ 0 ] );
+								}
+
+								var start_element = document.getElementsByName( "starttime" + bk_type );
+								if ( typeof (start_element) != 'undefined' && start_element != null ){
+									set_selected_first_not_disabled_option_IE7( document.getElementsByName( "starttime" + bk_type )[ 0 ] );
+								}
+
 							}
-
-							var start_element = document.getElementsByName( "starttime" + bk_type );
-							if ( typeof(start_element) != 'undefined' && start_element != null ){
-								set_selected_first_not_disabled_option_IE7( document.getElementsByName( "starttime" + bk_type )[ 0 ] );
-							}
-
 						}
 					}
 				}
+
 			}
 
 			if ( IEversion_4_bk == 7 ){ // Emulate disabling option in selectboxes for IE7 - its set grayed text options, which is disabled
 				emulate_disabled_options_to_gray_IE7( "rangetime" + bk_type );
 				emulate_disabled_options_to_gray_IE7( "starttime" + bk_type );
+				emulate_disabled_options_to_gray_IE7( "endtime" + bk_type );
 			}
 		}
 
@@ -1005,28 +1037,15 @@ function wpbc_is_time_field_in_booking_form( resource_id, form_elements ){						
 		}
 	}
 
+	//FixIn: 8.4.7.6
+	function is_time_slot_booked_for_this_time_array( bk_type, times_array, td_class, time_field_to_check ) {
 
-	function is_time_slot_booked_for_this_time_array( bk_type, times_array, td_class ) {
-
-		var time_slot_field_name = 'select[name="rangetime' + bk_type + '"]';
-		var time_slot_field_name2 = 'select[name="rangetime' + bk_type + '[]"]';
-		// Get rangetime element from possible conditional section                  //FixIn: 7.0.Beta.11
+		// Get time element from possible conditional section                  //FixIn: 7.0.Beta.11
 		if ( typeof(wpbc_get_conditional_section_id_for_weekday) == 'function' ){
 			var conditional_field_element_id = wpbc_get_conditional_section_id_for_weekday( td_class, bk_type );
 			if ( conditional_field_element_id !== false ){
-				time_slot_field_name = conditional_field_element_id + ' ' + 'select[name="rangetime' + bk_type + '"]';
-				time_slot_field_name2 = conditional_field_element_id + ' ' + 'select[name="rangetime' + bk_type + '[]"]';
-			}
-		}
-
-		var start_time_slot_field_name = 'select[name="starttime' + bk_type + '"]';
-		var start_time_slot_field_name2 = 'select[name="starttime' + bk_type + '[]"]';
-		// Get rangetime element from possible conditional section                  //FixIn: 7.0.Beta.11
-		if ( typeof(wpbc_get_conditional_section_id_for_weekday) == 'function' ){
-			var conditional_field_element_id = wpbc_get_conditional_section_id_for_weekday( td_class, bk_type );
-			if ( conditional_field_element_id !== false ){
-				start_time_slot_field_name = conditional_field_element_id + ' ' + 'select[name="starttime' + bk_type + '"]';
-				start_time_slot_field_name2 = conditional_field_element_id + ' ' + 'select[name="starttime' + bk_type + '[]"]';
+				time_field_to_check[ 0 ] = conditional_field_element_id + ' ' + time_field_to_check[ 0 ];
+				time_field_to_check[ 1 ] = conditional_field_element_id + ' ' + time_field_to_check[ 1 ];
 			}
 		}
 
@@ -1065,7 +1084,7 @@ function wpbc_is_time_field_in_booking_form( resource_id, form_elements ){						
 
 				if ( s == 2 ){
 					my_range_time = times_array[ i - 1 ][ 0 ] + ':' + times_array[ i - 1 ][ 1 ] + ' - ' + times_array[ i ][ 0 ] + ':' + times_array[ i ][ 1 ];
-					my_time_value = jQuery( time_slot_field_name + ' option,' + time_slot_field_name2 + ' option,' + start_time_slot_field_name + ' option,' + start_time_slot_field_name2 + ' option' );
+					my_time_value = jQuery( time_field_to_check[ 0 ] + ' option,' + time_field_to_check[ 1 ] + ' option' );
 
 					for ( j = 0; j < my_time_value.length; j++ ){
 
@@ -1241,7 +1260,7 @@ function wpbc_is_time_field_in_booking_form( resource_id, form_elements ){						
 			if (   ( my_start_time_options.length > 0 )
 				&& ( ( bk_days_selection_mode == 'single' ) || ( bk_days_selection_mode == 'multiple' ) )
 			   ){  // Only if range selections exist and we are have single days selections
-			   var removed_time_slots = is_time_slot_booked_for_this_time_array( bk_type, times_array, td_class );
+			   var removed_time_slots = is_time_slot_booked_for_this_time_array( bk_type, times_array, td_class, [ start_time_fields, start_time_fields2 ] );
 			   var some_exist_time_slots = [];
 			   var my_time_value = jQuery( start_time_fields + ' option,'+start_time_fields2 + ' option');
 
@@ -1260,7 +1279,7 @@ function wpbc_is_time_field_in_booking_form( resource_id, form_elements ){						
 			if (   ( my_timerange_value.length > 0 )
 				&& ( ( bk_days_selection_mode == 'single' ) || ( bk_days_selection_mode == 'multiple' ) )
 			   ){  // Only if range selections exist and we are have single days selections
-			   var removed_time_slots = is_time_slot_booked_for_this_time_array( bk_type, times_array, td_class );
+			   var removed_time_slots = is_time_slot_booked_for_this_time_array( bk_type, times_array, td_class, [ time_slot_field_name, time_slot_field_name2 ] );
 			   var some_exist_time_slots = [];
 			   var my_time_value = jQuery( time_slot_field_name + ' option,'+time_slot_field_name2 + ' option');
 

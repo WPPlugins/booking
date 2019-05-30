@@ -95,8 +95,13 @@ function wpbc_ajax_UPDATE_READ_UNREAD () {
     else                                        $is_new = '0';
 
     $id_of_new_bookings  = $_POST[ "booking_id" ];
-    $arrayof_bookings_id = explode('|',$id_of_new_bookings);
-    $arrayof_bookings_id = wpbc_clean_digit_or_csd( $arrayof_bookings_id );    		//FixIn: 8.4.5.15
+	//FixIn: 8.4.7.15
+	if ( 'all' == $id_of_new_bookings ) {
+		$arrayof_bookings_id = explode( '|', $id_of_new_bookings );
+	} else {
+		$arrayof_bookings_id = explode( '|', $id_of_new_bookings );
+		$arrayof_bookings_id = wpbc_clean_digit_or_csd( $arrayof_bookings_id );            //FixIn: 8.4.5.15
+	}
     $user_id             = $_POST[ "user_id" ];
     $user_id = wpbc_clean_digit_or_csd( $user_id );    //FixIn: 8.4.5.15
 

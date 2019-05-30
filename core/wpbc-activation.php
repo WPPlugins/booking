@@ -1085,6 +1085,9 @@ function wpbc_get_default_options( $option_name = '', $is_get_multiuser_general_
         $default_options['booking_is_use_simple_booking_form'] = 'Off';                                              	//FixIn: 8.1.1.12
      $mu_option4delete[]='booking_is_use_simple_booking_form';
 
+        $default_options['booking_is_use_codehighlighter_booking_form'] = 'On';                                         //FixIn: 8.4.7.18
+     $mu_option4delete[]='booking_is_use_codehighlighter_booking_form';
+
         $default_options['booking_form']        = str_replace( '\\n\\', '', wpbc_get_default_booking_form() );
         $default_options['booking_form_show']   = str_replace( '\\n\\', '', wpbc_get_default_booking_form_show() );
 
@@ -1148,6 +1151,10 @@ function wpbc_get_default_options( $option_name = '', $is_get_multiuser_general_
 	//$mu_option4delete[]='booking_ics_import_add_change_over_time';        	// No need to delete ^
 		$default_options['booking_ics_import_append_checkout_day'] = 'On';
 	//$mu_option4delete[]='booking_ics_import_append_checkout_day';   			// No need to delete ^
+		$default_options['booking_ics_force_import'] = 'Off';					//FixIn: 8.4.7.1
+	//$mu_option4delete[]='booking_ics_force_import';   						// No need to delete ^
+		$default_options['booking_ics_force_trash_before_import'] = 'Off';					//FixIn: 8.4.7.12
+	//$mu_option4delete[]='booking_ics_force_trash_before_import';   						// No need to delete ^
 
         $default_options['booking_recurrent_time'] = 'Off';
      $mu_option4delete[]='booking_recurrent_time';
@@ -1283,8 +1290,10 @@ function wpbc_get_default_options( $option_name = '', $is_get_multiuser_general_
         $default_options['booking_found_search_item'] = str_replace( '\\n\\r', "\n", wpbc_get_default_search_results_template() );           //FixIn:6.1.0.1
      $mu_option4delete[]='booking_found_search_item';                 
         $default_options['booking_cache_expiration'] = '2d';
-     $mu_option4delete[]='booking_cache_expiration';                 
-        
+     $mu_option4delete[]='booking_cache_expiration';
+        $default_options['booking_search_results_order'] = 'prioritet';													 //FixIn: 8.4.7.8
+     $mu_option4delete[]='booking_search_results_order';
+
         //    Updated during regeneration  seacrh  cache
         //$default_options['booking_cache_content']='';
        $mu_option4delete[]='booking_cache_content';  

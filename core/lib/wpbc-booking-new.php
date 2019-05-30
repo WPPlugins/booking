@@ -254,7 +254,7 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
         if ( $bktype == 0 ) 
             return false;                                                       // Error: Unknown booking resources 
     }
-    
+
     make_bk_action('check_multiuser_params_for_client_side',  $bktype );        // Activate working with specific user in WP MU
     
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -415,7 +415,7 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
     if ( isset( $params["is_send_emeils"] ) ) $is_send_emeils = $params["is_send_emeils"];
     else                                      $is_send_emeils = 1; 
     
-    
+
 	//FixIn: 8.4.2.9
     if ( ( $is_edit_booking === false )
     	|| ( true === $is_duplicate_booking )
@@ -430,13 +430,16 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
             wpbc_send_email_new_visitor( $booking_id, $bktype, $email_content ) ;
       
         }
-        
-        if ( ( isset( $params["is_show_payment_form"]) ) && ( $params["is_show_payment_form"] == 1 ) ) {
-//debuge('wpdev_new_booking',$booking_id, $bktype, $str_dates__dd_mm_yyyy, array($start_time, $end_time ) ,$formdata );
-            do_action('wpdev_new_booking',$booking_id, $bktype, $str_dates__dd_mm_yyyy, array($start_time, $end_time ) ,$formdata );
-        } else
-            do_action('wpbc_update_cost_of_new_booking',$booking_id, $bktype, $str_dates__dd_mm_yyyy, array($start_time, $end_time ) ,$formdata );
 
+	    //Check  if cost  correction field exist
+	    $fin_summ = apply_bk_filter( 'check_if_cost_exist_in_field', false, $formdata, $bktype );    //FixIn: 8.4.7.28
+	    if ( $fin_summ === false ) {
+			if ( ( isset( $params["is_show_payment_form"]) ) && ( $params["is_show_payment_form"] == 1 ) ) {
+	//debuge('wpdev_new_booking',$booking_id, $bktype, $str_dates__dd_mm_yyyy, array($start_time, $end_time ) ,$formdata );
+				do_action('wpdev_new_booking',$booking_id, $bktype, $str_dates__dd_mm_yyyy, array($start_time, $end_time ) ,$formdata );
+			} else
+				do_action('wpbc_update_cost_of_new_booking',$booking_id, $bktype, $str_dates__dd_mm_yyyy, array($start_time, $end_time ) ,$formdata );
+		}
         wpbc_integrate_MailChimp($formdata, $bktype);
 
         if ( ( $auto_approve_new_bookings_is_active == 'On') && ($is_send_emeils != 0 ) ){
@@ -450,22 +453,25 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
             wpbc_send_email_modified($booking_id, $bktype, $email_content  );
         }
         $admin_uri = ltrim( str_replace( get_site_url( null, '', 'admin' ), '', admin_url('admin.php?') ), '/' ) ;    
-        
+
+        $is_show_payment_form_after_editing = true;					// Default
+        if ( $is_edit_booking !== false ) {
+        	$is_show_payment_form_after_editing = ! false;            //FixIn: 8.4.6.0
+		}
         if ( strpos($_SERVER['HTTP_REFERER'], $admin_uri ) === false ) {
             
-            if ( ( isset( $params["is_show_payment_form"]) ) && ( $params["is_show_payment_form"] == 1 ) ) 
+            if ( ( isset( $params["is_show_payment_form"]) ) && ( $params["is_show_payment_form"] == 1 ) && ( $is_show_payment_form_after_editing ) )
                 do_action('wpdev_new_booking',$booking_id, $bktype, $str_dates__dd_mm_yyyy, array($start_time, $end_time ) ,$formdata );
             else
                 do_action('wpbc_update_cost_of_new_booking',$booking_id, $bktype, $str_dates__dd_mm_yyyy, array($start_time, $end_time ) ,$formdata );
-
         }
 
     }    
-        
+
 
     // Re-Update booking resource TYPE if its needed here
     if ( isset( $params["skip_page_checking_for_updating"] ) )  $skip_page_checking_for_updating = (bool) $params["skip_page_checking_for_updating"];
-    else                                                        $skip_page_checking_for_updating = true; 
+    else                                                        $skip_page_checking_for_updating = true;
     make_bk_action('wpdev_booking_reupdate_bk_type_to_childs', $booking_id, $bktype, $str_dates__dd_mm_yyyy,  array($start_time, $end_time ) , $formdata , $skip_page_checking_for_updating );    
 
     //if ( ( wpbc_is_new_booking_page( 'HTTP_REFERER' ) ) ||

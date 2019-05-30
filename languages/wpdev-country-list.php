@@ -676,4 +676,3 @@ $wpbc_booking_region_cities_list["Pacific"]["Tongatapu"] = "Tongatapu";
 $wpbc_booking_region_cities_list["Pacific"]["Truk"] = "Truk";
 $wpbc_booking_region_cities_list["Pacific"]["Wake"] = "Wake";
 $wpbc_booking_region_cities_list["Pacific"]["Wallis"] = "Wallis";
-?>

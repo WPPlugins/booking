@@ -5,7 +5,7 @@ Tags: booking calendar, booking system, availability calendar, events calendar, 
 Requires at least: 4.0
 Requires PHP: 5.2.4
 Tested up to: 5.2
-Stable tag: 8.4.6
+Stable tag: 8.5.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -167,36 +167,37 @@ Please see [FAQ](https://wpbookingcalendar.com/faq/).
 = Support Languages =
 
 - English
-- Dutch [100% Completed]
-- Slovenian [100% Completed]
-- Italian [99% Completed]
+- Spanish [100% Completed]
+- Dutch [99% Completed]
+- Romanian [99% Completed]
+- Slovenian [99% Completed]
 - German [99% Completed]
-- Finnish [99% Completed]
-- Danish [97% Completed]
-- Greek [97% Completed]
-- Bulgarian [97% Completed]
-- Hungarian [97% Completed]
-- Polish [97% Completed]
-- Turkish [97% Completed]
-- Swedish [96% Completed]
-- Spanish [94% Completed]
-- Russian [93% Completed]
-- Portugal [92% Completed]
-- Galician (Spanish) [92% Completed]
-- Thai [92% Completed]
-- Norwegian [89% Completed]
-- Brazilian Portuguese [89% Completed]
-- Hebrew [89% Completed]
-- Ukrainian [88% Completed]
-- Chinese [88% Completed]
-- Chinese (Taiwan) [89% Completed]
-- French [89% Completed]
-- Czech [75% Completed]
-- Slovak [75% Completed]
-- Croatian [76% Completed]
-- Catalan [75% Completed]
-- Arabic [75% Completed]
-- Belarussian [9% Completed]
+- Italian [97% Completed]
+- Finnish [97% Completed]
+- Danish [95% Completed]
+- Greek [95% Completed]
+- Bulgarian [95% Completed]
+- Hungarian [95% Completed]
+- Polish [95% Completed]
+- Turkish [95% Completed]
+- Swedish [94% Completed]
+- Chinese (Taiwan) [93% Completed]
+- Russian [91% Completed]
+- Portugal [90% Completed]
+- Galician (Spanish) [90% Completed]
+- Thai [90% Completed]
+- Norwegian [87% Completed]
+- Brazilian Portuguese [87% Completed]
+- Hebrew [87% Completed]
+- Ukrainian [87% Completed]
+- French [87% Completed]
+- Chinese [86% Completed]
+- Czech [74% Completed]
+- Slovak [74% Completed]
+- Croatian [74% Completed]
+- Catalan [73% Completed]
+- Arabic [73% Completed]
+- Belorussian [9% Completed]
 
 Please recheck the status of each translation, before using plugin.
 We open for your help in new translations or correcting existing ones. You can translate to new language or update exist one, using this [tutorial of translation](https://wpbookingcalendar.com/faq/make-translation-of-wp-plugin/)
@@ -225,6 +226,50 @@ Please see [Video Guides](https://wpbookingcalendar.com/help/).
 13. **Time Slots**. Simple configuration of **time slots** selection in booking form.
 
 == Changelog ==
+= 8.5.1 =
+- Changes in **all** versions:
+	* **Translation** Spanish translation [100% completed] by Enrique Ferrater
+	* **Improvement** On error in filling booking form fields, scroll only  to  first field with  error. ( 8.5.1.3 )
+- Changes in **Personal / Business Small / Business Medium / Business Large / MultiUser** versions:
+	* **New**. Search imported UID (from external .ics feed) or by keyword in notes (which entered by user) at Booking Listing page by entering keyword in Filter toolbar. (8.5.1.1)  *(Personal Business Small/Medium/Large, MultiUser)*
+	* **Fix**. Issue of showing Stripe payment button (integration v.3) during payment request  to  visitor.  (8.5.1.2) *(Business Small/Medium/Large, MultiUser)*
+
+= 8.5 =
+- Changes in **all** versions:
+	* **Translation** Slovenian translation [99% completed] by Klemen Gaber
+	* **Translation** Romanian translation [99% completed] by Silviu Nita
+	* **Translation** Dutch translation [99% completed] by Boris Hoekmeijer
+	* **Translation** German translation [99% completed] by Dominik Ziegler
+	* **New** Force import. Ability to import bookings without checking, if such bookings already have been imported. Activate this option at Booking > Settings > Sync > "General" page. Available in the Booking Manager 2.0.10 or newer. (2.0.10.1)(8.4.7.1)
+	* **Improvement** Booking Calendar does not require 'jquery-migrate' library, as obligatory library anymore. Its means that plugin can work with latest jQuery versions (like 3.4.1) just in strait way, without additional libraries. (8.4.7.23)
+	* **Improvement** Changed color of "Imported" label for bookings in Booking Listing page (8.4.7.2)
+	* **Improvement** Show "Do you really want to do this ?" popup, when admin try to Trash or Delete booking in Calendar Overview page (8.4.7.14)
+	* **Improvement** Show button "Find Lost Bookings" at the Booking Settings General page in Help  section,  for ability to  show all  exist  bookings, and find possible some lost bookings. (8.4.7.19)
+	* **Fix**. Issue of not working "Read All" button (issue was exist  in updates 8.4.5, 8.4.6. (8.4.7.15)
+	* **Fix**. Issue of incorrectly  showing months scroll in calendar at some iPads (8.4.7.17)
+	* **Fix**. Issue of not showing bookings for "Today" date in Booking Listing page, when bookings was made for entire date. (8.4.7.21)
+	* **Fix**. Issue of showing bookings,  that was made during "Today" date in Booking Listing page. Previously system  was show some bookings, that was made yesterday, as well. (8.4.7.22)
+	* **Fix**. Warnings in PHP 7.2 relative INI directive 'safe_mode' is deprecated since PHP 5.3 and removed since PHP 5.4 (8.4.7.24)
+- Changes in **Personal / Business Small / Business Medium / Business Large / MultiUser** versions:
+	* **New**. Highlight and code syntax for booking form configuration at Booking > Settings > Form page,  and show warnings about possible issues. (8.4.7.18)  *(Personal Business Small/Medium/Large, MultiUser)*
+	* **New**. Highlight and code syntax for search form and search results form configuration at Booking > Settings > Search page,  and show warnings about possible issues. (8.4.7.18)  *(Business Large, MultiUser)*
+	* **New**. Update of Stripe Integration via "Checkout Server" method, which use "Strong Customer Authentication" (SCA) - a new rule coming into effect on September 14, 2019 as part of PSD2 regulation in Europe, will require changes to how your European customers authenticate online payments. (8.4.7.20)
+	* **New**. Approve booking in 1 mouse click on link in email about new booking sending to Administrator. Even without requirement to login to WordPress admin panel. Its require to  use [click2approve] shortcode at Booking > Settings > Emails > New (admin) page. (8.4.7.25)
+	* **New**. Decline booking in 1 mouse click on link in email about new booking sending to Administrator. Even without requirement to login to WordPress admin panel. Its require to  use [click2decline] shortcode at Booking > Settings > Emails > New (admin) page. (8.4.7.25)
+	* **New**. Trash booking in 1 mouse click on link in email about new booking sending to Administrator. Even without requirement to login to WordPress admin panel. Its require to  use [click2trash] shortcode at Booking > Settings > Emails > New (admin) page. (8.4.7.25)
+	* **New**. Ability to define sort order of search  availability results at the Booking > Settings > Search page. (8.4.7.8) *(Business Large, MultiUser)*
+	* **New**. ** Experimental Feature**. Trash all imported bookings before new import. Move all previously imported bookings to trash  before new import bookings. Its can resolve issue of updating deleted and edited events in external sources. Activate this option at Booking > Settings > Sync > "General" page. Its work only, if you are using one source (.ics feed) for importing into specific booking resource! Work only in update of Booking Manager 2.0.10 or newer. (8.4.7.12)
+	* **Improvement**. Checking for seasonal availability in "child booking resources" during submitting booking for booking resource with specific capacity. If you have set unavailable dates in child booking resource via season filters, system will not save bookings in this child booking resource. (8.4.7.3) *(Business Large, MultiUser)*
+	* **Improvement**. Set  as unavailable the end time fields options,  depend from  selected date with booked timeslots (8.4.7.6) *(Business Small/Medium/Large, MultiUser)*
+	* **Improvement**. Added autocomplete Off to the search form fields,  to  prevent of showing tooltips in search fields. (8.4.7.7) *(Business Large, MultiUser)*
+	* **Fix**. Warning: Invalid argument supplied for foreach() in ..\multiuser.php on line 558 (8.4.7.4) *(MultiUser)*
+	* **Fix**. Showing of users in Booking > Settings > Users page in WordPress MU installation (8.4.7.5) *(MultiUser)*
+	* **Fix**. Issue with Stripe payment,  when "Subject" have too long description with  dates to book. (8.4.7.10) *(Business Small/Medium/Large, MultiUser)*
+	* **Fix**. Translation  issue of 'Completed' payment status (8.4.7.11) *(Business Small/Medium/Large, MultiUser)*
+	* **Fix**. Showing of showing dates instead of titles of booking resources in Timeline,  when  some Regular  user  was logged in and try  to  scroll timeline (8.4.7.13) *(MultiUser)*
+	* **Fix**. Showing Notice: Undefined offset: 9 in ../inc/_bl/wpbc-search-availability.php on line 689 (8.4.7.16) *(Business Large, MultiUser)*
+	* **Fix**. Issue of not updating cost by  making booking at  Booking > Add booking page, while using [cost_correction] shortcode in the booking form (8.4.7.28) *(Business Small/Medium/Large, MultiUser)*
+	* **Fix**. Issue of not showing change over days in calendar for single booking resource (capacity = 1),  where maximum  number of visitors > 1 (8.4.7.29) *(Business Large, MultiUser)*
 
 = 8.4.6 =
 - Changes in **all** versions:
@@ -541,5 +586,5 @@ Please see [Video Guides](https://wpbookingcalendar.com/help/).
 For more information, see the [full release notes](https://wpbookingcalendar.com/changelog/).
 
 == Upgrade Notice ==
-= 8.4 =
-Support WordPress 5.0 and new Gutenberg editor. Use new Booking Calendar blocks in posts and pages.
+= 8.5 =
+Improve of bookings importing. In paid versions highlighting code syntax in booking form. Stripe integration update.
