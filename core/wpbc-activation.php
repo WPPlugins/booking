@@ -1137,8 +1137,13 @@ function wpbc_get_default_options( $option_name = '', $is_get_multiuser_general_
 
 
     }
-    
-    
+
+	//FixIn: 8.5.1.1
+		$default_options['booking_ics_force_import'] = 'Off';					//FixIn: 8.4.7.1
+	//$mu_option4delete[]='booking_ics_force_import';   						// No need to delete ^
+		$default_options['booking_ics_force_trash_before_import'] = 'Off';					//FixIn: 8.4.7.12
+	//$mu_option4delete[]='booking_ics_force_trash_before_import';   						// No need to delete ^
+
     ////////////////////////////////////////////////////////////////////////////
     // BS
     ////////////////////////////////////////////////////////////////////////////
@@ -1151,10 +1156,6 @@ function wpbc_get_default_options( $option_name = '', $is_get_multiuser_general_
 	//$mu_option4delete[]='booking_ics_import_add_change_over_time';        	// No need to delete ^
 		$default_options['booking_ics_import_append_checkout_day'] = 'On';
 	//$mu_option4delete[]='booking_ics_import_append_checkout_day';   			// No need to delete ^
-		$default_options['booking_ics_force_import'] = 'Off';					//FixIn: 8.4.7.1
-	//$mu_option4delete[]='booking_ics_force_import';   						// No need to delete ^
-		$default_options['booking_ics_force_trash_before_import'] = 'Off';					//FixIn: 8.4.7.12
-	//$mu_option4delete[]='booking_ics_force_trash_before_import';   						// No need to delete ^
 
         $default_options['booking_recurrent_time'] = 'Off';
      $mu_option4delete[]='booking_recurrent_time';

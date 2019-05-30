@@ -398,8 +398,10 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
     //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// 
     // Update the Hash and Cost  of the booking 
     make_bk_action('wpbc_update_booking_hash', $booking_id, $bktype );
-    make_bk_action('wpdev_booking_post_inserted', $booking_id, $bktype, $str_dates__dd_mm_yyyy,  array($start_time, $end_time ) , $formdata );
-    
+
+    if ( $is_edit_booking === false ) {    //FixIn: 8.5.2.1	-	do not updare cost of booking, while editing this booking.
+    	make_bk_action('wpdev_booking_post_inserted', $booking_id, $bktype, $str_dates__dd_mm_yyyy,  array($start_time, $end_time ) , $formdata );
+    }
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
      
     $insert = wpbc_get_insert_sql_for_dates( $dates_in_diff_formats , $is_approved_dates, $booking_id ); 

@@ -5,7 +5,7 @@ Tags: booking calendar, booking system, availability calendar, events calendar, 
 Requires at least: 4.0
 Requires PHP: 5.2.4
 Tested up to: 5.2
-Stable tag: 8.5.1
+Stable tag: 8.5.1.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -226,6 +226,9 @@ Please see [Video Guides](https://wpbookingcalendar.com/help/).
 13. **Time Slots**. Simple configuration of **time slots** selection in booking form.
 
 == Changelog ==
+= 8.5.1.1 =
+	* **Fix**. Show options  "Force import" (ability to import bookings without checking) and "Trash all imported bookings before new import" in all  versions of plugin.
+
 = 8.5.1 =
 - Changes in **all** versions:
 	* **Translation** Spanish translation [100% completed] by Enrique Ferrater
@@ -258,7 +261,7 @@ Please see [Video Guides](https://wpbookingcalendar.com/help/).
 	* **New**. Decline booking in 1 mouse click on link in email about new booking sending to Administrator. Even without requirement to login to WordPress admin panel. Its require to  use [click2decline] shortcode at Booking > Settings > Emails > New (admin) page. (8.4.7.25)
 	* **New**. Trash booking in 1 mouse click on link in email about new booking sending to Administrator. Even without requirement to login to WordPress admin panel. Its require to  use [click2trash] shortcode at Booking > Settings > Emails > New (admin) page. (8.4.7.25)
 	* **New**. Ability to define sort order of search  availability results at the Booking > Settings > Search page. (8.4.7.8) *(Business Large, MultiUser)*
-	* **New**. ** Experimental Feature**. Trash all imported bookings before new import. Move all previously imported bookings to trash  before new import bookings. Its can resolve issue of updating deleted and edited events in external sources. Activate this option at Booking > Settings > Sync > "General" page. Its work only, if you are using one source (.ics feed) for importing into specific booking resource! Work only in update of Booking Manager 2.0.10 or newer. (8.4.7.12)
+	* **New**. **Experimental Feature**. Trash all imported bookings before new import. Move all previously imported bookings to trash  before new import bookings. Its can resolve issue of updating deleted and edited events in external sources. Activate this option at Booking > Settings > Sync > "General" page. Its work only, if you are using one source (.ics feed) for importing into specific booking resource! Work only in update of Booking Manager 2.0.10 or newer. (8.4.7.12)
 	* **Improvement**. Checking for seasonal availability in "child booking resources" during submitting booking for booking resource with specific capacity. If you have set unavailable dates in child booking resource via season filters, system will not save bookings in this child booking resource. (8.4.7.3) *(Business Large, MultiUser)*
 	* **Improvement**. Set  as unavailable the end time fields options,  depend from  selected date with booked timeslots (8.4.7.6) *(Business Small/Medium/Large, MultiUser)*
 	* **Improvement**. Added autocomplete Off to the search form fields,  to  prevent of showing tooltips in search fields. (8.4.7.7) *(Business Large, MultiUser)*
