@@ -63,7 +63,7 @@ class WPBC_Timeline {
                                     , 'booking_hash' => ( isset( $_REQUEST['booking_hash'] ) ) ? $_REQUEST['booking_hash'] : ''              //FixIn: 8.1.3.5
 
         ); 
-        
+
         $this->timeline_titles = array( 
                                     'header_column1' => __('Resources', 'booking')
                                     , 'header_column2' => __('Dates', 'booking')
@@ -392,7 +392,7 @@ class WPBC_Timeline {
 
 			// Get booking details by HASH,  and then  return Email (or other data of booking,  or false if error
 			$booking_details_email = wpbc_check_hash_get_booking_details( $attr['booking_hash'] , 'email' );
-
+//debuge($attr, $booking_details_email);
 			if ( ! empty( $booking_details_email ) ) {
 
 				// Do  not show booking resources with  no bookings
@@ -400,7 +400,9 @@ class WPBC_Timeline {
 
 				//Set keyword for showing bookings ony  relative to this email
 				$args['wh_keyword'] = $booking_details_email;															// 'jo@wpbookingcalendar.com';
-			} else {                                                //FixIn: 8.4.5.13
+			}
+			if ( ( empty( $booking_details_email ) ) && ( ! empty( $attr['booking_hash'] ) ) ) {						 //FixIn: 8.4.6.1
+				//FixIn: 8.4.5.13
 				$this->request_args['only_booked_resources'] = 1;
 				$args['wh_keyword'] = '``^`````^^````^`````````';
 			}

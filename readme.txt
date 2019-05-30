@@ -4,8 +4,8 @@ Donate link: https://wpbookingcalendar.com/buy/
 Tags: booking calendar, booking system, availability calendar, events calendar, appointments , booking form, reservation, availability, oplugins, calendar, Booking Calendar, ical
 Requires at least: 4.0
 Requires PHP: 5.2.4
-Tested up to: 5.1
-Stable tag: 8.4.5
+Tested up to: 5.2
+Stable tag: 8.4.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -226,6 +226,10 @@ Please see [Video Guides](https://wpbookingcalendar.com/help/).
 
 == Changelog ==
 
+= 8.4.6 =
+- Changes in **all** versions:
+	* **Fix**. Issue of not showing bookings in timeline during scrolling to  next  dates periods (issue was exist only in previous 8.4.5 update) (8.4.6.1)
+
 = 8.4.5 =
 - Changes in **all** versions:
 	* **Translation** Slovenian translation [100% completed] by Klemen Gaber
@@ -248,6 +252,7 @@ Please see [Video Guides](https://wpbookingcalendar.com/help/).
 	* **Fix**. Warning: Illegal string offset 'booking_hash'  (8.4.5.11) *(Personal Business Small/Medium/Large, MultiUser)*
 	* **Fix**. Issue of in booking customer listing shortcode in timeline during cancellation of booking and going back (8.4.5.13) *(Personal Business Small/Medium/Large, MultiUser)*
 	* **Fix**. Issue Uncaught TypeError: myURLParams[myParam].split is not a function at setDaySelectionsInCalendar (8.4.5.14) *(Business Large, MultiUser)*
+	* **Fix**. Issue Uncaught TypeError: inst.dates[date_index].getFullYear is not a function (8.4.5.16)*(Business Small/Medium/Large, MultiUser)*
 
 = 8.4.4 =
 - Changes in **all** versions:
