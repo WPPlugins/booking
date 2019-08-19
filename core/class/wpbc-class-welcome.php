@@ -20,7 +20,7 @@ class WPBC_Welcome {
 
     public function __construct() {
         add_action( 'admin_menu', array( $this, 'admin_menus' ) );
-        add_action( 'admin_head', array( $this, 'admin_head' ) );
+        //add_action( 'admin_head', array( $this, 'admin_head' ) );	//FixIn: 8.5.1.2
         add_action( 'admin_init', array( $this, 'welcome' ) );
 
         add_action( 'wpbc_premium_content_overview', array( $this, 'content_premium' ) );
@@ -246,24 +246,29 @@ class WPBC_Welcome {
         // What's New
         add_dashboard_page(
                 sprintf( 'Welcome to Booking Calendar' ),
-                sprintf( 'Welcome to Booking Calendar' ),
+                sprintf( 'What\'s New' ),
                 $this->minimum_capability, 'wpbc-about',
                 array( $this, 'content_whats_new' )
         );
         // Getted Started
         add_dashboard_page(
-                sprintf( 'Welcome to Booking Calendar' ),
-                sprintf( 'Welcome to Booking Calendar' ),
+                sprintf( 'Get Started - Booking Calendar' ),
+                sprintf( 'Get Started' ),
                 $this->minimum_capability, 'wpbc-getting-started',
                 array( $this, 'content_getted_started' )
         );
         // Pro
         add_dashboard_page(
-                sprintf( 'Welcome to Booking Calendar' ),
-                sprintf( 'Welcome to Booking Calendar' ),
+                sprintf( 'Get Premium - Booking Calendar' ),
+                sprintf( 'Get Premium' ),
                 $this->minimum_capability, 'wpbc-about-premium',
                 array( $this, 'content_premium' )
         );
+        //FixIn: 8.5.1.2
+ 		remove_submenu_page( 'index.php', 'wpbc-about' );
+        remove_submenu_page( 'index.php', 'wpbc-getting-started' );
+        remove_submenu_page( 'index.php', 'wpbc-about-premium' );
+
     }
 
     // Head
@@ -271,7 +276,6 @@ class WPBC_Welcome {
         remove_submenu_page( 'index.php', 'wpbc-about' );
         remove_submenu_page( 'index.php', 'wpbc-getting-started' );
         remove_submenu_page( 'index.php', 'wpbc-about-premium' );
-                
     }
 
     // Title

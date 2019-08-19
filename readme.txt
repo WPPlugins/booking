@@ -5,7 +5,7 @@ Tags: booking calendar, booking system, availability calendar, events calendar, 
 Requires at least: 4.0
 Requires PHP: 5.2.4
 Tested up to: 5.2
-Stable tag: 8.5.1.1
+Stable tag: 8.5.1.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -226,6 +226,9 @@ Please see [Video Guides](https://wpbookingcalendar.com/help/).
 13. **Time Slots**. Simple configuration of **time slots** selection in booking form.
 
 == Changelog ==
+= 8.5.1.2 =
+	* **Fix**. Issue in some WordPress installtions of showing several  times 'Welcome to Booking Calendar' menu items in dashboard.
+
 = 8.5.1.1 =
 	* **Fix**. Show options  "Force import" (ability to import bookings without checking) and "Trash all imported bookings before new import" in all  versions of plugin.
 
