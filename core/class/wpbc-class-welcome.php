@@ -268,7 +268,6 @@ class WPBC_Welcome {
  		remove_submenu_page( 'index.php', 'wpbc-about' );
         remove_submenu_page( 'index.php', 'wpbc-getting-started' );
         remove_submenu_page( 'index.php', 'wpbc-about-premium' );
-
     }
 
     // Head
@@ -286,7 +285,7 @@ class WPBC_Welcome {
         <div class="about-text"><?php
         //echo('Thank you for updating to the latest version!'); 
         // printf(  '%s is more polished, powerful and easy to use than ever before.' , ' Booking Calendar ' . $display_version ); 
-        // printf(  '%s become more powerful and flexible in configuration and easy to use than ever before.' , '<br/>Booking Calendar '); 
+        // printf(  '%s has become more powerful and flexible in configuration and easy to use than ever before.' , '<br/>Booking Calendar ');
         printf( 'Booking Calendar is ready to receive and manage bookings from your visitors!' );
         ?></div>
 
@@ -425,7 +424,7 @@ class WPBC_Welcome {
                     <td>
                         <?php  list( $display_version ) = explode( '-', WPDEV_BK_VERSION );  ?>
                         Thank you for updating to the latest version. <strong><code><?php echo $display_version; ?></code></strong>
-                        <br/>Booking Calendar become more polished, powerful and easy to use than ever before.                        
+                        <br/>Booking Calendar has become more polished, powerful and easy to use than ever before.
                     </td>
                     <td style="width:10%">
                         <a  href="<?php echo esc_url( admin_url( add_query_arg( array( 'page' => 'wpbc-getting-started' ), 'index.php' ) ) ); ?>"
@@ -441,110 +440,203 @@ class WPBC_Welcome {
             $this->maintence_section();
 
 			////////////////////////////////////////////////////////////////////////////////////////////////////////////
-			// 8.5
+			// 8.6
 			////////////////////////////////////////////////////////////////////////////////////////////////////////////
 			?>
 			<h2 style='font-size: 2.1em;'>What's New in Booking Calendar <span style="font-size: 1.1em;
-							font-weight: 600;font-family: Consolas,Monaco,monospace;padding-left: 10px;color: #5F5F5F;">8.5</span></h2><?php
+							font-weight: 600;font-family: Consolas,Monaco,monospace;padding-left: 10px;color: #5F5F5F;">8.6</span></h2><?php
 			$this->show_separator();
+			/*
+			$this->show_col_section( array(
 
-//			$this->show_col_section( array(
-//
-//					array( 'h4'   => wpbc_recheck_strong_symbols( 'Different structures of booking forms' ),
-//						   'text' => wpbc_recheck_strong_symbols( '<ul style="list-style: none;padding: 5px;margin:0;">'
-//									. '<li>' . 'Ability to define different structures of booking forms at Booking > Settings > Form page' . '</li>'
-//									. '<li style="list-style: disc inside;">' . '**Vertical** - form under calendar' . '</li>'
-//   								    . '<li style="list-style: disc inside;">' . '**Side by side** - form at right side of calendar' . '</li>'
-//   								    . '<li style="list-style: disc inside;">' . '**Centered** - form and calendar are centered' . '</li>'
-//   								    . '<li style="list-style: disc inside;">' . '**Dark** - form for dark background' . '</li>'
-//								  . '</ul>' )
-//
-//						   . '<span style="font-size:0.85em;">' .wpbc_recheck_strong_symbols( 'Available in Booking Calendar **Free** version' ) . '</span>'
-//
-//					     )
-//				//, array(  'img'  => '8.1/booking-form-structure-2.png', 'img_style'=>'margin-top:20px;width: 85%;' )
-//				)
-//			);
+					array( 'h4'   => wpbc_recheck_strong_symbols( 'Different structures of booking forms' ),
+						   'text' => wpbc_recheck_strong_symbols( '<ul style="list-style: none;padding: 5px;margin:0;">'
+									. '<li>' . 'Ability to define different structures of booking forms at Booking > Settings > Form page' . '</li>'
+									. '<li style="list-style: disc inside;">' . '**Vertical** - form under calendar' . '</li>'
+   								    . '<li style="list-style: disc inside;">' . '**Side by side** - form at right side of calendar' . '</li>'
+   								    . '<li style="list-style: disc inside;">' . '**Centered** - form and calendar are centered' . '</li>'
+   								    . '<li style="list-style: disc inside;">' . '**Dark** - form for dark background' . '</li>'
+								  . '</ul>' )
+
+						   . '<span style="font-size:0.85em;">' .wpbc_recheck_strong_symbols( 'Available in Booking Calendar **Free** version' ) . '</span>'
+
+					     )
+				//, array(  'img'  => '8.1/booking-form-structure-2.png', 'img_style'=>'margin-top:20px;width: 85%;' )
+				)
+			);
+			*/
+			/*
+			 *	This update in memory of my Father - great, very responsible and lovely person, that set right direction in my life. [ SVI 2.19.52 - 8.6.19 ]
+			 */
+			?>
+			<p style="text-align:center;"><?php echo wpbc_recheck_strong_symbols( 'New interface of **Calendar Overview** in admin panel  and **Timeline** at front-end side with new clean, flex design.'); ?></p>
+			<img src="<?php echo $this->asset_path; ?>8.6/flex-timeline-single-month-pure-2.png" style="border:none;box-shadow: 0 0px 2px #bbb;margin: 2%;width:98%;display:block;" />
+			<div class="clear"></div>
+			<?php
 
             $this->show_col_section( array(
                                 array( 'text' =>
-  '<h4>' .wpbc_recheck_strong_symbols( 'New' ) . '</h4>'
-. '<ul style="list-style: disc outside;padding: 20px;margin:0;">'
-. '<li>' . wpbc_recheck_strong_symbols( '**Highlight code syntax** for **booking form** configuration at Booking > Settings > Form page,  and show warnings about possible issues. (8.4.7.18)  *(Personal Business Small/Medium/Large, MultiUser)*' ) . '</li>'
-. '<li>' . wpbc_recheck_strong_symbols( '**Highlight code syntax** for **search form** and search results form configuration at Booking > Settings > Search page,  and show warnings about possible issues. (8.4.7.18)  *(Business Large, MultiUser)*' ) . '</li>'
-. '<li>' . wpbc_recheck_strong_symbols( 'Update of **Stripe** Integration via "**Checkout Server**" method, which use "**Strong Customer Authentication**" (SCA) - a new rule coming into effect on September 14, 2019 as part of PSD2 regulation in Europe, will require changes to how your European customers authenticate online payments. (8.4.7.20)' ) . '</li>'
-. '<li>' . wpbc_recheck_strong_symbols( '**Approve booking in 1 mouse click** on link in email about new booking sending to Administrator. Even without requirement to login to WordPress admin panel. Its require to  use **[click2approve]** shortcode at Booking > Settings > Emails > New (admin) page. (8.4.7.25)' ) . '</li>'
-. '<li>' . wpbc_recheck_strong_symbols( '**Decline booking in 1 mouse click** on link in email about new booking sending to Administrator. Even without requirement to login to WordPress admin panel. Its require to  use **[click2decline]** shortcode at Booking > Settings > Emails > New (admin) page. (8.4.7.25)' ) . '</li>'
-. '<li>' . wpbc_recheck_strong_symbols( '**Trash booking in 1 mouse click** on link in email about new booking sending to Administrator. Even without requirement to login to WordPress admin panel. Its require to  use **[click2trash]** shortcode at Booking > Settings > Emails > New (admin) page. (8.4.7.25)' ) . '</li>'
-. '<li>' . wpbc_recheck_strong_symbols( 'Ability to define sort **order of search  availability results** at the Booking > Settings > Search page. (8.4.7.8) *(Business Large, MultiUser)*' ) . '</li>'
-. '<li>' . wpbc_recheck_strong_symbols( '** Experimental Feature**. Trash all imported bookings before new import. Move all previously imported bookings to trash before new import bookings. Its can **resolve issue of updating deleted and edited events in external sources**. Activate this option at Booking > Settings > Sync > "General" page. Its work only, if you are using one source (.ics feed) for importing into specific booking resource! Work only in update of Booking Manager 2.0.10 or newer. (8.4.7.12)' ) . '</li>'
-. '<li>' . wpbc_recheck_strong_symbols( '**Force import**. Ability to import bookings without checking, if such bookings already have been imported. Activate this option at Booking > Settings > Sync > "General" page.  Available in the Booking Manager 2.0.10 or newer. (2.0.10.1)(8.4.7.1)' ) . '</li>'
-. '</ul>'
+											  '<h4>' .wpbc_recheck_strong_symbols( 'New' ) . '</h4>'
+											. '<ul style="list-style: disc outside;padding: 20px;margin:0;">'
+. '<li>' . wpbc_recheck_strong_symbols( 'Updated new interface of **Calendar Overview** in admin panel  and **Timeline** at front-end side with new clean, flex design.' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( '**Timeline & Calendar Overview** - mobile friendly look.' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( '**Timeline & Calendar Overview** - nicely showing several bookings for the same date(s) (dividing day into several rows). For example during bookings for specific times,  while showing Month Timeline view.' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( '**Timeline & Calendar Overview** - very handy hints for each day of booking, when mouse over specific booking day.' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( '**Timeline & Calendar Overview** - aggregated booking details title marked with different color for easy finding and checking how many bookings in specific date(s).' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( '**Timeline & Calendar Overview** - ability to restore old Timeline look at  Booking > Settings General page in Timeline section.' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( 'Section "Calendar Overview | Timeline" at  Booking > Settings General page (8.5.2.20)' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( 'Button "**Empty Trash**" at  Booking Listing  page in Action toolbar to completely  delete All bookings from  Trash (8.5.2.24)' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( 'Ability to **export only approved bookings into .ics feeds**. Available in Booking Manager plugin since 2.0.11 or newer update. (8.5.2.3)' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( 'Do not update cost of booking, while editing this booking. (8.5.2.1)  *(Business Small/Medium/Large, MultiUser)*' ) . '</li>'
+											. '</ul>'
 
-. '<h4>' .wpbc_recheck_strong_symbols( 'Improvement' ) . '</h4>'
-. '<ul style="list-style: disc outside;padding: 20px;margin:0;">'
-. '<li>' . wpbc_recheck_strong_symbols( '**Improvement** Changed color of "Imported" label for bookings in Booking Listing page (8.4.7.2)' ) . '</li>'
-. '<li>' . wpbc_recheck_strong_symbols( '**Improvement** Show "Do you really want to do this ?" popup, when admin try to Trash or Delete booking in Calendar Overview page (8.4.7.14)' ) . '</li>'
-. '<li>' . wpbc_recheck_strong_symbols( '**Improvement** Show button "Find Lost Bookings" at the Booking Settings General page in Help  section,  for ability to  show all  exist  bookings, and find possible some lost bookings. (8.4.7.19)' ) . '</li>'
-. '<li>' . wpbc_recheck_strong_symbols( '**Improvement** Booking Calendar does not require jquery-migrate library, as obligatory library anymore. Its means that plugin can work with latest jQuery versions (like 3.4.1) just in strait way, without additional libraries. (8.4.7.23)' ) . '</li>'
+											. '<h4>' .wpbc_recheck_strong_symbols( 'Improvement' ) . '</h4>'
+											. '<ul style="list-style: disc outside;padding: 20px;margin:0;">'
+. '<li>' . wpbc_recheck_strong_symbols( 'More clean colors for booking details at the Booking Listing page (8.5.2.5)' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( 'Added <code>[add_to_google_cal_url]</code> - shortcode in "Approved booking" email template for fast manual adding of booking to Google Calendar (8.5.2.13)' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( 'New Flex Template for search form - more nice CSS style for search form and search results (8.5.2.11)  *(Business Large, MultiUser)*' ) . '</li>'
+											. '</ul>'
 
-. '<li>' . wpbc_recheck_strong_symbols( '**Improvement**. Checking for seasonal availability in "child booking resources" during submitting booking for booking resource with specific capacity. If you have set unavailable dates in child booking resource via season filters, system will not save bookings in this child booking resource. (8.4.7.3) *(Business Large, MultiUser)*' ) . '</li>'
-. '<li>' . wpbc_recheck_strong_symbols( '**Improvement**. Set as unavailable the end time fields options,  depend from  selected date with booked timeslots (8.4.7.6) *(Business Small/Medium/Large, MultiUser)*' ) . '</li>'
-. '<li>' . wpbc_recheck_strong_symbols( '**Improvement**. Added autocomplete Off to the search form fields,  to  prevent of showing tooltips in search fields. (8.4.7.7) *(Business Large, MultiUser)*' ) . '</li>'
-. '</ul>'
 
-)
-, array( 'text' =>
- '<h4>' .wpbc_recheck_strong_symbols( 'Translation' ) . '</h4>'
-. '<ul style="list-style: disc outside;padding: 20px;margin:0;">'
+											. '<h4>' .wpbc_recheck_strong_symbols( 'Under Hub' ) . '</h4>'
+											. '<ul style="list-style: disc outside;padding: 20px;margin:0;">'
+. '<li>' . wpbc_recheck_strong_symbols( 'Useful **hook** for **Auto approve** bookings only for **specific booking resources**: <code>apply_filters( \'wpbc_get_booking_resources_arr_to_auto_approve\', $booking_resources_to_approve );</code>.<br> Add code similar  to this in your functions.php file in your theme,  or in some other php file: <br/><code>function my_wpbc_get_booking_resources_arr_to_auto_approve( $resources_to_approve ) { <br>$resources_to_approve = array( 1, 9, 12, 33 ); <br>return $resources_to_approve; } <br>add_filter( \'wpbc_get_booking_resources_arr_to_auto_approve\', \'my_wpbc_get_booking_resources_arr_to_auto_approve\' );</code>  (8.5.2.27)' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( 'Useful **hook** for Google Adwords Conversion tracking: <code>do_action( \'wpbc_track_new_booking\', $params );</code> Add code similar  to this in your functions.php file in your theme,  or in some other php file: <code>add_action( \'wpbc_track_new_booking\', \'my_booking_tracking\' ); <br>function my_booking_tracking( $params ){  <br>//*Your Google Code for Booking Conversion Page*<br>}</code>   (8.5.2.25)' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( 'Ability to define rechecking cost with PayPal tax during response of PayPal IPN. Require of adding function like this: <br/><code>function my_wpbc_paypal_ipn_tax( $paypal_tax_percent ){ return 20; } <br/>add_filter( \'wpbc_paypal_ipn_tax\', \'my_wpbc_paypal_ipn_tax\' );</code> (8.5.2.2)  *(Business Small/Medium/Large, MultiUser)*' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( 'More easy find lost bookings (in booking resource(s) that have been deleted). Now, its show only lost bookings. Use link like this: <br/><code>http://server/wp-admin/admin.php?page=wpbc&wh_booking_type=lost</code> (8.5.2.19)  *(Personal, Business Small/Medium/Large, MultiUser)*' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( 'Show only one payment system after booking process, if visitor selected payment system in booking form. Example:  of shortcode for showing selection of payment forms: <code>Select payment method: [select payment-method "All payment methods@@" "Stripe@@stripe_v3" "PayPal@@paypal" "Authorize.Net@@authorizenet" "Sage Pay@@sage" "Bank Transfer@@bank_transfer" "Pay in Cash@@pay_cash" "iPay88@@ipay88" "iDEAL@@ideal"]</code>  This solution  was suggested by "Dan Brown". Thank you. (8.5.2.28) *(Business Small/Medium/Large, MultiUser)*' ) . '</li>'
+											. '</ul>'
 
-. '<li>' . wpbc_recheck_strong_symbols( 'New Romanian translation by Silviu Nita' ) . '</li>'
-. '<li>' . wpbc_recheck_strong_symbols( 'Update of Slovenian translation by Klemen Gaber' ) . '</li>'
-. '<li>' . wpbc_recheck_strong_symbols( 'Update of Dutch translation by Boris Hoekmeijer' ) . '</li>'
-. '<li>' . wpbc_recheck_strong_symbols( 'Update of German translation by Dominik Ziegler' ) . '</li>'
-. '</ul>'
+										    . '<h4>' .wpbc_recheck_strong_symbols( 'Translation' ) . '</h4>'
+											. '<ul style="list-style: disc outside;padding: 20px;margin:0;">'
 
-. '<h4>' .wpbc_recheck_strong_symbols( 'Fixes' ) . '</h4>'
-. '<ul style="list-style: disc outside;padding: 20px;margin:0;">'
-. '<li>' . wpbc_recheck_strong_symbols( '**Fix**. Issue of not working "Read All" button (issue was exist  in updates 8.4.5, 8.4.6. (8.4.7.15)' ) . '</li>'
-. '<li>' . wpbc_recheck_strong_symbols( '**Fix**. Issue of incorrectly  showing months scroll in calendar at some iPads (8.4.7.17)' ) . '</li>'
-. '<li>' . wpbc_recheck_strong_symbols( '**Fix**. Issue of not showing bookings for "Today" date in Booking Listing page, when bookings was made for entire date. (8.4.7.21)' ) . '</li>'
-. '<li>' . wpbc_recheck_strong_symbols( '**Fix**. Issue of showing bookings,  that was made during "Today" date in Booking Listing page. Previously system  was show some bookings, that was made yesterday, as well. (8.4.7.22)' ) . '</li>'
-. '<li>' . wpbc_recheck_strong_symbols( '**Fix**. Warnings in PHP 7.2 relative INI directive safe_mode is deprecated since PHP 5.3 and removed since PHP 5.4 (8.4.7.24)' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( 'French translation [100% completed] by Philippe Nowak and Alain Pruvost' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( 'Hungarian translation [99% completed] by Vincze István' ) . '</li>'
+											. '</ul>'
 
-. '<li>' . wpbc_recheck_strong_symbols( '**Fix**. Warning: Invalid argument supplied for foreach() in ..\multiuser.php on line 558 (8.4.7.4) *(MultiUser)*' ) . '</li>'
-. '<li>' . wpbc_recheck_strong_symbols( '**Fix**. Showing of users in Booking > Settings > Users page in WordPress MU installation (8.4.7.5) *(MultiUser)*' ) . '</li>'
-. '<li>' . wpbc_recheck_strong_symbols( '**Fix**. Issue with Stripe payment,  when "Subject" have too long description with  dates to book. (8.4.7.10) *(Business Small/Medium/Large, MultiUser)*' ) . '</li>'
-. '<li>' . wpbc_recheck_strong_symbols( '**Fix**. Translation  issue of Completed payment status (8.4.7.11) *(Business Small/Medium/Large, MultiUser)*' ) . '</li>'
-. '<li>' . wpbc_recheck_strong_symbols( '**Fix**. Showing of showing dates instead of titles of booking resources in Timeline,  when  some Regular  user  was logged in and try  to  scroll timeline (8.4.7.13) *(MultiUser)*' ) . '</li>'
+											)
+											, array( 'text' =>
 
-. '<li>' . wpbc_recheck_strong_symbols( '**Fix**. Showing Notice: Undefined offset: 9 in ../inc/_bl/wpbc-search-availability.php on line 689 (8.4.7.16) *(Business Large, MultiUser)*' ) . '</li>'
-. '<li>' . wpbc_recheck_strong_symbols( '**Fix**. Issue of not updating cost by  making booking at  Booking > Add booking page, while using [cost_correction] shortcode in the booking form (8.4.7.28) *(Business Small/Medium/Large, MultiUser)*' ) . '</li>'
-. '<li>' . wpbc_recheck_strong_symbols( '**Fix**. Issue of not showing change over days in calendar for single booking resource (capacity = 1),  where maximum  number of visitors > 1 (8.4.7.29) *(Business Large, MultiUser)*' ) . '</li>'
+											  '<h4>' .wpbc_recheck_strong_symbols( 'Fixes' ) . '</h4>'
+											. '<ul style="list-style: disc outside;padding: 20px;margin:0;">'
+. '<li>' . wpbc_recheck_strong_symbols( 'Issue of blocking entire day, if in booking form was used start time and end or duration of time fields and visitor use multiple days selection mode, and all start time options for specific day was booked. In multiple day selection mode its incorrect, because user can start days selection at available day, and finish selection with end time at this partially booked day, where no available start-time. Now system block such dates only during single day selection mode. (8.5.2.4)' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( 'Disable send button,  after submit booking, for prevent of several same bookings (8.5.2.7)' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( 'Issue of not showing bookings that  start  from  \'yesterday\' date at Booking Listing  page,  when  selecting \'Current dates\' in Filter toolbar. (8.5.2.14)' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( 'Issue of not showing bookings that  start  from  \'today\' date at Booking Listing  page,  when  selecting \'Past dates\' in Filter toolbar. (8.5.2.16)' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( 'Issue of not ability to submit the booking for additional calendar(s),  if used booking form  with  several  calendars and was not selected date(s) in main calendar (8.5.2.26) *(Business Medium/Large, MultiUser)*' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( 'Issue of not showing booking resource in search availability results, if resource was booked for specific time-slot on specific date, where we search availability. (8.5.2.7) *(Business Large, MultiUser)*' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( 'Issue of showing default booking resource instead of "All booking resources" for Regular user in  MultiUser version at the Booking Listing  and Calendar Overview pages,  while was set show "All resources" at  the Booking > Settings General page. (8.5.2.8) *(MultiUser)*' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( 'Issue of prevent loading Stripe v.3 at  some systems,  where PHP version lower than PHP 5.4 (8.5.2.9) *(Business Small/Medium/Large, MultiUser)*' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( 'Issue of "not auto selecting dates" during editing/cancellation of the booking by  visitor,  and not updating cost / dates hints in some systems. Conflict with  "WPBakery Page Builder" plugin.  (8.5.2.10) *(Personal, Business Small/Medium/Large, MultiUser)*' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( 'Issue of not showing warning message about not checked checkbox, during validation required checkboxes that have several options and one option was checked. (8.5.2.12) *(Personal, Business Small/Medium/Large, MultiUser)*' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( 'Issue of not submitting booking for additional calendars (if using several  calendars and one booking form), if payment form does not show for such  bookings (8.5.2.17) *(Business Medium/Large, MultiUser)*' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( 'Issue of not showing as booked dates in calendar,  that  relative to  change-over days,  while activated "Allow unlimited bookings per same day(s)" option. (8.5.2.18) *(Business Large, MultiUser)*' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( 'Issue of incorrectly  showing additional  cost  hints for options,  that  was defined as percentage at the Booking > Resources > Advanced cost page. (8.5.2.21) *(Business Medium/Large, MultiUser)*' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( 'Do  not send emails,  if was empty email  field (its possible in situation,  when  in booking form several email  fields for several  persons), otherwise was showing error (8.5.2.22) *(Personal, Business Small/Medium/Large, MultiUser)*' ) . '</li>'
+. '<li>' . wpbc_recheck_strong_symbols( 'Start using "choozen"  library  for selection of booking resources just during page loading (because library loaded in head), instead of using after  full  page loaded. Its prevent issue of showing wide selectbox during page loading. (8.5.2.23)' ) . '</li>'
 
-. '</ul>'
-                                      )
+											. '</ul>'
+										  )
                                 )
                             );
 			$this->show_separator();
 
-//			$this->show_col_section( array(
-//
-//				    //array(  'img'  => '8.1/booking-calendar-stripe-gateway-2.png', 'img_style'=>'margin-top:20px;width: 85%;' ),
-//
-//					 array( 'h4'   => wpbc_recheck_strong_symbols( '**Stripe** payment system integration' ),
-//						   'text' => wpbc_recheck_strong_symbols( '<ul style="list-style: none;padding: 5px;margin:0;">'
-//									. '<li>' . 'Integration with **<a target="_blank" href="https://stripe.com/">Stripe</a>** payment gateway.' . '</li>'
-//									. '<li>' . 'Showing on screen (same page) payment form,  with ability to pay by cards.' . '</li>'
-//   								    . '<li>' . 'Ability to  auto approve or auto  decline booking,  after successful  or failed payment.' . '</li>'
-//								  . '</ul>' )
-//
-//						   . '<span style="font-size:0.85em;">' .wpbc_recheck_strong_symbols( 'Available in **Business Small / Business Medium / Business Large / MultiUser** versions' ) . '</span>'
-//
-//					     )
-//				)
-//			);
+			/*
+			$this->show_col_section( array(
 
+				    //array(  'img'  => '8.1/booking-calendar-stripe-gateway-2.png', 'img_style'=>'margin-top:20px;width: 85%;' ),
+
+					 array( 'h4'   => wpbc_recheck_strong_symbols( '**Stripe** payment system integration' ),
+						   'text' => wpbc_recheck_strong_symbols( '<ul style="list-style: none;padding: 5px;margin:0;">'
+									. '<li>' . 'Integration with **<a target="_blank" href="https://stripe.com/">Stripe</a>** payment gateway.' . '</li>'
+									. '<li>' . 'Showing on screen (same page) payment form,  with ability to pay by cards.' . '</li>'
+   								    . '<li>' . 'Ability to  auto approve or auto  decline booking,  after successful  or failed payment.' . '</li>'
+								  . '</ul>' )
+
+						   . '<span style="font-size:0.85em;">' .wpbc_recheck_strong_symbols( 'Available in **Business Small / Business Medium / Business Large / MultiUser** versions' ) . '</span>'
+
+					     )
+				)
+			);
+			*/
+
+			////////////////////////////////////////////////////////////////////////////////////////////////////////////
+			// 8.5
+			////////////////////////////////////////////////////////////////////////////////////////////////////////////
+            ?>
+			<div class="clear" style="margin-top:20px;"></div>
+			<a id="wpbc_show_advanced_section_link_show" class="wpbc_expand_section_link" href="javascript:void(0)"
+			   onclick="javascript:jQuery( '.version_update_8_5' ).toggle();"
+		    >+ Show changes in version update <span style="font-size: 1.35em;font-weight: 600;color: #079;font-family: Consolas,Monaco,monospace;padding-left:12px;">8.5</span></a>
+
+			<div class="version_update_8_5" style="display:none;">
+
+					<h2 style='font-size: 2.1em;'>What's New in Booking Calendar <span style="font-size: 1.1em;
+									font-weight: 600;font-family: Consolas,Monaco,monospace;padding-left: 10px;color: #5F5F5F;">8.5</span></h2><?php
+					$this->show_separator();
+
+								$this->show_col_section( array(
+													array( 'text' =>
+					  '<h4>' .wpbc_recheck_strong_symbols( 'New' ) . '</h4>'
+					. '<ul style="list-style: disc outside;padding: 20px;margin:0;">'
+					. '<li>' . wpbc_recheck_strong_symbols( '**Highlight code syntax** for **booking form** configuration at Booking > Settings > Form page,  and show warnings about possible issues. (8.4.7.18)  *(Personal Business Small/Medium/Large, MultiUser)*' ) . '</li>'
+					. '<li>' . wpbc_recheck_strong_symbols( '**Highlight code syntax** for **search form** and search results form configuration at Booking > Settings > Search page,  and show warnings about possible issues. (8.4.7.18)  *(Business Large, MultiUser)*' ) . '</li>'
+					. '<li>' . wpbc_recheck_strong_symbols( 'Update of **Stripe** Integration via "**Checkout Server**" method, which use "**Strong Customer Authentication**" (SCA) - a new rule coming into effect on September 14, 2019 as part of PSD2 regulation in Europe, will require changes to how your European customers authenticate online payments. (8.4.7.20)' ) . '</li>'
+					. '<li>' . wpbc_recheck_strong_symbols( '**Approve booking in 1 mouse click** on link in email about new booking sending to Administrator. Even without requirement to login to WordPress admin panel. Its require to  use **[click2approve]** shortcode at Booking > Settings > Emails > New (admin) page. (8.4.7.25)' ) . '</li>'
+					. '<li>' . wpbc_recheck_strong_symbols( '**Decline booking in 1 mouse click** on link in email about new booking sending to Administrator. Even without requirement to login to WordPress admin panel. Its require to  use **[click2decline]** shortcode at Booking > Settings > Emails > New (admin) page. (8.4.7.25)' ) . '</li>'
+					. '<li>' . wpbc_recheck_strong_symbols( '**Trash booking in 1 mouse click** on link in email about new booking sending to Administrator. Even without requirement to login to WordPress admin panel. Its require to  use **[click2trash]** shortcode at Booking > Settings > Emails > New (admin) page. (8.4.7.25)' ) . '</li>'
+					. '<li>' . wpbc_recheck_strong_symbols( 'Ability to define sort **order of search  availability results** at the Booking > Settings > Search page. (8.4.7.8) *(Business Large, MultiUser)*' ) . '</li>'
+					. '<li>' . wpbc_recheck_strong_symbols( '** Experimental Feature**. Trash all imported bookings before new import. Move all previously imported bookings to trash before new import bookings. Its can **resolve issue of updating deleted and edited events in external sources**. Activate this option at Booking > Settings > Sync > "General" page. Its work only, if you are using one source (.ics feed) for importing into specific booking resource! Work only in update of Booking Manager 2.0.10 or newer. (8.4.7.12)' ) . '</li>'
+					. '<li>' . wpbc_recheck_strong_symbols( '**Force import**. Ability to import bookings without checking, if such bookings already have been imported. Activate this option at Booking > Settings > Sync > "General" page.  Available in the Booking Manager 2.0.10 or newer. (2.0.10.1)(8.4.7.1)' ) . '</li>'
+					. '</ul>'
+
+					. '<h4>' .wpbc_recheck_strong_symbols( 'Improvement' ) . '</h4>'
+					. '<ul style="list-style: disc outside;padding: 20px;margin:0;">'
+					. '<li>' . wpbc_recheck_strong_symbols( '**Improvement** Changed color of "Imported" label for bookings in Booking Listing page (8.4.7.2)' ) . '</li>'
+					. '<li>' . wpbc_recheck_strong_symbols( '**Improvement** Show "Do you really want to do this ?" popup, when admin try to Trash or Delete booking in Calendar Overview page (8.4.7.14)' ) . '</li>'
+					. '<li>' . wpbc_recheck_strong_symbols( '**Improvement** Show button "Find Lost Bookings" at the Booking Settings General page in Help  section,  for ability to  show all  exist  bookings, and find possible some lost bookings. (8.4.7.19)' ) . '</li>'
+					. '<li>' . wpbc_recheck_strong_symbols( '**Improvement** Booking Calendar does not require jquery-migrate library, as obligatory library anymore. Its means that plugin can work with latest jQuery versions (like 3.4.1) just in strait way, without additional libraries. (8.4.7.23)' ) . '</li>'
+
+					. '<li>' . wpbc_recheck_strong_symbols( '**Improvement**. Checking for seasonal availability in "child booking resources" during submitting booking for booking resource with specific capacity. If you have set unavailable dates in child booking resource via season filters, system will not save bookings in this child booking resource. (8.4.7.3) *(Business Large, MultiUser)*' ) . '</li>'
+					. '<li>' . wpbc_recheck_strong_symbols( '**Improvement**. Set as unavailable the end time fields options,  depend from  selected date with booked timeslots (8.4.7.6) *(Business Small/Medium/Large, MultiUser)*' ) . '</li>'
+					. '<li>' . wpbc_recheck_strong_symbols( '**Improvement**. Added autocomplete Off to the search form fields,  to  prevent of showing tooltips in search fields. (8.4.7.7) *(Business Large, MultiUser)*' ) . '</li>'
+					. '</ul>'
+
+					)
+					, array( 'text' =>
+					 '<h4>' .wpbc_recheck_strong_symbols( 'Translation' ) . '</h4>'
+					. '<ul style="list-style: disc outside;padding: 20px;margin:0;">'
+
+					. '<li>' . wpbc_recheck_strong_symbols( 'New Romanian translation by Silviu Nita' ) . '</li>'
+					. '<li>' . wpbc_recheck_strong_symbols( 'Update of Slovenian translation by Klemen Gaber' ) . '</li>'
+					. '<li>' . wpbc_recheck_strong_symbols( 'Update of Dutch translation by Boris Hoekmeijer' ) . '</li>'
+					. '<li>' . wpbc_recheck_strong_symbols( 'Update of German translation by Dominik Ziegler' ) . '</li>'
+					. '</ul>'
+
+					. '<h4>' .wpbc_recheck_strong_symbols( 'Fixes' ) . '</h4>'
+					. '<ul style="list-style: disc outside;padding: 20px;margin:0;">'
+					. '<li>' . wpbc_recheck_strong_symbols( '**Fix**. Issue of not working "Read All" button (issue was exist  in updates 8.4.5, 8.4.6. (8.4.7.15)' ) . '</li>'
+					. '<li>' . wpbc_recheck_strong_symbols( '**Fix**. Issue of incorrectly  showing months scroll in calendar at some iPads (8.4.7.17)' ) . '</li>'
+					. '<li>' . wpbc_recheck_strong_symbols( '**Fix**. Issue of not showing bookings for "Today" date in Booking Listing page, when bookings was made for entire date. (8.4.7.21)' ) . '</li>'
+					. '<li>' . wpbc_recheck_strong_symbols( '**Fix**. Issue of showing bookings,  that was made during "Today" date in Booking Listing page. Previously system  was show some bookings, that was made yesterday, as well. (8.4.7.22)' ) . '</li>'
+					. '<li>' . wpbc_recheck_strong_symbols( '**Fix**. Warnings in PHP 7.2 relative INI directive safe_mode is deprecated since PHP 5.3 and removed since PHP 5.4 (8.4.7.24)' ) . '</li>'
+
+					. '<li>' . wpbc_recheck_strong_symbols( '**Fix**. Warning: Invalid argument supplied for foreach() in ..\multiuser.php on line 558 (8.4.7.4) *(MultiUser)*' ) . '</li>'
+					. '<li>' . wpbc_recheck_strong_symbols( '**Fix**. Showing of users in Booking > Settings > Users page in WordPress MU installation (8.4.7.5) *(MultiUser)*' ) . '</li>'
+					. '<li>' . wpbc_recheck_strong_symbols( '**Fix**. Issue with Stripe payment,  when "Subject" have too long description with  dates to book. (8.4.7.10) *(Business Small/Medium/Large, MultiUser)*' ) . '</li>'
+					. '<li>' . wpbc_recheck_strong_symbols( '**Fix**. Translation  issue of Completed payment status (8.4.7.11) *(Business Small/Medium/Large, MultiUser)*' ) . '</li>'
+					. '<li>' . wpbc_recheck_strong_symbols( '**Fix**. Showing of showing dates instead of titles of booking resources in Timeline,  when  some Regular  user  was logged in and try  to  scroll timeline (8.4.7.13) *(MultiUser)*' ) . '</li>'
+
+					. '<li>' . wpbc_recheck_strong_symbols( '**Fix**. Showing Notice: Undefined offset: 9 in ../inc/_bl/wpbc-search-availability.php on line 689 (8.4.7.16) *(Business Large, MultiUser)*' ) . '</li>'
+					. '<li>' . wpbc_recheck_strong_symbols( '**Fix**. Issue of not updating cost by  making booking at  Booking > Add booking page, while using [cost_correction] shortcode in the booking form (8.4.7.28) *(Business Small/Medium/Large, MultiUser)*' ) . '</li>'
+					. '<li>' . wpbc_recheck_strong_symbols( '**Fix**. Issue of not showing change over days in calendar for single booking resource (capacity = 1),  where maximum  number of visitors > 1 (8.4.7.29) *(Business Large, MultiUser)*' ) . '</li>'
+
+					. '</ul>'
+														  )
+													)
+												);
+					$this->show_separator();
+			?></div><?php
 
 			////////////////////////////////////////////////////////////////////////////////////////////////////////////
 			// 8.4

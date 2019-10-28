@@ -71,30 +71,72 @@ function decrese_new_counter () {
  * @param {type} booking_id
  * @returns {undefined}
  */
-function set_booking_row_approved_in_timeline(booking_id){  
+function set_booking_row_approved_in_timeline( booking_id ){
     ////Approve   Add    to   [cell_bk_id_9] class [approved]    -- TODO: Also  in the [a_bk_id_9] - chnaged "data-content" attribute
-    jQuery('.cell_bk_id_'+booking_id).addClass('approved');
-    jQuery('.timeline_info_bk_actionsbar_' + booking_id + ' .approve_bk_link').addClass('hidden_items');
-    jQuery('.timeline_info_bk_actionsbar_' + booking_id + ' .pending_bk_link').removeClass('hidden_items');
+    jQuery( '.cell_bk_id_' + booking_id ).addClass( 'approved' );
+    jQuery( '.timeline_info_bk_actionsbar_' + booking_id + ' .approve_bk_link' ).addClass( 'hidden_items' );
+    jQuery( '.timeline_info_bk_actionsbar_' + booking_id + ' .pending_bk_link' ).removeClass( 'hidden_items' );
+
+    set_booking_row_approved_in_flextimeline( booking_id );
 }
 
-function set_booking_row_pending_in_timeline(booking_id){
+function set_booking_row_pending_in_timeline( booking_id ){
     //Remove    Remove from [cell_bk_id_9] class [approved]      -- TODO: Also  in the [a_bk_id_9] - chnaged "data-content" attribute
-    jQuery('.cell_bk_id_'+booking_id).removeClass('approved');
-    jQuery('.timeline_info_bk_actionsbar_' + booking_id + ' .pending_bk_link').addClass('hidden_items');
-    jQuery('.timeline_info_bk_actionsbar_' + booking_id + ' .approve_bk_link').removeClass('hidden_items');
+    jQuery( '.cell_bk_id_' + booking_id ).removeClass( 'approved' );
+    jQuery( '.timeline_info_bk_actionsbar_' + booking_id + ' .pending_bk_link' ).addClass( 'hidden_items' );
+    jQuery( '.timeline_info_bk_actionsbar_' + booking_id + ' .approve_bk_link' ).removeClass( 'hidden_items' );
+
+    set_booking_row_pending_in_flextimeline( booking_id );
 }
 
-function set_booking_row_deleted_in_timeline(booking_id){
+function set_booking_row_deleted_in_timeline( booking_id ){
     //          Remove in [cell_bk_id_9]   classes [time_booked_in_day]
     //          Delete element: [a_bk_id_]
     // TODO: Here is possible issue, if we are have several bookings per the same date and deleted only one
 
     // make actions on the elements, which are not have CLASS: "here_several_bk_id"
     // And have CLASS a_bk_id_ OR cell_bk_id_        
-    jQuery(':not(.here_several_bk_id).a_bk_id_'+booking_id).fadeOut(1000);
-    jQuery(':not(.here_several_bk_id).cell_bk_id_'+booking_id).removeClass('time_booked_in_day');
+    jQuery( ':not(.here_several_bk_id).a_bk_id_' + booking_id ).fadeOut( 1000 );
+    jQuery( ':not(.here_several_bk_id).cell_bk_id_' + booking_id ).removeClass( 'time_booked_in_day' );
+
+    set_booking_row_deleted_in_flextimeline( booking_id );
 }
+
+//FixIn: Flex TimeLine 1.0
+
+function set_booking_row_approved_in_flextimeline( booking_id ){
+    jQuery( '.flex_tl_row_bar_show_bookings .booking_id.booking_id_' + booking_id ).removeClass( 'pending_booking' );
+    jQuery( '.flex_tl_row_bar_show_bookings .booking_id.booking_id_' + booking_id ).addClass( 'approved_booking' );
+
+    //Popover
+    jQuery( '#wpbc-booking-id-' + booking_id + ' .flex-popover-labels-bar .label-pending').addClass( 'hidden_items' );
+    jQuery( '#wpbc-booking-id-' + booking_id + ' .flex-popover-labels-bar .label-approved').removeClass( 'hidden_items' );
+    //Dates
+    jQuery( '#wpbc-booking-id-' + booking_id + ' .field-booking-date').addClass( 'approved' );
+}
+
+function set_booking_row_pending_in_flextimeline( booking_id ){
+    jQuery( '.flex_tl_row_bar_show_bookings .booking_id.booking_id_' + booking_id ).removeClass( 'approved_booking' );
+    jQuery( '.flex_tl_row_bar_show_bookings .booking_id.booking_id_' + booking_id ).addClass( 'pending_booking' );
+
+    //Popover
+    jQuery( '#wpbc-booking-id-' + booking_id + ' .flex-popover-labels-bar .label-pending').removeClass( 'hidden_items' );
+    jQuery( '#wpbc-booking-id-' + booking_id + ' .flex-popover-labels-bar .label-approved').addClass( 'hidden_items' );
+    //Dates
+    jQuery( '#wpbc-booking-id-' + booking_id + ' .field-booking-date').removeClass( 'approved' );
+}
+
+function set_booking_row_deleted_in_flextimeline( booking_id ){
+
+    jQuery( '.flex_tl_row_bar_show_bookings .booking_id.booking_id_' + booking_id ).fadeOut( 1000 );
+    jQuery( '.flex_tl_row_bar_show_booking_titles .in_cell_date_container_show_booking_titles.booking_id_' + booking_id ).fadeOut( 1000 );
+
+    //jQuery( '.flex_timeline_frame .popover' )
+    if ( jQuery.isFunction( jQuery( ".popover_click.popover_bottom" ).popover ) )       //FixIn: 7.0.1.2  - 2016-12-10
+        jQuery( '.popover_click.popover_bottom' ).popover( 'hide' );                      //Hide all opned popovers
+
+}
+
 
 
 // Set Booking listing   R O W   Approved
@@ -260,6 +302,8 @@ function set_booking_row_trash( booking_id ){
     jQuery('.timeline_info_bk_actionsbar_'+booking_id + ' .delete_bk_link').removeClass('hidden_items');
     
     jQuery('#wpbc-booking-id-'+booking_id + ' .label-trash').removeClass('hidden_items');
+
+    set_booking_row_deleted_in_flextimeline( booking_id );  //FixIn: Flex TimeLine 1.0
 }
 
 //FixIn: 6.1.1.10 
@@ -412,6 +456,45 @@ function mark_read_booking(booking_id, is_read_or_unread, user_id, wpdev_active_
     }
 
     return true;
+}
+
+
+//FixIn: 8.5.2.24
+/**
+ * Emptpy Trash
+ *
+ * @param user_id
+ * @param wpdev_active_locale
+ * @returns {boolean}
+ */
+function wpbc_empty_trash( user_id, wpdev_active_locale ) {
+
+    var ajax_type_action    = 'EMPTY_TRASH';
+
+    wpbc_admin_show_message_processing( '' );
+
+    jQuery.ajax({
+        url: wpbc_ajaxurl,
+        type:'POST',
+        success: function ( data, textStatus ){
+            if ( textStatus == 'success' ) jQuery( '#ajax_respond' ).html( data );
+        },
+        error  : function ( XMLHttpRequest, textStatus, errorThrown ){
+            console.log( 'Ajax sending Error status:' + textStatus );
+            alert( XMLHttpRequest.status + ' ' + XMLHttpRequest.statusText );
+            if ( XMLHttpRequest.status == 500 ){
+                alert( 'Please check at this page according this error:' + ' https://wpbookingcalendar.com/faq/#ajax-sending-error' );
+            }
+        },
+        // beforeSend: someFunction,
+        data:{
+            action             : ajax_type_action,                  // Action
+            user_id            : user_id,
+            wpdev_active_locale: wpdev_active_locale,
+            wpbc_nonce         : document.getElementById( 'wpbc_admin_panel_nonce' ).value
+        }
+    });
+    return false;
 }
 
 

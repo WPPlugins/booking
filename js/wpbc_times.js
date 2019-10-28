@@ -1258,7 +1258,7 @@ function wpbc_is_time_field_in_booking_form( resource_id, form_elements ){						
 			var my_start_time_options = jQuery( start_time_fields + ' option,'+start_time_fields2 + ' option');
 
 			if (   ( my_start_time_options.length > 0 )
-				&& ( ( bk_days_selection_mode == 'single' ) || ( bk_days_selection_mode == 'multiple' ) )
+				&& ( ( bk_days_selection_mode == 'single' ) /*|| ( bk_days_selection_mode == 'multiple' )*/ )	//FixIn: 8.5.2.4
 			   ){  // Only if range selections exist and we are have single days selections
 			   var removed_time_slots = is_time_slot_booked_for_this_time_array( bk_type, times_array, td_class, [ start_time_fields, start_time_fields2 ] );
 			   var some_exist_time_slots = [];

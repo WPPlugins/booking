@@ -45,7 +45,15 @@ require_once( WPBC_PLUGIN_DIR . '/core/wpbc-js.php' );                          
 require_once( WPBC_PLUGIN_DIR . '/core/admin/wpbc-toolbars.php' );              // Toolbar - BS UI Elements
 require_once( WPBC_PLUGIN_DIR . '/core/admin/wpbc-sql.php' );                   // Data Engine for Booking Listing / Calendar Overview pages
 require_once( WPBC_PLUGIN_DIR . '/core/admin/wpbc-class-listing.php' );         // CLASS. Booking Listing Table
-require_once( WPBC_PLUGIN_DIR . '/core/admin/wpbc-class-timeline.php' );        // CLASS. Timeline
+
+	////FixIn: 8.5.2.20
+	$booking_timeline_load = get_bk_option( 'booking_timeline_load' );
+	if ( 'timeline_v1' == $booking_timeline_load ){
+		require_once( WPBC_PLUGIN_DIR . '/core/admin/wpbc-class-timeline.php' );        // CLASS. Timeline
+	} else {
+		require_once( WPBC_PLUGIN_DIR . '/core/timeline/flex-timeline.php' );           // New. Flex. Timeline
+	}
+
 require_once( WPBC_PLUGIN_DIR . '/core/admin/wpbc-dashboard.php' );             // Dashboard Widget
 // Admin Pages
 require_once( WPBC_PLUGIN_DIR . '/core/admin/page-bookings.php' );              // Booking Listing              

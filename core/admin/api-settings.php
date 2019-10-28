@@ -606,7 +606,20 @@ class  WPBC_Settings_API_General extends WPBC_Settings_API {
 
         //  Divider  ///////////////////////////////////////////////////////////    
         $this->fields['hr_booking_listing_before_view_days_num'] = array( 'type' => 'hr', 'group' => 'booking_listing' );
-        
+
+
+        $this->fields['booking_timeline_load'] = array(
+                                'type'          => 'select'
+                                , 'default'     => $default_options_values['booking_view_days_num']         //'30'
+                                , 'title'       => __('Timeline type', 'booking')
+                                , 'description' => __('Select type of timeline to load' ,'booking')
+                                , 'options'     => array(
+							         'timeline_v2_flex' => __( 'Flex Timeline', 'booking' )
+						           , 'timeline_v1'      => __( 'Old Timeline', 'booking' )
+	                            )
+                                , 'group'       => 'booking_timeline'   //FixIn: 8.5.2.20
+                        );
+
         // Calendar Default View mode 
         if ( class_exists( 'wpdev_bk_personal' ) ) 
             $field_options = array(
@@ -629,7 +642,7 @@ class  WPBC_Settings_API_General extends WPBC_Settings_API {
                                 , 'title'       => __('Default calendar view mode', 'booking')
                                 , 'description' => __('Select your default calendar view mode at booking calendar overview page' ,'booking')
                                 , 'options'     => $field_options
-                                , 'group'       => 'booking_listing'
+                                , 'group'       => 'booking_timeline'   //FixIn: 8.5.2.20
                         );
         
         //Default Titles in Calendar cells
@@ -1094,9 +1107,10 @@ class  WPBC_Settings_API_General extends WPBC_Settings_API {
             $this->fields['help_translation_section_after_legend_items']['value'][] =
 	            '<div class="clear"></div><hr/><center><a class="button button" href="'
 	            . wpbc_get_bookings_url()
-	            . '&wh_booking_datenext=1&wh_booking_dateprior=1&wh_booking_date=3&wh_trash=any&wh_modification_dateprior=1&wh_modification_date=3&wh_pay_status=all&view_mode=vm_listing&wh_booking_type">'
+	              . '&wh_booking_type=lost">'
+	            //. '&wh_booking_datenext=1&wh_booking_dateprior=1&wh_booking_date=3&wh_trash=any&wh_modification_dateprior=1&wh_modification_date=3&wh_pay_status=all&view_mode=vm_listing&wh_booking_type">'
 	            . 'Find Lost Bookings'
-	            . '</a></center>';
+	            . '</a></center>';  //FixIn: 8.5.2.19
         }
         if ( 0 ) { // ! wpbc_is_this_demo() ) {
 

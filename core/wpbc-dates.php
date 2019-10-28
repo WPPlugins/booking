@@ -732,7 +732,7 @@ function wpbc_get_short_dates_formated_to_show( $bk_dates_short, $is_approved = 
         } elseif ( $dt == ',' ) {
             $short_dates_content .= '<span class="date_tire">, </span>';
         } else {
-            $short_dates_content .= '<a href="javascript:void(0)" class="field-booking-date label ';
+            $short_dates_content .= '<a href="javascript:void(0)" class="field-booking-date label flex-label ';
             if ( $is_approved )
                 $short_dates_content .= ' approved';
             $short_dates_content .= '">';

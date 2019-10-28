@@ -102,6 +102,8 @@ function wpbc_bookings_toolbar() {
 
                 if ( function_exists( 'wpbc_filter_text_keyword' ) )    wpbc_filter_text_keyword();
 
+                if ( function_exists( 'wpbc_filter_find_lost_bookings' ) )   wpbc_filter_find_lost_bookings();          //FixIn: 8.5.2.19
+
                 ?></span><?php
 
                 make_bk_action( 'wpbc_br_selection_for_listing' );
@@ -135,6 +137,8 @@ function wpbc_bookings_toolbar() {
             make_bk_action('wpbc_extend_buttons_in_action_toolbar_booking_listing' );
 
             if ( function_exists('wpbc_toolbar_action_export_print_buttons') ) wpbc_toolbar_action_export_print_buttons();
+
+            wpbc_toolbar_btn__empty_trash( $user_bk_id );                             	//   Empty Trash				//FixIn: 8.5.2.24
             
             wpbc_clear_div();
             
@@ -1053,6 +1057,42 @@ function wpbc_toolbar_btn__delete_reason( $user_bk_id ) {
 }
 
 
+//FixIn: 8.5.2.24
+/**
+ * Empty Trash
+ *
+ * @param $user_bk_id
+ */
+function  wpbc_toolbar_btn__empty_trash( $user_bk_id ) {
+
+        $params = array(
+                          'label_for' => 'actions_empty_trash'                              // "For" parameter  of button group element
+                        , 'label' => '' //__('Actions:', 'booking')                  // Label above the button group
+                        , 'style' => ''                                         // CSS Style of entire div element
+                        , 'items' => array(
+                                            array(
+                                                  'type' => 'button'
+                                                , 'title' => __('Empty Trash', 'booking') . '&nbsp;&nbsp;'    // Title of the button
+                                                , 'hint' => array( 'title' => __('Empty Trash' ,'booking') , 'position' => 'top' ) // Hint
+                                                , 'link' => 'javascript:void(0)'        // Direct link or skip  it
+												, 'action' => "if ( wpbc_are_you_sure('" . esc_js( __('Do you really want to do this ?' ,'booking') ) . "') )
+																 wpbc_empty_trash( " . $user_bk_id .
+															  		", '" . wpbc_get_booking_locale() . "' );"                // Some JavaScript to execure, for example run  the function
+
+                                                , 'class' => ''                        // button-secondary  | button-primary
+                                                , 'icon' => ''
+                                                , 'font_icon' => 'glyphicon glyphicon-remove'
+                                                , 'icon_position' => 'right'     // Position  of icon relative to Text: left | right
+                                                , 'style' => ''                 // Any CSS class here
+                                                , 'mobile_show_text' => true       // Show  or hide text,  when viewing on Mobile devices (small window size).
+                                                , 'attr' => array()
+                                            )
+                                        )
+        );
+        wpbc_bs_button_group( $params );
+}
+
+
 /** Read All   -   B u t t o n s */
 function wpbc_toolbar_btn__read_all( $user_bk_id ) {
     
@@ -1140,42 +1180,51 @@ function wpbc_toolbar_btn__timeline_view_mode() {
                         , 'style' => ''                                         // CSS Style of entire div element
                         , 'items' => array(
                                             array(                                                 
-                                                  'type' => 'button' 
-                                                , 'title' => __('Month', 'booking') . '&nbsp;&nbsp;'        // Title of the button
-                                                , 'hint' => array( 'title' => __('Show month' ,'booking') , 'position' => 'top' ) // Hint
+                                                  'type' => 'button'
+                                                , 'title' => __('Day', 'booking') . '&nbsp;&nbsp;'        						// Title of the button		//FixIn: Flex TimeLine 1.0
+                                                , 'hint' => array( 'title' => __('Show day' ,'booking') , 'position' => 'top' ) // Hint
+                                                , 'font_icon' => 'glyphicon glyphicon-stop'
+//                                                , 'title' => __('Month', 'booking') . '&nbsp;&nbsp;'        // Title of the button
+//                                                , 'hint' => array( 'title' => __('Show month' ,'booking') , 'position' => 'top' ) // Hint
                                                 , 'link' => $bk_admin_url . '&view_days_num=30'             // Direct link or skip  it
                                                 , 'action' => ""                                            // Some JavaScript to execure, for example run  the function
                                                 , 'class' => 'button-secondary btn_dn_30'                   // button-secondary  | button-primary
                                                 , 'icon' => ''
-                                                , 'font_icon' => 'glyphicon glyphicon-align-justify'
+//                                                , 'font_icon' => 'glyphicon glyphicon-align-justify'
                                                 , 'icon_position' => 'right'                                // Position  of icon relative to Text: left | right
                                                 , 'style' => ''                                             // Any CSS class here
                                                 , 'mobile_show_text' => true                                // Show  or hide text,  when viewing on Mobile devices (small window size).
                                                 , 'attr' => array()
                                             )
                                             , array(                                                 
-                                                  'type' => 'button' 
-                                                , 'title' => __('3 Months', 'booking') . '&nbsp;&nbsp;'        // Title of the button
-                                                , 'hint' => array( 'title' => __('Show 3 months' ,'booking') , 'position' => 'top' ) // Hint
+                                                  'type' => 'button'
+                                                , 'title' => __('Week', 'booking') . '&nbsp;&nbsp;'        							// Title of the button		//FixIn: Flex TimeLine 1.0
+                                                , 'hint' => array( 'title' => __('Show week' ,'booking') , 'position' => 'top' ) 	// Hint
+                                                , 'font_icon' => 'glyphicon glyphicon-th-large'
+//                                                , 'title' => __('3 Months', 'booking') . '&nbsp;&nbsp;'        // Title of the button
+//                                                , 'hint' => array( 'title' => __('Show 3 months' ,'booking') , 'position' => 'top' ) // Hint
                                                 , 'link' => $bk_admin_url . '&view_days_num=90'             // Direct link or skip  it
                                                 , 'action' => ""                                            // Some JavaScript to execure, for example run  the function
                                                 , 'class' => 'button-secondary btn_dn_90'                   // button-secondary  | button-primary
                                                 , 'icon' => ''
-                                                , 'font_icon' => 'glyphicon glyphicon-th-list'
+//                                                , 'font_icon' => 'glyphicon glyphicon-th-list'
                                                 , 'icon_position' => 'right'                                // Position  of icon relative to Text: left | right
                                                 , 'style' => ''                                             // Any CSS class here
                                                 , 'mobile_show_text' => true                                // Show  or hide text,  when viewing on Mobile devices (small window size).
                                                 , 'attr' => array()
                                             )
                                             , array(                                                 
-                                                  'type' => 'button' 
-                                                , 'title' => __('Year', 'booking') . '&nbsp;&nbsp;'        // Title of the button
-                                                , 'hint' => array( 'title' => __('Show year' ,'booking') , 'position' => 'top' ) // Hint
+                                                  'type' => 'button'
+                                                , 'title' => __('Month', 'booking') . '&nbsp;&nbsp;'        						// Title of the button
+                                                , 'hint' => array( 'title' => __('Show month' ,'booking') , 'position' => 'top' ) 	// Hint
+                                                , 'font_icon' => 'glyphicon glyphicon-th'
+//                                                , 'title' => __('Year', 'booking') . '&nbsp;&nbsp;'        // Title of the button
+//                                                , 'hint' => array( 'title' => __('Show year' ,'booking') , 'position' => 'top' ) // Hint
                                                 , 'link' => $bk_admin_url . '&view_days_num=365'             // Direct link or skip  it
                                                 , 'action' => ""                                            // Some JavaScript to execure, for example run  the function
                                                 , 'class' => 'button-secondary btn_dn_365'                  // button-secondary  | button-primary
                                                 , 'icon' => ''
-                                                , 'font_icon' => 'glyphicon glyphicon-th'
+//                                                , 'font_icon' => 'glyphicon glyphicon-th'
                                                 , 'icon_position' => 'right'                                // Position  of icon relative to Text: left | right
                                                 , 'style' => ''                                             // Any CSS class here
                                                 , 'mobile_show_text' => true                                // Show  or hide text,  when viewing on Mobile devices (small window size).

@@ -134,7 +134,7 @@ function init_datepick_cal(bk_type,  date_approved_par, my_num_month, start_day_
                     }
 
             if (is_this_admin == false) {
-                var my_test_date = new Date( wpdev_bk_today[0],(wpdev_bk_today[1]-1), wpdev_bk_today[2] ,0,0,0 );  //Get today           
+                var my_test_date = new Date( wpdev_bk_today[0],(wpdev_bk_today[1]-1), wpdev_bk_today[2] ,0,0,0 );  //Get today
                 if ( (days_between( date, my_test_date)) < block_some_dates_from_today ) 
                     return [false, 'cal4date-' + class_day +' date_user_unavailable']; 
                 
@@ -560,6 +560,14 @@ function setReservedSelectedDates( bk_type ){
                     }, 1000);
                 } else {                                        // Message
                     document.getElementById('submiting' + bk_type).innerHTML = '<div class=\"submiting_content wpdev-help-message alert alert-warning alert-success\" >' + new_booking_title + '</div>';
+
+                    //FixIn: 8.5.2.26
+                    if  ( ! jQuery('#submiting' + bk_type ).is('visible') ) {
+                        jQuery('#submiting' + bk_type ).closest( 'form.booking_form').before( jQuery('#submiting' + bk_type ) );
+                        jQuery('#submiting' + bk_type ).show();
+                        jQuery(".wpbc_submit_spinner").hide();
+                    }
+
                     makeScroll( '#submiting' + bk_type );
                     jQuery('.submiting_content').fadeOut( new_booking_title_time );
                     setTimeout( function () { location.reload( true ); }, parseInt( 1000 + new_booking_title_time ) );  //FixIn: 8.1.2.14
@@ -575,6 +583,33 @@ function setReservedSelectedDates( bk_type ){
 }
 
 
+/**
+ * Check ID of selected additional calendars
+ *
+ * @param int bk_type
+ * @returns array
+ */
+function wpbc_get_arr_of_selected_additional_calendars( bk_type ){                                                      //FixIn: 8.5.2.26
+
+    var selected_additionl_calendars = [];
+
+    // Checking according additional calendars
+    if ( document.getElementById( 'additional_calendars' + bk_type ) != null ){
+
+        var id_additional_str = document.getElementById( 'additional_calendars' + bk_type ).value;
+        var id_additional_arr = id_additional_str.split( ',' );
+
+        var is_all_additional_days_unselected = true;
+
+        for ( var ia = 0; ia < id_additional_arr.length; ia++ ){
+            if ( document.getElementById( 'date_booking' + id_additional_arr[ ia ] ).value != '' ){
+                selected_additionl_calendars.push( id_additional_arr[ ia ] );
+            }
+        }
+    }
+    return selected_additionl_calendars;
+}
+
 ////////////////////////////////////////////////////////////////////////////
 // Submit Booking Data 
 ////////////////////////////////////////////////////////////////////////////
@@ -582,42 +617,24 @@ function setReservedSelectedDates( bk_type ){
 // Check fields at form and then send request
 function mybooking_submit( submit_form , bk_type, wpdev_active_locale){
 
+//console.log( wpbc_get_arr_of_selected_additional_calendars( bk_type ) );
+
     //FixIn: 8.4.0.2
     var is_error = wpbc_check_errors_in_booking_form( bk_type );
     if ( is_error ) { return false; }
 
-    //Show message if no selected days
+    // Show message if no selected days in Calendar(s)
     if (document.getElementById('date_booking' + bk_type).value == '')  {
 
-        if ( document.getElementById('additional_calendars' + bk_type) != null ) { // Checking according additional calendars.
+        var arr_of_selected_additional_calendars = wpbc_get_arr_of_selected_additional_calendars( bk_type );            //FixIn: 8.5.2.26
 
-            var id_additional_str = document.getElementById('additional_calendars' + bk_type).value; //Loop have to be here based on , sign
-            var id_additional_arr = id_additional_str.split(',');
-            var is_all_additional_days_unselected = true;
-            for (var ia=0;ia<id_additional_arr.length;ia++) {
-                if (document.getElementById('date_booking' + id_additional_arr[ia] ).value != '' ) {
-                    is_all_additional_days_unselected = false;
-                }
-            }
-
-            if (is_all_additional_days_unselected) {
-                
-                showMessageUnderElement( '#date_booking' + bk_type, message_verif_selectdts, '');                             
-                makeScroll('#calendar_booking' + bk_type);            // Scroll to the calendar    
-                
-                //alert(message_verif_selectdts);
-                return;
-            }
-
-        } else {
-            //alert(message_verif_selectdts);
-            showMessageUnderElement( '#date_booking' + bk_type, message_verif_selectdts, '');                             
-            makeScroll('#calendar_booking' + bk_type);            // Scroll to the calendar    
+        if ( arr_of_selected_additional_calendars.length == 0 ) {
+            showMessageUnderElement( '#date_booking' + bk_type, message_verif_selectdts, '');
+            makeScroll('#calendar_booking' + bk_type);            // Scroll to the calendar
             return;
         }
     }
-    
-    
+
     var count = submit_form.elements.length;
     var formdata = '';
     var inp_value;
@@ -660,7 +677,7 @@ function mybooking_submit( submit_form , bk_type, wpdev_active_locale){
                         // We need to  check  it here, because radio have the several  otions with  same name and type and otherwsie we will save several options with  selcted and empty values.
                     if (                                                        //FixIn: 7.0.1.62
                            ( element.className.indexOf('wpdev-validates-as-required') !== -1 )
-                        && ( jQuery( element ).is( ':visible' ) )                                            //FixIn: 7.2.1.12.2 // Its prevent of saving hints,  and some other hidden element   
+                        && ( jQuery( element ).is( ':visible' ) )                                            //FixIn: 7.2.1.12.2 // Its prevent of saving hints,  and some other hidden element
                         && ( ! jQuery(':radio[name="'+element.name+'"]', submit_form).is(":checked") ) ) {
                         showErrorMessage( element , message_verif_requred_for_radio_box, false );   		//FixIn: 8.5.1.3
                         return;   
@@ -852,7 +869,8 @@ function mybooking_submit( submit_form , bk_type, wpdev_active_locale){
     var captcha = document.getElementById('wpdev_captcha_challenge_' + bk_type);
 
     //Disable Submit button
-    jQuery('#booking_form_div' + bk_type + ' input[type=button]').prop("disabled", true);
+    jQuery('#booking_form_div' + bk_type + ' input[type="button"]').prop("disabled", true);
+    jQuery('#booking_form_div' + bk_type + ' button').prop("disabled", true);   //FixIn: 8.5.2.7
     if (captcha != null)  form_submit_send( bk_type, formdata, captcha.value, document.getElementById('captcha_input' + bk_type).value ,wpdev_active_locale);
     else                  form_submit_send( bk_type, formdata, '',            '' ,                                                      wpdev_active_locale);
     return;
@@ -897,6 +915,15 @@ function form_submit_send( bk_type, formdata, captcha_chalange, user_captcha ,wp
         id_additional_str = document.getElementById('additional_calendars' + bk_type).value; //Loop have to be here based on , sign
         id_additional_arr = id_additional_str.split(',');
 
+        //FixIn: 8.5.2.26
+        if ( ! jQuery( '#booking_form_div' + bk_type ).is( ':visible' ) ) {
+            jQuery( '#booking_form_div' + bk_type ).after(
+                '<div class="wpbc_submit_spinner" style="height:20px;width:100%;text-align:center;margin:15px auto;"><img style="vertical-align:middle;box-shadow:none;width:14px;" src="'+wpdev_bk_plugin_url+'/assets/img/ajax-loader.gif"></div>'
+            );
+        }
+
+
+
         for (var ia=0;ia<id_additional_arr.length;ia++) {
             formdata_additional_arr = formdata;
             formdata_additional = '';
@@ -920,8 +947,9 @@ function form_submit_send( bk_type, formdata, captcha_chalange, user_captcha ,wp
             if ( jQuery('#gateway_payment_forms' + bk_type).length > 0 ) {         // If Payment form  for main  booking resources is showing then append payment form  for additional  calendars.
                 jQuery('#gateway_payment_forms' + bk_type).after('<div id="gateway_payment_forms'+id_additional+'"></div>');
                 jQuery('#gateway_payment_forms' + bk_type).after('<div id="ajax_respond_insert'+id_additional+'" style="display:none;"></div>');
-                send_ajax_submit( id_additional ,formdata_additional,captcha_chalange,user_captcha,is_send_emeils,my_booking_hash,my_booking_form ,wpdev_active_locale  );  // Submit
             }
+            //FixIn: 8.5.2.17
+            send_ajax_submit( id_additional ,formdata_additional,captcha_chalange,user_captcha,is_send_emeils,my_booking_hash,my_booking_form ,wpdev_active_locale  );  // Submit
 
 //            if (document.getElementById('date_booking' + id_additional).value != '' ) {
 //                setUnavailableSelectedDays(id_additional);                                              // Set selected days unavailable in this calendar
@@ -1258,7 +1286,10 @@ function wpbc_check_errors_in_booking_form( bk_type ) {
                 if ( ( 'date_booking' + bk_type ) == jQuery( el ).attr( 'name' ) ) {
 
                     // Show Warning only  if the calendar visible ( we are at step with  calendar)
-                    if (  ( jQuery( '#calendar_booking' + bk_type ).is( ':visible' )  ) && ( '' == jQuery( el ).val() )  ) {            //FixIn: 8.4.4.5
+                    if (
+                            (  ( jQuery( '#calendar_booking' + bk_type ).is( ':visible' )  ) && ( '' == jQuery( el ).val() )  )
+                         && ( wpbc_get_arr_of_selected_additional_calendars( bk_type ).length == 0 )                    //FixIn: 8.5.2.26
+                    ){            //FixIn: 8.4.4.5
 						showMessageUnderElement( '#date_booking' + bk_type, message_verif_selectdts, '' );
 						makeScroll('#calendar_booking' + bk_type);            // Scroll to the calendar    		//FixIn: 8.5.1.3
 						is_error_in_field = true;    // Error
@@ -1275,7 +1306,10 @@ function wpbc_check_errors_in_booking_form( bk_type ) {
 						// Checkboxes
 						if ( 'checkbox' == jQuery( el ).attr( 'type' ) ){
 
-							if ( !jQuery( el ).is( ':checked' ) ){
+                            if (
+                                    ( ! jQuery( el ).is( ':checked' ))
+                                 && ( ! jQuery( ':checkbox[name="' + el.name + '"]', my_form ).is( ":checked" ) )       //FixIn: 8.5.2.12
+                            ){
 								showErrorMessage( el, message_verif_requred_for_check_box, is_error_in_field );
 								is_error_in_field = true;    // Error
 							}

@@ -175,7 +175,24 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
         </span>
         <?php 
         
-        
+		?><span class="wpdevelop">
+			<?php $my_close_open_alert_id = 'bk_alert_timessettings_form_in_free'; ?>
+			<div    class="alert alert-block alert-info <?php if ( '1' == get_user_option( 'booking_win_' . $my_close_open_alert_id ) ) echo 'hide'; ?>"
+					id="<?php echo $my_close_open_alert_id; ?>"
+					style="line-height: 1.7em; color: #3a87ad; background: #d9edf7 ; text-shadow:0 1px 0 #f5f5f5;margin:0;">
+				<a  data-original-title="Don't show the message anymore"
+					class="close tooltip_left"
+					style="margin-top:0px;" rel="tooltip" data-dismiss="alert"
+					href="javascript:void(0)"
+					onclick="javascript:wpbc_verify_window_opening(<?php echo get_bk_current_user_id(); ?>, '<?php echo $my_close_open_alert_id; ?>');"
+				>&times;</a>
+				<strong class="alert-heading"><?php _e( 'Note', 'booking' ); ?>!</strong>
+					<?php printf( __( 'You can add %sTime Slots%s to booking form, by activating and configure %sTime Slots%s field in booking form (below) or by adding this field from (above) toolbar.', 'booking' ),
+						'<strong>', '</strong>',
+						'<strong>', '</strong>'
+					); ?>
+			</div>
+		</span><?php
         ////////////////////////////////////////////////////////////////////////
         // Content  ////////////////////////////////////////////////////////////
         ?>

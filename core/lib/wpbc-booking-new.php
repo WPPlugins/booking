@@ -338,7 +338,26 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
 
     
     $auto_approve_new_bookings_is_active = trim( get_bk_option( 'booking_auto_approve_new_bookings_is_active' ) );
-    $is_approved_dates = ( $auto_approve_new_bookings_is_active == 'On' ) ? '1' : '0';   
+    $is_approved_dates = ( $auto_approve_new_bookings_is_active == 'On' ) ? '1' : '0';
+
+	//FixIn: 8.5.2.27
+	// Auto approve only for specific booking resources
+	$booking_resources_to_approve = array();
+	$booking_resources_to_approve = apply_filters( 'wpbc_get_booking_resources_arr_to_auto_approve', $booking_resources_to_approve );
+	if ( in_array( $bktype, $booking_resources_to_approve ) ) {
+		$is_approved_dates = 1;
+	}
+	/**
+	 * How to use "Auto approve bookings only for specific booking resources" ?
+	 * Add code similar  to this in your functions.php file in your theme,  or in some other php file:
+	 *
+			function my_wpbc_get_booking_resources_arr_to_auto_approve( $resources_to_approve ) {
+				$resources_to_approve = array( 9, 12, 33 );		// Array  of booking resources ID,  which  you need to auto  approve
+				return $resources_to_approve;
+			}
+	 		add_filter( 'wpbc_get_booking_resources_arr_to_auto_approve', 'my_wpbc_get_booking_resources_arr_to_auto_approve' );
+	 */
+
 
 //    // Auto  approve if number of visitors < 10
 //    $booking_form_show = get_form_content ( $formdata, $bktype );
@@ -442,6 +461,41 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
 			} else
 				do_action('wpbc_update_cost_of_new_booking',$booking_id, $bktype, $str_dates__dd_mm_yyyy, array($start_time, $end_time ) ,$formdata );
 		}
+
+	    // Useful hook  for Google Adwords Conversion tracking.															//FixIn: 8.5.2.25
+	    do_action( 'wpbc_track_new_booking', array(
+												'booking_id'  => $booking_id,
+												'resource_id' => $bktype,
+												'dates'       => $str_dates__dd_mm_yyyy,
+												'times'       => array( $start_time, $end_time ),
+												'formdata'    => $formdata
+										)
+		);
+	    /**
+	     * How to  use this hook?
+		 *
+		 * Add code similar  to this in your functions.php file in your theme,  or in some other php file:
+
+									// Track  Google Adwords Conversion
+									//
+									// @param $params = array(
+									//						'booking_id'  => $booking_id,
+									//						'resource_id' => $bktype,
+									//						'dates'       => $str_dates__dd_mm_yyyy,
+									//						'times'       => array( $start_time, $end_time ),
+									//						'formdata'    => $formdata
+									//				)
+									function my_booking_tracking( $params ){
+
+										?><!-- Google Code for Booking Conversion Page -->
+										  <script type="text/javascript">
+											 // Insert bellow your Google Conversion Code
+										  </script><?php
+									}
+		 							add_action( 'wpbc_track_new_booking', 'my_booking_tracking' );
+	     */
+
+
         wpbc_integrate_MailChimp($formdata, $bktype);
 
         if ( ( $auto_approve_new_bookings_is_active == 'On') && ($is_send_emeils != 0 ) ){

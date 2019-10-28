@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 
 class wpdev_booking {
 
-    private $popover_front_end_js_is_writed; 
+    public $popover_front_end_js_is_writed;		//FixIn: Flex TimeLine 1.0		-- previos this was private and not public property
     
     // <editor-fold defaultstate="collapsed" desc="  C O N S T R U C T O R  &  P r o p e r t i e s ">
 
@@ -1061,7 +1061,15 @@ class wpdev_booking {
         
         //if ( function_exists( 'wpbc_br_cache' ) ) $br_cache = wpbc_br_cache();  // Init booking resources cache
 
-        
+	    //FixIn: 8.5.2.20
+		$booking_timeline_load = get_bk_option( 'booking_timeline_load' );
+		if ( 'timeline_v1' != $booking_timeline_load ){
+			$timeline_results = bookingflextimeline_shortcode($attr);
+			return $timeline_results;
+		}
+
+
+
         if ( ! isset( $attr['type' ] ) ) {            
             $attr['type' ] = wpbc_get_default_resource();            
         }        

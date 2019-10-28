@@ -28,7 +28,7 @@
  $wpbc_all_translations[] = __('Booking Form', 'booking'); 
  $wpbc_all_translations[] = __('Check the box, if you want to use simple booking form customization from Free plugin version at Settings - Form page.', 'booking'); 
  $wpbc_all_translations[] = __('Syntax highlighter', 'booking'); 
- $wpbc_all_translations[] = __('Check the box, if you want to use syntax highlighter during customization booking form at Settings - Form page.', 'booking'); 
+ $wpbc_all_translations[] = __('Check the box, if you want to use syntax highlighter during customization booking form.', 'booking'); 
  $wpbc_all_translations[] = __('CAPTCHA', 'booking'); 
  $wpbc_all_translations[] = __('Check the box to activate CAPTCHA inside the booking form.', 'booking'); 
  $wpbc_all_translations[] = __('Auto-fill fields', 'booking'); 
@@ -67,6 +67,10 @@
  $wpbc_all_translations[] = __('Calendar Overview', 'booking'); 
  $wpbc_all_translations[] = __('Default booking admin page', 'booking'); 
  $wpbc_all_translations[] = __('Select your default view mode of bookings at the booking listing page', 'booking'); 
+ $wpbc_all_translations[] = __('Timeline type', 'booking'); 
+ $wpbc_all_translations[] = __('Select type of timeline to load', 'booking'); 
+ $wpbc_all_translations[] = __('Flex Timeline', 'booking'); 
+ $wpbc_all_translations[] = __('Old Timeline', 'booking'); 
  $wpbc_all_translations[] = __('Day', 'booking'); 
  $wpbc_all_translations[] = __('Week', 'booking'); 
  $wpbc_all_translations[] = __('Month', 'booking'); 
@@ -235,6 +239,7 @@
  $wpbc_all_translations[] = __('Check Premium Features', 'booking'); 
  $wpbc_all_translations[] = __('Upgrade to higher versions', 'booking'); 
  $wpbc_all_translations[] = __('Form Field Configuration', 'booking'); 
+ $wpbc_all_translations[] = __('You can add %sTime Slots%s to booking form, by activating and configure %sTime Slots%s field in booking form (below) or by adding this field from (above) toolbar.', 'booking'); 
  $wpbc_all_translations[] = __('Send', 'booking'); 
  $wpbc_all_translations[] = __('Reset to default form', 'booking'); 
  $wpbc_all_translations[] = __('Do you really want to do this ?', 'booking'); 
@@ -308,6 +313,8 @@
  $wpbc_all_translations[] = __('Use check in/out time of plugin, during import .ics feeds', 'booking'); 
  $wpbc_all_translations[] = __('Append check out day', 'booking'); 
  $wpbc_all_translations[] = __('Append one check out day, during import .ics feeds, if activated using check in/out times', 'booking'); 
+ $wpbc_all_translations[] = __('Export only approved bookings', 'booking'); 
+ $wpbc_all_translations[] = __('Enable of export only approved bookings in .ics feeds', 'booking'); 
  $wpbc_all_translations[] = __('Force import', 'booking'); 
  $wpbc_all_translations[] = __('Import bookings without checking, if such bookings already have been imported.', 'booking'); 
  $wpbc_all_translations[] = __('Trash all imported bookings before new import', 'booking'); 
@@ -391,6 +398,7 @@
  $wpbc_all_translations[] = __('Calendar', 'booking'); 
  $wpbc_all_translations[] = __('Availability', 'booking'); 
  $wpbc_all_translations[] = __('Booking Admin Panel', 'booking'); 
+ $wpbc_all_translations[] = __('Timeline', 'booking'); 
  $wpbc_all_translations[] = __('Auto cancellation / approval', 'booking'); 
  $wpbc_all_translations[] = __('Plugin Menu', 'booking'); 
  $wpbc_all_translations[] = __('Uninstall', 'booking'); 
@@ -573,17 +581,16 @@
  $wpbc_all_translations[] = __('Delete selected bookings', 'booking'); 
  $wpbc_all_translations[] = __('Do you really want to delete selected booking(s) ?', 'booking'); 
  $wpbc_all_translations[] = __('Reason of cancellation', 'booking'); 
+ $wpbc_all_translations[] = __('Empty Trash', 'booking'); 
  $wpbc_all_translations[] = __('Read All', 'booking'); 
  $wpbc_all_translations[] = __('Mark as read all bookings', 'booking'); 
  $wpbc_all_translations[] = __('Read', 'booking'); 
  $wpbc_all_translations[] = __('Mark as read selected bookings', 'booking'); 
  $wpbc_all_translations[] = __('Unread', 'booking'); 
  $wpbc_all_translations[] = __('Mark as Unread selected bookings', 'booking'); 
- $wpbc_all_translations[] = __('Show month', 'booking'); 
- $wpbc_all_translations[] = __('Show 3 months', 'booking'); 
- $wpbc_all_translations[] = __('Show year', 'booking'); 
  $wpbc_all_translations[] = __('Show day', 'booking'); 
  $wpbc_all_translations[] = __('Show week', 'booking'); 
+ $wpbc_all_translations[] = __('Show month', 'booking'); 
  $wpbc_all_translations[] = __('Show 2 months', 'booking'); 
  $wpbc_all_translations[] = __('Previous 4 weeks', 'booking'); 
  $wpbc_all_translations[] = __('Previous week', 'booking'); 
@@ -621,12 +628,16 @@
  $wpbc_all_translations[] = __('Reason of cancellation here', 'booking'); 
  $wpbc_all_translations[] = __('Moved to trash', 'booking'); 
  $wpbc_all_translations[] = __('Restored', 'booking'); 
+ $wpbc_all_translations[] = __('Deleted %d bookings from trash', 'booking'); 
  $wpbc_all_translations[] = __('Saved', 'booking'); 
  $wpbc_all_translations[] = __('The code you entered is incorrect', 'booking'); 
  $wpbc_all_translations[] = __('Updating...', 'booking'); 
  $wpbc_all_translations[] = __('Updated successfully', 'booking'); 
  $wpbc_all_translations[] = __('Error!', 'booking'); 
  $wpbc_all_translations[] = __('Probably these date(s) just was booking by other visitor. Please reload this page and make booking again.', 'booking'); 
+ $wpbc_all_translations[] = __('Check the box, if you want to use syntax highlighter during customization booking form at Settings - Form page.', 'booking'); 
+ $wpbc_all_translations[] = __('Show 3 months', 'booking'); 
+ $wpbc_all_translations[] = __('Show year', 'booking'); 
  $wpbc_all_translations[] = __('Number of months', 'booking'); 
  $wpbc_all_translations[] = __('Paid OK', 'booking'); 
  $wpbc_all_translations[] = __('Email is sent to Visitor after Canceling of booking (moved to  trash).', 'booking'); 
@@ -1736,7 +1747,6 @@
  $wpbc_all_translations[] = __('Custom booking form', 'booking'); 
  $wpbc_all_translations[] = __('Unavailable dates from other booking resources', 'booking'); 
  $wpbc_all_translations[] = __('Availability Calendar', 'booking'); 
- $wpbc_all_translations[] = __('Timeline', 'booking'); 
  $wpbc_all_translations[] = __('Booking resource(s)', 'booking'); 
  $wpbc_all_translations[] = __('Show from/to', 'booking'); 
  $wpbc_all_translations[] = __('All booking resources', 'booking'); 
@@ -1789,4 +1799,16 @@
  $wpbc_all_translations[] = __('Click Copy to Clipboard.', 'booking'); 
  $wpbc_all_translations[] = __('For more information, please check  %shere%s', 'booking'); 
  $wpbc_all_translations[] = __('If you have no account on this system, please sign up for a %sdeveloper test account%s to obtain an API Login ID and Signature Key. These keys will authenticate requests to the payment gateway.', 'booking'); 
+ $wpbc_all_translations[] = __('Loading', 'booking'); 
+ $wpbc_all_translations[] = __('%s - inserting link to approve booking in 1 mouse click ', 'booking'); 
+ $wpbc_all_translations[] = __('%s - inserting link to set booking as pending in 1 mouse click ', 'booking'); 
+ $wpbc_all_translations[] = __('%s - inserting link for move booking to trash in 1 mouse click ', 'booking'); 
+ $wpbc_all_translations[] = __('Flex Search Form Template', 'booking'); 
+ $wpbc_all_translations[] = __('Flex', 'booking'); 
+ $wpbc_all_translations[] = __('Booking %s have been approved.', 'booking'); 
+ $wpbc_all_translations[] = __('Booking %s have been set as pending.', 'booking'); 
+ $wpbc_all_translations[] = __('Booking %s have been moved to trash.', 'booking'); 
+ $wpbc_all_translations[] = __('Find lost bookings', 'booking'); 
+ $wpbc_all_translations[] = __('require correct  configuration of this option: %sURL to edit bookings%s', 'booking'); 
+ $wpbc_all_translations[] = __('You may test your integration over HTTP. However, live integrations must use HTTPS.', 'booking'); 
  } 

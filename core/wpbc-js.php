@@ -146,7 +146,7 @@ function wpbc_js_load_vars( $where_to_load ) {
 
 /** Default JavaScripts Libraries */
 function wpbc_js_load_libs( $where_to_load ) {
-    
+
     // jQuery  
     wp_enqueue_script( 'jquery' );
 
@@ -202,10 +202,8 @@ function wpbc_js_load_libs( $where_to_load ) {
 		wp_enqueue_style(  'wp-color-picker' );                                 // Color Picker
         wp_enqueue_script( 'wp-color-picker' ); 
         wp_enqueue_script( 'jquery-ui-sortable' );                              // UI Sortable
-	    wp_enqueue_script( 'wp-utils' );                                        // WP Utils,  that  support wp.teplate,  based on undescore _.template system       //FixIn: TimeFreeGenerator
-//        if ( wpbc_is_bookings_page()  )
-//            wp_enqueue_script( 'jquery-ui-dialog' );                            // UI Dialog -  for payment request dialog                                     
-    }   
+	    wp_enqueue_script( 'wp-util' );                                         // WP Util,  that  support wp.template,  based on underscore _.template system      //FixIn: TimeFreeGenerator
+    }
 
 }
 

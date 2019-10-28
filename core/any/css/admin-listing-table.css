@@ -55,7 +55,7 @@
     font-weight: 600;
     text-align: right;
     
-/*    background-color: #777;
+/*  background-color: #777;
     border: 1px solid #FFF;
     border-radius: 10px 10px 10px 10px;
     box-shadow: 0 0 2px #888;
@@ -66,16 +66,13 @@
     text-shadow: 0 0 3px #333;*/
 }
 .wpbc-listing-collumn .field-id span.label {
-    border-radius: 10px;
-    -moz-border-radius: 10px;
-    -webkit-border-radius: 10px;
+    border-radius: 5px;
     background: #bbb;    
     color: #fff;
     margin: 0;
     padding: 2px 5px;
     background: #888;
     border:none;
-    line-height:2.8em;
 }
 .wpbc-listing-collumn.field-system-info {
     font-size: 9px;
@@ -105,15 +102,15 @@
 }
 /* Data Titles style - Yellow Values*/
 .wpbc-listing-collumn .fieldvalue {
-    background: #FE9;    
+    background: #FFF3C3; /*#FE9;*/                                              /* FixIn: 8.5.2.5 */
     color: #333;
     font-size: 0.9em;
     font-weight: 400;
-    margin: 0 3px 0 0;
+    margin: 0 2px 0 1px;
     padding: 2px 3px;
-    border-radius: 3px;
-    -moz-border-radius: 3px;
-    -webkit-border-radius: 3px;
+    border-radius: 2px;
+    -moz-border-radius: 2px;
+    -webkit-border-radius: 2px;
 /*    text-shadow: 0 1px 1px #EEE;*/
 }
 

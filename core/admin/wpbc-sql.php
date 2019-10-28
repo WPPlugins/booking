@@ -28,8 +28,8 @@ function wpbc_get_default_saved_view_mode_for_wpbc_page() {
         $booking_default_view_mode = get_bk_option( 'booking_listing_default_view_mode' );        
     else 
         $booking_default_view_mode = $_REQUEST['view_mode'];
-   
-    if ( ! in_array( $booking_default_view_mode, array('vm_calendar' , 'vm_listing')))
+
+	if ( ! in_array( $booking_default_view_mode, array( 'vm_calendar', 'vm_listing' ) ) )
         $booking_default_view_mode = 'vm_listing';    
     
     return $booking_default_view_mode;                                          // 'vm_calendar' / 'vm_listing' ;
@@ -129,7 +129,11 @@ function wpbc_check_request_paramters() {                                       
     $clean_params = array();  
 
     $clean_params['wh_booking_id']                  = 'digit_or_csd';
-    $clean_params['wh_booking_type']                = 'digit_or_csd';
+	if ( ( ! empty( $_REQUEST['wh_booking_type'] ) ) && ( 'lost' == $_REQUEST['wh_booking_type'] ) ) {       //FixIn: 8.5.2.19
+		$clean_params['wh_booking_type'] = 'checked_skip_it';
+	} else {
+		$clean_params['wh_booking_type'] =  'digit_or_csd';
+	}
     $clean_params['wh_approved']                    = 'digit_or_csd';       // '0' | '1' | ''
 
     $clean_params['wh_booking_date']                = 'digit_or_date';      // number | date 2016-07-20
@@ -661,7 +665,6 @@ function wpbc_get_bookings_objects( $args ){
     // Initial  variables //////////////////////////////////////////////////////
 
     $sql_boking_listing = wpbc_get_sql_for_booking_listing( $args );
-
     $sql_start_count    = $sql_boking_listing[ 'sql_start_count' ];
     $sql_start_select   = $sql_boking_listing[ 'sql_start_select' ];
     $sql                = $sql_boking_listing[ 'sql' ];
@@ -696,11 +699,11 @@ function wpbc_get_bookings_objects( $args ){
     extract( $r, EXTR_SKIP );
 
     $page_start = ( $page_num - 1 ) * $page_items_count;
-    
+
 //debuge( $sql_start_select . $sql . $sql_where . $sql_order . $sql_limit );
     
     ////////////////////////////////////////////////////////////////////////////
-    
+
     
     $bookings_res = $wpdb->get_results( $sql_start_select . $sql . $sql_where . $sql_order . $sql_limit );      // Get Bookings
     
@@ -926,7 +929,7 @@ function wpbc_get_bookings_objects( $args ){
  * @return array        - Get array with SQL for getting bookings
  */
 function wpbc_get_sql_for_booking_listing( $args ){
-    
+
     global $wpdb;
     
     $num_per_page_check = get_bk_option( 'booking_num_per_page' );
@@ -988,28 +991,38 @@ function wpbc_get_sql_for_booking_listing( $args ){
                                 " EXISTS (
                                            SELECT *
                                            FROM {$wpdb->prefix}bookingdates as dt
-                                           WHERE  bk.booking_id = dt.booking_id ";                                           
-        if ( $wh_approved !== '' ) 
-            $sql_where.=                       " AND approved = $wh_approved ";             // Approved or Pending
+                                           WHERE  bk.booking_id = dt.booking_id ";
 
-        $sql_where .= wpbc_set_sql_where_for_dates( $wh_booking_date, $wh_booking_date2 );
+        if ( 'lost' == $wh_booking_type ) {     //FixIn: 8.5.2.19
 
-        $sql_where.=                   " ) ";
+	    	$sql_where.=                  " AND bk.booking_type NOT IN ( SELECT DISTINCT booking_type_id FROM {$wpdb->prefix}bookingtypes ) ";
+	    	$sql_where.=                  " ) ";
+			$wh_booking_type = '';
 
-        $sql_where .= " {$trash_bookings} ";                                    //FixIn: 6.1.1.10         
-        
-        if ( $wh_is_new !== '' )
-            $sql_where .=       " AND  bk.is_new = " . $wh_is_new . " ";
+	    } else {
 
-        $sql_where .= apply_bk_filter( 'get_bklist_sql_keyword', '', $wh_keyword );             // P
+	        if ( $wh_approved !== '' )
+	            $sql_where.=                       " AND approved = $wh_approved ";             // Approved or Pending
 
-        $sql_where .= wpbc_set_sql_where_for_modification_date( $wh_modification_date, $wh_modification_date2 );
+	        $sql_where .= wpbc_set_sql_where_for_dates( $wh_booking_date, $wh_booking_date2 );
 
-        $sql_where .= apply_bk_filter( 'get_bklist_sql_paystatus', '', $wh_pay_status );        // BS
-        $sql_where .= apply_bk_filter( 'get_bklist_sql_cost', '', $wh_cost, $wh_cost2 );        // BS
+	        $sql_where.=                   " ) ";
 
-        $sql_where .= apply_bk_filter( 'get_bklist_sql_resources', '', $wh_booking_type, $wh_approved, $wh_booking_date, $wh_booking_date2 );   // P  || BL
-        
+	        $sql_where .= " {$trash_bookings} ";                                    //FixIn: 6.1.1.10
+
+	        if ( $wh_is_new !== '' )
+	            $sql_where .=       " AND  bk.is_new = " . $wh_is_new . " ";
+
+	        $sql_where .= apply_bk_filter( 'get_bklist_sql_keyword', '', $wh_keyword );             // P
+
+	        $sql_where .= wpbc_set_sql_where_for_modification_date( $wh_modification_date, $wh_modification_date2 );
+
+	        $sql_where .= apply_bk_filter( 'get_bklist_sql_paystatus', '', $wh_pay_status );        // BS
+	        $sql_where .= apply_bk_filter( 'get_bklist_sql_cost', '', $wh_cost, $wh_cost2 );        // BS
+
+	        $sql_where .= apply_bk_filter( 'get_bklist_sql_resources', '', $wh_booking_type, $wh_approved, $wh_booking_date, $wh_booking_date2 );   // P  || BL
+        }
+
     } else {
         
         if ( strpos( $wh_booking_id, ',' ) !== false )  $sql_where = " WHERE bk.booking_id IN (" . $wh_booking_id . ") ";
@@ -1029,7 +1042,7 @@ function wpbc_get_sql_for_booking_listing( $args ){
 
     $sql_limit = $wpdb->prepare( " LIMIT %d, %d ", $page_start, $page_items_count );
 
-    return array( 
+    $return_res = array(
                       'sql_start_count'  => $sql_start_count
                     , 'sql_start_select' => $sql_start_select
                     , 'sql'   => $sql
@@ -1037,6 +1050,9 @@ function wpbc_get_sql_for_booking_listing( $args ){
                     , 'order' => $sql_order
                     , 'limit' => $sql_limit 
                 );
+
+//debuge($return_res);
+    return $return_res;
 }
 
 
@@ -1060,7 +1076,7 @@ function wpbc_set_sql_where_for_dates( $wh_booking_date, $wh_booking_date2, $pre
 
                                                                                 // Actual
     if (  ( ( $wh_booking_date  === '' ) && ( $wh_booking_date2  === '' ) ) || ($wh_booking_date  === '0') ) {
-        $sql_where =               $and_pre."( ".$pref."booking_date >= ( CURDATE() - INTERVAL 1 DAY ) ) ".$and_suf ;
+        $sql_where =               $and_pre."( ".$pref."booking_date >= ( CURDATE() - INTERVAL '00:00:01' HOUR_SECOND ) ) ".$and_suf ;      //FixIn: 8.5.2.14
 
     } else  if ($wh_booking_date  === '1') {                                    // Today								//FixIn: 7.1.2.8
         $sql_where  =               $and_pre."( ".$pref."booking_date <= ( CURDATE() + INTERVAL '23:59:59' HOUR_SECOND ) ) ".$and_suf ;
@@ -1068,7 +1084,7 @@ function wpbc_set_sql_where_for_dates( $wh_booking_date, $wh_booking_date2, $pre
 
 
     } else if ($wh_booking_date  === '2') {                                     // Previous
-        $sql_where =               $and_pre."( ".$pref."booking_date <= ( CURDATE() + INTERVAL 1 DAY ) ) ".$and_suf ;
+        $sql_where =               $and_pre."( ".$pref."booking_date <= ( CURDATE() - INTERVAL '00:00:01' HOUR_SECOND ) ) ".$and_suf ;      //FixIn: 8.5.2.16
 
     } else if ($wh_booking_date  === '3') {                                     // All
         $sql_where =  '';

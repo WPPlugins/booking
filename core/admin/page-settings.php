@@ -104,6 +104,11 @@ class WPBC_Page_SettingsGeneral extends WPBC_Page_Structure {
                                                     , 'show_section' => 'wpbc_general_settings_booking_listing_metabox'
                                                 );
 
+        $subtabs['wpbc-settings-booking-timeline'] = array(  'type' => 'goto-link'
+                                                    , 'title' =>  __('Timeline', 'booking')
+                                                    , 'show_section' => 'wpbc_general_settings_booking_timeline_metabox'
+                                                );
+
         if ( class_exists('wpdev_bk_biz_s') ) {
             
 
@@ -221,7 +226,16 @@ class WPBC_Page_SettingsGeneral extends WPBC_Page_Structure {
                     <?php $this->settings_api()->show( 'booking_listing' ); ?>                                      
                     
                     <?php wpbc_close_meta_box_section(); ?>
-                    
+
+
+                    <?php wpbc_open_meta_box_section( 'wpbc_general_settings_booking_timeline', __('Calendar Overview', 'booking') . ' | ' . __('Timeline', 'booking') );  ?>
+
+                    <?php //FixIn: 8.5.2.20
+						$this->settings_api()->show( 'booking_timeline' );
+					?>
+
+                    <?php wpbc_close_meta_box_section(); ?>
+
 
                     <?php if ( class_exists('wpdev_bk_biz_s') ) { ?>
 

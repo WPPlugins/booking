@@ -1942,7 +1942,7 @@ function wpbc_bs_javascript_popover() {
                     //, delay: {show: 100, hide: 8}
                     , content: ''
                     , template: '<div class="popover" role="tooltip"><div class="arrow"></div><div class="popover-close"><a href="javascript:void(0)" data-dismiss="popover" aria-hidden="true">&times;</a></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
-                    , container: '.wpbc_timeline_frame'
+                    , container: '.wpbc_timeline_frame,.flex_timeline_frame'	//FixIn: Flex TimeLine 1.0
                     , html: 'true'
                 });
                 jQuery('.popover_click.popover_top').popover( {
@@ -1951,7 +1951,7 @@ function wpbc_bs_javascript_popover() {
                     //, delay: {show: 100, hide: 8}
                     , content: ''
                     , template: '<div class="popover" role="tooltip"><div class="arrow"></div><div class="popover-close"><a href="javascript:void(0)" data-dismiss="popover" aria-hidden="true">&times;</a></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
-                    , container: '.wpbc_timeline_frame'
+                    , container: '.wpbc_timeline_frame,.flex_timeline_frame'	//FixIn: Flex TimeLine 1.0
                     , html: 'true'
                 });
                 jQuery('.popover_click.popover_left').popover( {
@@ -1960,7 +1960,7 @@ function wpbc_bs_javascript_popover() {
                     //, delay: {show: 100, hide: 8}
                     , content: ''
                     , template: '<div class="popover" role="tooltip"><div class="arrow"></div><div class="popover-close"><a href="javascript:void(0)" data-dismiss="popover" aria-hidden="true">&times;</a></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
-                    , container: '.wpbc_timeline_frame'
+                    , container: '.wpbc_timeline_frame,.flex_timeline_frame'	//FixIn: Flex TimeLine 1.0
                     , html: 'true'
                 });
                 jQuery('.popover_click.popover_right').popover( {
@@ -1969,7 +1969,7 @@ function wpbc_bs_javascript_popover() {
                     //, delay: {show: 100, hide: 8}
                     , content: ''
                     , template: '<div class="popover" role="tooltip"><div class="arrow"></div><div class="popover-close"><a href="javascript:void(0)" data-dismiss="popover" aria-hidden="true">&times;</a></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
-                    , container: '.wpbc_timeline_frame'
+                    , container: '.wpbc_timeline_frame,.flex_timeline_frame'	//FixIn: Flex TimeLine 1.0
                     , html: 'true'
                 });
 
@@ -1992,7 +1992,7 @@ function wpbc_bs_javascript_popover() {
                     , delay: {show: 100, hide: 100}
                     , content: ''
                     , template: '<div class="popover" role="tooltip"><div class="arrow"></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
-                    , container: '.wpbc_timeline_frame'
+                    , container: '.wpbc_timeline_frame,.flex_timeline_frame'	//FixIn: Flex TimeLine 1.0
                     , html: 'true'
                 });
                 jQuery('.popover_hover.popover_top').popover( {
@@ -2001,7 +2001,7 @@ function wpbc_bs_javascript_popover() {
                     , delay: {show: 100, hide: 100}
                     , content: ''
                     , template: '<div class="popover" role="tooltip"><div class="arrow"></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
-                    , container: '.wpbc_timeline_frame'
+                    , container: '.wpbc_timeline_frame,.flex_timeline_frame'	//FixIn: Flex TimeLine 1.0
                     , html: 'true'
                 });
                 jQuery('.popover_hover.popover_left').popover( {
@@ -2010,7 +2010,7 @@ function wpbc_bs_javascript_popover() {
                     , delay: {show: 100, hide: 100}
                     , content: ''
                     , template: '<div class="popover" role="tooltip"><div class="arrow"></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
-                    , container: '.wpbc_timeline_frame'
+                    , container: '.wpbc_timeline_frame,.flex_timeline_frame'	//FixIn: Flex TimeLine 1.0
                     , html: 'true'
                 });
                 jQuery('.popover_hover.popover_right').popover( {
@@ -2019,7 +2019,7 @@ function wpbc_bs_javascript_popover() {
                     , delay: {show: 100, hide: 100}
                     , content: ''
                     , template: '<div class="popover" role="tooltip"><div class="arrow"></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
-                    , container: '.wpbc_timeline_frame'
+                    , container: '.wpbc_timeline_frame,.flex_timeline_frame'	//FixIn: Flex TimeLine 1.0
                     , html: 'true'
                 });
           //////////////////////////////////////////////////////////////////////
@@ -2055,7 +2055,7 @@ function wpbc_bs_javascript_popover() {
             //, delay: {show: 100, hide: 8}
             , content: ''
             , template: '<div class="popover" role="tooltip"><div class="arrow"></div><div class="popover-close"><a href="javascript:void(0)" data-dismiss="popover" aria-hidden="true">&times;</a></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
-            , container: '.wpbc_timeline_frame'
+            , container: '.wpbc_timeline_frame,.flex_timeline_frame'	//FixIn: Flex TimeLine 1.0
             , html: 'true'
           });
 //               .on('shown.bs.popover', function(e){

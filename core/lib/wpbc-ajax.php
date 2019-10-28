@@ -71,6 +71,21 @@ function wpbc_ajax_WPBC_TIMELINE_NAV() {
 }
 
 
+//FixIn: Flex TimeLine 1.0
+function wpbc_ajax_WPBC_FLEXTIMELINE_NAV() {
+
+        // if ( ! wpdev_check_nonce_in_admin_panel( $_POST['action'] ) ) return false;  //FixIn: 7.2.1.10          // This line for admin panel
+
+
+        $nonce = ( isset($_REQUEST['wpbc_nonce']) ) ? $_REQUEST['wpbc_nonce'] : '';
+        if ( ! wp_verify_nonce( $nonce, $_POST['action'] ) ) {                  // This nonce is not valid.
+            wp_die( sprintf(__('%sError!%s Request do not pass security check! Please refresh the page and try one more time.' ,'booking'),'<strong>','</strong>') );                                                         // Its prevent of showing '0' et  the end of request.
+        }
+        make_bk_action('wpbc_ajax_flex_timeline');
+        wp_die('');                                                             // Its prevent of showing '0' et  the end of request.
+}
+
+
 function wpbc_ajax_CALCULATE_THE_COST() {
     
         if ( ! wpdev_check_nonce_in_admin_panel( $_POST['action'] ) ) return false;  //FixIn: 7.2.1.10
@@ -276,6 +291,76 @@ function wpbc_ajax_TRASH_RESTORE() {
         <?php        
     }        
 }
+
+
+/**
+ * Empty Trash
+ *
+ * @return bool
+ */
+function wpbc_ajax_EMPTY_TRASH() {			//FixIn: 8.5.2.24
+
+    global $wpdb;
+
+    if ( ! wpdev_check_nonce_in_admin_panel() ) return false;  //FixIn: 7.2.1.10
+
+	$user_id = intval( $_POST['user_id'] );
+    make_bk_action('check_multiuser_params_for_client_side_by_user_id', $user_id );
+
+
+    $sql = "SELECT * FROM {$wpdb->prefix}booking as bk WHERE bk.trash = 1";
+
+	$sql = apply_bk_filter('update_where_sql_for_getting_bookings_in_multiuser', $sql ,  $user_id );					// Get booking resources of this user only: $user_id
+
+	$bookings_in_trash = $wpdb->get_results( $sql );			//Get ID of all bookings in a trash.
+
+//debuge($sql, $bookings_in_trash );
+
+    $bookings_id_in_trash_arr = array();
+
+    foreach ( $bookings_in_trash as $booking_obj ) {
+		$bookings_id_in_trash_arr[] = $booking_obj->booking_id;
+	}
+
+	if ( ! empty( $bookings_id_in_trash_arr ) ) {
+
+	    $bookings_id_in_trash_str = implode( ',', $bookings_id_in_trash_arr );
+
+				$is_send_emeils = 0;		// Set here to  1,  if need to  send emails after  Empty Trash
+				if ( ! empty( $is_send_emeils ) ) {
+					$approved_id_str = wpbc_clean_like_string_for_db( $bookings_id_in_trash_str );
+					wpbc_send_email_deleted( $approved_id_str, $is_send_emeils, __( 'Empty Trash', 'booking' ) );
+				}
+
+	    if ( false === $wpdb->query( "DELETE FROM {$wpdb->prefix}bookingdates WHERE booking_id IN ({$bookings_id_in_trash_str})" ) ) {
+		    ?>
+			<script type="text/javascript">
+				var my_message = '<?php echo html_entity_decode( esc_js( get_debuge_error( 'Error during deleting dates in DB', __FILE__, __LINE__ ) ), ENT_QUOTES ); ?>';
+				wpbc_admin_show_message( my_message, 'error', 30000 );
+			</script> <?php
+		    die();
+	    }
+
+	    if ( false === $wpdb->query( "DELETE FROM {$wpdb->prefix}booking WHERE booking_id IN ({$bookings_id_in_trash_str})" ) ) {
+		    ?>
+			<script type="text/javascript">
+				var my_message = '<?php echo html_entity_decode( esc_js( get_debuge_error( 'Error during deleting booking in  DB', __FILE__, __LINE__ ) ), ENT_QUOTES ); ?>';
+				wpbc_admin_show_message( my_message, 'error', 30000 );
+			</script> <?php
+		    die();
+	    }
+    }
+	?><script type="text/javascript">
+		<?php foreach ($bookings_id_in_trash_arr as $bk_id) { ?>
+			set_booking_row_deleted_in_timeline(<?php echo $bk_id ?>);
+			set_booking_row_deleted(<?php echo $bk_id ?>);
+		<?php } ?>
+		var my_message = '<?php echo html_entity_decode( esc_js( sprintf( __( 'Deleted %d bookings from trash', 'booking' ), count( $bookings_id_in_trash_arr ) ) ), ENT_QUOTES ); ?>';
+		wpbc_admin_show_message( my_message, 'success', 3000 );
+	 </script><?php
+
+}
+
 
 
 function wpbc_ajax_DELETE_APPROVE() {
@@ -518,6 +603,7 @@ if (  is_admin() && ( defined( 'DOING_AJAX' ) ) && ( DOING_AJAX )  ) {
 
     // Hooks list 
     $actions_list = array(   'WPBC_TIMELINE_NAV'                    => 'both'
+							,'WPBC_FLEXTIMELINE_NAV'                => 'both'		//FixIn: Flex TimeLine 1.0
                             ,'CALCULATE_THE_COST'                   => 'both'
                             ,'INSERT_INTO_TABLE'                    => 'both'
                             ,'UPDATE_READ_UNREAD'           => 'admin'
@@ -525,6 +611,7 @@ if (  is_admin() && ( defined( 'DOING_AJAX' ) ) && ( DOING_AJAX )  ) {
                             ,'DELETE_APPROVE'               => 'admin'
                             ,'DELETE_BY_VISITOR'                    => 'both'
                             ,'TRASH_RESTORE'                => 'admin'          //FixIn: 6.1.1.10
+                            ,'EMPTY_TRASH'                	=> 'admin'          //FixIn: 8.5.2.24
                             ,'SAVE_BK_COST'                 => 'admin'
                             ,'SEND_PAYMENT_REQUEST'         => 'admin'
                             ,'CHANGE_PAYMENT_STATUS'                => 'both'   // Only Admin for Ajax requests (also exist exectution  of the changing status for IPN)

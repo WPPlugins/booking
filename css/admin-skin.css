@@ -103,7 +103,7 @@
     box-shadow: 0 0 1px #ddd;
     padding: 5px 10px;
     white-space: nowrap;
-    line-height: 2.8em;
+    line-height: 2.5em;
     margin-right: 3px;
     font-size: 11px;
 	border-radius: .2em;
@@ -111,7 +111,7 @@
 /* TimeLine Popover Labels - ID */
 .wpdevelop .popover-content .wpbc-popover-content-data.wpbc-listing-collumn .field-id span.label {
 	border-radius: 0.9em;
-    line-height: 3em;
+    line-height: 2.7em;
 }
 .wpdevelop .popover-content .wpbc-popover-content-data.wpbc-listing-collumn .field-dates .field-booking-date,
 .wpdevelop .popover-content .wpbc-popover-content-data.wpbc-listing-collumn .field-dates .field-booking-date:hover,
@@ -142,11 +142,11 @@
 }
 /* "Content of booking fields data" in booking listing */
 .wpbc-listing-collumn .fieldvalue{
-	padding: 4px 5px;
-	line-height: 2.3em;
+	padding: 4px 5px 5px;				/* FixIn: 8.5.2.5 */
+	line-height: 2.5em;
 }
 /* Cehckbox for Selection */
 .wpbc_page .wpdevelop .wpbc-listing-collumn.col-sm-2 .field-checkbox input[type="checkbox"],
 .wpbc_page .wpdevelop .wpbc-listing-collumn.col-sm-3 .field-checkbox input[type="checkbox"] {
-	margin-top:7px;
+	margin-top:5px;
 }

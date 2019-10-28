@@ -81,7 +81,9 @@ class WPBC_Page_Bookings extends WPBC_Page_Structure {
         wpbc_js_for_bookings_page();                                            // JavaScript functions
         
         wpbc_welcome_panel();                                                   // Welcome Panel (links)        
-        
+
+
+
         /* Executed in \core\admin\page-bookings.php on hook wpbc_define_nav_tabs
          * 
          * Get saved filters set, (if its not set in request yet). Like "tab"  & "view_mode" and set to $_REQUEST  
@@ -91,7 +93,7 @@ class WPBC_Page_Bookings extends WPBC_Page_Structure {
         //wpbc_set_default_saved_params_to_request_for_booking_listing( 'default' );          
 
         make_bk_action( 'wpbc_check_request_param__wh_booking_type' );          // Setting $_REQUEST['wh_booking_type'] - remove empty and duplicates ID of booking resources in this list
-        
+
         make_bk_action( 'check_for_resources_of_notsuperadmin_in_booking_listing' );    // If "Regular User",  then filter resources in $_REQUEST['wh_booking_type'] to show only resources of this user
 
         

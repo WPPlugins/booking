@@ -5,7 +5,7 @@ Tags: booking calendar, booking system, availability calendar, events calendar, 
 Requires at least: 4.0
 Requires PHP: 5.2.4
 Tested up to: 5.2
-Stable tag: 8.5.1.2
+Stable tag: 8.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,13 +13,13 @@ Booking Calendar - original 1st booking plugin for WordPress. Easily receive res
 
 == Description ==
 
-####The original "**Booking Calendar**" plugin is the 1st booking system for WordPress, **downloaded over 1,000,000** times [since 2009](https://wpbookingcalendar.com/changelog/).
+####The original "**Booking Calendar**" plugin is the 1st booking system for WordPress, **downloaded over 1,300,000** times [since 2009](https://wpbookingcalendar.com/changelog/).
 
 **Booking Calendar** plugin enable awesome **booking system** for your site. Simply show availability and receive bookings for your property or service in easy to use booking system with clean and smooth interface.
 
 >[Homepage](https://wpbookingcalendar.com/ "Booking Calendar") | [Features Overview](https://wpbookingcalendar.com/overview/ "Features Overview of Booking Calendar") | [Premium Demos](https://wpbookingcalendar.com/demo/ "Live demos of PRO versions") | [HELP](https://wpbookingcalendar.com/help/ "Video Guides and Tutorials of Booking Calendar")
 
-Your website visitors can **check availability** of **property** *(like apartment, house, hotel room, etc.)* or any **service** you offer and **make a booking** in a minute. Different versions of WP Booking Calendar provide hundreds of features to complete almost any booking functionality for your business.
+Your website visitors can **check availability** of **property** *(like apartment, house, hotel room, etc.)* or any **service** you offer and **make a booking** in a minute for a **full day(s)** or specific **timeslot** (in Booking Calendar Free version). Different versions of WP Booking Calendar provide hundreds of features to complete almost any booking functionality for your business.
 
 [youtube https://www.youtube.com/embed/videoseries?list=PLabuVtqCh9dwLA5cpz1p2RrZOitLuVupR&rel=0]
 > Overview of Booking Calendar, start receive bookings in 60 seconds
@@ -27,6 +27,7 @@ Your website visitors can **check availability** of **property** *(like apartmen
 **Your Customers will be able to:**
 
 1. Select day(s) in calendar *(which is possible to customize for fitting to your site design)*
+1. *Optional*. Select available **time-slot to book** in your booking form.
 1. Fill booking form fields *(which is possible to configure - change fields labels, activate/deactivate or set as required)*
 1. Submit a booking
 
@@ -50,11 +51,11 @@ Booking Calendar is built to work out of the box. Just activate it and insert bo
 
 **Make New Bookings on Client side.**
 
+- **Timeslots bookings** in Booking Calendar Free version, as well. Ability to receive simple bookings for specific time-slots (times during selected day).
 - Make bookings in **friendly booking interface** - select the date(s) and fill booking form fields.
-- **New**. **Timeslots bookings** in Booking Calendar Free version, as well. Ability to receive simple bookings for specific timeslots (times during selected day).
 - **Prevent of double booking** for already reserved days (1 booking per 1 day) or **allow multiple (unlimited) bookings per same day** in same calendar.
-- **New** Set **pending days as available** in booking form. You can receive as many bookings as you need to and stop receiving bookings on specific date(s), when you approve some booking on specific date(s).
-- **New**. **Timeline** - Glance booking checking for a year (3 months or month), at front-end side of your website.
+- Set **pending days as available** in booking form. You can receive as many bookings as you need to and stop receiving bookings on specific date(s), when you approve some booking on specific date(s).
+- **Timeline** - Glance booking checking for a year, month or day, at front-end side of your website.
 - Booking form and calendar support fully **responsive design** that looks great on any device.
 
 **Manage your Bookings in Admin Panel.**
@@ -167,34 +168,34 @@ Please see [FAQ](https://wpbookingcalendar.com/faq/).
 = Support Languages =
 
 - English
-- Spanish [100% Completed]
-- Dutch [99% Completed]
-- Romanian [99% Completed]
-- Slovenian [99% Completed]
-- German [99% Completed]
+- French [100% Completed]
+- Hungarian [99% Completed]
+- Spanish [99% Completed]
+- Dutch [98% Completed]
+- Romanian [98% Completed]
+- Slovenian [98% Completed]
+- German [98% Completed]
 - Italian [97% Completed]
-- Finnish [97% Completed]
-- Danish [95% Completed]
-- Greek [95% Completed]
-- Bulgarian [95% Completed]
-- Hungarian [95% Completed]
-- Polish [95% Completed]
-- Turkish [95% Completed]
-- Swedish [94% Completed]
-- Chinese (Taiwan) [93% Completed]
-- Russian [91% Completed]
+- Finnish [96% Completed]
+- Danish [94% Completed]
+- Greek [94% Completed]
+- Bulgarian [94% Completed]
+- Polish [94% Completed]
+- Turkish [94% Completed]
+- Swedish [93% Completed]
+- Chinese (Taiwan) [92% Completed]
+- Russian [90% Completed]
 - Portugal [90% Completed]
-- Galician (Spanish) [90% Completed]
-- Thai [90% Completed]
+- Galician (Spanish) [89% Completed]
+- Thai [89% Completed]
 - Norwegian [87% Completed]
 - Brazilian Portuguese [87% Completed]
 - Hebrew [87% Completed]
-- Ukrainian [87% Completed]
-- French [87% Completed]
+- Ukrainian [86% Completed]
 - Chinese [86% Completed]
-- Czech [74% Completed]
-- Slovak [74% Completed]
-- Croatian [74% Completed]
+- Czech [73% Completed]
+- Slovak [73% Completed]
+- Croatian [73% Completed]
 - Catalan [73% Completed]
 - Arabic [73% Completed]
 - Belorussian [9% Completed]
@@ -226,8 +227,47 @@ Please see [Video Guides](https://wpbookingcalendar.com/help/).
 13. **Time Slots**. Simple configuration of **time slots** selection in booking form.
 
 == Changelog ==
+= 8.6 =
+- Changes in **all** versions:
+	* **New**. Updated new interface of **Calendar Overview** in admin panel  and **Timeline** at front-end side with new clean, flex design.
+	* **New**. **Timeline & Calendar Overview** - mobile friendly look.
+	* **New**. **Timeline & Calendar Overview** - nicely showing several bookings for the same date(s) (dividing day into several rows). For example during bookings for specific times,  while showing Month Timeline view.
+	* **New**. **Timeline & Calendar Overview** - very handy hints for each day of booking, when mouse over specific booking day.
+	* **New**. **Timeline & Calendar Overview** - aggregated booking details title marked with different color for easy finding and checking how many bookings in specific date(s).
+	* **New**. **Timeline & Calendar Overview** - ability to restore old Timeline look at  Booking > Settings General page in Timeline section.
+	* **New**. Settings section "Calendar Overview | Timeline" at  Booking > Settings General page (8.5.2.20)
+	* **New**. Button "Empty Trash" at  Booking Listing  page in Action toolbar to completely  delete All bookings from  Trash (8.5.2.24)
+	* **Translation**. French translation [100% completed] by Philippe Nowak and Alain Pruvost
+	* **Translation**. Hungarian translation [99% completed] by Vincze István
+	* **Improvement** More clean colors for booking details at the Booking Listing page (8.5.2.5)
+	* **Improvement** Added **[add_to_google_cal_url]** - shortcode in "Approved booking" email template for fast manual adding of booking to Google Calendar (8.5.2.13)
+	* **Fix**. Issue of blocking entire day, if in booking form was used start time and end or duration of time fields and visitor use multiple days selection mode, and all start time options for specific day was booked. In multiple day selection mode its incorrect, because user can start days selection at available day, and finish selection with end time at this partially booked day, where no available start-time. Now system block such dates only during single day selection mode. (8.5.2.4)
+	* **Fix**. Disable send button,  after submit booking, for prevent of several same bookings (8.5.2.7)
+	* **Fix**. Issue of not showing bookings that  start  from  'yesterday' date at Booking Listing  page,  when  selecting 'Current dates' in Filter toolbar. (8.5.2.14)
+	* **Fix**. Issue of not showing bookings that  start  from  'today' date at Booking Listing  page,  when  selecting 'Past dates' in Filter toolbar. (8.5.2.16)
+	* **Under Hub**. Added useful hook for Auto approve bookings only for specific booking resources: apply_filters( 'wpbc_get_booking_resources_arr_to_auto_approve', $booking_resources_to_approve );. Add code similar  to this in your functions.php file in your theme,  or in some other php file: function my_wpbc_get_booking_resources_arr_to_auto_approve( $resources_to_approve ) { $resources_to_approve = array( 1, 9, 12, 33 ); return $resources_to_approve; } add_filter( 'wpbc_get_booking_resources_arr_to_auto_approve', 'my_wpbc_get_booking_resources_arr_to_auto_approve' );  (8.5.2.27)
+	* **Under Hub**. Added useful hook for Google Adwords Conversion tracking: do_action( 'wpbc_track_new_booking', $params ); How to use this hook? Add code similar  to this in your functions.php file in your theme,  or in some other php file: add_action( 'wpbc_track_new_booking', 'my_booking_tracking' ); function my_booking_tracking( $params ){ ?><!-- Your Google Code for Booking Conversion Page --><?php }   (8.5.2.25)
+- Changes in **Personal / Business Small / Business Medium / Business Large / MultiUser** versions:
+	* **New**. Ability to **export only approved bookings into .ics feeds**. Available in Booking Manager plugin since 2.0.11 or newer update. (8.5.2.3)
+	* **New**. Do not update cost of booking, while editing this booking. (8.5.2.1)  *(Business Small/Medium/Large, MultiUser)*
+	* **Improvement** New Flex Template for search form - more nice CSS style for search form and search results (8.5.2.11)  *(Business Large, MultiUser)*
+	* **Fix**. Issue of not ability to submit the booking for additional calendar(s),  if used booking form  with  several  calendars and was not selected date(s) in main calendar (8.5.2.26) *(Business Medium/Large, MultiUser)*
+	* **Fix**. Issue of not showing booking resource in search availability results, if resource was booked for specific time-slot on specific date, where we search availability. (8.5.2.7) *(Business Large, MultiUser)*
+	* **Fix**. Issue of showing default booking resource instead of "All booking resources" for Regular user in  MultiUser version at the Booking Listing  and Calendar Overview pages,  while was set show "All resources" at  the Booking > Settings General page. (8.5.2.8) *(MultiUser)*
+	* **Fix**. Issue of prevent loading Stripe v.3 at  some systems,  where PHP version lower than PHP 5.4 (8.5.2.9) *(Business Small/Medium/Large, MultiUser)*
+	* **Fix**. Issue of "not auto selecting dates" during editing/cancellation of the booking by  visitor,  and not updating cost / dates hints in some systems. Conflict with  "WPBakery Page Builder" plugin.  (8.5.2.10) *(Personal, Business Small/Medium/Large, MultiUser)*
+	* **Fix**. Issue of not showing warning message about not checked checkbox, during validation required checkboxes that have several options and one option was checked. (8.5.2.12) *(Personal, Business Small/Medium/Large, MultiUser)*
+	* **Fix**. Issue of not submitting booking for additional calendars (if using several  calendars and one booking form), if payment form does not show for such  bookings (8.5.2.17) *(Business Medium/Large, MultiUser)*
+	* **Fix**. Issue of not showing as booked dates in calendar,  that  relative to  change-over days,  while activated "Allow unlimited bookings per same day(s)" option. (8.5.2.18) *(Business Large, MultiUser)*
+	* **Fix**. Issue of incorrectly  showing additional  cost  hints for options,  that  was defined as percentage at the Booking > Resources > Advanced cost page. (8.5.2.21) *(Business Medium/Large, MultiUser)*
+	* **Fix**. Do  not send emails,  if was empty email  field (its possible in situation,  when  in booking form several email  fields for several  persons), otherwise was showing error (8.5.2.22) *(Personal, Business Small/Medium/Large, MultiUser)*
+	* **Fix**. Start using "choozen"  library  for selection of booking resources just during page loading (because library loaded in head), instead of using after  full  page loaded. Its prevent issue of showing wide selectbox during page loading. (8.5.2.23)
+	* **Under Hub**. Ability to define rechecking cost with PayPal tax during response of PayPal IPN. Require of adding function like this: function my_wpbc_paypal_ipn_tax( $paypal_tax_percent ){ return 20; } add_filter( 'wpbc_paypal_ipn_tax', 'my_wpbc_paypal_ipn_tax' ); (8.5.2.2)  *(Business Small/Medium/Large, MultiUser)*
+	* **Under Hub**. More easy find lost bookings (in booking resource(s) that have been deleted). Now, its show only lost bookings. Use link like this: http://server/wp-admin/admin.php?page=wpbc&wh_booking_type=lost ) (8.5.2.19)  *(Personal, Business Small/Medium/Large, MultiUser)*
+	* **Under Hub**. Show only one payment system after booking process, if visitor selected payment system in booking form. Example:  of shortcode for showing selection of payment forms: Select payment method: [select payment-method "All payment methods@@" "Stripe@@stripe_v3" "PayPal@@paypal" "Authorize.Net@@authorizenet" "Sage Pay@@sage" "Bank Transfer@@bank_transfer" "Pay in Cash@@pay_cash" "iPay88@@ipay88" "iDEAL@@ideal"]  P.S. This solution  was suggested by "Dan Brown". Thank you. (8.5.2.28) *(Business Small/Medium/Large, MultiUser)*
+
 = 8.5.1.2 =
-	* **Fix**. Issue in some WordPress installtions of showing several  times 'Welcome to Booking Calendar' menu items in dashboard.
+	* **Fix**. Issue in some WordPress installations of showing several  times 'Welcome to Booking Calendar' menu items in dashboard.
 
 = 8.5.1.1 =
 	* **Fix**. Show options  "Force import" (ability to import bookings without checking) and "Trash all imported bookings before new import" in all  versions of plugin.
@@ -592,5 +632,5 @@ Please see [Video Guides](https://wpbookingcalendar.com/help/).
 For more information, see the [full release notes](https://wpbookingcalendar.com/changelog/).
 
 == Upgrade Notice ==
-= 8.5 =
-Improve of bookings importing. In paid versions highlighting code syntax in booking form. Stripe integration update.
+= 8.6 =
+New updated Timeline & Calendar Overview in clean flex design.

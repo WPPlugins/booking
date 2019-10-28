@@ -1042,12 +1042,12 @@ function wpbc__get_replace_shortcodes__email_approved( $booking_id, $bktype, $fo
     $replace[ 'visitorbookingpayurl' ]      = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[visitorbookingpayurl]', $booking_id );
     $replace[ 'bookinghash' ]               = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[bookinghash]', $booking_id );
 
-//	//FixIn: 7.1.2.5
-//	$booking_data = array( 'form_data' => $booking_form_show_array );
-//	$booking_data[ 'dates_short' ] = array( $my_dates4emeil_check_in_out[ 0 ], '-', $my_dates4emeil_check_in_out[ count( $my_dates4emeil_check_in_out ) - 1 ] );
-//	$replace[ 'add_to_google_cal_url' ]  = htmlspecialchars_decode( esc_url(
-//												wpbc_btn_add_booking_to_google_calendar( $booking_data , array( 'is_only_url' => true ), false )
-//											) );
+	//FixIn: 7.1.2.5	8.5.2.13
+	$booking_data = array( 'form_data' => $booking_form_show_array );
+	$booking_data[ 'dates_short' ] = array( $my_dates4emeil_check_in_out[ 0 ], '-', $my_dates4emeil_check_in_out[ count( $my_dates4emeil_check_in_out ) - 1 ] );
+	$replace[ 'add_to_google_cal_url' ]  = htmlspecialchars_decode( esc_url(
+												wpbc_btn_add_booking_to_google_calendar( $booking_data , array( 'is_only_url' => true ), false )
+											) );
 
     ////////////////////////////////////////////////////////////////////////////
 	// Get additional  replace paramaters to the email shortcodes

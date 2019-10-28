@@ -181,6 +181,15 @@ class WPBC_API_SettingsGeneralSync extends WPBC_Settings_API  {
 										, 'description' => ''
 										, 'group'       => 'import_advanced'
 								);
+			//FixIn: 8.5.2.3
+			$this->fields['booking_is_ics_export_only_approved'] = array(
+										  'type'        => 'checkbox'
+										, 'default'     => 'Off'
+										, 'title'       => __('Export only approved bookings', 'booking')
+										, 'label'       => __('Enable of export only approved bookings in .ics feeds' ,'booking')
+										, 'description' => ''
+										, 'group'       => 'import_advanced'
+								);
         }
 
         //FixIn: 8.5.1.1

@@ -52,7 +52,7 @@ class WPBC_Page_CalendarOverview extends WPBC_Page_Structure {
                             , 'font_icon' => 'glyphon glyphicon-calendar'             // CSS definition  of forn Icon
                             , 'default' => false                                 // Is this tab activated by default or not: true || false. 
                             , 'disabled' => false                               // Is this tab disbaled: true || false. 
-                            , 'hided'   => true                                 // Is this tab hided: true || false. 
+                            , 'hided'   => true                                 // Is this tab hided: true || false.
                             , 'subtabs' => array()
             
         );
@@ -102,12 +102,26 @@ class WPBC_Page_CalendarOverview extends WPBC_Page_Structure {
         ?><div class="clear" style="height:40px;"></div><?php
 
             // Show    T i m e L i n e   ///////////////////////////////////////
-        
-            $this->timeline = new WPBC_Timeline();
-            
-            $this->timeline->admin_init();                                      // Define all REQUEST parameters and get bookings
-            
-            $this->timeline->show_timeline();
+
+	    	//FixIn: 8.5.2.20
+			$booking_timeline_load = get_bk_option( 'booking_timeline_load' );
+
+	    	if ( 'timeline_v1' == $booking_timeline_load ){
+
+				$this->timeline = new WPBC_Timeline();
+
+				$this->timeline->admin_init();                                      // Define all REQUEST parameters and get bookings
+
+				$this->timeline->show_timeline();
+
+			} else {
+
+				$this->timeline = new WPBC_TimelineFlex();
+
+				$this->timeline->admin_init();                                      // Define all REQUEST parameters and get bookings
+
+				$this->timeline->show_timeline();
+			}
 
             ////////////////////////////////////////////////////////////////////
             

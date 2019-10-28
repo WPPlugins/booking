@@ -1865,7 +1865,7 @@ $is_old = false;
                     'href' => wpbc_get_bookings_url()
                     )
                 );
-        
+
         $wp_admin_bar->add_menu(
                 array(
                     'id' => 'bar_wpbc_calendar_overview',

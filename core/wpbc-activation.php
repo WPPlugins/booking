@@ -858,6 +858,8 @@ function wpbc_get_default_options( $option_name = '', $is_get_multiuser_general_
  $mu_option4delete[]='booking_listing_default_view_mode'; 
     $default_options['booking_view_days_num'] = (  ( ! class_exists( 'wpdev_bk_personal' ) ) ? '90' : '30' );
  $mu_option4delete[]='booking_view_days_num';     
+    $default_options['booking_timeline_load'] = 'timeline_v2_flex';	//FixIn: 8.5.2.20
+ $mu_option4delete[]='booking_timeline_load';
     $default_options['booking_max_monthes_in_calendar'] = '1y';
  $mu_option4delete[]='booking_max_monthes_in_calendar';
     $default_options['booking_client_cal_count'] = '1';
@@ -1157,6 +1159,10 @@ function wpbc_get_default_options( $option_name = '', $is_get_multiuser_general_
 		$default_options['booking_ics_import_append_checkout_day'] = 'On';
 	//$mu_option4delete[]='booking_ics_import_append_checkout_day';   			// No need to delete ^
 
+		//FixIn: 8.5.2.3
+		$default_options['booking_is_ics_export_only_approved'] = 'Off';
+	//$mu_option4delete[]='booking_is_ics_export_only_approved';   				// No need to delete ^
+
         $default_options['booking_recurrent_time'] = 'Off';
      $mu_option4delete[]='booking_recurrent_time';
         $default_options['booking_highlight_timeslot_word'] = __( 'Booked Times:', 'booking' );
@@ -1286,9 +1292,9 @@ function wpbc_get_default_options( $option_name = '', $is_get_multiuser_general_
      $mu_option4delete[]='booking_availability_based_on';                 
         $default_options['booking_is_dissbale_booking_for_different_sub_resources'] = 'Off';
      $mu_option4delete[]='booking_is_dissbale_booking_for_different_sub_resources';                 
-        $default_options['booking_search_form_show'] = str_replace( '\\n\\r', "\n", wpbc_get_default_search_form_template( 'inline' ) );     //FixIn:6.1.0.1
+        $default_options['booking_search_form_show'] = str_replace( '\\n\\r', "\n", wpbc_get_default_search_form_template( 'flex' ) );     	//FixIn:6.1.0.1		//FixIn: 8.5.2.11
      $mu_option4delete[]='booking_search_form_show';                 
-        $default_options['booking_found_search_item'] = str_replace( '\\n\\r', "\n", wpbc_get_default_search_results_template() );           //FixIn:6.1.0.1
+        $default_options['booking_found_search_item'] = str_replace( '\\n\\r', "\n", wpbc_get_default_search_results_template( 'flex' ) );  //FixIn:6.1.0.1		//FixIn: 8.5.2.11
      $mu_option4delete[]='booking_found_search_item';                 
         $default_options['booking_cache_expiration'] = '2d';
      $mu_option4delete[]='booking_cache_expiration';
