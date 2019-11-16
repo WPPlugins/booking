@@ -924,7 +924,7 @@ function wpbc_is_time_field_in_booking_form( resource_id, form_elements ){						
 
 				//TODO: continue here with  time_field_to_check
 				var removed_time_slots = is_time_slot_booked_for_this_time_array( bk_type, times_array, td_class , time_field_to_check );
-//console.log( 'removed_time_slots', removed_time_slots );
+//console.log( 'removed_time_slots',time_field_to_check, removed_time_slots );
 
 				var my_time_value = jQuery( time_field_to_check[ 0 ] + ' option,' + time_field_to_check[ 1 ] + ' option' );
 
@@ -1059,7 +1059,6 @@ function wpbc_is_time_field_in_booking_form( resource_id, form_elements ){						
 		var my_range_time;
 
 		var removed_time_slots = [];
-
 		if ( times_array.length > 0 ){                                         //FixIn: 6.1.1.6
 			//Situation when we have first time option as End time. So  we need to  add start  time to  the midnight
 			if ( parseInt( times_array[ 0 ][ 2 ] ) == 2 ){
@@ -1089,6 +1088,7 @@ function wpbc_is_time_field_in_booking_form( resource_id, form_elements ){						
 					for ( j = 0; j < my_time_value.length; j++ ){
 
 						if ( my_time_value[ j ].value == my_range_time ){  // Mark as disable this option
+
 
 							removed_time_slots[ removed_time_slots.length ] = j;
 							//return  true;
@@ -1125,8 +1125,19 @@ function wpbc_is_time_field_in_booking_form( resource_id, form_elements ){						
 								bk_time_slot_selection = bk_time_slot_selection.split( ':' );
 
 								// Get only minutes
-								minutes_booked = [ (parseInt( times_array[ i - 1 ][ 0 ] * 60 ) + parseInt( times_array[ i - 1 ][ 1 ] )), (parseInt( times_array[ i ][ 0 ] * 60 ) + parseInt( times_array[ i ][ 1 ] )) ];
+								minutes_booked = [ (parseInt( times_array[ i - 1 ][ 0 ] * 60 ) + parseInt( times_array[ i - 1 ][ 1 ] )) , (parseInt( times_array[ i ][ 0 ] * 60 ) + parseInt( times_array[ i ][ 1 ] )) ];
 								minutes_slot = [ (parseInt( bk_time_slot_selection[ 0 ] * 60 ) + parseInt( bk_time_slot_selection[ 1 ] )) ];
+
+								//FixIn: 8.6.1.17
+								var is_end_time = time_field_to_check[ 0 ].indexOf( "endtime" );
+
+								if ( -1 !== is_end_time ){		// This is End Time
+
+									// Transform  to seconds,  and minus 10 second
+									minutes_booked[ 0 ] = minutes_booked[ 0 ] * 60;
+									minutes_booked[ 1 ] = minutes_booked[ 1 ] * 60;
+									minutes_slot[ 0 ] = minutes_slot[ 0 ] * 60 - 10;
+								}
 								if (
 									((minutes_slot[ 0 ] >= minutes_booked[ 0 ]) && (minutes_slot[ 0 ] < minutes_booked[ 1 ]))
 								){

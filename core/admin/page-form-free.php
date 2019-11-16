@@ -505,7 +505,7 @@ class WPBC_Page_SettingsFormFieldsFree extends WPBC_Page_Structure {
 
                     if ( $form_field['type'] == 'email' )
                         $my_form.='   <input type="text" name="'. $form_field['name'] . $my_boook_type.'" id="'. $form_field['name'] . $my_boook_type.'" class="input-xlarge wpdev-validates-as-email'
-                                        . ( ( $form_field['required'] == 'On' ) ? ' wpdev-validates-as-required' : '' ) 
+                                        . ( ( $form_field['required'] == 'On' ) ? ' wpdev-validates-as-required' : '' )
                                         . ' wpdev-validates-as-required'        //FixIn: 7.0.1.22
                                       .'" />';
 

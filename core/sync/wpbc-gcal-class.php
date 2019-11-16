@@ -342,10 +342,45 @@ class WPBC_Google_Calendar {
                                 else
                                     continue;                                   // Skip  if we gave no dates
 
-//debuge($range_dates, $range_time);                                
+//debuge($range_dates, $range_time);
                                 $bktype = $this->getResource();
-                                
-                                
+
+                                //FixIn: 8.6.1.4
+								if (   ( class_exists( 'wpdev_bk_biz_s' ) )
+									&& ( get_bk_option( 'booking_range_selection_time_is_active')  == 'On' )
+									&& ( get_bk_option( 'booking_ics_import_add_change_over_time' ) !== 'Off' )
+									&& ( get_bk_option( 'booking_ics_import_append_checkout_day' ) !== 'Off' )
+								) {
+									// Add one additional  day  to .ics event (useful in some cases for bookings with  change-over days),
+									//  if the imported .ics dates is coming without check  in/our times
+									// Later system is adding check  in/out times from  Booking Calendar to  this event
+									$range_dates_arr = explode( ',', $range_dates );
+									$ics_event_check_out = trim( $range_dates_arr[ ( count( $range_dates_arr ) - 1 ) ] );
+									$ics_event_check_out = explode( '.', $ics_event_check_out );
+									$ics_event_check_out = $ics_event_check_out[2] . '-' . $ics_event_check_out[1] . '-' . $ics_event_check_out[0];
+
+									$ics_event_check_out = strtotime( $ics_event_check_out );
+									$ics_event_check_out = strtotime( '+1 day', $ics_event_check_out );
+									$ics_event_check_out = date_i18n( "d.m.Y", $ics_event_check_out );
+									$range_dates .= ', ' . $ics_event_check_out;
+								}
+
+	                            //FixIn: 8.6.1.1
+	                            if ( empty( $range_time ) ) {
+
+									if ( 	( class_exists( 'wpdev_bk_biz_s' ) )
+										 && ( get_bk_option( 'booking_range_selection_time_is_active')  == 'On' )
+										 && ( get_bk_option( 'booking_ics_import_add_change_over_time' )  !== 'Off' )
+									) {    //FixIn: 2.0.5.1
+										//Add check  in/out times to full day  events
+										$wpbc_check_in  = get_bk_option( 'booking_range_selection_start_time' );// . ':01';                                    // ' 14:00:01'
+										$wpbc_check_out = get_bk_option( 'booking_range_selection_end_time' );	// . ':02';                                    // ' 10:00:02';
+										$range_time  = $wpbc_check_in . ' - ' . $wpbc_check_out;
+										$range_time = "select-one^rangetime{$bktype}^{$range_time}~";
+									}
+	                            }
+//debuge($range_dates, $range_time); 		//  array(  [0] => 07.08.2017, 08.08.2017,  [1] => select-one^rangetime4^03:00 - 07:00~ )
+
                                     $previous_active_user = -1;
                                     // MU
                                     if ( class_exists('wpdev_bk_multiuser') )  {

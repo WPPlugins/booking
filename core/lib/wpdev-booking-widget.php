@@ -71,7 +71,7 @@ class BookingWidget extends WP_Widget {
 
 	$instance['booking_widget_title']           = strip_tags($new_instance['booking_widget_title']);
 	$instance['booking_widget_show']            = strip_tags($new_instance['booking_widget_show']);
-	$instance['booking_widget_type']            = strip_tags($new_instance['booking_widget_type']);
+	$instance['booking_widget_type'] 			= ( empty( $new_instance['booking_widget_type'] ) ? 1 : strip_tags( $new_instance['booking_widget_type'] ) );
 	$instance['booking_widget_calendar_count']  = strip_tags($new_instance['booking_widget_calendar_count']);
 	$instance['booking_widget_last_field']      = $new_instance['booking_widget_last_field'];
         return $instance;

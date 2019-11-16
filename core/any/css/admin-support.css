@@ -431,7 +431,12 @@ html[xmlns] .clearfix-height.hidden_items {
     margin:0;
     padding-left:5px;
 }
-
+.wpbc_page input[type='checkbox']:focus,
+.wpbc_page input[type='checkbox']:active,
+.wpbc_page input[type='checkbox']:hover,
+.wpbc_page input[type='checkbox'] {
+    outline: none;
+}
 
 /* Hack  to fix checkbox height in  Firefox,  otherwise sometimes, there exist weird artefact */
 @-moz-document url-prefix() {

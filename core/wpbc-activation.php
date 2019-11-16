@@ -858,8 +858,7 @@ function wpbc_get_default_options( $option_name = '', $is_get_multiuser_general_
  $mu_option4delete[]='booking_listing_default_view_mode'; 
     $default_options['booking_view_days_num'] = (  ( ! class_exists( 'wpdev_bk_personal' ) ) ? '90' : '30' );
  $mu_option4delete[]='booking_view_days_num';     
-    $default_options['booking_timeline_load'] = 'timeline_v2_flex';	//FixIn: 8.5.2.20
- $mu_option4delete[]='booking_timeline_load';
+ //FixIn: 8.6.1.13
     $default_options['booking_max_monthes_in_calendar'] = '1y';
  $mu_option4delete[]='booking_max_monthes_in_calendar';
     $default_options['booking_client_cal_count'] = '1';
@@ -1137,6 +1136,9 @@ function wpbc_get_default_options( $option_name = '', $is_get_multiuser_general_
         $default_options['booking_change_resource_skip_checking'] = 'Off';												 //FixIn: 8.4.5.4
      $mu_option4delete[]='booking_change_resource_skip_checking';
 
+        $default_options['booking_log_booking_actions'] = 'Off';												 		//FixIn: 8.6.1.10
+     $mu_option4delete[]='booking_log_booking_actions';
+
 
     }
 
@@ -1300,6 +1302,8 @@ function wpbc_get_default_options( $option_name = '', $is_get_multiuser_general_
      $mu_option4delete[]='booking_cache_expiration';
         $default_options['booking_search_results_order'] = 'prioritet';													 //FixIn: 8.4.7.8
      $mu_option4delete[]='booking_search_results_order';
+        $default_options['booking_search_form_dates_format'] = 'yy-mm-dd';												//FixIn: 8.6.1.21
+     $mu_option4delete[]='booking_search_form_dates_format';
 
         //    Updated during regeneration  seacrh  cache
         //$default_options['booking_cache_content']='';

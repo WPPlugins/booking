@@ -704,7 +704,7 @@ function wpbc_get_bookings_objects( $args ){
     
     ////////////////////////////////////////////////////////////////////////////
 
-    
+
     $bookings_res = $wpdb->get_results( $sql_start_select . $sql . $sql_where . $sql_order . $sql_limit );      // Get Bookings
     
     $bookings_count = $wpdb->get_results( $sql_start_count . $sql . $sql_where );                               // Get Number of bookings    

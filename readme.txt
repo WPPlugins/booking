@@ -4,8 +4,8 @@ Donate link: https://wpbookingcalendar.com/buy/
 Tags: booking calendar, booking system, availability calendar, events calendar, appointments , booking form, reservation, availability, oplugins, calendar, Booking Calendar, ical
 Requires at least: 4.0
 Requires PHP: 5.2.4
-Tested up to: 5.2
-Stable tag: 8.6
+Tested up to: 5.3
+Stable tag: 8.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,7 @@ Booking Calendar - original 1st booking plugin for WordPress. Easily receive res
 
 == Description ==
 
-####The original "**Booking Calendar**" plugin is the 1st booking system for WordPress, **downloaded over 1,300,000** times [since 2009](https://wpbookingcalendar.com/changelog/).
+####The original "**Booking Calendar**" plugin is the 1st booking system for WordPress, **downloaded over 1,400,000** times [since 2009](https://wpbookingcalendar.com/changelog/).
 
 **Booking Calendar** plugin enable awesome **booking system** for your site. Simply show availability and receive bookings for your property or service in easy to use booking system with clean and smooth interface.
 
@@ -151,7 +151,7 @@ If you're unclear about the installation process, check out our [HELP](https://w
 **Important notice:** Because of changes in CSS and JavaScript files, please clear browser cache, after you made this update.
 = Requirements =
 
-- PHP 5.2.4 or newer,
+- PHP 5.2.4 (some versions require PHP 5.6) or newer,
 - MySQL version 5.0 or newer,
 - WordPress 4.0 or newer,
 - jQuery 1.9.1 or newer
@@ -173,8 +173,8 @@ Please see [FAQ](https://wpbookingcalendar.com/faq/).
 - Spanish [99% Completed]
 - Dutch [98% Completed]
 - Romanian [98% Completed]
-- Slovenian [98% Completed]
-- German [98% Completed]
+- Slovenian [99% Completed]
+- German [99% Completed]
 - Italian [97% Completed]
 - Finnish [96% Completed]
 - Danish [94% Completed]
@@ -227,6 +227,40 @@ Please see [Video Guides](https://wpbookingcalendar.com/help/).
 13. **Time Slots**. Simple configuration of **time slots** selection in booking form.
 
 == Changelog ==
+= 8.7 =
+- Changes in **all** versions:
+	* **New**. calendar skin  with dark colors: "Black 2"
+	* **New**. Ability to define using **Pending days as Selectable days** - its means that such days have the colors the same as Pending days, but visitor still can select and submit new booking, until you do not approve some booking. Its useful in case, if you need to show that at some days already exist bookings, but visitors still can submit the booking. Please note, such feature will not work correctly if you will make bookings for specific time-slots (its will show warning). How to Use ? In the page, where you are having Booking Calendar shortcode, you need to define the js, like this: &lt;script type="text/javascript"&gt; wpbc_settings.set_option( 'pending_days_selectable', true ); &lt;/script&gt; [booking type=4 nummonths=2] (8.6.1.18)
+	* **Compatibility**. Support **WordPress 5.3** - update of admin panel styles.
+	* **Translation** German translation [99% completed] by Markus Neumann.
+	* **Translation** Slovenian translation [99% completed] by Klemen Gaber.
+	* **Improvement**. Ability to  auto fill "nickname" of user,  when  user logged in,  and checked this option "Auto-fill fields". In booking form  have to  be field with  name "nickname". (8.6.1.2)
+	* **Deprecated**. Removing deprecated Timeline v.1. Currently  available only  new Flex Timeline (Calendar Overview) (8.6.1.13)
+	* **Fix**. Issue Undefined index: name in ../core/admin/wpbc-class-timeline.php on line 2137
+	* **Fix**. Issue of not ability to enter new value of CAPTCHA without page reloading,  if previous entered value was incorrect. (8.6.1.8)
+	* **Fix**. Order of week days in Arabic translation for calendar
+- Changes in **Personal / Business Small / Business Medium / Business Large / MultiUser** versions:
+	* **New**. Ability to define dates format for search availability form at the Booking > Settings > Search page. (8.6.1.21)  *(Business Large, MultiUser)*
+	* **New**. updated **iPay88** - Payment Gateway integration v1.6.4 (For Malaysia Only) (8.6.1.3)  *(Business Small/Medium/Large, MultiUser)*
+	* **New**. Added log of approving or set as pending bookings to notes section. You can activate this option "Logging of booking approving or rejection" at the Booking > Settings General page  in "Booking Admin panel" section.  (8.6.1.10) *(Personal, Business Small/Medium/Large, MultiUser)*
+	* **Improvement**. Usage of new Wizard style booking form,  where possible to  configure several steps in booking form - more than 2 steps (8.6.1.15) *(Personal, Business Small/Medium/Large, MultiUser)*
+	* **Improvement**. Ability to use option "Use check in/out time", for adding check  in/out times to  use change over days, when importing events via Google Calendar API (using Google API Key) (8.6.1.1)  *(Business Small/Medium/Large, MultiUser)*
+	* **Improvement**. Ability to use option "Append check out day", for adding check out day, when importing events via Google Calendar API (using Google API Key) (8.6.1.4)  *(Business Small/Medium/Large, MultiUser)*
+	* **Improvement**. Disable the edit / cancel / payment request  links in the "Booking Customer Listing" view  for "Approved bookings",  in case,  if you have activated this option " Change hash after the booking is approved " at the Booking > Settings General page  in Advanced section. (8.6.1.6) *(Personal, Business Small/Medium/Large, MultiUser)*
+	* **Improvement**. Replace non standard symbols (like: . or , or ' ) in options for ability correct  saving  Advanced cost. Otherwise sometimes was not possible to save "Advanced cost" at Booking > Resources > Advanced cost page.   (8.6.1.7) *(Business Medium/Large, MultiUser)*
+	* **Improvement**. Added filter hook 'wpbc_booking_resources_selection_class' for controlling CSS class in dropdown element of booking resource selections (8.6.1.9) *(Personal, Business Small/Medium/Large, MultiUser)*
+	* **Improvement**. Update booking hash  during moving booking to trash  or restore bookings, for do not ability to  edit or cancel such  bookings by visitor (8.6.1.11) *(Personal, Business Small/Medium/Large, MultiUser)*
+	* **Improvement**. Add ability to  use only labels in shortcode for showing one payment method (its works only  with  these exact options): [select payment-method "All payment methods@@" "Stripe" "PayPal" "Authorize.Net" "Sage Pay" "Bank Transfer" "Pay in Cash" "iPay88" "iDEAL"] (8.6.1.16) *(Business Small/Medium/Large, MultiUser)*
+	* **Improvement**. Ability to  activate updating booking cost after editing booking in admin panel, based on new booking data. You can activate this option  at the Booking > Settings > Payment page  (8.6.1.24) *(Business Small/Medium/Large, MultiUser)*
+	* **Deprecated**. Removing deprecated Stripe v.1 integration. Now available only  Stripe v.3 integration  that  support SCA (8.6.1.12) *(Business Small/Medium/Large, MultiUser)*
+	* **Fix**. Show payment description about the booking in Stripe dashboard in Metadata section for Stripe v.3 integration (8.6.1.20) *(Business Small/Medium/Large, MultiUser)*
+	* **Fix**. Issue of showing negative balance hint, during using deposit feature with zero cost (8.6.1.5) *(Business Medium/Large, MultiUser)*
+	* **Fix**. Issue of incorrectly  showing available results in "Advanced search results" (while using the shortcode like this [additional_search "3"] at  the Booking > Settings > Search page),  and if dates in some resources was marked as unavailable via season filters. (8.6.1.14) *(Business Large, MultiUser)*
+	* **Fix**. Issue of incorrectly  showing available results,  when  searching only  for 1 specific day (check in/out dates the same in availability form), and we have booked (as full day), this day  in specific booking resource. (8.6.1.19) *(Business Large, MultiUser)*
+	* **Fix**. Issue of incorrectly disabling end time options in select-box (8.6.1.17) *(Business Small/Medium/Large, MultiUser)*
+	* **Fix**. Issue of slow loading calendar (executing too many sql requests), when season filter was deleted at the Booking > Resources > Filters page, but reference relative (Rates) still exist  at Booking > Resources > Cost and rates page. Its means that the Rates was not updated (re-saved) relative specific booking resource at the Booking > Resources > Cost and rates page.  (8.6.1.22) *(Business Medium/Large, MultiUser)*
+	* **Fix**. Issue of possible showing status of Stripe v.3 payment as successful at the Booking Listing page, even when its was not completed yet. (8.6.1.23) *(Business Small/Medium/Large, MultiUser)*
+
 = 8.6 =
 - Changes in **all** versions:
 	* **New**. Updated new interface of **Calendar Overview** in admin panel  and **Timeline** at front-end side with new clean, flex design.
@@ -632,5 +666,5 @@ Please see [Video Guides](https://wpbookingcalendar.com/help/).
 For more information, see the [full release notes](https://wpbookingcalendar.com/changelog/).
 
 == Upgrade Notice ==
-= 8.6 =
-New updated Timeline & Calendar Overview in clean flex design.
+= 8.7 =
+Latest WordPress version support. New calendar skin. In paid versions, ability to define dates format for searching; logging feature, ...

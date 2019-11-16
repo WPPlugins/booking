@@ -103,25 +103,13 @@ class WPBC_Page_CalendarOverview extends WPBC_Page_Structure {
 
             // Show    T i m e L i n e   ///////////////////////////////////////
 
-	    	//FixIn: 8.5.2.20
-			$booking_timeline_load = get_bk_option( 'booking_timeline_load' );
+			//FixIn: 8.6.1.13
+			$this->timeline = new WPBC_TimelineFlex();
 
-	    	if ( 'timeline_v1' == $booking_timeline_load ){
+			$this->timeline->admin_init();                                      // Define all REQUEST parameters and get bookings
 
-				$this->timeline = new WPBC_Timeline();
+			$this->timeline->show_timeline();
 
-				$this->timeline->admin_init();                                      // Define all REQUEST parameters and get bookings
-
-				$this->timeline->show_timeline();
-
-			} else {
-
-				$this->timeline = new WPBC_TimelineFlex();
-
-				$this->timeline->admin_init();                                      // Define all REQUEST parameters and get bookings
-
-				$this->timeline->show_timeline();
-			}
 
             ////////////////////////////////////////////////////////////////////
             

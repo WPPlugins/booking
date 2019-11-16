@@ -243,7 +243,7 @@ add_action( 'wpbc_settings_form_page_after_values', 'wpbc_settings_form_page_aft
 					padding: 0;
 			}
 			.wpbc_table_form_free_timeslots.sortable select {
-					padding: 0 10px;
+					/*padding: 0 10px;*/
 			}
 			.wpbc_time_divider {
 				padding: 0 10px 6px;

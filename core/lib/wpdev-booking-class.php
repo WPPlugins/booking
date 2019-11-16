@@ -895,7 +895,8 @@ class wpdev_booking {
 
                 $curr_user = wp_get_current_user();
                 if ( $curr_user->ID > 0 ) {
-
+//$user_nick_name =get_user_meta($curr_user->ID, 'nickname')[0];
+//debuge( $user_nick_name );
                     $return_form .= '<script type="text/javascript">
                                 jQuery(document).ready( function(){
                                     var bk_af_submit_form = document.getElementById( "booking_form'.$my_boook_type.'" );
@@ -910,6 +911,11 @@ class wpdev_booking {
                                             (bk_af_element.type !=="hidden") &&
                                             (bk_af_element.name !== ("date_booking'.$my_boook_type.'" ) )
                                            ) {
+                                                // NickName	//FixIn: 8.6.1.2
+                                                bk_af_reg = /^([A-Za-z0-9_\-\.])*(nickname){1}([A-Za-z0-9_\-\.])*$/;
+                                                if(bk_af_reg.test(bk_af_element.name) != false)
+                                                    if (bk_af_element.value == "" )
+                                                        bk_af_element.value  = "' . str_replace( "'", '', empty( get_user_meta( $curr_user->ID, 'nickname' ) ) ? '' : get_user_meta( $curr_user->ID, 'nickname' )[0] ) . '";                                                        
                                                 // Second Name
                                                 bk_af_reg = /^([A-Za-z0-9_\-\.])*(last|second){1}([_\-\.])?name([A-Za-z0-9_\-\.])*$/;
                                                 if(bk_af_reg.test(bk_af_element.name) != false)
@@ -1058,84 +1064,10 @@ class wpdev_booking {
 
      */
     function bookingtimeline_shortcode($attr) {
-        
-        //if ( function_exists( 'wpbc_br_cache' ) ) $br_cache = wpbc_br_cache();  // Init booking resources cache
 
-	    //FixIn: 8.5.2.20
-		$booking_timeline_load = get_bk_option( 'booking_timeline_load' );
-		if ( 'timeline_v1' != $booking_timeline_load ){
-			$timeline_results = bookingflextimeline_shortcode($attr);
-			return $timeline_results;
-		}
-
-
-
-        if ( ! isset( $attr['type' ] ) ) {            
-            $attr['type' ] = wpbc_get_default_resource();            
-        }        
-        if ( ! isset( $attr['view_days_num' ] ) ) {
-            $attr['view_days_num' ] = 30;
-        }
-        if ( ! isset( $attr['scroll_start_date' ] ) ) {
-            $attr['scroll_start_date' ] = '';
-        }
-        if ( ! isset( $attr['scroll_day' ] ) ) {
-            $attr['scroll_day' ] = 0;
-        }
-        if ( ! isset( $attr['scroll_month' ] ) ) {
-            $attr['scroll_month' ] = 0;
-        }
-        if ( ! isset( $attr['header_title' ] ) ) {
-            $attr['header_title' ] = '';
-        }
-        
-        ob_start();
-        
-        $timeline = new WPBC_Timeline();
-
-        $html_client_id = $timeline->client_init( $attr );                                        // Define arameters and get bookings
-        
-        //wpbc_bs_javascript_tooltips();                                        // JS Tooltips
-//        if ( ! $this->popover_front_end_js_is_writed ) {                        //Write this JS only  once at  page
-//            wpbc_bs_javascript_popover();                                       // JS Popover        
-//            $this->popover_front_end_js_is_writed = true;
-//        }
-        //wpbc_datepicker_js();                                                 // JS  Datepicker
-        //wpbc_datepicker_css();                                                // CSS DatePicker
-
-        echo '<div class="wpdevelop">';
-        
-            echo '<div id="'.$html_client_id.'" class="wpbc_timeline_client_border">';
-        
-                echo  wp_nonce_field( 'WPBC_TIMELINE_NAV', 'wpbc_nonce_' . $html_client_id ,  true , false );
-                echo '<div id="ajax_respond_insert'.$html_client_id.'" class="ajax_respond_insert" style="display:none;"></div>';
-                
-                echo '<div class="wpbc_timeline_ajax_replace">';
-                    if ( ! $this->popover_front_end_js_is_writed ) {                        //Write this JS only  once at  page
-                        wpbc_bs_javascript_popover();                                       // JS Popover        
-                        $this->popover_front_end_js_is_writed = true;
-                        
-                        //Define Globar JavaScript Object - array of objects.
-                        ?>
-                        <script type="text/javascript">
-                            var wpbc_timeline_obj = {};
-                        </script>
-                        <?php
-                    }
-                
-                    $timeline->show_timeline();
-                echo '</div>';
-
-        
-            echo '</div>';
-            
-        echo '</div>';
-
-        $timeline_results = ob_get_contents();
-
-        ob_end_clean();
-
-        return $timeline_results ;
+    	//FixIn: 8.6.1.13
+		$timeline_results = bookingflextimeline_shortcode($attr);
+		return $timeline_results;
     }
     
     // Replace MARK at post with content at client side   -----    [booking nummonths='1' type='1']

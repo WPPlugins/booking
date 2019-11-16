@@ -2561,8 +2561,6 @@ function wpbc_print_js() {
 
     if ( ! empty( $wpbc_queued_js ) ) {
 
-        echo "<!-- WPBC JavaScript -->\n<script type=\"text/javascript\">\njQuery(function($) {";
-
         $wpbc_queued_js = wp_check_invalid_utf8( $wpbc_queued_js );
         
         $wpbc_queued_js = wp_specialchars_decode( $wpbc_queued_js , ENT_COMPAT);            // Converts double quotes  '&quot;' => '"'
@@ -2570,7 +2568,7 @@ function wpbc_print_js() {
         $wpbc_queued_js = preg_replace( '/&#(x)?0*(?(1)27|39);?/i', "'", $wpbc_queued_js );
         $wpbc_queued_js = str_replace( "\r", '', $wpbc_queued_js );
 
-        echo $wpbc_queued_js . "});\n</script>\n<!-- End WPBC JavaScript -->\n";
+        echo "<!-- WPBC JavaScript -->\n<script type=\"text/javascript\">\njQuery(function($) {" . $wpbc_queued_js . "});\n</script>\n<!-- End WPBC JavaScript -->\n";
 
         $wpbc_queued_js = '';
         unset( $wpbc_queued_js );
@@ -2691,7 +2689,7 @@ function wpbc_welcome_panel() {
             left: -12px;
             width: 10px;
             height: 100%;
-            background: url('../wp-admin/images/xit.gif') 0 7% no-repeat;
+            /*background: url('../wp-admin/images/xit.gif') 0 7% no-repeat;*/
         }
         .wpbc-panel .welcome-panel .welcome-panel-close:hover:before {
             background-position: 100% 7%;
@@ -3489,4 +3487,27 @@ function wpbc_auto_cancel_booking( $booking_id , $email_reason = '' ) {					//Fi
 
         wpbc_redirect( site_url()  );
     }
+}
+
+
+//FixIn: 8.6.1.10
+/**
+ * Add Log info  to  Notes of bookings
+ *
+ * @param arr | int $booking_id_arr
+ * @param string $message
+ */
+function wpbc_add_log_info( $booking_id_arr, $message ) {
+
+	if ( get_bk_option( 'booking_log_booking_actions' ) !== 'On' ) {
+		return;
+	}
+
+	$booking_id_arr = (array) $booking_id_arr;
+
+	$is_append = true;
+	foreach ( $booking_id_arr as $booking_id ) {
+		$date_time = date_i18n( ' [Y-m-d H:i]' );
+		make_bk_action('wpdev_make_update_of_remark' , $booking_id , $message . $date_time , $is_append );
+	}
 }

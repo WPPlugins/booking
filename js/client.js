@@ -15,6 +15,39 @@ var timeoutID_of_thank_you_page = null;
 
 
 /**
+ * Booking Calendar -  JavaScript Settings
+ *
+ * Example or redefine some settings:
+ * <script type="text/javascript">  wpbc_settings.set_option( 'pending_days_selectable', true ); </script>
+ * [booking type=1]
+ *
+ //FixIn: 8.6.1.18
+ */
+var wpbc_settings = (function ( obj, $) {
+
+	// Define private property
+	var p_options = obj.options = obj.options || [];
+
+	p_options['pending_days_selectable'] = false;
+
+	// Get Option
+	obj.get_option = function ( item_id ) {
+
+		return p_options[ item_id ];
+	};
+
+	// Set Option
+	obj.set_option = function ( item_id, item_value ) {
+
+		p_options[ item_id ] = item_value;
+	};
+
+	return obj;
+
+}(wpbc_settings || {}, jQuery ));
+
+
+/**
  * Calendar Init
  *
  * @param bk_type			- resource ID
@@ -208,6 +241,9 @@ function init_datepick_cal(bk_type,  date_approved_par, my_num_month, start_day_
             var tm=0;
             var ts=0;
             var time_return_value = false;
+
+            var is_set_pending_days_selectable = wpbc_settings.get_option( 'pending_days_selectable' );                 // set pending days selectable          //FixIn: 8.6.1.18
+
             // Select dates which need to approve, its exist only in Admin
             if(typeof(date2approve[ bk_type ]) !== 'undefined')
                if(typeof(date2approve[ bk_type ][ class_day ]) !== 'undefined') {
@@ -218,8 +254,7 @@ function init_datepick_cal(bk_type,  date_approved_par, my_num_month, start_day_
                       tm = date2approve[ bk_type ][ class_day ][ia][4];
                       ts = date2approve[ bk_type ][ class_day ][ia][5];
                       if ( ( th == 0 ) && ( tm == 0 ) && ( ts == 0 ) ) {
-                            //    return [ true, 'cal4date-' + class_day +' date2approve' + blank_admin_class_day ];           // set pending days selectable       //FixIn: 7.0.1.23
-                            return [false, 'cal4date-' + class_day +' date2approve' + blank_admin_class_day]; // Orange                          
+                            return [ is_set_pending_days_selectable, 'cal4date-' + class_day +' date2approve' + blank_admin_class_day];             // Orange       //FixIn: 8.6.1.18
                       } else {
                           if ( is_booking_used_check_in_out_time === true ) {
                               if (ts == '1')  additional_class += ' check_in_time' + ' check_in_time_date2approve';         //FixIn: 6.0.1.2
@@ -227,11 +262,10 @@ function init_datepick_cal(bk_type,  date_approved_par, my_num_month, start_day_
                           } else {
                               additional_class += ' times_clock';                                                           //FixIn: 8.2.1.27
                           }
-                          time_return_value = [true, 'date_available cal4date-' + class_day +' date2approve timespartly' + additional_class]; // Times
+                          time_return_value = [true, 'date_available cal4date-' + class_day +' date2approve timespartly' + additional_class];       // Times
                           if(typeof( isDayFullByTime ) == 'function') {
-                              if ( isDayFullByTime(bk_type, class_day ) ) {                                    
-                                    // return [true, 'cal4date-' + class_day +' date2approve' + blank_admin_class_day];       // set pending days selectable        //FixIn: 7.0.1.23
-                                    return [false, 'cal4date-' + class_day +' date2approve' + blank_admin_class_day]; // Orange
+                              if ( isDayFullByTime(bk_type, class_day ) ) {
+                                    return [ is_set_pending_days_selectable, 'cal4date-' + class_day +' date2approve' + blank_admin_class_day];     // Orange       //FixIn: 8.6.1.18
                               }
                           }
                       }
@@ -1428,27 +1462,102 @@ function wpbc_check_errors_in_booking_form( bk_type ) {
 
 //FixIn: 8.4.4.4
 function bk_calendar_step_click( el ){
-  var br_id = jQuery( el ).closest( 'form' ).find( 'input[name^="bk_type"]' ).val();
-  var is_error = wpbc_check_errors_in_booking_form( br_id );
-  if ( is_error ) { return false; }
-  if ( br_id != undefined ) {
-    jQuery( "#booking_form" + br_id + " .bk_calendar_step" ).css({"display":"none"});
-    jQuery( "#booking_form" + br_id + " .bk_form_step" ).css({"display":"block"});
-  } else {
-    jQuery(".bk_calendar_step" ).css({"display":"none"});
-    jQuery(".bk_form_step" ).css({"display":"block"});
-  }
+    var br_id = jQuery( el ).closest( 'form' ).find( 'input[name^="bk_type"]' ).val();
+    var is_error = wpbc_check_errors_in_booking_form( br_id );
+    if ( is_error ){
+        return false;
+    }
+    if ( br_id != undefined ){
+        jQuery( "#booking_form" + br_id + " .bk_calendar_step" ).css( {"display": "none"} );
+        jQuery( "#booking_form" + br_id + " .bk_form_step" ).css( {"display": "block"} );
+    } else {
+        jQuery( ".bk_calendar_step" ).css( {"display": "none"} );
+        jQuery( ".bk_form_step" ).css( {"display": "block"} );
+    }
 }
+
 function bk_form_step_click( el ){
-  var br_id = jQuery( el ).closest( 'form' ).find( 'input[name^="bk_type"]' ).val();
-  var is_error = false; // wpbc_check_errors_in_booking_form( br_id );          //FixIn: 8.4.5.6
-  if ( is_error ) { return false; }
-  if ( br_id != undefined ) {
-    jQuery( "#booking_form" + br_id + " .bk_calendar_step" ).css({"display":"block"});
-    jQuery( "#booking_form" + br_id + " .bk_form_step" ).css({"display":"none"});
-    makeScroll( "#bklnk" + br_id );
-  } else {
-    jQuery(".bk_calendar_step" ).css({"display":"block"});
-    jQuery(".bk_form_step" ).css({"display":"none"});
-  }
+    var br_id = jQuery( el ).closest( 'form' ).find( 'input[name^="bk_type"]' ).val();
+    var is_error = false; // wpbc_check_errors_in_booking_form( br_id );          //FixIn: 8.4.5.6
+    if ( is_error ){
+        return false;
+    }
+    if ( br_id != undefined ){
+        jQuery( "#booking_form" + br_id + " .bk_calendar_step" ).css( {"display": "block"} );
+        jQuery( "#booking_form" + br_id + " .bk_form_step" ).css( {"display": "none"} );
+        makeScroll( "#bklnk" + br_id );
+    } else {
+        jQuery( ".bk_calendar_step" ).css( {"display": "block"} );
+        jQuery( ".bk_form_step" ).css( {"display": "none"} );
+    }
+}
+
+//FixIn: 8.6.1.15
+/**
+ * Go to next  specific step in Wizard style booking form, with
+ * check all required elements specific step, otherwise show warning message!
+ *
+ * @param el
+ * @param step_num
+ * @returns {boolean}
+ */
+function wpbc_wizard_step( el, step_num ){
+    var br_id = jQuery( el ).closest( 'form' ).find( 'input[name^="bk_type"]' ).val();
+    var is_error = wpbc_check_errors_in_booking_form( br_id );
+    if ( is_error ){
+        return false;
+    }
+
+    if ( wpbc_is_some_elements_visible( br_id, ['rangetime', 'durationtime', 'starttime', 'endtime'] ) ){
+        if ( is_this_time_selections_not_available( br_id, document.getElementById( 'booking_form' + br_id ) ) ){
+            return false;
+        }
+    }
+    
+    if ( br_id != undefined ){
+        jQuery( "#booking_form" + br_id + " .wpbc_wizard_step" ).css( {"display": "none"} );
+        jQuery( "#booking_form" + br_id + " .wpbc_wizard_step" + step_num ).css( {"display": "block"} );
+    }
+}
+
+
+//FixIn: 8.6.1.15
+/**
+ * Check if at least  one element from  array  of  elements names in booking form  visible  or not.
+ * Usage Example:   if ( wpbc_is_some_elements_visible( br_id, ['rangetime', 'durationtime', 'starttime', 'endtime'] ) ){ ... }
+ *
+ * @param bk_type
+ * @param elements_names
+ * @returns {boolean}
+ */
+function wpbc_is_some_elements_visible( bk_type, elements_names ){
+
+    var is_some_elements_visible = false;
+
+    var my_form = jQuery( '#booking_form' + bk_type );
+
+    if ( my_form.length ){
+
+        // Pseudo-selector that get form elements <input , <textarea , <select, <button...
+        my_form.find( ':input' ).each( function ( index, el ){
+
+            // Skip some elements
+            var skip_elements = ['hidden', 'button'];
+
+            if ( -1 == skip_elements.indexOf( jQuery( el ).attr( 'type' ) ) ){
+
+                for ( var ei = 0; ei < ( elements_names.length - 1) ; ei++ ){
+
+                    // Check Calendar Dates Selection
+                    if ( (elements_names[ ei ] + bk_type) == jQuery( el ).attr( 'name' ) ){
+
+                        if ( jQuery( el ).is( ':visible' ) ){
+                            is_some_elements_visible = true;
+                        }
+                    }
+                }
+            }
+        } );
+    }
+    return is_some_elements_visible;
 }

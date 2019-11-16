@@ -1648,7 +1648,7 @@ if(0)
 			if ( function_exists( 'get_title_for_showing_in_day' ) ) {
 				$text_in_day_cell .= esc_textarea( get_title_for_showing_in_day( $bk_id, $bookings, $what_show_in_day_template ) );						//FixIn: 7.1.1.2
 			} else {
-				if ( ! $this->is_frontend )
+				if ( ( ! $this->is_frontend ) && ( isset( $bookings[ $bk_id ]->form_data['_all_fields_']['name'] ) ) )
 					$text_in_day_cell .= $bk_id . ':' . esc_textarea( $bookings[$bk_id]->form_data['_all_fields_']['name'] );       // Default Free		//FixIn: 7.1.1.2
 			}
 
@@ -2637,7 +2637,8 @@ if(0)
 						// $edit_booking_url_admin = wpbc_get_bookings_url( true, false ).'&wh_booking_id='.$bk_id.'&view_mode=vm_listing&tab=actions';
 						// $trash_booking_url_admin = wpbc_get_bookings_url( true, false ).'&wh_booking_id='.$bk_id.'&view_mode=vm_listing&tab=actions';
 
-						if ( ( ! $is_approved ) || ( true ) ) {                                                                 //FixIn: 8.2.1.14
+						$is_change_hash_after_approvement = get_bk_option( 'booking_is_change_hash_after_approvement' );    //FixIn: 8.6.1.6
+						if ( ( ! $is_approved ) || ( 'On' != $is_change_hash_after_approvement ) ) {                                                                 //FixIn: 8.2.1.14
 							$visitorbookingediturl   = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[visitorbookingediturl]', $bk_id );
 							$visitorbookingcancelurl = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[visitorbookingcancelurl]', $bk_id );
 							$visitorbookingpayurl    = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[visitorbookingpayurl]', $bk_id );
@@ -3001,10 +3002,7 @@ add_shortcode( 'bookingflextimeline',   'bookingflextimeline_shortcode'  );
 /** JSS */
 function wpbc_timeline_js_load_files( $where_to_load ) {
 
-	$booking_timeline_load = get_bk_option( 'booking_timeline_load' );
-	if ( 'timeline_v1' == $booking_timeline_load ){
-		return;
-	}
+	//FixIn: 8.6.1.13
 
 	$is_in_footer = ! true;
 
@@ -3024,10 +3022,7 @@ add_action( 'wpbc_enqueue_js_files',  'wpbc_timeline_js_load_files', 50 );
 /** CSS */
 function wpbc_timeline_enqueue_css_files( $where_to_load ) {
 
-	$booking_timeline_load = get_bk_option( 'booking_timeline_load' );
-	if ( 'timeline_v1' == $booking_timeline_load ){
-		return;
-	}
+	//FixIn: 8.6.1.13
 
 	if  ( in_array( $where_to_load, array( 'admin', 'both', 'client' ) ) ) {
 

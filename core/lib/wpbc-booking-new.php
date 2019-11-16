@@ -47,6 +47,7 @@ function wpbc_check_CAPTCHA( $the_answer_from_respondent, $prefix, $bktype ) {
                   .fadeOut( 2000 );   // hide message
                 document.getElementById('captcha_input<?php echo $bktype; ?>').focus();    // make focus to elemnt
                 jQuery('#booking_form_div<?php echo $bktype; ?> input[type=button]').prop("disabled", false);
+                jQuery( '#booking_form_div<?php echo $bktype; ?> button' ).prop( "disabled", false );		//FixIn: 8.6.1.8
             </script> <?php
             return false;
         }
@@ -385,7 +386,7 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
 			die('Error during inserting into DB');
         }
         $booking_id = (int) $wpdb->insert_id;                                       // Get ID of booking
-        
+
     } else {
         
         ////////////////////////////////////////////////////////////////////////////
@@ -418,7 +419,12 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
     // Update the Hash and Cost  of the booking 
     make_bk_action('wpbc_update_booking_hash', $booking_id, $bktype );
 
-    if ( $is_edit_booking === false ) {    //FixIn: 8.5.2.1	-	do not updare cost of booking, while editing this booking.
+    //FixIn: 8.6.1.24
+    $is_update_cost_after_editing = get_bk_option( 'booking_payment_update_cost_after_edit_in_bap' );
+
+	if ( ( $is_edit_booking === false )
+	     || ( 'On' == $is_update_cost_after_editing ) ) {
+    	//FixIn: 8.5.2.1	-	do not updare cost of booking, while editing this booking.
     	make_bk_action('wpdev_booking_post_inserted', $booking_id, $bktype, $str_dates__dd_mm_yyyy,  array($start_time, $end_time ) , $formdata );
     }
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -511,16 +517,28 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
         $admin_uri = ltrim( str_replace( get_site_url( null, '', 'admin' ), '', admin_url('admin.php?') ), '/' ) ;    
 
         $is_show_payment_form_after_editing = true;					// Default
-        if ( $is_edit_booking !== false ) {
-        	$is_show_payment_form_after_editing = ! false;            //FixIn: 8.4.6.0
-		}
+        // if ( $is_edit_booking !== false ) {
+        //	$is_show_payment_form_after_editing = ! false;            //FixIn: 8.4.6.0
+		// }
         if ( strpos($_SERVER['HTTP_REFERER'], $admin_uri ) === false ) {
-            
+
+        	// Front End
+
             if ( ( isset( $params["is_show_payment_form"]) ) && ( $params["is_show_payment_form"] == 1 ) && ( $is_show_payment_form_after_editing ) )
                 do_action('wpdev_new_booking',$booking_id, $bktype, $str_dates__dd_mm_yyyy, array($start_time, $end_time ) ,$formdata );
             else
                 do_action('wpbc_update_cost_of_new_booking',$booking_id, $bktype, $str_dates__dd_mm_yyyy, array($start_time, $end_time ) ,$formdata );
-        }
+
+        } else {
+
+        	// Admin panel
+
+			//FixIn: 8.6.1.24
+	        if  ( ( $is_edit_booking !== false ) && ( 'On' == $is_update_cost_after_editing ) )
+                do_action('wpdev_new_booking',$booking_id, $bktype, $str_dates__dd_mm_yyyy, array($start_time, $end_time ) ,$formdata );						// Update NOTES, Cost, Show Payment form,
+            // else
+            //    do_action('wpbc_update_cost_of_new_booking',$booking_id, $bktype, $str_dates__dd_mm_yyyy, array($start_time, $end_time ) ,$formdata );		// Update Only cost field
+		}
 
     }    
 
@@ -854,7 +872,8 @@ function wpbc_check_if_dates_free($bktype, $formdata ,$dates_in_diff_formats, $s
               // Scroll to the calendar                 
               makeScroll('#calendar_booking<?php echo $bktype; ?>');              
               // Enable Submit button
-              jQuery('#booking_form_div<?php echo $bktype; ?> input[type=button]').prop("disabled", false);              
+              jQuery('#booking_form_div<?php echo $bktype; ?> input[type=button]').prop("disabled", false);
+              jQuery( '#booking_form_div<?php echo $bktype; ?> button' ).prop( "disabled", false );		//FixIn: 8.6.1.8
            }
         </script> <?php
     

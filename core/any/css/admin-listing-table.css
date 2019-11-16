@@ -169,7 +169,7 @@
 }
 
 /* Pagination */ 
-.wpbc-pagination .button{    
+.wpdevelop.wpbc-pagination a.button{
     box-shadow: none;
     height: 32px;
     line-height: 30px;
@@ -348,6 +348,7 @@
     }    
     .wpbc-listing-collumn.field-action-buttons .control-group a.button {
         height: 34px;
+        line-height: 2.2;
     }
     /* Cost Group */
     .wpbc-listing-collumn.field-action-buttons .cost-fields-group .field-currency {

@@ -404,5 +404,3 @@ function your_cust_func_add_new_booking( $booking_id, $resource_id, $str_dates__
 }
 add_action( 'wpdev_new_booking', 'your_cust_func_add_new_booking', 100, 5 );
  */
-
-

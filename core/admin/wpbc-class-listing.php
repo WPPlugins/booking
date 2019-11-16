@@ -387,7 +387,7 @@ class WPBC_Booking_Listing_Table {
                     // Change Locale
                     make_bk_action( 'wpbc_booking_listing_button_locale', $row_data );
                     
-                    wpbc_btn_add_booking_to_google_calendar( $row_data );												//FixIn: 7.1.2.5					
+                    wpbc_btn_add_booking_to_google_calendar( $row_data );												//FixIn: 7.1.2.5
 					
                     ?><span class="wpbc-buttons-separator"></span><?php
 

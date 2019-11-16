@@ -115,8 +115,8 @@
 .wpbc_resources_table select {
     width:auto;
     height:2em;
-    padding: 2px;
-    border-radius: 0;
+    /*padding: 2px;*/
+    /*border-radius: 0;*/
 }
 @media (max-width: 782px) {     
     .wpbc_resources_table th.wpbc_hide_mobile, 
@@ -134,8 +134,13 @@
     .wpbc_resources_table .field-currency {
         line-height: 2.1em;
     }
+    .wp-admin  .wpbc_page select,
+    .wp-admin  .wpbc_page .form-table select,
+    #wpbody .wpbc_resources_table input[type="text"],
     #wpbody .wpbc_resources_table select {
-        height:32px;
+        height: 34px;
+        min-height: 28px;
+        line-height: 1.5;
     }
 }
 @media (max-width: 600px) { 

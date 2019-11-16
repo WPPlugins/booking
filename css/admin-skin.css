@@ -74,7 +74,9 @@
 /* In Dropdown lists buttons */
 .wpdevelop .dropdown-menu > li .btn-group .button {
     font-size: 14px;
-    line-height: 15px;
+    line-height: 1.4;
+	height: auto;
+	padding: 5px 15px;
 }
 .wpdevelop .dropdown-menu li .btn-toolbar .input-group.text-group .dropdown-menu-text-element {
 	width:100%;

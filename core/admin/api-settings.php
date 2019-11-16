@@ -607,18 +607,7 @@ class  WPBC_Settings_API_General extends WPBC_Settings_API {
         //  Divider  ///////////////////////////////////////////////////////////    
         $this->fields['hr_booking_listing_before_view_days_num'] = array( 'type' => 'hr', 'group' => 'booking_listing' );
 
-
-        $this->fields['booking_timeline_load'] = array(
-                                'type'          => 'select'
-                                , 'default'     => $default_options_values['booking_view_days_num']         //'30'
-                                , 'title'       => __('Timeline type', 'booking')
-                                , 'description' => __('Select type of timeline to load' ,'booking')
-                                , 'options'     => array(
-							         'timeline_v2_flex' => __( 'Flex Timeline', 'booking' )
-						           , 'timeline_v1'      => __( 'Old Timeline', 'booking' )
-	                            )
-                                , 'group'       => 'booking_timeline'   //FixIn: 8.5.2.20
-                        );
+		//FixIn: 8.6.1.13
 
         // Calendar Default View mode 
         if ( class_exists( 'wpdev_bk_personal' ) ) 

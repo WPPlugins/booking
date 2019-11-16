@@ -68,18 +68,30 @@ class WPBC_CSS extends WPBC_JS_CSS{
             wp_enqueue_style( 'wpbc-admin-pages',           wpbc_plugin_url( '/css/admin.css' ),                        array(), WP_BK_VERSION_NUM);            
             wp_enqueue_style( 'wpbc-admin-skin',            wpbc_plugin_url( '/css/admin-skin.css' ),                   array( 'wpbc-admin-pages' ), WP_BK_VERSION_NUM);            //FixIn: 8.0.2.4
             wp_enqueue_style( 'wpbc-css-print',             wpbc_plugin_url( '/css/print.css' ),                        array(), WP_BK_VERSION_NUM);
+
+			global $wp_version;
+
+			if (    ( version_compare( $wp_version, '5.3', '>=' ) )
+			     || ( version_compare( $wp_version, '5.3-RC2-46574', '>=' ) )
+			){
+				/* The SVG is arrow-down-alt2 from Dashicons. */
+				$css      = "
+					.wp-core-ui .wpdevelop .control-group .btn-toolbar .input-group > select,
+					.wp-core-ui .wpdevelop select.form-control {
+						background: #fff url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%206l5%205%205-5%202%201-7%207-7-7%202-1z%22%20fill%3D%22%23555%22%2F%3E%3C%2Fsvg%3E') no-repeat right 5px top 55%;
+					    padding: 2px 30px 2px 10px;
+					}
+				";
+				wp_add_inline_style( 'wpbc-admin-pages', $css );
+			}
+
+
         }         
         if (  ( $where_to_load != 'admin' ) || ( wpbc_is_new_booking_page() )  ){                                                               // Client or Add New Booking page
             wp_enqueue_style( 'wpbc-client-pages',          wpbc_plugin_url( '/css/client.css' ),                       array(), WP_BK_VERSION_NUM);            
         }
 
-		////FixIn: 8.5.2.20
-		$booking_timeline_load = get_bk_option( 'booking_timeline_load' );
-		if ( 'timeline_v1' == $booking_timeline_load ) {
-			if ( ( $where_to_load != 'admin' ) || ( wpbc_is_bookings_page() ) ) {                                                                  // Client or Booking Listing / Timeline pages
-				wp_enqueue_style( 'wpbc-admin-timeline', wpbc_plugin_url( '/css/timeline.css' ), array(), WP_BK_VERSION_NUM );
-			}
-		}
+        //FixIn: 8.6.1.13
 
         // wp_enqueue_style('wpbc-datepicker-main',   wpbc_plugin_url( '/js/datepick.5.1/css/jquery.datepick.css' ),           array(), WP_BK_VERSION_NUM);
 

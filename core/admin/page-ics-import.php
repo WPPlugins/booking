@@ -253,9 +253,10 @@ class WPBC_Page_SettingsImportFeeds extends WPBC_Page_Structure {
 			.wpbc_import_ics_bar .wpbc_import_url {
 				float:left;
 				width:28%;
-				height: 2em;
+				/*height: 2em;*/
+				line-height: 1.4;
 				padding: 2px;
-				border-radius: 0;
+				/*border-radius: 0;*/
 				margin:10px 5px 10px 1px;				
 			}
 			.wpbc_import_ics_bar .wpbc_import_url {
@@ -297,7 +298,11 @@ class WPBC_Page_SettingsImportFeeds extends WPBC_Page_Structure {
                 width: 360px;
                 display:none;
             }
-			@media (max-width: 782px) { 
+			@media (max-width: 782px) {
+				.wpbc_import_ics_bar .wpbc_import_br_selection,
+				.wpbc_import_ics_bar .wpbc_import_url {
+					line-height: 1.74;
+				}
 				.wpbc_import_ics_bar .wpbc_import_br_selection,
 				.wpbc_import_ics_bar .wpbc_import_div {
 					float:none;

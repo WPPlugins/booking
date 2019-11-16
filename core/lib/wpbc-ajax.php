@@ -147,7 +147,7 @@ function wpbc_ajax_UPDATE_READ_UNREAD () {
 function wpbc_ajax_UPDATE_APPROVE() {
                     
     global $wpdb;
-    
+
     if ( ! wpdev_check_nonce_in_admin_panel() ) return false;  //FixIn: 7.2.1.10
 	
     make_bk_action('check_multiuser_params_for_client_side_by_user_id', $_POST['user_id'] );
@@ -181,6 +181,13 @@ function wpbc_ajax_UPDATE_APPROVE() {
                </script> <?php
             die();
         }
+
+	    //FixIn: 8.6.1.10
+        $curr_user = get_user_by( 'id', (int) $_POST['user_id'] );
+        $user_info = $curr_user->first_name . ' ' . $curr_user->last_name . ' (' . $curr_user->user_email . ')';		// get_user_meta( $curr_user->ID, 'nickname' )
+        wpbc_add_log_info( explode(',',$approved_id_str),
+	        				( ( $is_approve_or_pending == '1' ) ? __( 'Approved by:', 'booking' ) : __( 'Declined by:', 'booking' ) )
+							. ' ' . $user_info );
 
         wpbc_update_number_new_bookings( explode(',', $approved_id_str) );
 
@@ -261,6 +268,13 @@ function wpbc_ajax_TRASH_RESTORE() {
             </script> <?php
             die();
         }
+
+        // Update the Hash and Cost  of the booking
+		$booking_id_arr = explode(',', $approved_id_str );					//FixIn: 8.6.1.11
+		foreach ( $booking_id_arr as $booking_id ) {
+			make_bk_action('wpbc_update_booking_hash', $booking_id );
+		}
+
         ?>  <script type="text/javascript">
                 <?php 
                 
