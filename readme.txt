@@ -5,7 +5,7 @@ Tags: booking calendar, booking system, availability calendar, events calendar, 
 Requires at least: 4.0
 Requires PHP: 5.2.4
 Tested up to: 5.3
-Stable tag: 8.7
+Stable tag: 8.7.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -168,14 +168,14 @@ Please see [FAQ](https://wpbookingcalendar.com/faq/).
 = Support Languages =
 
 - English
-- French [100% Completed]
+- French [99% Completed]
 - Hungarian [99% Completed]
-- Spanish [99% Completed]
-- Dutch [98% Completed]
-- Romanian [98% Completed]
+- Spanish [98% Completed]
+- Dutch [97% Completed]
+- Romanian [97% Completed]
 - Slovenian [99% Completed]
 - German [99% Completed]
-- Italian [97% Completed]
+- Italian [96% Completed]
 - Finnish [96% Completed]
 - Danish [94% Completed]
 - Greek [94% Completed]
@@ -185,19 +185,19 @@ Please see [FAQ](https://wpbookingcalendar.com/faq/).
 - Swedish [93% Completed]
 - Chinese (Taiwan) [92% Completed]
 - Russian [90% Completed]
-- Portugal [90% Completed]
+- Portugal [89% Completed]
 - Galician (Spanish) [89% Completed]
 - Thai [89% Completed]
-- Norwegian [87% Completed]
-- Brazilian Portuguese [87% Completed]
-- Hebrew [87% Completed]
-- Ukrainian [86% Completed]
-- Chinese [86% Completed]
+- Norwegian [86% Completed]
+- Brazilian Portuguese [86% Completed]
+- Hebrew [86% Completed]
+- Ukrainian [85% Completed]
+- Chinese [85% Completed]
 - Czech [73% Completed]
 - Slovak [73% Completed]
 - Croatian [73% Completed]
-- Catalan [73% Completed]
-- Arabic [73% Completed]
+- Catalan [72% Completed]
+- Arabic [72% Completed]
 - Belorussian [9% Completed]
 
 Please recheck the status of each translation, before using plugin.
@@ -227,6 +227,17 @@ Please see [Video Guides](https://wpbookingcalendar.com/help/).
 13. **Time Slots**. Simple configuration of **time slots** selection in booking form.
 
 == Changelog ==
+= 8.7.1 =
+- Changes in **all** versions:
+	* **Improvement**. Changed title 'Trash' to 'Trash / Reject',  as some users can confuse missed Reject status.
+	* **Fix**. Incorrectly showing bookings in Calendar Overview in situation, when at some date was started booking at specific start time, and in closest future date start other new booking (its means that  previous booking was not closed with  end time),  and sometimes we have showing this previous booking at  date,  where booking does not exist, at all. (8.7.1.1)
+	* **Fix**. Compatibility issue with Polylang plugin 2.6.5 or newer, of not loading translation of Booking Calendar plugin in admin panel (8.7.1.3)
+	* **Fix**. Parse error: syntax error, unexpected '[' in ../core/timeline/v2/wpbc-class-timeline_v2.php on line 1667 (8.7.1.4)
+	* **Fix**. Fatal error: Can't use function return value in write context in ../core/lib/wpdev-booking-class.php on line 918 (8.7.1.5)
+	* **Fix**. Fatal errors, relative using plugin at  servers with old PHP version 5.2  (8.7.1.7)
+- Changes in **Personal / Business Small / Business Medium / Business Large / MultiUser** versions:
+	* **New**. Ability to use this shortcode [booking_featured_image] in the email templates for inserting URL of featured images of posts, where was inserted the booking form  for specific booking resource of this specific booking. (8.7.1.6)
+
 = 8.7 =
 - Changes in **all** versions:
 	* **New**. calendar skin  with dark colors: "Black 2"

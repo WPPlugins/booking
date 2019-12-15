@@ -316,8 +316,7 @@ class WPBC_Booking_Listing_Table {
                                id="booking_id_selected_<?php  echo $row_data[ 'id' ];  ?>"  
                                name="booking_appr_<?php  $row_data[ 'id' ];  ?>"
                                />
-                    </div><?php 
-                    
+                    </div><?php
                     // ID
                   ?><div class="wpbc-no-margin col-sm-1 col-xs-1 field-id text-center wpbc_column_2">                            
                         <span class="label"><?php echo $row_data[ 'id' ]; ?></span>
@@ -329,7 +328,7 @@ class WPBC_Booking_Listing_Table {
                         <span class="label label-default label-pending <?php if ($row_data['is_approved']) echo ' hidden_items '; ?> "><?php _e('Pending' ,'booking'); ?></span>
                         <span class="label label-default label-approved <?php if (! $row_data['is_approved']) echo ' hidden_items '; ?>"><?php _e('Approved' ,'booking'); ?></span>
                         <?php make_bk_action('wpdev_bk_listing_show_payment_label', $row_data['is_paid'],  $row_data['pay_print_status'], $row_data['current_payment_status_titles']);  ?>                        
-                        <span class="label label-trash label-danger <?php if (! $row_data['is_trash']) echo ' hidden_items '; ?> "><?php _e('Trash' ,'booking'); ?></span><?php //FixIn: 6.1.1.10 ?>
+                        <span class="label label-trash label-danger <?php if (! $row_data['is_trash']) echo ' hidden_items '; ?> "><?php _e('In Trash / Rejected' ,'booking'); ?></span><?php //FixIn: 6.1.1.10 ?>
 		                <?php //FixIn: 8.4.5.10
 		                if ( ! empty ( $row_data['sync_gid'] ) ) {
 			                ?><span class="label label-imported label-primary"><?php _e( 'Imported', 'booking' ); ?></span><?php
@@ -396,7 +395,7 @@ class WPBC_Booking_Listing_Table {
                    ?><a href="javascript:void(0)"
                         onclick="javascript:if ( wpbc_are_you_sure('<?php echo esc_js(__('Do you really want to do this ?' ,'booking')); ?>') ) trash__restore_booking( 1, <?php echo $row_data[ 'id' ]; ?>, <?php echo $this->user_id; ?>, '<?php echo wpbc_get_booking_locale(); ?>' , 1   );"
                         class="tooltip_top button-secondary button trash_bk_link <?php if ( $row_data['is_trash'] ) echo ' hidden_items '; ?>"
-                        title="<?php _e('Move to trash' ,'booking'); ?>"
+                        title="<?php _e('Reject - move to trash' ,'booking'); ?>"
                     ><i class="glyphicon glyphicon-trash"></i></a><?php
                     // Restore
                    ?><a href="javascript:void(0)"

@@ -231,8 +231,10 @@ function wpbc_get_booking_locale() {
 
 	// Exception for Polylang plugin. Its will force to load locale of Polylang plugin.
 	if( function_exists( 'pll_current_language' ) ) {                                                                   //FixIn: 8.1.2.5
-		$locale = pll_current_language('locale');
-		return $locale;
+		if ( version_compare( POLYLANG_VERSION, '2.6.5', '<' ) ) {                                                      //FixIn: 8.7.1.3
+			$locale = pll_current_language( 'locale' );
+			return $locale;
+		}
 	}
 
 //debuge( get_locale(), get_user_locale() , WPBC_LOCALE_RELOAD );    //FixIn: 7.2.1.21

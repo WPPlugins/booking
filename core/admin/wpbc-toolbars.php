@@ -762,7 +762,7 @@ function wpbc_toolbar_filter__trash(){                                          
                     'id' => 'wh_trash'
                     , 'options' => array (
                                             __('Exist', 'booking') => '0',
-                                            __('In Trash', 'booking') => 'trash',
+                                            __('In Trash / Rejected', 'booking') => 'trash',
                                             'divider0' => 'divider',
                                             __('Any', 'booking') => 'any'
                                          )
@@ -991,8 +991,8 @@ function wpbc_toolbar_btn__delete_reason( $user_bk_id ) {
                 , 'items' => array(
                                     array(                                      //FixIn: 6.1.1.10                                                
                                           'type' => 'button' 
-                                        , 'title' => __('Trash', 'booking') . '&nbsp;&nbsp;'    // Title of the button
-                                        , 'hint' => array( 'title' => __('Move selected bookings to trash' ,'booking') , 'position' => 'top' ) // Hint
+                                        , 'title' => __('Trash / Reject', 'booking') . '&nbsp;&nbsp;'    // Title of the button
+                                        , 'hint' => array( 'title' => __('Reject booking - move selected bookings to trash' ,'booking') , 'position' => 'top' ) // Hint
                                         , 'link' => 'javascript:void(0)'        // Direct link or skip  it
                                         , 'action' => "if ( wpbc_are_you_sure('" . esc_js( __('Do you really want to do this ?' ,'booking') ) . "') )
                                                          trash__restore_booking( 1, get_selected_bookings_id_in_booking_listing() , " 

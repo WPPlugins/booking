@@ -897,6 +897,13 @@ class wpdev_booking {
                 if ( $curr_user->ID > 0 ) {
 //$user_nick_name =get_user_meta($curr_user->ID, 'nickname')[0];
 //debuge( $user_nick_name );
+	                //FixIn: 8.7.1.5
+					$user_nick_name = get_user_meta( $curr_user->ID, 'nickname' );
+					if ( empty( $user_nick_name ) ) {
+						$user_nick_name = '';
+					} else {
+						$user_nick_name = $user_nick_name[0];
+					}
                     $return_form .= '<script type="text/javascript">
                                 jQuery(document).ready( function(){
                                     var bk_af_submit_form = document.getElementById( "booking_form'.$my_boook_type.'" );
@@ -915,7 +922,7 @@ class wpdev_booking {
                                                 bk_af_reg = /^([A-Za-z0-9_\-\.])*(nickname){1}([A-Za-z0-9_\-\.])*$/;
                                                 if(bk_af_reg.test(bk_af_element.name) != false)
                                                     if (bk_af_element.value == "" )
-                                                        bk_af_element.value  = "' . str_replace( "'", '', empty( get_user_meta( $curr_user->ID, 'nickname' ) ) ? '' : get_user_meta( $curr_user->ID, 'nickname' )[0] ) . '";                                                        
+                                                        bk_af_element.value  = "' . str_replace( "'", '',  $user_nick_name ) . '";                                                        
                                                 // Second Name
                                                 bk_af_reg = /^([A-Za-z0-9_\-\.])*(last|second){1}([_\-\.])?name([A-Za-z0-9_\-\.])*$/;
                                                 if(bk_af_reg.test(bk_af_element.name) != false)

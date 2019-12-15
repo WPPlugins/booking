@@ -1052,14 +1052,58 @@ class WPBC_TimelineFlex {
         // Fil specific times based on start  and end times
         foreach ( $time_array_new as $ddate => $ttime_round_array ) {
             foreach ( $ttime_round_array as $ttime_round => $bk_id_array ) {    // [3600] => Array( [0] => Array ( [id] => 214 [resource] => 9 ), [1] => Array ( [id] => 154 [resource] => 7    
-//if ('2019-07-24' == $ddate ) {
-	//debuge($time_array[$ddate]['end'][$ttime_round]);
+
+//if ('2019-11-27' == $ddate ) {
+ //debuge( ' $fill_this_date', $dates_array[ $ddate ], $fill_this_date );
 //}
+
+				////////////////////////////////////////////////////////////////////////////////////////////////////////
+	            /**
+	             * Search  for situation,  when  at some previous date  was started some booking at  specific start  time, like:
+	             * 																										Booking #77: "October 30 18:00; December 4; December 25 20:00"
+	             * 	This booking exist in $fill_this_date 	-	array (  [0] => array( [id] => 77, [resource] => 1 )  )
+	             *
+	             *    but at  current date "November 6" (where start  other 											Booking #76:	November 6 18:00; November 13; November 27 20:00"
+	             *  this booking #77 does not exist  at  all !!!
+				 * 	so  we nee to  remove this booking(s)  from  array $fill_this_date
+	             */
+	            //FixIn: 8.7.1.1
+if(1){
+				////////////////////////////////////////////////////////////////////////////////////////////////////////
+				// Search  to  remove
+				$remove_arr_keys = array();
+				foreach ( $fill_this_date as $is_remove_key => $is_remove_value ) {
+					/**
+					 * Remove elements from  					$fill_this_date
+					 * if such  elements does not exist  in 	$dates_array[$ddate]
+					 */
+					if ( ! in_array( $is_remove_value, $dates_array[ $ddate ] ) ) {
+						$remove_arr_keys[] = $is_remove_key;
+//if ($is_remove_value['id']==76) {
+//debuge('$ddate,$ttime_round_array',$ddate);
+//}
+					}
+				}
+			 	// Removing
+				foreach ( $remove_arr_keys as $is_remove_key ) {
+					unset($fill_this_date[$is_remove_key]);				// Remove item at index 1 which is 'for'
+				}
+				$fill_this_date = array_values($fill_this_date);		// Re-index the array elements
+}
+				////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//if ('2019-11-27' == $ddate ) {
+//debuge( 'updated $fill_this_date',   $fill_this_date );
+//}
+
+
                 if ( isset( $time_array[$ddate] ) ) {
 
                     if ( isset( $time_array[$ddate]['start'][$ttime_round] ) )  // array
                         $fill_this_date = array_merge( $fill_this_date, array_values( $time_array[$ddate]['start'][$ttime_round] ) );
+
 //debuge($fill_this_date);
+
                     $time_array_new[$ddate][$ttime_round] = array_merge( $time_array_new[$ddate][$ttime_round], $fill_this_date );
 //debuge('$ttime_round',$ttime_round);
 //debuge($ddate, $ttime_round, $time_array_new[$ddate][$ttime_round]);
@@ -1093,7 +1137,8 @@ class WPBC_TimelineFlex {
 							// was booked for entire day,  and last  day  booking, have the end time.
 							// So  in this case at  day  with  end time we need to  fill  all  "round times" with  End time data
 							*/
-if(0)
+//FixIn: 8.7.1.1
+if(1)
 							if ( empty( $fill_this_date_keys_to_delete ) ) {
 		                        // Fill  the date by data $toDelete
 		                        foreach ( $time_array_new[ $ddate ] as $time_round_refill => $time_array_new_value_refill ) {
@@ -1127,7 +1172,7 @@ if(0)
                 }
             }
         }
-//debuge( $time_array_new );
+//debuge( '$dates_array, $time_array_new',$dates_array, $time_array_new );
         return array( $dates_array, $time_array_new );
     }
 
@@ -1664,7 +1709,13 @@ if(0)
 		 */
 		private function show_booking_title_for_pipeline_bar( $booking_id, $row_settings ){
 
-			$bk_title = wpbc_get_date_in_correct_format( date_i18n( "Y-m-d", $row_settings['real_date'] ) )[0];
+			//FixIn: 8.7.1.4
+			$bk_title = '';
+
+			$is_date = wpbc_get_date_in_correct_format( date_i18n( "Y-m-d", $row_settings['real_date'] ) );
+			if ( ( is_array( $is_date ) )  && ( ! empty( $is_date ) ) ) {
+				$bk_title = $is_date[0];
+			}
 
 			$bk_title .= " \n" . $this->get_booking_title_for_timeline( $booking_id, $row_settings['bookings'] );
 
@@ -2605,7 +2656,7 @@ if(0)
 
 					// Trash
 					$header_title .= '<a class=\'button button-secondary trash_bk_link'.(( $is_trash)?' hidden_items ':'').'\'  
-										 title=\'' . esc_js( str_replace( "'", '', __( 'Trash', 'booking' ) ) ) . '\'
+										 title=\'' . esc_js( str_replace( "'", '', __( 'Trash / Reject', 'booking' ) ) ) . '\'
 										 href=\'javascript:;\' onclick=\'javascript:if ( wpbc_are_you_sure_popup() ) trash__restore_booking(1,' . $bk_id . ', ' . $this->current_user_id . ', &quot;' . wpbc_get_booking_locale() . '&quot; , 1   );\' ><i class=\'glyphicon glyphicon-trash\'></i></a>';		//FixIn: 8.4.7.14
 					// Restore
 					$header_title .= '<a 	class=\'button button-secondary restore_bk_link'.((!$is_trash)?' hidden_items ':'').'\'  
@@ -2622,7 +2673,7 @@ if(0)
 											title=\'' . esc_js( str_replace( "'", '', __( 'Approve', 'booking' ) ) ) . '\' 
 											href=\'javascript:;\' onclick=\'javascript:approve_unapprove_booking(' . $bk_id . ',1, ' . $this->current_user_id . ', &quot;' . wpbc_get_booking_locale() . '&quot; , 1   );\' ><i class=\'glyphicon glyphicon-ok-circle\'></i></a>';
 					$header_title .= '<a 	class=\'button button-secondary pending_bk_link ' . ($is_approved ? '' : 'hidden_items') . '\' 
-											title=\'' . esc_js( str_replace( "'", '', __( 'Decline', 'booking' ) ) ) . '\'
+											title=\'' . esc_js( str_replace( "'", '', __( 'Pending', 'booking' ) ) ) . '\'
 											href=\'javascript:;\' onclick=\'javascript:approve_unapprove_booking(' . $bk_id . ',0, ' . $this->current_user_id . ', &quot;' . wpbc_get_booking_locale() . '&quot; , 1   );\' ><i class=\'glyphicon glyphicon-ban-circle\'></i></a>';
 
 
@@ -2644,7 +2695,7 @@ if(0)
 							$visitorbookingpayurl    = apply_bk_filter( 'wpdev_booking_set_booking_edit_link_at_email', '[visitorbookingpayurl]', $bk_id );
 
 							$header_title .= '<a class=\'btn btn-default wpbc_btn_in_timeline\' title=\''. esc_js( __( 'Edit', 'booking' ) ).'\' href=\'' . $visitorbookingediturl . '\' ><i class=\'glyphicon glyphicon-edit\'></i></a>';
-							$header_title .= '<a class=\'btn btn-default wpbc_btn_in_timeline\' title=\''. esc_js( __( 'Decline', 'booking' ) ).'\'  href=\'' . $visitorbookingcancelurl . '\' ><i class=\'glyphicon glyphicon-trash\'></i></a>';
+							$header_title .= '<a class=\'btn btn-default wpbc_btn_in_timeline\' title=\''. esc_js( __( 'Cancel', 'booking' ) ).'\'  href=\'' . $visitorbookingcancelurl . '\' ><i class=\'glyphicon glyphicon-trash\'></i></a>';
 							$header_title .= '<a class=\'btn btn-default wpbc_btn_in_timeline\' title=\''. esc_js( __( 'Pay', 'booking' ) ).'\'  href=\'' . $visitorbookingpayurl . '\' ><i class=\'glyphicon glyphicon-credit-card\'></i></a>';
 						}
 					}
@@ -2715,7 +2766,7 @@ if(0)
 				if ( ! $this->is_frontend ) {
 					// Trash
 					$content_text .= '<div class=\'flex-label flex-label-trash' . ( ( ! $bookings[$bk_id]->trash ) ? ' hidden_items ' : '' ) . '\'>';
-					$content_text .= '<span class=\'\'>' . esc_js( __('Trash' ,'booking') ) . '</span>';    //FixIn: 6.1.1.10 //FixIn: 7.1.1.3
+					$content_text .= '<span class=\'\'>' . esc_js( __('Trash / Reject' ,'booking') ) . '</span>';    //FixIn: 6.1.1.10 //FixIn: 7.1.1.3
 					$content_text .= '</div>';
 				}
 

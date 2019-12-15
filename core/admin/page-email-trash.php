@@ -560,9 +560,9 @@ class WPBC_Settings_Page_Email_Trash extends WPBC_Page_Structure {
         
         $subtabs['trash'] = array( 
                             'type' => 'subtab'                                  // Required| Possible values:  'subtab' | 'separator' | 'button' | 'goto-link' | 'html'
-                            , 'title' =>  $icon . __('Trash' ,'booking') . $sufix        // Title of TAB    
+                            , 'title' =>  $icon . __('Trash / Reject' ,'booking') . $sufix        // Title of TAB
                             , 'page_title' => __('Emails Settings', 'booking')  // Title of Page   
-                            , 'hint' => __('Customization of email template, which is sent to Visitor after Cancellation of booking' ,'booking')   //FixIn: 8.1.2.17.1
+                            , 'hint' => __('Customization of email template, which is sent to Visitor after rejecting of booking' ,'booking')   //FixIn: 8.1.2.17.1
                             , 'link' => ''                                      // link
                             , 'position' => ''                                  // 'left'  ||  'right'  ||  ''
                             , 'css_classes' => ''                               // CSS class(es)
