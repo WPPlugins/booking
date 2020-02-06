@@ -947,10 +947,14 @@ function wpbc__get_replace_shortcodes__email_new_visitor( $booking_id, $bktype, 
 
     // Dates ///////////////////////////////////////////////////////////////////
     $my_dates4emeil = wpbc_get_str_sql_dates_in_booking( $booking_id );
+
+//debuge($my_dates4emeil);
     if ( get_bk_option( 'booking_date_view_type' ) == 'short' )
         $my_dates_4_send = wpbc_get_dates_short_format( $my_dates4emeil );
     else
         $my_dates_4_send = wpbc_change_dates_format( $my_dates4emeil );
+//debuge($my_dates_4_send);
+//die;
     
     $my_dates4emeil_check_in_out = explode(',', $my_dates4emeil );
 

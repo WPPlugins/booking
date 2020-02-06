@@ -480,3 +480,16 @@ form.booking_form {
 		margin: 0px;
 	}
 }
+
+/* Booking form CSS for more clear showing hints //FixIn: 8.7.3.5 */
+.booking_form .form-hints-dev {
+    margin:1em 0;
+    border-bottom: 1px solid #eee;
+}
+.booking_form .form-hints-dev .dates-hints-dev {
+    padding: 2px 4px;
+    font-size: 85%;
+    color:#c7254e;
+    background-color:#f9f2f4;
+    border-radius: 2px;
+}

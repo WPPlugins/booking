@@ -337,7 +337,15 @@ function wpbc_change_dates_format( $dates_in_sql_format ) {
         if ( $tms == array( '00','00','00' ) ) $date_format_now = $date_format;
 
         //   H        M        S        M        D        Y
-        $mydates_result .= date_i18n( $date_format_now, mktime( $tms[0], $tms[1], $tms[2], $dta[1], $dta[2], $dta[0] ) ) . ', ';
+        //$mydates_result .= date_i18n( $date_format_now, mktime( $tms[0], $tms[1], $tms[2], $dta[1], $dta[2], $dta[0] ) ) . ', ';
+
+        //FixIn: 8.7.3.9    - fix issue of Daylight Saving Time - in some systems after ~ 29 of March, system generate minus several hours which  show incorrect  selected dates
+	    if ( function_exists( 'wp_date' ) ){
+	        $mydates_result .= wp_date( $date_format_now, strtotime(  $dt   ) ) . ', ';
+	    } else {
+	    	$mydates_result .= date( $date_format_now, strtotime(  $dt   ) ) . ', ';
+	    }
+
     }
 
     return substr( $mydates_result, 0, -2 );
@@ -365,8 +373,17 @@ function wpbc_time_slot_in_format( $timeslot, $time_format = false ){
 	$s_tm = explode( ':', $value_times[0] );
 	$e_tm = explode( ':', $value_times[1] );
 
-	$s_tm = date_i18n( $time_format, mktime( intval( $s_tm[0] ), intval( $s_tm[1] ) ) );
-	$e_tm = date_i18n( $time_format, mktime( intval( $e_tm[0] ), intval( $e_tm[1] ) ) );
+//	$s_tm = date_i18n( $time_format, mktime( intval( $s_tm[0] ), intval( $s_tm[1] ) ) );
+//	$e_tm = date_i18n( $time_format, mktime( intval( $e_tm[0] ), intval( $e_tm[1] ) ) );
+	//FixIn: 8.7.3.9    - fix issue of Daylight Saving Time - in some systems after ~ 29 of March, system generate minus several hours which  show incorrect  selected dates
+	if ( function_exists( 'wp_date' ) ){
+		$s_tm = wp_date( $time_format, mktime( intval( $s_tm[0] ), intval( $s_tm[1] ) ) );
+		$e_tm = wp_date( $time_format, mktime( intval( $e_tm[0] ), intval( $e_tm[1] ) ) );
+	} else{
+		$s_tm = date( $time_format, mktime( intval( $s_tm[0] ), intval( $s_tm[1] ) ) );
+		$e_tm = date( $time_format, mktime( intval( $e_tm[0] ), intval( $e_tm[1] ) ) );
+	}
+
 	$t_delimeter = ' - ';
 
 	return $s_tm . $t_delimeter . $e_tm ;

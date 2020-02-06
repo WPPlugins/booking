@@ -96,7 +96,6 @@ class WPBC_Page_Bookings extends WPBC_Page_Structure {
 
         make_bk_action( 'check_for_resources_of_notsuperadmin_in_booking_listing' );    // If "Regular User",  then filter resources in $_REQUEST['wh_booking_type'] to show only resources of this user
 
-        
         //   T o o l b a r s   /////////////////////////////////////////////////
         wpbc_bookings_toolbar();                                                
 

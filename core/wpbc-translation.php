@@ -211,7 +211,7 @@ function wpbc_load_locale( $locale = '' ) {
         if ( file_exists( $mofile ) ) {
                                                                             
             $plugin_rel_path = WPBC_PLUGIN_DIRNAME . '/languages'  ;
-//debuge(1,$domain, false, $plugin_rel_path )	;		
+//debuge(1,$domain, false, $plugin_rel_path )	;
             return load_plugin_textdomain( $domain, false, $plugin_rel_path ) ;
 			
         } elseif ( ( ! empty( $mofile_local_short ) ) && ( file_exists( $mofile_local_short ) ) ) {                     //FixIn: 8.1.3.13
@@ -237,7 +237,7 @@ function wpbc_get_booking_locale() {
 		}
 	}
 
-//debuge( get_locale(), get_user_locale() , WPBC_LOCALE_RELOAD );    //FixIn: 7.2.1.21
+//debuge(  WPBC_LOCALE_RELOAD );    //FixIn: 7.2.1.21
     if ( defined( 'WPBC_LOCALE_RELOAD' ) ) 
         return WPBC_LOCALE_RELOAD;
     
@@ -299,5 +299,16 @@ function wpbc_check_locale_for_ajax() {
         $wp_locale = new WP_Locale();                                       // Reload class
 
         wpbc_load_locale(WPBC_LOCALE_RELOAD);
+
+	    //FixIn: 8.7.3.15
+	    $current_locale = determine_locale();
+	    if ( $current_locale != WPBC_LOCALE_RELOAD ) {
+		    if ( function_exists( 'switch_to_locale' ) ) {
+			    $switched_locale = switch_to_locale( WPBC_LOCALE_RELOAD );
+		    } else {
+		        load_default_textdomain( WPBC_LOCALE_RELOAD );
+		    }
+	    }
+
     }
 }

@@ -930,7 +930,7 @@ $is_old = false;
     // Parse form content
     function get_form_content ( $formdata, $bktype =-1, $booking_form_show ='', $extended_params = array() ) {
 //debuge($formdata, $bktype , $booking_form_show, $extended_params);
-        
+
         if ( $bktype == -1 ) {
             if ( function_exists('get__default_type') ) 
                 $bktype = get__default_type();
@@ -1314,10 +1314,15 @@ $is_old = false;
     function wpbc_is_table_exists( $tablename ) {
         
         global $wpdb;
-        
-        if ( (! empty($wpdb->prefix) ) && ( strpos($tablename, $wpdb->prefix) === false ) ) 
-            $tablename = $wpdb->prefix . $tablename ;
-        
+
+	    //FixIn: 8.7.3.16
+	    if (
+		    ( ( ! empty( $wpdb->prefix ) ) && ( strpos( $tablename, $wpdb->prefix ) === false ) )
+		    || ( '_' == $wpdb->prefix )
+	    ) {
+		    $tablename = $wpdb->prefix . $tablename;
+	    }
+
         $sql_check_table = $wpdb->prepare("SHOW TABLES LIKE %s" , $tablename ); //FixIn: 5.4.3
         
         $res = $wpdb->get_results( $sql_check_table );
@@ -2974,34 +2979,61 @@ function wpbc_pot_to_php() {
         $po->import_from_file( $pot_file );   
         
         wpbc_show_message_in_settings( 'Found <strong>' . count($po->entries)  . '</strong> translations' , 'info' );
-        
-        // Generate content of the file
-        $all_translations = '<?php  function wpbc_all_translations() { $wpbc_all_translations = array(); '; 
-        
-        foreach ( $po->entries as $transaltion => $transaltion_obj ) {
-            
-            $all_translations .= ' $wpbc_all_translations[] = __(\''.  $transaltion  .'\', \'booking\'); ' . "\n";
-        }
-        $all_translations .= ' } ';
-        
-        
-        // Path  to new PHP file with  all  
-        $new_php_file = WP_PLUGIN_DIR . '/' . trim( WPBC_PLUGIN_DIRNAME . '/core/lib/wpbc_all_translations.php' , '/' );
 
-        $fh = fopen( $new_php_file, 'w');
-        if (false === $fh) {
-            wpbc_show_message_in_settings( 'Can not create or edit PHP file: ' . $new_php_file , 'error' );
-            return false;
-        } 
-        $res = fwrite($fh, $all_translations);
-        if (false === $res) {
-            wpbc_show_message_in_settings( 'Some error during saving data into file ' . $new_php_file , 'error' );
-            return false;
-        } 
-        $res = fclose($fh);
-        
-        wpbc_show_message_in_settings( 'Completed! [ ' . htmlentities( $new_php_file ) . ' ]' , 'info' );
-        
+	    	//FixIn: 8.7.3.6
+        	$translation_files = array();
+
+
+			// Generate content of the file
+			//$all_translations = '<?php  function wpbc_all_translations() { $wpbc_all_translations = array(); ';
+
+			$lines_number = 1;
+			$all_translations = '';
+			foreach ( $po->entries as $transaltion => $transaltion_obj ) {
+
+				$all_translations .= ' $wpbc_all_translations[] = __(\''.  $transaltion  .'\', \'booking\'); ' . "\n";
+				$lines_number++;
+
+				// Maximum  number of lines in such  files
+				if ( $lines_number >= 998 ) {
+					$file_number         = count( $translation_files ) + 1;
+					$translation_files[] = '<?php  function wpbc_all_translations' . $file_number . '() { $wpbc_all_translations = array(); ' . "\n" . $all_translations . " } ";
+					$all_translations    = '';
+					$lines_number        = 1;
+				}
+
+			}
+
+			if ( ! empty( $all_translations ) ) {
+				$file_number         = count( $translation_files ) + 1;
+				$translation_files[] = '<?php  function wpbc_all_translations' . $file_number . '() { $wpbc_all_translations = array(); ' . "\n" . $all_translations . " } ";
+			}
+
+
+			//$all_translations .= ' } ';
+
+			foreach ( $translation_files as $file_number => $file_content ) {
+
+				// Path  to new PHP file with  all
+				$new_php_file = WP_PLUGIN_DIR . '/' . trim( WPBC_PLUGIN_DIRNAME . '/core/lib/wpbc_all_translations' . ( ( ! empty( $file_number ) ) ? $file_number : '' ) . '.php', '/' );
+
+				$fh = fopen( $new_php_file, 'w' );
+				if ( false === $fh ) {
+					wpbc_show_message_in_settings( 'Can not create or edit PHP file: ' . $new_php_file, 'error' );
+
+					return false;
+				}
+				$res = fwrite( $fh, $file_content );
+				if ( false === $res ) {
+					wpbc_show_message_in_settings( 'Some error during saving data into file ' . $new_php_file, 'error' );
+
+					return false;
+				}
+				$res = fclose( $fh );
+
+				wpbc_show_message_in_settings( 'Completed! [ ' . htmlentities( $new_php_file ) . ' ]', 'info' );
+			}
+
         return $res;
         
     } else  {

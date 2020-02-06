@@ -34,7 +34,25 @@ require_once( WPBC_PLUGIN_DIR . '/core/wpbc-core.php' );                        
 require_once( WPBC_PLUGIN_DIR . '/core/wpbc-dates.php' );                       // Dates 
 require_once( WPBC_PLUGIN_DIR . '/core/wpbc-translation.php' );                 // Translations 
 if ( file_exists( WPBC_PLUGIN_DIR . '/core/lib/wpbc_all_translations.php' ) ){  
-    require_once( WPBC_PLUGIN_DIR . '/core/lib/wpbc_all_translations.php' );    // All Translation Terms
+
+	require_once( WPBC_PLUGIN_DIR . '/core/lib/wpbc_all_translations.php' );    // All Translation Terms
+
+	//FixIn: 8.7.3.6
+	if ( file_exists( WPBC_PLUGIN_DIR . '/core/lib/wpbc_all_translations1.php' ) ){
+		require_once( WPBC_PLUGIN_DIR . '/core/lib/wpbc_all_translations1.php' );
+	}
+	if ( file_exists( WPBC_PLUGIN_DIR . '/core/lib/wpbc_all_translations2.php' ) ){
+		require_once( WPBC_PLUGIN_DIR . '/core/lib/wpbc_all_translations2.php' );
+	}
+	if ( file_exists( WPBC_PLUGIN_DIR . '/core/lib/wpbc_all_translations3.php' ) ){
+		require_once( WPBC_PLUGIN_DIR . '/core/lib/wpbc_all_translations3.php' );
+	}
+	if ( file_exists( WPBC_PLUGIN_DIR . '/core/lib/wpbc_all_translations4.php' ) ){
+		require_once( WPBC_PLUGIN_DIR . '/core/lib/wpbc_all_translations4.php' );
+	}
+	if ( file_exists( WPBC_PLUGIN_DIR . '/core/lib/wpbc_all_translations5.php' ) ){
+		require_once( WPBC_PLUGIN_DIR . '/core/lib/wpbc_all_translations5.php' );
+	}
 }
 require_once( WPBC_PLUGIN_DIR . '/core/wpbc-functions.php' );                   // Functions
 require_once( WPBC_PLUGIN_DIR . '/core/wpbc-emails.php' );                      // Emails

@@ -95,7 +95,7 @@
 
 			edit: function( props ) {
 
-console.log( 'WPBC-Gb :: Edit :', props );
+//console.log( 'WPBC-Gb :: Edit :', props );
 
 					jQuery( '.wpbc-gutenberg-update-view').remove();
 
@@ -114,7 +114,7 @@ console.log( 'WPBC-Gb :: Edit :', props );
 					// Possibly new value, set to the text field programmatically from popup
 					var _valNew = jQuery( 'div[data-block="' + cid + '"] .wpbc_gb_text_shortcode' ).val();
 
-console.log( '%cWPBC-Gb :: E d i t  >>> _valNew , _val , cid, obj', 'color: green; font-weight: bold;', _valNew , _val  , cid , jQuery( 'div[data-block="' + cid + '"] .wpbc_gb_text_shortcode' ) );
+//console.log( '%cWPBC-Gb :: E d i t  >>> _valNew , _val , cid, obj', 'color: green; font-weight: bold;', _valNew , _val  , cid , jQuery( 'div[data-block="' + cid + '"] .wpbc_gb_text_shortcode' ) );
 
 					// Default value here
 					if ( typeof _val == typeof undefined ) {
@@ -133,28 +133,33 @@ console.log( '%cWPBC-Gb :: E d i t  >>> _valNew , _val , cid, obj', 'color: gree
 						el( 'a',
 						   {
 								className : btnClassName,
-								href      : 'javascript:void(0)',
+								// href      : 'javascript:void(0)',													//FixIn: 8.7.3.17	href: '#!'
+							    href         : '#!',
 								data_block_id: cid,
 							    popup_tab_index: 0						// Will be index for active tab in popup dialog
+							   , key: 'configure_' + cid																//FixIn: 8.7.3.18
 							},
 						__( 'Configure Booking Calendar Block' )
 						)
 					);
 
 					// Visual Preview of Block
-					children = wpbc_gt_parse_shortcode( props.attributes.wpbc_shortcode, children );
+					children = wpbc_gt_parse_shortcode( props.attributes.wpbc_shortcode, children , cid );				//FixIn: 8.7.3.18
+
+//console.log( 'WPBC children', children) ;
 
 					children.push(
 
 						el(
 							'input',
 							{
+								key: 'onchangewpbcinput_' + cid,														//FixIn: 8.7.3.18
 								value	  : _val, //props.attributes.wpbc_shortcode,
 								onChange  : function ( event ) {
 
 												props.setAttributes( {wpbc_shortcode: event.target.value } );
 
-console.log( '%cWPBC-Gb :: o n C h a n  g e  !!!! Y E S  !!! event for onChangeWPBCinputShortcode', 'color: orange; font-weight: bold;', event );
+//console.log( '%cWPBC-Gb :: o n C h a n  g e  !!!! Y E S  !!! event for onChangeWPBCinputShortcode', 'color: orange; font-weight: bold;', event );
 											},
 
 								className: 'wpbc_gb_text_shortcode',
@@ -186,7 +191,7 @@ console.log( '%cWPBC-Gb :: o n C h a n  g e  !!!! Y E S  !!! event for onChangeW
 
 			save: function( props ) {
 
-console.log( 'WPBC-Gb :: Saving ', props );
+//console.log( 'WPBC-Gb :: Saving ', props );
 
 				return el( 'div', null, props.attributes.wpbc_shortcode );
 			}
@@ -236,7 +241,7 @@ console.log( 'WPBC-Gb :: Saving ', props );
 			jQuery( "#wpbc_tiny_modal .wpdvlp-top-tabs a.nav-tab" ).eq( popup_tab_index ).click();
 
 
-console.log( 'WPBC-Gb :: Popup window for configuration Booking Calendar shortcode. Section #', _id );
+//console.log( 'WPBC-Gb :: Popup window for configuration Booking Calendar shortcode. Section #', _id );
 
 		});
 
@@ -250,7 +255,7 @@ console.log( 'WPBC-Gb :: Popup window for configuration Booking Calendar shortco
 
 			jQuery( '.wpbc-gutenberg-update-view').remove();
 
-console.log( 'WPBC-Gb :: Preview button clicked. Section #' );
+//console.log( 'WPBC-Gb :: Preview button clicked. Section #' );
 
 		});
 
@@ -269,7 +274,7 @@ console.log( 'WPBC-Gb :: Preview button clicked. Section #' );
 		// Get ID of section, where to  insert  shortcode configuraiton
 		var block_section_id = jQuery( "#wpbc_text_gettenberg_section_id" ).val();
 
-console.log( 'WPBC-Gb :: wpbc_send_text_to_gutenberg' , shortcode_text, block_section_id );
+//console.log( 'WPBC-Gb :: wpbc_send_text_to_gutenberg' , shortcode_text, block_section_id );
 
 		if ( '' == block_section_id ) {
 
@@ -281,14 +286,18 @@ console.log( 'WPBC-Gb :: wpbc_send_text_to_gutenberg' , shortcode_text, block_se
 		jQuery( 'div[data-block="' + block_section_id + '"] .wpbc_gb_text_shortcode' ).val( shortcode_text );
 
 		//Its does not work for automatic generating "Edit" event :((( , so we make some workarround in Edit block event
-		jQuery( 'div[data-block="' + block_section_id + '"] .wpbc_gb_text_shortcode' ).focus().trigger( 'change' );
+		jQuery( 'div[data-block="' + block_section_id + '"] .wpbc_gb_text_shortcode' ).focus().trigger('mousedown').trigger( 'click' ).trigger('mouseup').trigger('change');
 
 		//FixIn: 8.4.2.10
+		//FixIn: 8.7.3.17	href: '#!'
+		//FixIn: 8.7.3.19		- chnaged <a href="#!" to '<div href="#!"	- its make update of block  after  clicking on DIV (and not A) element
 		jQuery( 'div[data-block="' + block_section_id + '"]' ).parent().parent().before(
 			'<div class="editor-block-list__block wpbc-gutenberg-update-view" style="cursor: pointer;text-align: center;">' +
-			'<a href="javascript:void" class="button wpbc-gutenberg-update-preview-btn" ' +
-			'>' + wp.i18n.__( 'Click to Preview Block' ) + '</a></div>'
+			'<div href="#!" class="button wpbc-gutenberg-update-preview-btn" ' +
+			'>' + wp.i18n.__( 'Click to Preview Block' ) + '</div></div>'
 		);
+
+
 
 		// Hide entire Block -- until React does not update Block preview
 		jQuery( 'div[data-block="' + block_section_id + '"]' ).addClass( 'hidden' );
@@ -315,7 +324,9 @@ console.log( 'WPBC-Gb :: wpbc_send_text_to_gutenberg' , shortcode_text, block_se
 	 * @param children			- array of el for gnerating preview
 	 * @returns 				- array of el
 	 */
-	function wpbc_gt_parse_shortcode( shortcode_in_text, children ){
+	function wpbc_gt_parse_shortcode( shortcode_in_text, children, cid ){												//FixIn: 8.7.3.18
+
+//console.log( 'wpbc_gt_parse_shortcode cid', cid );
 
 		var   wpbc_shortcode_type
 			, shortcode_obj
@@ -346,13 +357,14 @@ console.log( 'WPBC-Gb :: wpbc_send_text_to_gutenberg' , shortcode_text, block_se
 			if ( undefined != shortcode_obj ){
 
 				block_preview_el = '';
-console.log( 'wpbc_shortcode_type' , wpbc_shortcode_type);
+//console.log( 'wpbc_shortcode_type' , wpbc_shortcode_type);
 				// Get Preview
 				switch ( wpbc_shortcode_type ){
 
 					case 'booking':
 						block_preview_el = wpbc_gt_get_visual_block_for_booking( shortcode_obj.shortcode, {
 																									'shortcode_in_text': shortcode_in_text
+																									, 'cid_key': wpbc_shortcode_type+ '_' + cid		//FixIn: 8.7.3.18
 																						} );
 						children[ (children.length - 1) ].props.popup_tab_index = 0;									// Set index of Active tab in popup dialog
 						break;
@@ -360,6 +372,7 @@ console.log( 'wpbc_shortcode_type' , wpbc_shortcode_type);
 					case 'bookingcalendar':
 						block_preview_el = wpbc_gt_get_visual_block_for_bookingcalendar( shortcode_obj.shortcode, {
 																									'shortcode_in_text': shortcode_in_text
+																									, 'cid_key': wpbc_shortcode_type+ '_' + cid
 																						} );
 						children[ (children.length - 1) ].props.popup_tab_index = 2;									// Set index of Active tab in popup dialog
 						break;
@@ -367,6 +380,7 @@ console.log( 'wpbc_shortcode_type' , wpbc_shortcode_type);
 					case 'bookingtimeline':
 						block_preview_el = wpbc_gt_get_visual_block_for_bookingtimeline( shortcode_obj.shortcode, {
 																									'shortcode_in_text': shortcode_in_text
+																									, 'cid_key': wpbc_shortcode_type+ '_' + cid
 																						} );
 						children[ (children.length - 1) ].props.popup_tab_index = 1;									// Set index of Active tab in popup dialog
 						break;
@@ -374,6 +388,7 @@ console.log( 'wpbc_shortcode_type' , wpbc_shortcode_type);
 					case 'bookingselect':
 						block_preview_el = wpbc_gt_get_visual_block_for_bookingselect( shortcode_obj.shortcode, {
 																									'shortcode_in_text': shortcode_in_text
+																									, 'cid_key': wpbc_shortcode_type+ '_' + cid
 																						} );
 						children[ (children.length - 1) ].props.popup_tab_index = 3;									// Set index of Active tab in popup dialog
 						break;
@@ -381,6 +396,7 @@ console.log( 'wpbc_shortcode_type' , wpbc_shortcode_type);
 					case 'bookingform':
 						block_preview_el = wpbc_gt_get_visual_block_for_bookingform( shortcode_obj.shortcode, {
 																									'shortcode_in_text': shortcode_in_text
+																									, 'cid_key': wpbc_shortcode_type+ '_' + cid
 																						} );
 						children[ (children.length - 1) ].props.popup_tab_index = 5;									// Set index of Active tab in popup dialog
 						break;
@@ -388,6 +404,7 @@ console.log( 'wpbc_shortcode_type' , wpbc_shortcode_type);
 					case 'bookingsearch':
 						block_preview_el = wpbc_gt_get_visual_block_for_bookingsearch( shortcode_obj.shortcode, {
 																									'shortcode_in_text': shortcode_in_text
+																									, 'cid_key': wpbc_shortcode_type+ '_' + cid
 																						} );
 						children[ (children.length - 1) ].props.popup_tab_index = 4;									// Set index of Active tab in popup dialog
 						break;
@@ -395,6 +412,7 @@ console.log( 'wpbc_shortcode_type' , wpbc_shortcode_type);
 					case 'bookingsearchresults':
 						block_preview_el = wpbc_gt_get_visual_block_for_bookingsearchresults( shortcode_obj.shortcode, {
 																									'shortcode_in_text': shortcode_in_text
+																									, 'cid_key': wpbc_shortcode_type+ '_' + cid
 																						} );
 						children[ (children.length - 1) ].props.popup_tab_index = 4;									// Set index of Active tab in popup dialog
 						break;
@@ -402,6 +420,7 @@ console.log( 'wpbc_shortcode_type' , wpbc_shortcode_type);
 					case 'bookingedit':
 						block_preview_el = wpbc_gt_get_visual_block_for_bookingedit( shortcode_obj.shortcode, {
 																									'shortcode_in_text': shortcode_in_text
+																									, 'cid_key': wpbc_shortcode_type+ '_' + cid
 																						} );
 						children[ (children.length - 1) ].props.popup_tab_index = -1;									// Set index of Active tab in popup dialog
 						break;
@@ -409,6 +428,7 @@ console.log( 'wpbc_shortcode_type' , wpbc_shortcode_type);
 					case 'bookingcustomerlisting':
 						block_preview_el = wpbc_gt_get_visual_block_for_bookingcustomerlisting( shortcode_obj.shortcode, {
 																									'shortcode_in_text': shortcode_in_text
+																									, 'cid_key': wpbc_shortcode_type+ '_' + cid
 																						} );
 						children[ (children.length - 1) ].props.popup_tab_index = -1;									// Set index of Active tab in popup dialog
 						break;
@@ -416,20 +436,24 @@ console.log( 'wpbc_shortcode_type' , wpbc_shortcode_type);
 					case 'bookingresource':
 						block_preview_el = wpbc_gt_get_visual_block_for_bookingresource( shortcode_obj.shortcode, {
 																									'shortcode_in_text': shortcode_in_text
+																									, 'cid_key': wpbc_shortcode_type+ '_' + cid
 																						} );
 						children[ (children.length - 1) ].props.popup_tab_index = -1;									// Set index of Active tab in popup dialog
 						break;
 
-	default:
-		block_preview_el = wpbc_gt_get_visual_block_for_default( shortcode_obj.shortcode
-								, {
-									'shortcode_in_text': shortcode_in_text,
-									'block_header'     : block_header_txt,
-									'block_text'       : block_text_txt
-								}
-		);
+					default:
+						block_preview_el = wpbc_gt_get_visual_block_for_default( shortcode_obj.shortcode
+												, {
+													'shortcode_in_text': shortcode_in_text,
+													'block_header'     : block_header_txt,
+													'block_text'       : block_text_txt
+													, 'cid_key': wpbc_shortcode_type+ '_' + cid
+												}
+						);
 
 				}
+
+//console.log( 'WPBC-Gb :: block_preview_el', block_preview_el);
 
 				if ( '' != block_preview_el ){
 					children.push( block_preview_el );
@@ -476,31 +500,32 @@ console.log( 'wpbc_shortcode_type' , wpbc_shortcode_type);
 
 		var el = wp.element.createElement;
 
-		var inner_header = el( 'div', {className: 'wpbc_gb_block_preview_inner_header'}
-									, wpbc_gb_tpl_header( { header: params[ 'block_header' ] } )
+		//FixIn: 8.7.3.18 Start
+		var inner_header = el( 'div', {className: 'wpbc_gb_block_preview_inner_header', key: 'header_' + params[ 'cid_key' ]}
+									, wpbc_gb_tpl_header( { header: params[ 'block_header' ], cid_key: 'header_' + params[ 'cid_key' ] } )
 							);
-																														// JSON.stringify( props )
-		var inner_body   = el( 'div', {className: 'wpbc_gb_block_preview_inner_body'}
+		var inner_body   = el( 'div', {className: 'wpbc_gb_block_preview_inner_body', key: 'body_' + params[ 'cid_key' ] }
 									, wpbc_gb_tpl_shortcode_parameters(
 											[
 												  { block_text: params[ 'block_text' ] }
 												, { name: 'Booking form', value: 'super-booking-admin'}
 												, { name: 'Number of months to show', value: '2'}
 											]
-								 	  )
+											, { cid_key: 'body_' + params[ 'cid_key' ] }
+									  )
 							);
-		var inner_footer = el( 'div', {className: 'wpbc_gb_block_preview_inner_footer'}
-									, wpbc_gb_tpl_footer( { shortcode_in_text: params[ 'shortcode_in_text' ] } )
+		var inner_footer = el( 'div', {className: 'wpbc_gb_block_preview_inner_footer' , key: 'footer_' + params[ 'cid_key' ] }
+									, wpbc_gb_tpl_footer( { shortcode_in_text: params[ 'shortcode_in_text' ], cid_key: 'footer_' + params[ 'cid_key' ] } )
 							);
 
+		return  el( 'div', { className: 'wpbc_gb_block_shortcode_preview_wrapper wpbc_gb_block_preview_default' , key: 'preview_wrapper_' + params[ 'cid_key' ] }
 
-		return  el( 'div', { className: 'wpbc_gb_block_shortcode_preview_wrapper wpbc_gb_block_preview_default' }
-
-						, el( 'div', { className: 'wpbc_gb_block_shortcode_preview_content' }
+						, el( 'div', { className: 'wpbc_gb_block_shortcode_preview_content' , key: 'preview_content_' + params[ 'cid_key' ] }
 								, [ inner_header, inner_body ]
 							)
 						, inner_footer
 				);
+		//FixIn: 8.7.3.18 End
 	}
 
 
@@ -527,24 +552,37 @@ console.log( 'wpbc_shortcode_type' , wpbc_shortcode_type);
 
 		var el = wp.element.createElement;
 
-
-		var inner_header = el( 'div', {className: 'wpbc_gb_block_preview_inner_header'}
-									, wpbc_gb_tpl_header( { header: wp.i18n.__( 'Booking Form' ) } )
+		var inner_header = el( 'div', {
+										className: 'wpbc_gb_block_preview_inner_header'
+										, key: 'header_' + params[ 'cid_key' ]											//FixIn: 8.7.3.18
+									}
+									, wpbc_gb_tpl_header( { header: wp.i18n.__( 'Booking Form' ), cid_key: 'header_' + params[ 'cid_key' ] } )
 							);
-		var inner_body   = el( 'div', {className: 'wpbc_gb_block_preview_inner_body'}
-									, wpbc_gb_tpl_shortcode_parameters( wpbc_parse_params_into_rows_arr_for_booking( props ) )
+		var inner_body   = el( 'div', {
+										className: 'wpbc_gb_block_preview_inner_body'
+										, key: 'body_' + params[ 'cid_key' ]											//FixIn: 8.7.3.18
+									}
+									, wpbc_gb_tpl_shortcode_parameters( wpbc_parse_params_into_rows_arr_for_booking( props ), { cid_key: 'body_' + params[ 'cid_key' ] } )
 							);
-		var inner_footer = el( 'div', {className: 'wpbc_gb_block_preview_inner_footer'}
-									, wpbc_gb_tpl_footer( { shortcode_in_text: params[ 'shortcode_in_text' ] } )
+		var inner_footer = el( 'div', {
+										className: 'wpbc_gb_block_preview_inner_footer'
+										, key: 'footer_' + params[ 'cid_key' ]											//FixIn: 8.7.3.18
+									}
+									, wpbc_gb_tpl_footer( { shortcode_in_text: params[ 'shortcode_in_text' ], cid_key: 'footer_' + params[ 'cid_key' ] } )
 							);
 
 
-		return  el( 'div', { className: 'wpbc_gb_block_shortcode_preview_wrapper wpbc_gb_block_preview_booking' }
-
-						, el( 'div', { className: 'wpbc_gb_block_shortcode_preview_content' }
+		return  el( 'div', {
+							className: 'wpbc_gb_block_shortcode_preview_wrapper wpbc_gb_block_preview_booking'
+							, key: 'preview_wrapper_' + params[ 'cid_key' ]												//FixIn: 8.7.3.18
+						}
+					, el( 'div', {
+									className: 'wpbc_gb_block_shortcode_preview_content'
+									, key: 'preview_content_' + params[ 'cid_key' ]										//FixIn: 8.7.3.18
+								}
 								, [ inner_header, inner_body ]
-							)
-						, inner_footer
+						)
+					, inner_footer
 				);
 	}
 
@@ -603,21 +641,35 @@ console.log( 'wpbc_shortcode_type' , wpbc_shortcode_type);
 
 		var el = wp.element.createElement;
 
-
-		var inner_header = el( 'div', {className: 'wpbc_gb_block_preview_inner_header'}
-									, wpbc_gb_tpl_header( { header: wp.i18n.__( 'Availability Calendar' ) } )
+		var inner_header = el( 'div', {
+										className: 'wpbc_gb_block_preview_inner_header'
+										, key: 'header_' + params[ 'cid_key' ]											//FixIn: 8.7.3.18
+									}
+									, wpbc_gb_tpl_header( { header: wp.i18n.__( 'Availability Calendar' ), cid_key: 'header_' + params[ 'cid_key' ] } )
 							);
-		var inner_body   = el( 'div', {className: 'wpbc_gb_block_preview_inner_body'}
-									, wpbc_gb_tpl_shortcode_parameters( wpbc_parse_params_into_rows_arr_for_bookingcalendar( props ) )
+		var inner_body   = el( 'div', {
+										className: 'wpbc_gb_block_preview_inner_body'
+										, key: 'body_' + params[ 'cid_key' ]											//FixIn: 8.7.3.18
+									}
+									, wpbc_gb_tpl_shortcode_parameters( wpbc_parse_params_into_rows_arr_for_bookingcalendar( props ), { cid_key: 'body_' + params[ 'cid_key' ] } )
 							);
-		var inner_footer = el( 'div', {className: 'wpbc_gb_block_preview_inner_footer'}
-									, wpbc_gb_tpl_footer( { shortcode_in_text: params[ 'shortcode_in_text' ] } )
+		var inner_footer = el( 'div', {
+										className: 'wpbc_gb_block_preview_inner_footer'
+										, key: 'footer_' + params[ 'cid_key' ]											//FixIn: 8.7.3.18
+									}
+									, wpbc_gb_tpl_footer( { shortcode_in_text: params[ 'shortcode_in_text' ], cid_key: 'footer_' + params[ 'cid_key' ] } )
 							);
 
 
-		return  el( 'div', { className: 'wpbc_gb_block_shortcode_preview_wrapper wpbc_gb_block_preview_bookingcalendar' }
+		return  el( 'div', {
+							  className: 'wpbc_gb_block_shortcode_preview_wrapper wpbc_gb_block_preview_bookingcalendar'
+							, key: 'preview_wrapper_' + params[ 'cid_key' ]												//FixIn: 8.7.3.18
+						   }
 
-						, el( 'div', { className: 'wpbc_gb_block_shortcode_preview_content' }
+						, el( 'div', {
+										  className: 'wpbc_gb_block_shortcode_preview_content'
+										, key: 'preview_content_' + params[ 'cid_key' ]										//FixIn: 8.7.3.18
+									 }
 								, [ inner_header, inner_body ]
 							)
 						, inner_footer
@@ -678,20 +730,28 @@ console.log( 'wpbc_shortcode_type' , wpbc_shortcode_type);
 		var el = wp.element.createElement;
 
 
-		var inner_header = el( 'div', {className: 'wpbc_gb_block_preview_inner_header'}
-									, wpbc_gb_tpl_header( { header: wp.i18n.__( 'Timeline' ) } )
+		var inner_header = el( 'div', {
+										className: 'wpbc_gb_block_preview_inner_header'
+										, key: 'header_' + params[ 'cid_key' ]											//FixIn: 8.7.3.18
+									}
+									, wpbc_gb_tpl_header( { header: wp.i18n.__( 'Timeline' ), cid_key: 'header_' + params[ 'cid_key' ] } )
 							);
-		var inner_body   = el( 'div', {className: 'wpbc_gb_block_preview_inner_body'}
-									, wpbc_gb_tpl_shortcode_parameters( wpbc_parse_params_into_rows_arr_for_bookingtimeline( props ) )
+		var inner_body   = el( 'div', {
+										className: 'wpbc_gb_block_preview_inner_body'
+										, key: 'body_' + params[ 'cid_key' ]											//FixIn: 8.7.3.18
+									}
+									, wpbc_gb_tpl_shortcode_parameters( wpbc_parse_params_into_rows_arr_for_bookingtimeline( props ), { cid_key: 'body_' + params[ 'cid_key' ] } )
 							);
-		var inner_footer = el( 'div', {className: 'wpbc_gb_block_preview_inner_footer'}
-									, wpbc_gb_tpl_footer( { shortcode_in_text: params[ 'shortcode_in_text' ] } )
+		var inner_footer = el( 'div', {
+										className: 'wpbc_gb_block_preview_inner_footer'
+										, key: 'footer_' + params[ 'cid_key' ]											//FixIn: 8.7.3.18
+									}
+									, wpbc_gb_tpl_footer( { shortcode_in_text: params[ 'shortcode_in_text' ], cid_key: 'footer_' + params[ 'cid_key' ] } )
 							);
 
+		return  el( 'div', { className: 'wpbc_gb_block_shortcode_preview_wrapper wpbc_gb_block_preview_bookingtimeline' , key: 'preview_wrapper_' + params[ 'cid_key' ] }
 
-		return  el( 'div', { className: 'wpbc_gb_block_shortcode_preview_wrapper wpbc_gb_block_preview_bookingtimeline' }
-
-						, el( 'div', { className: 'wpbc_gb_block_shortcode_preview_content' }
+						, el( 'div', { className: 'wpbc_gb_block_shortcode_preview_content' , key: 'preview_content_' + params[ 'cid_key' ] }
 								, [ inner_header, inner_body ]
 							)
 						, inner_footer
@@ -778,25 +838,26 @@ console.log( 'wpbc_shortcode_type' , wpbc_shortcode_type);
 
 		var el = wp.element.createElement;
 
-
-		var inner_header = el( 'div', {className: 'wpbc_gb_block_preview_inner_header'}
-									, wpbc_gb_tpl_header( { header: wp.i18n.__( 'Selection of Resources' ) } )
+		//FixIn: 8.7.3.18 Start
+		var inner_header = el( 'div', {className: 'wpbc_gb_block_preview_inner_header', key: 'header_' + params[ 'cid_key' ]}
+									, wpbc_gb_tpl_header( { header: wp.i18n.__( 'Selection of Resources' ), cid_key: 'header_' + params[ 'cid_key' ] } )
 							);
-		var inner_body   = el( 'div', {className: 'wpbc_gb_block_preview_inner_body'}
-									, wpbc_gb_tpl_shortcode_parameters( wpbc_parse_params_into_rows_arr_for_bookingselect( props ) )
+		var inner_body   = el( 'div', {className: 'wpbc_gb_block_preview_inner_body', key: 'body_' + params[ 'cid_key' ] }
+									, wpbc_gb_tpl_shortcode_parameters( wpbc_parse_params_into_rows_arr_for_bookingselect( props ), { cid_key: 'body_' + params[ 'cid_key' ] } )
 							);
-		var inner_footer = el( 'div', {className: 'wpbc_gb_block_preview_inner_footer'}
-									, wpbc_gb_tpl_footer( { shortcode_in_text: params[ 'shortcode_in_text' ] } )
+		var inner_footer = el( 'div', {className: 'wpbc_gb_block_preview_inner_footer' , key: 'footer_' + params[ 'cid_key' ] }
+									, wpbc_gb_tpl_footer( { shortcode_in_text: params[ 'shortcode_in_text' ], cid_key: 'footer_' + params[ 'cid_key' ] } )
 							);
 
+		return  el( 'div', { className: 'wpbc_gb_block_shortcode_preview_wrapper wpbc_gb_block_preview_bookingselect' , key: 'preview_wrapper_' + params[ 'cid_key' ] }
 
-		return  el( 'div', { className: 'wpbc_gb_block_shortcode_preview_wrapper wpbc_gb_block_preview_bookingselect' }
-
-						, el( 'div', { className: 'wpbc_gb_block_shortcode_preview_content' }
+						, el( 'div', { className: 'wpbc_gb_block_shortcode_preview_content' , key: 'preview_content_' + params[ 'cid_key' ] }
 								, [ inner_header, inner_body ]
 							)
 						, inner_footer
 				);
+		//FixIn: 8.7.3.18 End
+
 	}
 
 
@@ -861,25 +922,25 @@ console.log( 'wpbc_shortcode_type' , wpbc_shortcode_type);
 
 		var el = wp.element.createElement;
 
-
-		var inner_header = el( 'div', {className: 'wpbc_gb_block_preview_inner_header'}
-									, wpbc_gb_tpl_header( { header: wp.i18n.__( 'Booking Form (without calendar)' ) } )
+		//FixIn: 8.7.3.18 Start
+		var inner_header = el( 'div', {className: 'wpbc_gb_block_preview_inner_header', key: 'header_' + params[ 'cid_key' ]}
+									, wpbc_gb_tpl_header( { header: wp.i18n.__( 'Booking Form (without calendar)' ), cid_key: 'header_' + params[ 'cid_key' ] } )
 							);
-		var inner_body   = el( 'div', {className: 'wpbc_gb_block_preview_inner_body'}
-									, wpbc_gb_tpl_shortcode_parameters( wpbc_parse_params_into_rows_arr_for_bookingform( props ) )
+		var inner_body   = el( 'div', {className: 'wpbc_gb_block_preview_inner_body', key: 'body_' + params[ 'cid_key' ] }
+									, wpbc_gb_tpl_shortcode_parameters( wpbc_parse_params_into_rows_arr_for_bookingform( props ), { cid_key: 'body_' + params[ 'cid_key' ] } )
 							);
-		var inner_footer = el( 'div', {className: 'wpbc_gb_block_preview_inner_footer'}
-									, wpbc_gb_tpl_footer( { shortcode_in_text: params[ 'shortcode_in_text' ] } )
+		var inner_footer = el( 'div', {className: 'wpbc_gb_block_preview_inner_footer' , key: 'footer_' + params[ 'cid_key' ] }
+									, wpbc_gb_tpl_footer( { shortcode_in_text: params[ 'shortcode_in_text' ], cid_key: 'footer_' + params[ 'cid_key' ] } )
 							);
 
+		return  el( 'div', { className: 'wpbc_gb_block_shortcode_preview_wrapper wpbc_gb_block_preview_bookingform' , key: 'preview_wrapper_' + params[ 'cid_key' ] }
 
-		return  el( 'div', { className: 'wpbc_gb_block_shortcode_preview_wrapper wpbc_gb_block_preview_bookingform' }
-
-						, el( 'div', { className: 'wpbc_gb_block_shortcode_preview_content' }
+						, el( 'div', { className: 'wpbc_gb_block_shortcode_preview_content' , key: 'preview_content_' + params[ 'cid_key' ] }
 								, [ inner_header, inner_body ]
 							)
 						, inner_footer
 				);
+		//FixIn: 8.7.3.18 End
 	}
 
 
@@ -926,25 +987,26 @@ console.log( 'wpbc_shortcode_type' , wpbc_shortcode_type);
 
 		var el = wp.element.createElement;
 
-
-		var inner_header = el( 'div', {className: 'wpbc_gb_block_preview_inner_header'}
-									, wpbc_gb_tpl_header( { header: wp.i18n.__( 'Search Availability form' ) } )
+		//FixIn: 8.7.3.18 Start
+		var inner_header = el( 'div', {className: 'wpbc_gb_block_preview_inner_header', key: 'header_' + params[ 'cid_key' ]}
+									, wpbc_gb_tpl_header( { header: wp.i18n.__( 'Search Availability form' ), cid_key: 'header_' + params[ 'cid_key' ] } )
 							);
-		var inner_body   = el( 'div', {className: 'wpbc_gb_block_preview_inner_body'}
-									, wpbc_gb_tpl_shortcode_parameters( wpbc_parse_params_into_rows_arr_for_bookingsearch( props ) )
+		var inner_body   = el( 'div', {className: 'wpbc_gb_block_preview_inner_body', key: 'body_' + params[ 'cid_key' ] }
+									, wpbc_gb_tpl_shortcode_parameters( wpbc_parse_params_into_rows_arr_for_bookingsearch( props ), { cid_key: 'body_' + params[ 'cid_key' ] } )
 							);
-		var inner_footer = el( 'div', {className: 'wpbc_gb_block_preview_inner_footer'}
-									, wpbc_gb_tpl_footer( { shortcode_in_text: params[ 'shortcode_in_text' ] } )
+		var inner_footer = el( 'div', {className: 'wpbc_gb_block_preview_inner_footer' , key: 'footer_' + params[ 'cid_key' ] }
+									, wpbc_gb_tpl_footer( { shortcode_in_text: params[ 'shortcode_in_text' ], cid_key: 'footer_' + params[ 'cid_key' ] } )
 							);
 
+		return  el( 'div', { className: 'wpbc_gb_block_shortcode_preview_wrapper wpbc_gb_block_preview_bookingsearch' , key: 'preview_wrapper_' + params[ 'cid_key' ] }
 
-		return  el( 'div', { className: 'wpbc_gb_block_shortcode_preview_wrapper wpbc_gb_block_preview_bookingsearch' }
-
-						, el( 'div', { className: 'wpbc_gb_block_shortcode_preview_content' }
+						, el( 'div', { className: 'wpbc_gb_block_shortcode_preview_content' , key: 'preview_content_' + params[ 'cid_key' ] }
 								, [ inner_header, inner_body ]
 							)
 						, inner_footer
 				);
+		//FixIn: 8.7.3.18 End
+
 	}
 
 
@@ -996,25 +1058,25 @@ console.log( 'wpbc_shortcode_type' , wpbc_shortcode_type);
 
 		var el = wp.element.createElement;
 
-
-		var inner_header = el( 'div', {className: 'wpbc_gb_block_preview_inner_header'}
-									, wpbc_gb_tpl_header( { header: wp.i18n.__( 'Search Results' ) } )
+		//FixIn: 8.7.3.18 Start
+		var inner_header = el( 'div', {className: 'wpbc_gb_block_preview_inner_header', key: 'header_' + params[ 'cid_key' ]}
+									, wpbc_gb_tpl_header( { header: wp.i18n.__( 'Search Results' ), cid_key: 'header_' + params[ 'cid_key' ] } )
 							);
-		var inner_body   = el( 'div', {className: 'wpbc_gb_block_preview_inner_body'}
-									, wpbc_gb_tpl_shortcode_parameters( wpbc_parse_params_into_rows_arr_for_bookingsearchresults( props ) )
+		var inner_body   = el( 'div', {className: 'wpbc_gb_block_preview_inner_body', key: 'body_' + params[ 'cid_key' ] }
+									, wpbc_gb_tpl_shortcode_parameters( wpbc_parse_params_into_rows_arr_for_bookingsearchresults( props ), { cid_key: 'body_' + params[ 'cid_key' ] } )
 							);
-		var inner_footer = el( 'div', {className: 'wpbc_gb_block_preview_inner_footer'}
-									, wpbc_gb_tpl_footer( { shortcode_in_text: params[ 'shortcode_in_text' ] } )
+		var inner_footer = el( 'div', {className: 'wpbc_gb_block_preview_inner_footer' , key: 'footer_' + params[ 'cid_key' ] }
+									, wpbc_gb_tpl_footer( { shortcode_in_text: params[ 'shortcode_in_text' ], cid_key: 'footer_' + params[ 'cid_key' ] } )
 							);
 
+		return  el( 'div', { className: 'wpbc_gb_block_shortcode_preview_wrapper wpbc_gb_block_preview_bookingsearch' , key: 'preview_wrapper_' + params[ 'cid_key' ] }
 
-		return  el( 'div', { className: 'wpbc_gb_block_shortcode_preview_wrapper wpbc_gb_block_preview_bookingsearch' }
-
-						, el( 'div', { className: 'wpbc_gb_block_shortcode_preview_content' }
+						, el( 'div', { className: 'wpbc_gb_block_shortcode_preview_content' , key: 'preview_content_' + params[ 'cid_key' ] }
 								, [ inner_header, inner_body ]
 							)
 						, inner_footer
 				);
+		//FixIn: 8.7.3.18 End
 	}
 
 
@@ -1049,25 +1111,25 @@ console.log( 'wpbc_shortcode_type' , wpbc_shortcode_type);
 
 		var el = wp.element.createElement;
 
-
-		var inner_header = el( 'div', {className: 'wpbc_gb_block_preview_inner_header'}
-									, wpbc_gb_tpl_header( { header: wp.i18n.__( 'System Block' ) + ' (' + wp.i18n.__( 'Booking Calendar Editing' ) + ')' } )
+		//FixIn: 8.7.3.18 Start
+		var inner_header = el( 'div', {className: 'wpbc_gb_block_preview_inner_header', key: 'header_' + params[ 'cid_key' ]}
+									, wpbc_gb_tpl_header( { header: wp.i18n.__( 'System Block' ) + ' (' + wp.i18n.__( 'Booking Calendar Editing' ) + ')', cid_key: 'header_' + params[ 'cid_key' ] } )
 							);
-		var inner_body   = el( 'div', {className: 'wpbc_gb_block_preview_inner_body'}
-									, wpbc_gb_tpl_shortcode_parameters( wpbc_parse_params_into_rows_arr_for_bookingedit( props ) )
+		var inner_body   = el( 'div', {className: 'wpbc_gb_block_preview_inner_body', key: 'body_' + params[ 'cid_key' ] }
+									, wpbc_gb_tpl_shortcode_parameters( wpbc_parse_params_into_rows_arr_for_bookingedit( props ,'body_' + params[ 'cid_key' ] ), { cid_key: 'body_' + params[ 'cid_key' ] } )
 							);
-		var inner_footer = el( 'div', {className: 'wpbc_gb_block_preview_inner_footer'}
-									, wpbc_gb_tpl_footer( { shortcode_in_text: params[ 'shortcode_in_text' ] } )
+		var inner_footer = el( 'div', {className: 'wpbc_gb_block_preview_inner_footer' , key: 'footer_' + params[ 'cid_key' ] }
+									, wpbc_gb_tpl_footer( { shortcode_in_text: params[ 'shortcode_in_text' ], cid_key: 'footer_' + params[ 'cid_key' ] } )
 							);
 
+		return  el( 'div', { className: 'wpbc_gb_block_shortcode_preview_wrapper wpbc_gb_block_preview_bookingedit' , key: 'preview_wrapper_' + params[ 'cid_key' ] }
 
-		return  el( 'div', { className: 'wpbc_gb_block_shortcode_preview_wrapper wpbc_gb_block_preview_bookingsearch' }
-
-						, el( 'div', { className: 'wpbc_gb_block_shortcode_preview_content' }
+						, el( 'div', { className: 'wpbc_gb_block_shortcode_preview_content' , key: 'preview_content_' + params[ 'cid_key' ] }
 								, [ inner_header, inner_body ]
 							)
 						, inner_footer
 				);
+		//FixIn: 8.7.3.18 End
 	}
 
 
@@ -1076,7 +1138,7 @@ console.log( 'wpbc_shortcode_type' , wpbc_shortcode_type);
 		 *
 		 * @param props
 		 */
-		function wpbc_parse_params_into_rows_arr_for_bookingedit( props ){
+		function wpbc_parse_params_into_rows_arr_for_bookingedit( props, cid_key ){
 
 			var el = wp.element.createElement;
 
@@ -1086,32 +1148,32 @@ console.log( 'wpbc_shortcode_type' , wpbc_shortcode_type);
 
 			rows_in_content.push( {	block_text:
 
-										el( 'div', null
-												, el( 'span', null, wp.i18n.__( 'Link to this page must be defined' ) )
+										el( 'div', { key: 'wpbc_be1_' + cid_key }
+												, el( 'span', { key: 'wpbc_be2_' + cid_key }, wp.i18n.__( 'Link to this page must be defined' ) )
 												, ' '
-												, el( 'a', { href: 'admin.php?page=wpbc-settings#wpbc_general_settings_advanced_metabox' }, 'on this page' )
+												, el( 'a', { href: 'admin.php?page=wpbc-settings#wpbc_general_settings_advanced_metabox', key: 'wpbc_be3_' + cid_key }, 'on this page' )
 												, ', '
-												, el( 'span', null, wp.i18n.__( 'at this option' ) )
+												, el( 'span', { key: 'wpbc_be4_' + cid_key }, wp.i18n.__( 'at this option' ) )
 												, ': "'
-												, el( 'strong', null, wp.i18n.__( 'URL to edit bookings' ) )
+												, el( 'strong', { key: 'wpbc_be5_' + cid_key }, wp.i18n.__( 'URL to edit bookings' ) )
 												, '".'
 											)
 							  	 } );
 			rows_in_content.push( { block_text:
-										el( 'div', { style: { marginTop: '20px' } }
-												, el( 'strong', null, wp.i18n.__( 'Important!' ) )
+										el( 'div', { style: { marginTop: '20px' }, key: 'wpbc_be6_' + cid_key }
+												, el( 'strong', { key: 'wpbc_be7_' + cid_key }, wp.i18n.__( 'Important!' ) )
 												, ' '
-												, el( 'span', null, wp.i18n.__( 'You can not open this page directly. Please, use links in ' ) )
+												, el( 'span', { key: 'wpbc_be8_' + cid_key }, wp.i18n.__( 'You can not open this page directly. Please, use links in ' ) )
 												, ' '
-												, el( 'a', { href: 'admin.php?page=wpbc-settings&tab=email' }, 'email' )
+												, el( 'a', { href: 'admin.php?page=wpbc-settings&tab=email' , key: 'wpbc_be9_' + cid_key }, 'email' )
 												, '.'
 											)
 							  	 } );
 			rows_in_content.push( { block_text:
-										el( 'div', null
-												, el( 'span', null, wp.i18n.__( 'If you open this page directly, then you will see this error' ) )
+										el( 'div', { key: 'wpbc_be10_' + cid_key }
+												, el( 'span', { key: 'wpbc_be11_' + cid_key }, wp.i18n.__( 'If you open this page directly, then you will see this error' ) )
 												, ': "'
-												, el( 'strong', null, wp.i18n.__( 'You do not set any parameters for booking editing' ) )
+												, el( 'strong', { key: 'wpbc_be12_' + cid_key }, wp.i18n.__( 'You do not set any parameters for booking editing' ) )
 												, '".'
 											)
 							  	 } );
@@ -1135,25 +1197,25 @@ console.log( 'wpbc_shortcode_type' , wpbc_shortcode_type);
 
 		var el = wp.element.createElement;
 
-
-		var inner_header = el( 'div', {className: 'wpbc_gb_block_preview_inner_header'}
-									, wpbc_gb_tpl_header( { header: wp.i18n.__( 'Customer Bookings Listing' ) } )
+		//FixIn: 8.7.3.18 Start
+		var inner_header = el( 'div', {className: 'wpbc_gb_block_preview_inner_header', key: 'header_' + params[ 'cid_key' ]}
+									, wpbc_gb_tpl_header( { header: wp.i18n.__( 'Customer Bookings Listing' ), cid_key: 'header_' + params[ 'cid_key' ] } )
 							);
-		var inner_body   = el( 'div', {className: 'wpbc_gb_block_preview_inner_body'}
-									, wpbc_gb_tpl_shortcode_parameters( wpbc_parse_params_into_rows_arr_for_bookingcustomerlisting( props ) )
+		var inner_body   = el( 'div', {className: 'wpbc_gb_block_preview_inner_body', key: 'body_' + params[ 'cid_key' ] }
+									, wpbc_gb_tpl_shortcode_parameters( wpbc_parse_params_into_rows_arr_for_bookingcustomerlisting( props, 'body_' + params[ 'cid_key' ] ), { cid_key: 'body_' + params[ 'cid_key' ] } )
 							);
-		var inner_footer = el( 'div', {className: 'wpbc_gb_block_preview_inner_footer'}
-									, wpbc_gb_tpl_footer( { shortcode_in_text: params[ 'shortcode_in_text' ] } )
+		var inner_footer = el( 'div', {className: 'wpbc_gb_block_preview_inner_footer' , key: 'footer_' + params[ 'cid_key' ] }
+									, wpbc_gb_tpl_footer( { shortcode_in_text: params[ 'shortcode_in_text' ], cid_key: 'footer_' + params[ 'cid_key' ] } )
 							);
 
+		return  el( 'div', { className: 'wpbc_gb_block_shortcode_preview_wrapper wpbc_gb_block_preview_bookingcustomerlisting' , key: 'preview_wrapper_' + params[ 'cid_key' ] }
 
-		return  el( 'div', { className: 'wpbc_gb_block_shortcode_preview_wrapper wpbc_gb_block_preview_bookingsearch' }
-
-						, el( 'div', { className: 'wpbc_gb_block_shortcode_preview_content' }
+						, el( 'div', { className: 'wpbc_gb_block_shortcode_preview_content' , key: 'preview_content_' + params[ 'cid_key' ] }
 								, [ inner_header, inner_body ]
 							)
 						, inner_footer
 				);
+		//FixIn: 8.7.3.18 End
 	}
 
 
@@ -1162,7 +1224,7 @@ console.log( 'wpbc_shortcode_type' , wpbc_shortcode_type);
 		 *
 		 * @param props
 		 */
-		function wpbc_parse_params_into_rows_arr_for_bookingcustomerlisting( props ){
+		function wpbc_parse_params_into_rows_arr_for_bookingcustomerlisting( props, cid_key ){
 
 			var el = wp.element.createElement;
 
@@ -1172,32 +1234,32 @@ console.log( 'wpbc_shortcode_type' , wpbc_shortcode_type);
 
 			rows_in_content.push( {	block_text:
 
-										el( 'div', null
-												, el( 'span', null, wp.i18n.__( 'Link to this page must be defined' ) )
+										el( 'div', { key: 'wpbc_bcl1_' + cid_key }
+												, el( 'span', { key: 'wpbc_bcl2_' + cid_key }, wp.i18n.__( 'Link to this page must be defined' ) )
 												, ' '
-												, el( 'a', { href: 'admin.php?page=wpbc-settings#wpbc_general_settings_advanced_metabox' }, 'on this page' )
+												, el( 'a', { href: 'admin.php?page=wpbc-settings#wpbc_general_settings_advanced_metabox' , key: 'wpbc_bcl2_2_' + cid_key }, 'on this page' )
 												, ', '
-												, el( 'span', null, wp.i18n.__( 'at this option' ) )
+												, el( 'span', { key: 'wpbc_bcl3_' + cid_key }, wp.i18n.__( 'at this option' ) )
 												, ': "'
-												, el( 'strong', null, wp.i18n.__( 'URL of page for customer bookings listing' ) )
+												, el( 'strong', { key: 'wpbc_bcl4_' + cid_key }, wp.i18n.__( 'URL of page for customer bookings listing' ) )
 												, '".'
 											)
 							  	 } );
 			rows_in_content.push( { block_text:
-										el( 'div', { style: { marginTop: '20px' } }
-												, el( 'strong', null, wp.i18n.__( 'Important!' ) )
+										el( 'div', { style: { marginTop: '20px' }, key: 'wpbc_bcl5_' + cid_key }
+												, el( 'strong', { key: 'wpbc_bcl6_' + cid_key }, wp.i18n.__( 'Important!' ) )
 												, ' '
-												, el( 'span', null, wp.i18n.__( 'You can not open this page directly. Please, use links in ' ) )
+												, el( 'span', { key: 'wpbc_bcl7_' + cid_key }, wp.i18n.__( 'You can not open this page directly. Please, use links in ' ) )
 												, ' '
-												, el( 'a', { href: 'admin.php?page=wpbc-settings&tab=email' }, 'email' )
+												, el( 'a', { href: 'admin.php?page=wpbc-settings&tab=email' , key: 'wpbc_bcl8_' + cid_key }, 'email' )
 												, '.'
 											)
 							  	 } );
 			rows_in_content.push( { block_text:
-										el( 'div', null
-												, el( 'span', null, wp.i18n.__( 'If you open this page directly, then you will see this error' ) )
+										el( 'div', { key: 'wpbc_bcl9_' + cid_key }
+												, el( 'span', { key: 'wpbc_bcl10_' + cid_key }, wp.i18n.__( 'If you open this page directly, then you will see this error' ) )
 												, ': "'
-												, el( 'strong', null, wp.i18n.__( 'You do not set any parameters for booking editing' ) )
+												, el( 'strong', { key: 'wpbc_bcl11_' + cid_key }, wp.i18n.__( 'You do not set any parameters for booking editing' ) )
 												, '".'
 											)
 							  	 } );
@@ -1226,25 +1288,25 @@ console.log( 'wpbc_shortcode_type' , wpbc_shortcode_type);
 
 		var el = wp.element.createElement;
 
-
-		var inner_header = el( 'div', {className: 'wpbc_gb_block_preview_inner_header'}
-									, wpbc_gb_tpl_header( { header: wp.i18n.__( 'Show Info of Booking Resource' ) } )
+		//FixIn: 8.7.3.18 Start
+		var inner_header = el( 'div', {className: 'wpbc_gb_block_preview_inner_header', key: 'header_' + params[ 'cid_key' ]}
+									, wpbc_gb_tpl_header( { header: wp.i18n.__( 'Show Info of Booking Resource' ), cid_key: 'header_' + params[ 'cid_key' ] } )
 							);
-		var inner_body   = el( 'div', {className: 'wpbc_gb_block_preview_inner_body'}
-									, wpbc_gb_tpl_shortcode_parameters( wpbc_parse_params_into_rows_arr_for_bookingresource( props ) )
+		var inner_body   = el( 'div', {className: 'wpbc_gb_block_preview_inner_body', key: 'body_' + params[ 'cid_key' ] }
+									, wpbc_gb_tpl_shortcode_parameters( wpbc_parse_params_into_rows_arr_for_bookingresource( props ), { cid_key: 'body_' + params[ 'cid_key' ] } )
 							);
-		var inner_footer = el( 'div', {className: 'wpbc_gb_block_preview_inner_footer'}
-									, wpbc_gb_tpl_footer( { shortcode_in_text: params[ 'shortcode_in_text' ] } )
+		var inner_footer = el( 'div', {className: 'wpbc_gb_block_preview_inner_footer' , key: 'footer_' + params[ 'cid_key' ] }
+									, wpbc_gb_tpl_footer( { shortcode_in_text: params[ 'shortcode_in_text' ], cid_key: 'footer_' + params[ 'cid_key' ] } )
 							);
 
+		return  el( 'div', { className: 'wpbc_gb_block_shortcode_preview_wrapper wpbc_gb_block_preview_bookingresource' , key: 'preview_wrapper_' + params[ 'cid_key' ] }
 
-		return  el( 'div', { className: 'wpbc_gb_block_shortcode_preview_wrapper wpbc_gb_block_preview_bookingselect' }
-
-						, el( 'div', { className: 'wpbc_gb_block_shortcode_preview_content' }
+						, el( 'div', { className: 'wpbc_gb_block_shortcode_preview_content' , key: 'preview_content_' + params[ 'cid_key' ] }
 								, [ inner_header, inner_body ]
 							)
 						, inner_footer
 				);
+		//FixIn: 8.7.3.18 End
 	}
 
 
@@ -1290,13 +1352,13 @@ console.log( 'wpbc_shortcode_type' , wpbc_shortcode_type);
 function wpbc_gb_tpl_header( props ){
 
 	var el = wp.element.createElement;
-
+																		//FixIn: 8.7.3.18
 	return [
-		el( 'h3',  {className: 'wpbc_gb_block_preview_inner_title_text'}, props.header  ),
+		el( 'h3',  {className: 'wpbc_gb_block_preview_inner_title_text', key: 'h3header_' + props[ 'cid_key' ] }, props.header  ),
 
-		el( 'a',   {className: 'wpbc_gb_block_preview_inner_title_edit'}, wp.i18n.__( 'Click to edit' ) ),
+		el( 'a',   {className: 'wpbc_gb_block_preview_inner_title_edit', key: 'a_clickedit_' + props[ 'cid_key' ] }, wp.i18n.__( 'Click to edit' ) ),
 
-		el( 'div', {className: 'wpbc_gb_block_preview_inner_title_desc'}, wp.i18n.__( 'This is not real preview. Its configuration block of "Booking Calendar".' ) )
+		el( 'div', {className: 'wpbc_gb_block_preview_inner_title_desc', key: 'div_notreal_' + props[ 'cid_key' ] }, wp.i18n.__( 'This is not real preview. Its configuration block of "Booking Calendar".' ) )
 	];
 }
 
@@ -1307,20 +1369,24 @@ function wpbc_gb_tpl_header( props ){
  * @param props - array of objects of parameters [ {name: 'title', value: 'data'}, ... ]
  * @returns array of createElements - react elements
  */
-function wpbc_gb_tpl_shortcode_parameters( props ){
+function wpbc_gb_tpl_shortcode_parameters( props , params ){			//FixIn: 8.7.3.18
 
 	var el = wp.element.createElement;
 
 	var shortcode_parameters_arr = [];
 
 	var propsLength = props.length;
+
+	var cid_key = params[ 'cid_key' ];	//FixIn: 8.7.3.18
 	for ( var i = 0; i < propsLength; i++ ){
+
+		cid_key = 'internal' + i + params[ 'cid_key' ];
 
 		if ( undefined != props[i]['block_text'] ) {
 
 			shortcode_parameters_arr.push(
-				el( 'div', {className: 'wpbc_gb_block_preview_inner_params_row'}
-					, el( 'span', null, props[ i ]['block_text'] )
+				el( 'div', {className: 'wpbc_gb_block_preview_inner_params_row', key: 'div_text' + cid_key }
+					, el( 'span', { key: 'inner_params_row_span' + cid_key }, props[ i ]['block_text'] )
 				)
 			);
 
@@ -1329,10 +1395,10 @@ function wpbc_gb_tpl_shortcode_parameters( props ){
 		if ( ( undefined != props[i]['name'] ) && ( undefined != props[i]['value'] )  ) {
 
 			shortcode_parameters_arr.push(
-				el( 'div', {className: 'wpbc_gb_block_preview_inner_params_row'}
-					, el( 'strong', null, props[ i ].name )
-					, el( 'span', null, ': ' )
-					, el( 'em', null, props[ i ].value )
+				el( 'div', {className: 'wpbc_gb_block_preview_inner_params_row', key: 'div_name' + cid_key }
+					, el( 'strong', { key: 'strong_name' + cid_key }, 	props[ i ].name )
+					, el( 'span', 	{ key: 'span_name' + cid_key }, 	': ' )
+					, el( 'em', 	{ key: 'em_value' + cid_key }, 		props[ i ].value )
 				)
 			);
 		}
@@ -1351,8 +1417,8 @@ function wpbc_gb_tpl_shortcode_parameters( props ){
 function wpbc_gb_tpl_footer( props ){
 
 	var el = wp.element.createElement;
-
+																				//FixIn: 8.7.3.18
 	return [
-				el( 'div', {className: 'wpbc_gb_block_preview_inner_shortcode'}, props.shortcode_in_text )
+				el( 'div', { className: 'wpbc_gb_block_preview_inner_shortcode', key: 'div_foot_' + props[ 'cid_key' ] }, props.shortcode_in_text )
 	       ];
 }

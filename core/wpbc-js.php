@@ -123,7 +123,7 @@ function wpbc_js_load_vars( $where_to_load ) {
         , 'is_am_pm_inside_time'                => (
         	                                            ( (strpos(get_bk_option('booking_time_format'), 'a')!== false) || (strpos(get_bk_option('booking_time_format'), 'A')!== false)
 	                                                 || (     ( (strpos(get_option('time_format'), 'a')!== false) || (strpos(get_option('time_format'), 'A')!== false) )
-	                                                 	   && ( ! class_exists( 'wpdev_bk_personal' ) )
+	                                                 	   && ( ! class_exists( 'wpdev_bk_biz_s' ) )                    //FixIn: 8.7.3.11
 	                                                      )
                                                     ) ?  'true': 'false' )                                              //FixIn:  TimeFree 2    -  in Booking Calendar Free version  show by  default times hints in AM/PM format
         , 'is_booking_used_check_in_out_time'   => 'false'

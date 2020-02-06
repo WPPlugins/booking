@@ -430,7 +430,7 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
      
     $insert = wpbc_get_insert_sql_for_dates( $dates_in_diff_formats , $is_approved_dates, $booking_id ); 
-//debuge('$insert',$insert);    
+//debuge('$insert',$insert);
     if ( !empty($insert) )
         if ( false === $wpdb->query( "INSERT INTO {$wpdb->prefix}bookingdates (booking_id, booking_date, approved) VALUES " . $insert ) ){
             ?> <script type="text/javascript"> if ( jQuery('#submiting<?php echo $bktype; ?>' ).length ) {  document.getElementById('submiting<?php echo $bktype; ?>').innerHTML = '<div style=&quot;height:20px;width:100%;text-align:center;margin:15px auto;&quot;><?php debuge_error('Error during inserting into BD - Dates',__FILE__,__LINE__); ?></div>'; }</script> <?php

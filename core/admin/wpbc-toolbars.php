@@ -1950,11 +1950,12 @@ function wpbc_btn_add_booking_to_google_calendar( $booking_data, $button_attr = 
 				) {
 
 					if ( 'description' === $key_name ) {                                                                //FixIn: 8.1.3.2
-						$fields[ $key_name ] = str_replace(   array( ' ', '"' )
-														, array( '+',  '' )
-														, esc_html( strip_tags( $booking_data['form_show'] ) )
-											);
-
+						if ( isset( $booking_data['form_show'] ) ) {                                                    //FixIn: 8.7.3.14
+							$fields[ $key_name ] = str_replace(   array( ' ', '"' )
+															, array( '+',  '' )
+															, esc_html( strip_tags( $booking_data['form_show'] ) )
+												);
+						}
 					} else {
 						$fields[ $key_name ] = str_replace(   array( ' ', '"' )
 														, array( '+',  '' )
@@ -2042,15 +2043,22 @@ sprop:
     Format: sprop=website and/or sprop=name:website_name
 	 */
 	
-	$link_add2gcal  = 'http://www.google.com/calendar/event?action=TEMPLATE';
-	$link_add2gcal .= '&text=' . $fields['title'];
+//	$link_add2gcal  = 'http://www.google.com/calendar/event?action=TEMPLATE';
+//	$link_add2gcal .= '&text=' . $fields['title'];
+	//FixIn: 8.7.3.10
+	$link_add2gcal = 'https://calendar.google.com/calendar/r/eventedit?';
+	$link_add2gcal .= 'text=' . str_replace( '%', '%25', $fields['title'] );                           //FixIn: 8.7.3.10
+
+
 	//$link_add2gcal .= '&dates=[start-custom format='Ymd\\THi00\\Z']/[end-custom format='Ymd\\THi00\\Z']';
 	$link_add2gcal .= '&dates=' . $check_in_timestamp . '/' . $check_out_timestamp;
-	$link_add2gcal .= '&details=' . $fields['description'];
-	$link_add2gcal .= '&location=' . $fields['where'];
+	$link_add2gcal .= '&details=' . str_replace( '%', '%25', $fields['description'] );                //FixIn: 8.7.3.10
+	$link_add2gcal .= '&location=' . str_replace( '%', '%25', $fields['where'] );                     //FixIn: 8.7.3.10
 	$link_add2gcal .= '&trp=false';
-	if ( ! empty( $params[ 'timezone' ] ) )
-		$link_add2gcal .= '&ctz=' . $params[ 'timezone' ];	   //TimeZone
+	if ( ! empty( $params['timezone'] ) ) {
+		$link_add2gcal .= '&ctz=' . str_replace( '%', '%25', $params['timezone'] );                   //FixIn: 8.7.3.10				//TimeZone
+	}
+
 
 	//$link_add2gcal .= '&sprop=';
 	//$link_add2gcal .= '&sprop=name:';

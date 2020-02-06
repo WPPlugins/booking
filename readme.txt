@@ -5,7 +5,7 @@ Tags: booking calendar, booking system, availability calendar, events calendar, 
 Requires at least: 4.0
 Requires PHP: 5.2.4
 Tested up to: 5.3
-Stable tag: 8.7.2
+Stable tag: 8.7.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,7 @@ Booking Calendar - original 1st booking plugin for WordPress. Easily receive res
 
 == Description ==
 
-####The original "**Booking Calendar**" plugin is the 1st booking system for WordPress, **downloaded over 1,400,000** times [since 2009](https://wpbookingcalendar.com/changelog/).
+####The original "**Booking Calendar**" plugin is the 1st booking system for WordPress, **downloaded over 1,500,000** times [since 2009](https://wpbookingcalendar.com/changelog/).
 
 **Booking Calendar** plugin enable awesome **booking system** for your site. Simply show availability and receive bookings for your property or service in easy to use booking system with clean and smooth interface.
 
@@ -168,22 +168,22 @@ Please see [FAQ](https://wpbookingcalendar.com/faq/).
 = Support Languages =
 
 - English
-- French [99% Completed]
-- Hungarian [99% Completed]
-- Spanish [98% Completed]
-- Dutch [97% Completed]
-- Romanian [97% Completed]
-- Slovenian [99% Completed]
+- Dutch [100% Completed]
 - German [99% Completed]
+- French [99% Completed]
+- Swedish [99% Completed]
+- Slovenian [99% Completed]
+- Hungarian [98% Completed]
+- Spanish [98% Completed]
+- Romanian [97% Completed]
 - Italian [96% Completed]
-- Finnish [96% Completed]
-- Danish [94% Completed]
-- Greek [94% Completed]
-- Bulgarian [94% Completed]
-- Polish [94% Completed]
-- Turkish [94% Completed]
-- Swedish [93% Completed]
-- Chinese (Taiwan) [92% Completed]
+- Finnish [95% Completed]
+- Danish [93% Completed]
+- Greek [93% Completed]
+- Bulgarian [93% Completed]
+- Polish [93% Completed]
+- Turkish [93% Completed]
+- Chinese (Taiwan) [91% Completed]
 - Russian [90% Completed]
 - Portugal [89% Completed]
 - Galician (Spanish) [89% Completed]
@@ -227,6 +227,33 @@ Please see [Video Guides](https://wpbookingcalendar.com/help/).
 13. **Time Slots**. Simple configuration of **time slots** selection in booking form.
 
 == Changelog ==
+= 8.7.3 =
+- Changes in **all** versions:
+	* **Translation** Swedish translation [99% completed] by Rivenfield.
+	* **Translation** Dutch translation [100% completed].
+	* **Fix**. Error at WAMP server of not ability to activate the Booking Calendar plugin. Server can not load large translation file and show page "This site cant be reached". (With php 7.2 or newer) (8.7.3.6)
+	* **Fix**. Issue of Daylight Saving Time - in some systems after ~ 29 of March, system generate minus several hours which  show incorrect  selected dates (8.7.3.9)
+	* **Fix**. Issue of "Bad Reqest 400" during clicking "Add to Google Calendar" button  in Booking Listing page in some browsers  (8.7.3.10)
+	* **Fix**. Issue of showing warning  "Undefined index" at line 1955 of wpbc-toolbar.php file (8.7.3.14)
+	* **Fix**. Issue of showing dates in incorrect language in hints,  while using some translation  plugins,  like WPML (8.7.3.15)
+	* **Fix**. Gutenberg editor. Issue of showing warning "A future version of React will block javascript...". Replaced href="javascript:void(0)" to href="#!" (8.7.3.17)
+	* **Fix**. Gutenberg editor. Issue of showing Warning: Each child in a list should have a unique "key" prop. (8.7.3.18)
+	* **Fix**. Gutenberg editor. Issue of not updating block  after inserting shortcode and clicking on "Green button": "Click to Preview Block" (8.7.3.19)
+- Changes in **Personal / Business Small / Business Medium / Business Large / MultiUser** versions:
+	* **New**. Ability to  set "Sort search results by" option  as "Shuffle" for showing random  order of search results (8.7.3.1) *(Business Large, MultiUser)*
+	* **New**. Booking form  templates with  days hints (8.7.3.5)*(Business Medium/Large, MultiUser)*
+	* **Improvement**. CSV file export security. Do not allow to download CSV file, if its exist more than 5 minutes,  and delete such  file. User need to make new export. Added .htaccess rules to wpbc_csv folder for do not allow direct download of such exported file. (8.7.3.2) *(Personal, Business Small/Medium/Large, MultiUser)*
+	* **Improvement**. Improve performance (speed of adding new booking), to "parent" booking resource with high capacity (hundred of child booking resources) and many exist bookings (8.7.3.12) *(Business Large, MultiUser)*
+	* **Fix**. Showing times in AM/PM format at mouse over tooltips, when times format  defined at the WordPress > Settings > General  page (8.7.3.11) *(Personal)*
+	* **Fix**. PHP Notice: Undefined property: stdClass::$cost in ../wp-content/plugins/booking..../inc/_ps/personal.php on line 351 (8.7.3.2) *(Personal)*
+	* **Fix**. PHP Notice: Undefined property: stdClass::$pay_status in ../wp-content/plugins/booking..../inc/_ps/personal.php on line 352 (8.7.3.2) *(Personal)*
+	* **Fix**. Fatal error,  because of incorrect configuration in shortcode: Allowed memory size of ... bytes exhausted ... in ../inc/_bs/lib_s.php on line 20 (8.7.3.3) *(Business Medium/Large, MultiUser)*
+	* **Fix**. PHP Notice: of incorrect  unserilize command in demo mode (8.7.3.4) *(Business Medium/Large, MultiUser)*
+	* **Fix**. Issue in cost formatting during showing incorrect number of decimal points in discount cost, if used coupon code for discount ( 8.7.3.8) *(Business Large, MultiUser)*
+	* **Fix**. Issue of not loading custom  booking forms, if incorrectly  was saved some custom  booking form at the Booking > Settings > Form page. Currently  if user  saved custom  booking form with  some non standard symbols (like umlauts in names of form), which  generate issue of not ability to  load or create new forms,  then  system  will  reset  such  forms, and user need to  re-create such  forms from  beginning. (8.7.3.7)
+	* **Fix**. Issue of showing warning  "Division by zero" at line 2199 of biz_m.php file (8.7.3.13) *(Business Medium/Large, MultiUser)*
+	* **Fix**. Issue of countable creation of season filters with each  page refresh, after activation  of plugin, if prefix of tables in database,  ony "_" *(Business Medium/Large, MultiUser)* (8.7.3.16)
+
 = 8.7.2 =
 - Changes in **all** versions:
 	* **New**. Shortcode for emails: [check_in_only_date] and [check_out_only_date] -  inserting check in/out **date without time** in emails at the Booking > Settings > Emails page. (8.7.2.5)
@@ -687,5 +714,5 @@ Please see [Video Guides](https://wpbookingcalendar.com/help/).
 For more information, see the [full release notes](https://wpbookingcalendar.com/changelog/).
 
 == Upgrade Notice ==
-= 8.7.1 =
-Latest WordPress version support. New calendar skin. In paid versions, ability to define dates format for searching; logging feature, ...
+= 8.7.3 =
+Latest version contains bug fixes and performance improvement. New calendar skin. In paid versions, ability to define dates format for searching; logging feature, ...
