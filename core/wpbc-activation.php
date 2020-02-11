@@ -876,7 +876,10 @@ function wpbc_get_default_options( $option_name = '', $is_get_multiuser_general_
     $default_options['booking_is_use_autofill_4_logged_user'] = ($is_demo) ? 'On' : 'Off';
  $mu_option4delete[]='booking_is_use_autofill_4_logged_user';      
     $default_options['booking_date_format'] = get_option( 'date_format' );
- $mu_option4delete[]='booking_date_format';             
+ $mu_option4delete[]='booking_date_format';
+	//FixIn: 8.7.4.1
+    $default_options['booking_is_use_localized_time_format'] = 'Off';
+ $mu_option4delete[]='booking_is_use_localized_time_format';
     $default_options['booking_date_view_type'] = 'short';
  $mu_option4delete[]='booking_date_view_type';        
     $default_options['booking_is_delete_if_deactive'] = ($is_demo) ? 'On' : 'Off';

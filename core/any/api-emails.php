@@ -490,6 +490,7 @@ abstract class WPBC_Emails_API extends WPBC_Settings_API  {
         	$to = apply_filters( 'wpbc_email_api_send_field_to', $to );                                                 //FixIn: 8.1.3.1
 	        //FixIn: 8.5.2.22
 	        if ( ! empty( $to ) ) {
+// debuge( '$to, $subject, $message, $headers, $attachments',htmlspecialchars($to), htmlspecialchars($subject), htmlspecialchars($message), htmlspecialchars($headers), htmlspecialchars($attachments));
 		        $return = wp_mail( $to, $subject, $message, $headers, $attachments );
 	        }
         }

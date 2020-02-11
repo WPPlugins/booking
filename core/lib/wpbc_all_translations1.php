@@ -1,4 +1,6 @@
 <?php  function wpbc_all_translations2() { $wpbc_all_translations = array(); 
+ $wpbc_all_translations[] = __('November', 'booking'); 
+ $wpbc_all_translations[] = __('December', 'booking'); 
  $wpbc_all_translations[] = __('Years', 'booking'); 
  $wpbc_all_translations[] = __('Mo', 'booking'); 
  $wpbc_all_translations[] = __('Tu', 'booking'); 
@@ -828,4 +830,9 @@
  $wpbc_all_translations[] = __('%sFor Malaysia Only%s. iPay88 - Payment Switching Gateway integration %s', 'booking'); 
  $wpbc_all_translations[] = __('Update cost, after booking editing in admin panel', 'booking'); 
  $wpbc_all_translations[] = __('Check this box if you want to update cost after editing booking in admin panel, based on new booking data', 'booking'); 
+ $wpbc_all_translations[] = __('%s - inserting check-in date (only date without time) (first day of reservation),', 'booking'); 
+ $wpbc_all_translations[] = __('%s - inserting check-out date (only date without time) (last day of reservation),', 'booking'); 
+ $wpbc_all_translations[] = __('Shuffle', 'booking'); 
+ $wpbc_all_translations[] = __('Apply discount coupon code directly to days cost', 'booking'); 
+ $wpbc_all_translations[] = __('Check this box if you want apply discount coupon codes directly to days cost, without additional costs.', 'booking'); 
  } 

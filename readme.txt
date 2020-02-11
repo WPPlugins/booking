@@ -5,7 +5,7 @@ Tags: booking calendar, booking system, availability calendar, events calendar, 
 Requires at least: 4.0
 Requires PHP: 5.2.4
 Tested up to: 5.3
-Stable tag: 8.7.3
+Stable tag: 8.7.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -168,7 +168,7 @@ Please see [FAQ](https://wpbookingcalendar.com/faq/).
 = Support Languages =
 
 - English
-- Dutch [100% Completed]
+- Dutch [99% Completed]
 - German [99% Completed]
 - French [99% Completed]
 - Swedish [99% Completed]
@@ -227,6 +227,15 @@ Please see [Video Guides](https://wpbookingcalendar.com/help/).
 13. **Time Slots**. Simple configuration of **time slots** selection in booking form.
 
 == Changelog ==
+
+= 8.7.5 =
+* **Fix**. PHP Fatal error:  Uncaught Error: Call to undefined function determine_locale() in /home/www/new/dst/wp-content/plugins/booking/core/wpbc-translation.php:304 (8.7.5.1)
+
+= 8.7.4 =
+- Changes in **all** versions:
+	* **Translation** Swedish translation [99% completed] by Kenneth Andersson.
+	* **New**. By default using standard PHP date format  instead of wp_date format,  which  can generate issue with daylight saving time. But its possible to activate "Use localized time format" at Booking > Settings General page in Booking admin panel - option useful only, if you have issue with translation of time format. If you activated this option, at some servers possible issue with "Daylight Saving Time" - booked times can be later on 1 hour. (8.7.4.1)
+
 = 8.7.3 =
 - Changes in **all** versions:
 	* **Translation** Swedish translation [99% completed] by Rivenfield.

@@ -94,6 +94,8 @@
  $wpbc_all_translations[] = __('F j, Y', 'booking'); 
  $wpbc_all_translations[] = __('Custom', 'booking'); 
  $wpbc_all_translations[] = __('Type your date format for emails and the booking table. %sDocumentation on date formatting%s', 'booking'); 
+ $wpbc_all_translations[] = __('Use localized time format', 'booking'); 
+ $wpbc_all_translations[] = __('This option useful only, if you have issue with translation of time format. If you activated this option, at some servers possible issue with "Daylight Saving Time" - booked times can be later on 1 hour.', 'booking'); 
  $wpbc_all_translations[] = __('Short days view', 'booking'); 
  $wpbc_all_translations[] = __('Wide days view', 'booking'); 
  $wpbc_all_translations[] = __('Dates view', 'booking'); 
@@ -412,6 +414,7 @@
  $wpbc_all_translations[] = __('Show only check in/out dates', 'booking'); 
  $wpbc_all_translations[] = __('Resource not exist', 'booking'); 
  $wpbc_all_translations[] = __('Unknown', 'booking'); 
+ $wpbc_all_translations[] = __('In Trash / Rejected', 'booking'); 
  $wpbc_all_translations[] = __('Imported', 'booking'); 
  $wpbc_all_translations[] = __('Reject - move to trash', 'booking'); 
  $wpbc_all_translations[] = __('Restore', 'booking'); 
@@ -557,7 +560,6 @@
  $wpbc_all_translations[] = __('Check-out', 'booking'); 
  $wpbc_all_translations[] = __('Order by', 'booking'); 
  $wpbc_all_translations[] = __('Exist', 'booking'); 
- $wpbc_all_translations[] = __('In Trash / Rejected', 'booking'); 
  $wpbc_all_translations[] = __('New bookings', 'booking'); 
  $wpbc_all_translations[] = __('Creation', 'booking'); 
  $wpbc_all_translations[] = __('Approve selected bookings', 'booking'); 
@@ -994,6 +996,4 @@
  $wpbc_all_translations[] = __('August', 'booking'); 
  $wpbc_all_translations[] = __('September', 'booking'); 
  $wpbc_all_translations[] = __('October', 'booking'); 
- $wpbc_all_translations[] = __('November', 'booking'); 
- $wpbc_all_translations[] = __('December', 'booking'); 
  } 

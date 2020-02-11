@@ -742,8 +742,19 @@ class  WPBC_Settings_API_General extends WPBC_Settings_API {
                             );        
         
         // Time Format
-        $this->fields = apply_filters( 'wpbc_settings_booking_time_format', $this->fields, $default_options_values ); 
-        
+        $this->fields = apply_filters( 'wpbc_settings_booking_time_format', $this->fields, $default_options_values );
+
+	    //FixIn: 8.7.4.1
+        // Is show help hints on the admin panel ///////////////////////////////
+        $this->fields['booking_is_use_localized_time_format'] = array(
+                                'type'          => 'checkbox'
+                                , 'default'     => $default_options_values['booking_is_use_localized_time_format']         //'Off'
+                                , 'title'       => __('Use localized time format' ,'booking')
+                                , 'label'       => __('This option useful only, if you have issue with translation of time format. If you activated this option, at some servers possible issue with "Daylight Saving Time" - booked times can be later on 1 hour.' ,'booking')
+                                , 'description' => ''
+                                , 'group'       => 'booking_listing'
+            );
+
         
         // Default Dates View Mode /////////////////////////////////////////////
         $field_options = array(

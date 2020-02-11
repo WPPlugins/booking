@@ -301,7 +301,17 @@ function wpbc_check_locale_for_ajax() {
         wpbc_load_locale(WPBC_LOCALE_RELOAD);
 
 	    //FixIn: 8.7.3.15
-	    $current_locale = determine_locale();
+	    //FixIn: 8.7.5.1
+	    if ( function_exists( 'determine_locale' ) ) {
+		    $current_locale = determine_locale();
+	    } else {
+		    if ( function_exists( 'get_user_locale' ) ) {
+			    $current_locale = is_admin() ? get_user_locale() : get_locale();
+		    } else {
+			    $current_locale = get_locale();
+		    }
+	    }
+
 	    if ( $current_locale != WPBC_LOCALE_RELOAD ) {
 		    if ( function_exists( 'switch_to_locale' ) ) {
 			    $switched_locale = switch_to_locale( WPBC_LOCALE_RELOAD );
