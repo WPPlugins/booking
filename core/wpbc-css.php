@@ -85,7 +85,6 @@ class WPBC_CSS extends WPBC_JS_CSS{
 				wp_add_inline_style( 'wpbc-admin-pages', $css );
 			}
 
-
         }         
         if (  ( $where_to_load != 'admin' ) || ( wpbc_is_new_booking_page() )  ){                                                               // Client or Add New Booking page
             wp_enqueue_style( 'wpbc-client-pages',          wpbc_plugin_url( '/css/client.css' ),                       array(), WP_BK_VERSION_NUM);            

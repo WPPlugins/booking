@@ -296,6 +296,12 @@
 			'<div href="#!" class="button wpbc-gutenberg-update-preview-btn" ' +
 			'>' + wp.i18n.__( 'Click to Preview Block' ) + '</div></div>'
 		);
+		//FixIn: 8.7.6.11
+		jQuery( 'div[data-block="' + block_section_id + '"]' ).before(
+			'<div class="editor-block-list__block wpbc-gutenberg-update-view" style="cursor: pointer;text-align: center;">' +
+			'<div href="#!" class="button wpbc-gutenberg-update-preview-btn" ' +
+			'>' + wp.i18n.__( 'Click to Preview Block' ) + '</div></div>'
+		);
 
 
 

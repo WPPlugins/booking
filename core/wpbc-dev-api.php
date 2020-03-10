@@ -391,6 +391,46 @@ function wpbc_api_get_bookings_arr( $params = array() ) {
 	return $bookings_arr;
 }
 
+//FixIn: 8.7.6.4
+/**
+ * Get Booking Data as array of properties
+ *
+ * @param string $booking_id  - digit '11' or comma separated '11,19,12'
+ *
+ * @return array
+ */
+function wpbc_api_get_booking_by_id( $booking_id = '' ) {
+
+	global $wpdb;
+	$booking_id = wpbc_clean_digit_or_csd( $booking_id );
+
+	$slct_sql         = "SELECT * FROM {$wpdb->prefix}booking as b left join {$wpdb->prefix}bookingdates as bd on (b.booking_id = bd.booking_id) WHERE b.booking_id IN (%s) LIMIT 0,1";
+	$slct_sql         = $wpdb->prepare( $slct_sql, $booking_id );
+	$slct_sql_results = $wpdb->get_results( $slct_sql, ARRAY_A );
+
+	$data = array();
+
+	if ( count( $slct_sql_results ) > 0 ) {
+		$data           = $slct_sql_results[0];
+		$formdata_array = explode( '~', $data['form'] );
+
+		$formdata_array_count = count( $formdata_array );
+		for ( $i = 0; $i < $formdata_array_count; $i ++ ) {
+
+			if ( empty( $formdata_array[ $i ] ) ) {
+				continue;
+			}
+			$elemnts                           = explode( '^', $formdata_array[ $i ] );
+			$type                              = $elemnts[0];
+			$element_name                      = $elemnts[1];
+			$value                             = $elemnts[2];
+			$value                             = nl2br( $value );
+			$data['formdata'][ $element_name ] = $value;
+		}
+	}
+	return $data;
+}
+
 
 /**
  * Hook action after creation  new booking
@@ -403,4 +443,24 @@ function your_cust_func_add_new_booking( $booking_id, $resource_id, $str_dates__
 
 }
 add_action( 'wpdev_new_booking', 'your_cust_func_add_new_booking', 100, 5 );
+ */
+
+/**
+ * Hook action after approving of booking:  do_action( 'wpbc_booking_approved' , $booking_id , $is_approved_dates );
+ * @param int/string $booking_id            - can be '1' or 99  or comma separated ID of bookings: '10,22,45'
+ * @param int/string $is_approved_dates     - '1' | '0' | 1 | 0      1 -approved, 0 - pending
+function your_cust_func_wpbc_booking_approved( $booking_id, $is_approved_dates  ) {
+
+}
+add_action( 'wpbc_booking_approved', 'your_cust_func_wpbc_booking_approved', 100, 2 );                                  //FixIn: 8.7.6.1
+ */
+
+/**
+ * Hook action after trash of booking:
+ * do_action( 'wpbc_booking_trash', $booking_id, $is_trash );                                						    //FixIn: 8.7.6.2
+ */
+
+/**
+ * Hook action after delete of booking:
+ * do_action( 'wpbc_booking_delete', $approved_id_str );															    //FixIn: 8.7.6.3
  */

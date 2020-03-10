@@ -3437,12 +3437,14 @@ function wpbc_auto_approve_booking( $booking_id , $email_reason = '' ) {
 
 	if ( is_numeric( $booking_id ) ) {                                                                                  //FixIn: 8.1.2.8
 		if ( ! wpbc_is_booking_approved( $booking_id ) ) {
+			do_action( 'wpbc_booking_approved', $booking_id, 1 );                                						//FixIn: 8.7.6.1
 			wpbc_send_email_approved( $booking_id, 1, $email_reason );
 		}
 	} else {
 		$booking_id_arr = explode( ',',$booking_id );
 		foreach ( $booking_id_arr as $bk_id ) {
 			if ( ! wpbc_is_booking_approved( $bk_id ) ) {
+				do_action( 'wpbc_booking_approved', $bk_id, 1 );                                						//FixIn: 8.7.6.1
 				wpbc_send_email_approved( $bk_id, 1, $email_reason );
 			}
 

@@ -191,6 +191,8 @@ function wpbc_ajax_UPDATE_APPROVE() {
 
         wpbc_update_number_new_bookings( explode(',', $approved_id_str) );
 
+	    do_action( 'wpbc_booking_approved', $approved_id_str, $is_approve_or_pending );                                	//FixIn: 8.7.6.1
+
         if ($is_approve_or_pending == '1') {
             if ( ! empty($is_send_emeils ) )                                    //FixIn: 7.0.1.5
                 wpbc_send_email_approved($approved_id_str, $is_send_emeils,$denyreason);
@@ -250,6 +252,8 @@ function wpbc_ajax_TRASH_RESTORE() {
 
         $approved_id_str = join( ',', $approved_id);
         $approved_id_str = wpbc_clean_like_string_for_db( $approved_id_str );
+
+        do_action( 'wpbc_booking_trash', $booking_id, $is_trash );                                						//FixIn: 8.7.6.2
 
         if ( $is_trash ) {
         	if ( ! empty( $is_send_emeils ) ) {    //FixIn: 8.1.3.35
@@ -401,6 +405,8 @@ function wpbc_ajax_DELETE_APPROVE() {
 
         $approved_id_str = join( ',', $approved_id);
         $approved_id_str = wpbc_clean_like_string_for_db( $approved_id_str );
+
+        do_action( 'wpbc_booking_delete', $approved_id_str );															//FixIn: 8.7.6.3
 
 		if ( ! empty( $is_send_emeils ) ) {    //FixIn: 8.1.3.35
 			wpbc_send_email_deleted( $approved_id_str, $is_send_emeils, $denyreason );

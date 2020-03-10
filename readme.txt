@@ -4,8 +4,8 @@ Donate link: https://wpbookingcalendar.com/buy/
 Tags: booking calendar, booking system, availability calendar, events calendar, appointments , booking form, reservation, availability, oplugins, calendar, Booking Calendar, ical
 Requires at least: 4.0
 Requires PHP: 5.2.4
-Tested up to: 5.3
-Stable tag: 8.7.5
+Tested up to: 5.4
+Stable tag: 8.7.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -170,9 +170,10 @@ Please see [FAQ](https://wpbookingcalendar.com/faq/).
 - English
 - Dutch [99% Completed]
 - German [99% Completed]
-- French [99% Completed]
 - Swedish [99% Completed]
-- Slovenian [99% Completed]
+- French [98% Completed]
+- Slovenian [98% Completed]
+- Brazilian Portuguese [99% Completed]
 - Hungarian [98% Completed]
 - Spanish [98% Completed]
 - Romanian [97% Completed]
@@ -184,17 +185,16 @@ Please see [FAQ](https://wpbookingcalendar.com/faq/).
 - Polish [93% Completed]
 - Turkish [93% Completed]
 - Chinese (Taiwan) [91% Completed]
-- Russian [90% Completed]
+- Russian [89% Completed]
 - Portugal [89% Completed]
-- Galician (Spanish) [89% Completed]
-- Thai [89% Completed]
+- Galician (Spanish) [88% Completed]
+- Thai [88% Completed]
 - Norwegian [86% Completed]
-- Brazilian Portuguese [86% Completed]
 - Hebrew [86% Completed]
 - Ukrainian [85% Completed]
 - Chinese [85% Completed]
-- Czech [73% Completed]
-- Slovak [73% Completed]
+- Czech [72% Completed]
+- Slovak [72% Completed]
 - Croatian [73% Completed]
 - Catalan [72% Completed]
 - Arabic [72% Completed]
@@ -227,9 +227,24 @@ Please see [Video Guides](https://wpbookingcalendar.com/help/).
 13. **Time Slots**. Simple configuration of **time slots** selection in booking form.
 
 == Changelog ==
+= 8.7.6 =
+- Changes in **all** versions:
+	* **Support** WordPress 5.4 - Fix compatibility with  new Blocks editor in Gutenberg editor,  during inserting Booking Calendar shortcodes into the posts or pages (8.7.6.11)
+	* **Translation** Brazilian Portuguese translation [99% completed] by Myres Hopkins.
+	* **Under hood** New Hook action after approving of booking:  do_action( 'wpbc_booking_approved' , $booking_id , $is_approved_dates ); (8.7.6.1)
+	* **Under hood** New Hook action after trash of booking:  	  do_action( 'wpbc_booking_trash', $booking_id, $is_trash ); (8.7.6.2)
+	* **Under hood** New Hook action after deleting of booking:   do_action( 'wpbc_booking_delete', $approved_id_str ); (8.7.6.3)
+	* **Under hood** New function wpbc_api_get_booking_by_id( $booking_id );  for getting booking data. (8.7.6.4)
+	* **Improvement**. Do not show selected text, if selected multiple bookings (or booking resources) with Shift pressed button (8.7.6.8)
+	* **Fix**. Issue of showing shifted days number in header at the Booking Listing page and in Timeline,  while showing timeline for single booking resource in Month view mode. (8.7.6.5)
+- Changes in **Personal / Business Small / Business Medium / Business Large / MultiUser** versions:
+	* **Fix**. Issue of not showing cost for [cost_hit] shortcode if visitor selected only 1 day, while activated range days selection mode with 2 mouse clicks, and minimum number for days selection set as 1 day. (8.7.6.6) *(Business Medium/Large, MultiUser)*
+	* **Fix**. Issue of not ability to go for next  pages (if more than 10 booking resources) at  the Booking > Settings > Sync > "Import Google Calendar Events" page (8.7.6.7) *(Personal, Business Small/Medium/Large, MultiUser)*
+	* **Fix**. Issue of incorrectly  saving bookings into the "child booking resources". Issue was existing from  update 8.7.3 to 8.7.5 (8.7.6.10) *(Business Large, MultiUser)*
+	* **Improvement**. Auto Reset "custom  booking forms" if during previous saving of custom  forms, was existing some error in creation of such  forms. Usually  because of using some inappropriate symbols in names of forms (8.7.6.9) *(Business Medium/Large, MultiUser)*
 
 = 8.7.5 =
-* **Fix**. PHP Fatal error:  Uncaught Error: Call to undefined function determine_locale() in /home/www/new/dst/wp-content/plugins/booking/core/wpbc-translation.php:304 (8.7.5.1)
+* **Fix**. PHP Fatal error:  Uncaught Error: Call to undefined function determine_locale() in ../booking/core/wpbc-translation.php:304 (8.7.5.1)
 
 = 8.7.4 =
 - Changes in **all** versions:

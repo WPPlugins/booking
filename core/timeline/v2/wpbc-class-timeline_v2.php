@@ -1309,8 +1309,8 @@ if(1)
                     $time_selles_num = 1;
                     break;
                 case '365':
-                    $days_num = 32;
-                    $days_num = intval( date_i18n('t',$start_date) );           // num of days in the specific  month,  wchih  relative to $real_date from  header        //FixIn: 7.0.1.47
+                    $days_num = 31;        //FixIn: 8.7.6.5
+                    //$days_num = intval( date_i18n('t',$start_date) );           // num of days in the specific  month,  wchih  relative to $real_date from  header        //FixIn: 7.0.1.47
                     $dwa = $this->week_days_titles['3'];
                     $time_selles_num = 1;
                     break;

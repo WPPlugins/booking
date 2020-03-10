@@ -674,6 +674,9 @@ function wpbc_import_gcal_events( us_id
 			return ( 0 === unchecked.length );
 		});
 
+		// Disable text selection while pressing 'shift'
+		document.getSelection().removeAllRanges();              //FixIn: 8.7.6.8
+
 		return true;
 	});
 

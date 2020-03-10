@@ -183,6 +183,8 @@ function wpdev_bk_insert_new_booking() {
 						?> <script type="text/javascript"> if ( jQuery('#submiting<?php echo $bktype; ?>' ).length ) {  document.getElementById('submiting<?php echo $bktype; ?>').innerHTML = '<div style=&quot;height:20px;width:100%;text-align:center;margin:15px auto;&quot;><?php debuge_error('Error during updating BD - Dates',__FILE__,__LINE__); ?></div>'; }</script> <?php
 						die('Error during updating BD - Dates');
 					}
+
+					do_action( 'wpbc_booking_approved' , $result_bk_id , $is_approve_or_pending );                      //FixIn: 8.7.6.1
 					wpbc_send_email_approved( $result_bk_id, 1, "" );
 
 				}
@@ -447,7 +449,7 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
     if ( ( $is_edit_booking === false )
     	|| ( true === $is_duplicate_booking )
 	) {
-    
+
         if ( $is_send_emeils != 0 ) {
             // wpbc_send_email_new_REPLACED( $booking_id, $bktype, $formdata ) ;         // Old Sending emails.
 
@@ -504,6 +506,7 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
 
         wpbc_integrate_MailChimp($formdata, $bktype);
 
+        do_action( 'wpbc_booking_approved' , $booking_id , $is_approved_dates );                                        //FixIn: 8.7.6.1
         if ( ( $auto_approve_new_bookings_is_active == 'On') && ($is_send_emeils != 0 ) ){
             wpbc_send_email_approved($booking_id, 1);
         }
@@ -560,6 +563,7 @@ function wpbc_add_new_booking( $params , $is_edit_booking = false ){
                 if ( ! empty( $params[ 'return_instead_die_on_error' ] ) ) return 0;									//FixIn: 7.2.1.7
 				die('Error during updating BD - Dates');
             }
+            do_action( 'wpbc_booking_approved' , $booking_id , $is_approve_or_pending );                      			//FixIn: 8.7.6.1
             wpbc_send_email_approved( $booking_id, 1, "" );
         }
     }    

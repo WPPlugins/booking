@@ -416,7 +416,7 @@ function init_datepick_cal(bk_type,  date_approved_par, my_num_month, start_day_
                     changeMonth: false, 
                     changeYear: false,
                     minDate: bkMinDate, maxDate: bkMaxDate, //'1Y',
-                    //minDate: '01.01.2016', maxDate: '31.12.2016',             // Ability to set any  start and end date in calendar
+                    // minDate: new Date(2020, 2, 1), maxDate: new Date(2020, 9, 31),             // Ability to set any  start and end date in calendar
                     showStatus: false,
                     multiSeparator: ', ',
                     closeAtTop: false,

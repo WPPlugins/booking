@@ -143,10 +143,18 @@ DIV.wpbc_gb_block_shortcode_preview_wrapper.wpbc_gb_block_preview_bookingtimelin
 	font-weight: 600;
 }
 
+
+
+
 /* Show Blue configuration shortcode button,  if block  selected or when  no shortcode at all */
 .editor-block-list__block .wpbc_gb_div_block.wpbc_gb_div_block_no_shortcode a.wpbc-gutenberg-open-btn,
-.editor-block-list__block.is-selected .wpbc_gb_div_block a.wpbc-gutenberg-open-btn{
+.editor-block-list__block.is-selected .wpbc_gb_div_block a.wpbc-gutenberg-open-btn,
+.block-editor-block-list__block.is-selected .wpbc_gb_div_block a.wpbc-gutenberg-open-btn /* FixIn: 8.7.6.11 */ {
 	display: block;
+}
+/* Hide Green Preview block buttin  inside of the Block  for WordPress older than 5.4 update*/
+.editor-block-list__block.is-selected .wpbc-gutenberg-update-view .wpbc-gutenberg-update-preview-btn{
+	visibility: hidden;
 }
 
 /* PopUp Blue Button */
