@@ -11,6 +11,102 @@
  * @modified 2015-04-09
   */
 
+function wpbc_parse_url_and_get_params_arr( url ) {
+
+	var url_parameters     = url.split( '?' )[1];
+	var result_params_arr  = {};
+	var url_parameters_arr = url_parameters.split( /\?|&/ );
+	var param_length       = url_parameters_arr.length;
+	for ( var i = 0; i < param_length; i++ ) {
+		if ( ! url_parameters_arr[i] ) {
+			continue;
+		}
+		var ary                   = url_parameters_arr[i].split( '=' );
+		result_params_arr[ary[0]] = ary[1];
+	}
+	return result_params_arr;
+}
+
+function wpbc_ui_settings__menu__click( url, left_vert_nav_menu_a, section_id_to_show, text_for_path ){
+
+	var current_page_params     = wpbc_parse_url_and_get_params_arr( window.location.href );
+	var destination_page_params = wpbc_parse_url_and_get_params_arr( url );
+
+	var is_this_same_page = 0;
+
+	if (current_page_params['page'] === destination_page_params['page']){
+		is_this_same_page++;
+	}
+	if (
+		(  (typeof( current_page_params['tab'] ) === 'undefined') &&  (typeof( destination_page_params['tab'] ) === 'undefined') ) ||
+		(  (current_page_params['tab'] === destination_page_params['tab']) )
+	) {
+		is_this_same_page++;
+	}
+	if (
+		(  (typeof( current_page_params['subtab'] ) === 'undefined') &&  (typeof( destination_page_params['subtab'] ) === 'undefined') ) ||
+		(  (current_page_params['subtab'] === destination_page_params['subtab']) )
+	) {
+		is_this_same_page++;
+	}
+
+	if ( 3 === is_this_same_page ) {
+		wpbc_ui_settings__panel__click( left_vert_nav_menu_a, section_id_to_show, text_for_path )
+	} else {
+		window.location.href = url;
+	}
+
+}
+
+function wpbc_ui_settings__panel__click( left_vert_nav_menu_a, section_id_to_show, text_for_path ){
+
+	// Update text in Top Menu.
+	jQuery( '.wpbc_settings_path_el_active' ).html(
+		'<a onclick="javascript:wpbc_ui_settings__panel__click( \'' + left_vert_nav_menu_a + '\', \'' + section_id_to_show + '\', \'' + text_for_path + '\' );" href="javascript:void(0);">' + text_for_path + '</a>'
+	);
+
+    // Show / Hide section  and enable Left Vert Menu item
+    wpbc_navigation_click_show_section( left_vert_nav_menu_a, section_id_to_show , '.postbox' , false);
+
+    // wpbc_scroll_to( '.wpbc_settings_path_el_active' );        // Scroll  to  path.
+    // wpbc_scroll_to( '.wpbc_page_top__header_tabs' );            // Scroll  to  Top.
+    wpbc_scroll_to( '.wpbc_settings_page_header_title' );            // Scroll  to  Top.
+
+}
+
+
+/**
+ * When  click  on Navigation Column menu
+ */
+function wpbc_navigation_click_show_section( _this, section_id_to_show ){
+    var container_to_hide_class = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : '.postbox';
+    var is_scroll = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : true;
+
+    // -- Set Left Nav Active ------------------------------------------------------------------------------------------
+    jQuery( _this ).parents( '.wpbc_settings_flex_container' ).find( '.wpbc_settings_navigation_item_active' ).removeClass( 'wpbc_settings_navigation_item_active' );
+    jQuery( _this ).parents( '.wpbc_settings_navigation_item' ).addClass( 'wpbc_settings_navigation_item_active' );
+    // -- Hide all  and show selected ----------------------------------------------------------------------------------
+    jQuery( _this ).parents( '.wpbc_settings_flex_container' ).find( container_to_hide_class ).hide();
+    jQuery( '.wpbc_container_always_hide__on_left_nav_click' ).hide();
+    jQuery( section_id_to_show ).show();
+
+    // -- Scroll -------------------------------------------------------------------------------------------------------
+    //jQuery( _this ).trigger( 'blur' );
+    if ( is_scroll ) {
+        var targetOffset = wpbc_scroll_to( section_id_to_show );
+    }
+
+    // -- Set Value to Input about selected Nav element  ---------------------------------------------------------------       // FixIn: 9.8.6.1.
+    var section_id_tab = section_id_to_show.substring( 0, section_id_to_show.length - 8 ) + '_tab';
+    if ( container_to_hide_class == section_id_to_show ){
+        section_id_tab = '#wpbc_general_settings_all_tab'
+    }
+    if ('#wpbc_general_settings_capacity_metabox,#wpbc_general_settings_capacity_upgrade_metabox'== section_id_to_show){
+        section_id_tab = '#wpbc_general_settings_capacity_tab'
+    }
+    jQuery( '#form_visible_section' ).val( section_id_tab );
+}
+
 
 /**
 	 * Scroll to  specific HTML element
@@ -18,39 +114,56 @@
  * @param {type} object_name
  * @returns {undefined}
  */
-function wpbc_scroll_to( object_name ) {    
-    if ( jQuery( object_name ).length > 0 ) {        
-        var targetOffset = jQuery( object_name ).offset().top;
-        // targetOffset = targetOffset - 50;
-        if (targetOffset<0) targetOffset = 0;
-        if ( jQuery('#wpadminbar').length > 0 ) targetOffset = targetOffset - 50;
-        else  targetOffset = targetOffset - 20;
-        jQuery('html,body').animate({scrollTop: targetOffset}, 500);
-    }
+function wpbc_scroll_to(object_name) {
+
+	if ( jQuery( object_name ).length > 0 ) {
+		var targetOffset = jQuery( object_name ).offset().top;
+		if ( targetOffset < 0 ) {
+			targetOffset = 0;
+		}
+		if ( jQuery( '#wpadminbar' ).length > 0 ) {
+			targetOffset = targetOffset - 50 - 40;
+		} else {
+			targetOffset = targetOffset - 20;
+		}
+		jQuery( 'html,body' ).animate( { scrollTop: targetOffset }, 500 );
+		return targetOffset;
+	}
+	return 0;
 }
 
-jQuery( document ).ready(function(){
-    setTimeout(function() {
-            wpbc_scroll_to( window.location.hash );
-    }, 100)
-}); 
+/**
+ * Auto scroll to  unchor after  page loaded.
+ */
+jQuery( document ).ready(
+	function () {
+		setTimeout(
+			function () {
+				// window.location.hash  = #section_id  /  doc: https://developer.mozilla.org/en-US/docs/Web/API/Location .
+				wpbc_scroll_to( window.location.hash );
+			},
+			100
+		);
+	}
+);
 
 function wpbc_animate_border( element, time, colors, x ) {
-    
-    if (x >= colors.length) {
+
+    if ( x >= colors.length ) {
         x = 0;
     } else {
         x++;
         var color;
-        if ( colors[x] === '' ) {
-            color = ''
+        if ( colors[ x ] === '' ) {
+            color = '';
         } else {
-            color = '#'+colors[x]
-        }        
-        element.css('border-color', color)
-        setTimeout(function() {
+            color = '#' + colors[ x ];
+        }
+        element.css( 'border-color', color );
+        element.css( 'color', color );
+        setTimeout( function () {
             wpbc_animate_border( element, time, colors, x );
-        }, time)
+        }, time );
     }
 }
 
@@ -63,7 +176,7 @@ function wpbc_field_highlight( object_name ) {
         wpbc_animate_border( 
                                 jQuery( object_name )                           // Element 
                                 , 200                                           // Time in ms
-                                , ['f87000', '', 'f87000', '', 'f87000', '', 'f87000', '', 'f87000', '', 'f87000', '']      // Colors Array
+                                , ['d63637', '', 'd63637', '', 'd63637', '', 'd63637', '', 'd63637', '', 'd63637', '']      // Colors Array
                                 , 0
                             ); 
     }
@@ -86,24 +199,24 @@ function wpbc_admin_show_message_processing( message_type ){
     var message = '' ;
     
     if ( message_type == 'saving' )
-        message += wpbc_message_saving;
+        message += _wpbc.get_message( 'message_saving' );
     else if ( message_type == 'updating' )
-        message += wpbc_message_updating;
+        message += _wpbc.get_message( 'message_updating' );
     else if ( message_type == 'deleting' )
-        message += wpbc_message_deleting;
+        message += _wpbc.get_message( 'message_deleting' );
     else 
-        message += wpbc_message_processing;
+        message += _wpbc.get_message( 'message_processing' );
       
     if ( message == 'undefined' )  
         message = 'Processing'
       
-    message = ' <span class="wpdevelop"><span class="glyphicon glyphicon-refresh wpbc_spin wpbc_ajax_icon wpbc_processing"  aria-hidden="true"></span></span> ' + message + '...';
+    message = ' <span class="wpdevelop"><span class="wpbc_icn_rotate_right wpbc_spin wpbc_ajax_icon wpbc_processing wpbc_icn_autorenew"  aria-hidden="true"></span></span> ' + message + '...';
     
     wpbc_admin_show_message( message, 'info', 10000 );
 }
 
 /**
-	 * Show Alert Messages
+ * Show Alert Messages
  * 
  * @param {string} message 
  * @param {string} m_type   - notice (default) | error | warning | info | success
@@ -111,17 +224,26 @@ function wpbc_admin_show_message_processing( message_type ){
  * @param {bool} is_append (default true) - append notice instead of replacing
  * @returns {undefined}
  */
-function wpbc_admin_show_message( message, m_type, m_delay, is_append ){                     //FixIn: 7.2.1.16
+function wpbc_admin_show_message( message, m_type, m_delay, is_append ){                     // FixIn: 7.2.1.16.
 
-	if ( is_append === undefined) {                                             //FixIn: 8.0.1.100
+	if ( is_append === undefined) {                                             // FixIn: 8.0.1.100.
 		is_append = true;
 	}
 
     var alert_class = 'notice ';                                                //'alert ';
-    if (m_type == 'error')      alert_class += 'notice-error ';                 //'alert-danger '; 
-    if (m_type == 'warning')    alert_class += 'notice-warning ';
+    if (m_type == 'error'){
+        alert_class += 'notice-error ';
+        message = '<i style="margin-right: 0.5em;color: #d63638;" class="menu_icon icon-1x wpbc_icn_report_gmailerrorred"></i>' + message;
+    }                 //'alert-danger ';
+    if (m_type == 'warning'){
+        alert_class += 'notice-warning ';
+        message = '<i style="margin-right: 0.5em;color: #e9aa04;" class="menu_icon icon-1x wpbc_icn_warning"></i>' + message;
+    };
     if (m_type == 'info')       alert_class += 'notice-info ';                  //'alert-info '; 
-    if (m_type == 'success')    alert_class += 'alert-success updated '; 
+    if ( m_type == 'success' ){
+        alert_class += 'alert-success updated ';
+        message = '<i style="margin-right: 0.5em;color: #64aa45;" class="menu_icon icon-1x wpbc_icn_done_outline"></i>' + message;
+    }
 
 //    var ajx_working_content = '';
 //    if ( is_append )
@@ -151,107 +273,86 @@ function wpbc_admin_show_message( message, m_type, m_delay, is_append ){        
                                         '</div>' +
                                     '</div></div>' 
                                 );
-    jQuery('#' + unique_div_id ).animate( {opacity: 1}, m_delay ).fadeOut(500);        
+    jQuery( '#' + unique_div_id ).animate( {opacity: 1}, m_delay ).fadeOut( 500 );
+    var closed_timer2 = setTimeout( function (){
+                                                    jQuery( '#' + unique_div_id ).trigger( 'hide' );
+                                    }, ( parseInt( m_delay ) + 501 ) );
 }
 
+/**
+ * Start: Dropdown BS List elements  -------------------------------------------------------------------------------- */
 
-function wpbc_close_dropdown_selectbox( selector_id ) {
-  jQuery('#' + selector_id + '_container li input[type=checkbox],#' + selector_id + '_container li input[type=radio]').prop('checked', false);
-  jQuery('#' + selector_id + '_container').hide();
-}
-// Show Container depend from the selected option in dropdown list
-function wpbc_show_selected_in_dropdown( selector_id, title, value ){
-    jQuery('#' + selector_id + '_selector .wpbc_selected_in_dropdown').html( title );
-    jQuery('#' + selector_id ).val( value );    
-}
+    function wpbc_close_dropdown_selectbox( selector_id ) {
+      jQuery('#' + selector_id + '_container li input[type=checkbox],#' + selector_id + '_container li input[type=radio]').prop('checked', false);
+      jQuery('#' + selector_id + '_container').hide();
+    }
 
-// Show Container depend from the selected Radio Option and Selectbox value in dropdown list
-// Exmaple: wpbc_show_selected_in_dropdown__radio_select_option( 'wh_booking_date', 'wh_booking_date2', 'wh_booking_datedays_interval_Radios' );
-function wpbc_show_selected_in_dropdown__radio_select_option( selector_id, selector_id2, radio_name ){
-    
-    // Get selected value in radio buttons
-    var rad_val = jQuery('input:radio[name="' + radio_name + '"]:checked').val(); 
-    
-    if ( rad_val != 'undefined' ) {
-        
-        var select_box = jQuery('input:radio[name="' + radio_name + '"]:checked').parents('.input-group').find('select');
-        // Selectbox exist
-        if ( select_box.length > 0 ) {
-            // Get label near selected radiobutton  and selected Tilte in selectbox
-            var title = jQuery('input:radio[name="' + radio_name + '"]:checked').parent().find('label').html() + ' ' +
-                        jQuery('input:radio[name="' + radio_name + '"]:checked').parents('.input-group').find('select option:selected').text();
-            // Get Value of selected option in selectbox
-            var value = jQuery('input:radio[name="' + radio_name + '"]:checked').parents('.input-group').find('select option:selected').val();
-            // Set  Title in dropdown list
-            jQuery('#' + selector_id + '_selector .wpbc_selected_in_dropdown').html( title );
-            // Set  value of radio button
-            jQuery('#' + selector_id ).val( rad_val );
-            // Set  value of selectbox
-            jQuery('#' + selector_id2 ).val( value );            
-        } else {
-            // 2 Text Fields
-            var text_box = jQuery('input:radio[name="' + radio_name + '"]:checked').parents('.text-group').find('input[type="text"]');                       
-            if ( text_box.length > 0 ) {                           
-               var text_divs = jQuery('input:radio[name="' + radio_name + '"]:checked').parents('.text-group').find('.dropdown-menu-text-element');
-               
-               // Check if we have 2 DIV elements with text fields
-               if ( text_box.length > 0 ) {
-                                       
-                    var id_list = [ selector_id, selector_id2 ];
-                    var title = '';
-                    //Loop our text DIV elements
-                    jQuery('input:radio[name="' + radio_name + '"]:checked').parents('.text-group').find('.dropdown-menu-text-element').each(function( i ) {
-                        
-                        if ( title != '' )
-                            title += ' - ';                        
-                        title += jQuery(this).find('input[type="text"]').val();
-                        jQuery('#' + id_list[ i ] ).val(  jQuery(this).find('input[type="text"]').val() );
-                    });
-                    // Set  Title in dropdown list
-                    jQuery('#' + selector_id + '_selector .wpbc_selected_in_dropdown').html( title );
-                    
-               }
+    // Show Container depend from the selected option in dropdown list.
+    function wpbc_show_selected_in_dropdown( selector_id, title, value ){
+        jQuery('#' + selector_id + '_selector .wpbc_selected_in_dropdown').html( title );
+        jQuery('#' + selector_id ).val( value );
+        jQuery('#' + selector_id ).trigger('change');
+    }
+
+    // Show Container depend from the selected Radio Option and Selectbox value in dropdown list.
+    // Exmaple: wpbc_show_selected_in_dropdown__radio_select_option( 'wh_booking_date', 'wh_booking_date2', 'wh_booking_datedays_interval_Radios' );.
+    function wpbc_show_selected_in_dropdown__radio_select_option( selector_id, selector_id2, radio_name ){
+
+        // Get selected value in radio buttons
+        var rad_val = jQuery('input:radio[name="' + radio_name + '"]:checked').val();
+
+        if ( rad_val != 'undefined' ) {
+
+            var select_box = jQuery('input:radio[name="' + radio_name + '"]:checked').parents('.input-group').find('select');
+            // Selectbox exist
+            if ( select_box.length > 0 ) {
+                // Get label near selected radiobutton  and selected Tilte in selectbox
+                var title = jQuery('input:radio[name="' + radio_name + '"]:checked').parent().find('label').html() + ' ' +
+                            jQuery('input:radio[name="' + radio_name + '"]:checked').parents('.input-group').find('select option:selected').text();
+                // Get Value of selected option in selectbox
+                var value = jQuery('input:radio[name="' + radio_name + '"]:checked').parents('.input-group').find('select option:selected').val();
+                // Set  Title in dropdown list
+                jQuery('#' + selector_id + '_selector .wpbc_selected_in_dropdown').html( title );
+                // Set  value of radio button
+                jQuery('#' + selector_id ).val( rad_val );
+                // Set  value of selectbox
+                jQuery('#' + selector_id2 ).val( value );
+            } else {
+                // 2 Text Fields
+                var text_box = jQuery('input:radio[name="' + radio_name + '"]:checked').parents('.text-group').find('input[type="text"]');
+                if ( text_box.length > 0 ) {
+                   var text_divs = jQuery('input:radio[name="' + radio_name + '"]:checked').parents('.text-group').find('.dropdown-menu-text-element');
+
+                   // Check if we have 2 DIV elements with text fields
+                   if ( text_box.length > 0 ) {
+
+                        var id_list = [ selector_id, selector_id2 ];
+                        var title = '';
+                        //Loop our text DIV elements
+                        jQuery('input:radio[name="' + radio_name + '"]:checked').parents('.text-group').find('.dropdown-menu-text-element').each(function( i ) {
+
+                            if ( title != '' )
+                                title += ' - ';
+                            title += jQuery(this).find('input[type="text"]').val();
+                            jQuery('#' + id_list[ i ] ).val(  jQuery(this).find('input[type="text"]').val() );
+                        });
+                        // Set  Title in dropdown list
+                        jQuery('#' + selector_id + '_selector .wpbc_selected_in_dropdown').html( title );
+
+                   }
+                }
             }
         }
+
+        jQuery('#' + selector_id ).trigger( 'change' );
+
+        // Hide dropdown list
+        jQuery('#' + selector_id + '_container').hide();
     }
-    
-    // Hide dropdown list
-    jQuery('#' + selector_id + '_container').hide();                                                                            
-}
-    
-//Set status of all checkbos in one time
-function wpbc_set_checkbox_in_table( el_stutus, el_class ){ 
-     jQuery('.'+el_class).attr('checked', el_stutus);
 
-     if ( el_stutus ) {
-        jQuery('.'+el_class).parent().parent().parent().parent().addClass('row_selected_color');
-        // jQuery('.'+el_class).parent().parent().addClass('warning');
-     } else {
-        jQuery('.'+el_class).parent().parent().parent().parent().removeClass('row_selected_color');
-        // jQuery('.'+el_class).parent().parent().removeClass('warning');
-     }     
-}
+/**
+ * End:   Dropdown BS List elements  -------------------------------------------------------------------------------- */
 
-/* Mark rows in listing as selected by adding specific CLASS*/
-( function( $ ){            
-    $( document ).ready(function(){
-
-        
-        $('.wpbc-listing-row input[type="checkbox"]').on( 'change', function(){    
-            
-            $('.wpbc-listing-row').find('.check-column').find(':checkbox').each( function() {
-                if ( $(this).is(':checked') ) {                    
-                    $(this).parent().parent().parent().parent().addClass('row_selected_color');                                    
-                } else {
-                    $(this).parent().parent().parent().parent().removeClass('row_selected_color');
-                }
-
-            });
-            
-        } );
-
-    });    
-}( jQuery ) );    
 
 /**
 	 * Ajax Request
@@ -260,38 +361,44 @@ function wpbc_set_checkbox_in_table( el_stutus, el_class ){
  * @param {type} window_id
  * @returns {undefined}
  */
-//<![CDATA[
-function wpbc_verify_window_opening( us_id, window_id ){
+function wpbc_verify_window_opening(us_id, window_id) {
 
-        var is_closed = 0;
+	var is_closed = 0;
 
-        if (jQuery('#' + window_id ).hasClass('closed') == true){
-            jQuery('#' + window_id ).removeClass('closed');
-        } else {
-            jQuery('#' + window_id ).addClass('closed');
-            is_closed = 1;
-        }
+	if ( jQuery( '#' + window_id ).hasClass( 'closed' ) == true ) {
+		jQuery( '#' + window_id ).removeClass( 'closed' );
+	} else {
+		jQuery( '#' + window_id ).addClass( 'closed' );
+		is_closed = 1;
+	}
 
-
-        jQuery.ajax({                                           // Start Ajax Sending
-                url: wpbc_ajaxurl,
-                type:'POST',
-                success: function (data, textStatus){if( textStatus == 'success')   jQuery('#ajax_respond').html( data );},
-                error:function (XMLHttpRequest, textStatus, errorThrown){ window.status = 'Ajax sending Error status:'+ textStatus; alert(XMLHttpRequest.status + ' ' + XMLHttpRequest.statusText); if ( XMLHttpRequest.status == 500 ) { alert('Error: 500'); } } ,
-                // beforeSend: someFunction,
-                data:{
-                    action:     'USER_SAVE_WINDOW_STATE',
-                    user_id:    us_id ,
-                    window:     window_id,
-                    is_closed:  is_closed,
-                    wpbc_nonce: jQuery('#wpbc_admin_panel_nonce').val() 
-                }
-        });
+	jQuery.ajax(
+		{
+		// Start Ajax Sending.
+		url    : wpbc_url_ajax,
+		type   : 'POST',
+		success: function (data, textStatus) {
+			if ( textStatus == 'success' ) jQuery( '#ajax_respond' ).html( data );
+		},
+		error  : function (XMLHttpRequest, textStatus, errorThrown) {
+			window.status = 'Ajax sending Error status:' + textStatus;
+			alert( XMLHttpRequest.status + ' ' + XMLHttpRequest.statusText );
+			if ( XMLHttpRequest.status == 500 ) {
+				alert( 'Error: 500' );
+			}
+		},
+		// beforeSend: someFunction,
+		data: {
+			action    : 'USER_SAVE_WINDOW_STATE',
+			user_id   : us_id,
+			window    : window_id,
+			is_closed : is_closed,
+			wpbc_nonce: jQuery( '#wpbc_admin_panel_nonce' ).val()
+		}
+	}
+	);
 
 }
-//]]>
-
-
 
 /**
 	 * Ajax Request - Saving Custom Data for User
@@ -301,16 +408,15 @@ function wpbc_verify_window_opening( us_id, window_id ){
  * @param {string} data_value - serialized data
  * @param {int} is_reload  -  { 0 | 1 } reload or not page
  */
-//<![CDATA[
 function wpbc_save_custom_user_data( us_id, data_name, data_value , is_reload ){
 
-        wpbc_admin_show_message_processing( 'saving' );   
+	wpbc_admin_show_message_processing( 'saving' );
 
         jQuery.ajax({                                           // Start Ajax Sending
-                url: wpbc_ajaxurl,
+                url: wpbc_url_ajax,
                 type:'POST',
                 success: function (data, textStatus){if( textStatus == 'success')   jQuery('#ajax_respond').html( data );},
-                error:function (XMLHttpRequest, textStatus, errorThrown){ window.status = 'Ajax sending Error status:'+ textStatus; alert(XMLHttpRequest.status + ' ' + XMLHttpRequest.statusText); if ( XMLHttpRequest.status == 500 ) { alert('Error: 500'); } } ,
+                error:function (XMLHttpRequest, textStatus, errorThrown){ window.status = 'Ajax sending Error status:'+ textStatus; console.error( XMLHttpRequest.status + ' ' + XMLHttpRequest.statusText); if ( XMLHttpRequest.status == 500 ) { console.error( 'Error: 500'); } } ,
                 // beforeSend: someFunction,
                 data:{
                     action:     'USER_SAVE_CUSTOM_DATA',
@@ -321,21 +427,9 @@ function wpbc_save_custom_user_data( us_id, data_name, data_value , is_reload ){
                     wpbc_nonce: jQuery('#wpbc_admin_panel_nonce').val() 
                 }
         });
-
 }
-//]]>
 
-
-// Activate All tooltips. For performance reasons, the Tooltip disabled by default
-//jQuery(document).ready( function(){
-//    if ( jQuery.isFunction( jQuery('[data-toggle="tooltip"]').tooltip ) )
-//         jQuery('[data-toggle="tooltip"]').tooltip();
-//});
-
-
-////////////////////////////////////////////////////////////////////////////////
-// Contact Form
-////////////////////////////////////////////////////////////////////////////////
+// Contact Form.
 function wpbc_submit_client_form( submit_form, wpdev_active_locale ){
     
     var count = submit_form.elements.length;
@@ -344,7 +438,7 @@ function wpbc_submit_client_form( submit_form, wpdev_active_locale ){
     var element;
     var el_type;
 
-    for (i=0; i<count; i++)   {
+    for (var i=0; i<count; i++)   {
         element = submit_form.elements[i];
 
         if ( (element.type !=='button') && (element.type !=='hidden') ) {       
@@ -383,7 +477,7 @@ function wpbc_submit_client_form( submit_form, wpdev_active_locale ){
             }                      
 
             // Get value in selectbox of multiple selection
-            if (element.type =='select-multiple') {
+            if ( (element.type == 'selectbox-multiple') || (element.type == 'select-multiple') ){
                 inp_value = jQuery('[name="'+element.name+'"]').val() ;
                 if ( ( inp_value == null ) || ( inp_value.toString() == '' ) )
                     inp_value='';
@@ -403,18 +497,18 @@ function wpbc_submit_client_form( submit_form, wpdev_active_locale ){
                 
                 if  ( ( element.type =='checkbox' ) && ( element.checked === false ) ) {
                     if ( ! jQuery(':checkbox[name="'+element.name+'"]', submit_form).is(":checked") ) {
-                        wpbc_show_error_message( element , wpbc_global1.message_verif_requred_for_check_box);
+                        wpbc_show_error_message( element , _wpbc.get_message( 'message_check_required_for_check_box' ) );
                         return;                            
                     }
                 }
                 if  ( element.type =='radio' ) {
                     if ( ! jQuery(':radio[name="'+element.name+'"]', submit_form).is(":checked") ) {
-                        wpbc_show_error_message( element , wpbc_global1.message_verif_requred_for_radio_box);
+                        wpbc_show_error_message( element , _wpbc.get_message( 'message_check_required_for_radio_box' ) );
                         return;                            
                     }
                 }
                 if  ( ( element.type !='checkbox' ) && ( element.type !='radio' ) && ( inp_value === '' ) ) {
-                    wpbc_show_error_message( element , wpbc_global1.message_verif_requred);
+                    wpbc_show_error_message( element , _wpbc.get_message( 'message_check_required' ) );
                     return;
                 }
             }
@@ -423,7 +517,7 @@ function wpbc_submit_client_form( submit_form, wpdev_active_locale ){
             if ( element.className.indexOf( 'wpbc-validate-email' ) !== -1 ){                
                 var reg = /^([A-Za-z0-9_\-\.])+\@([A-Za-z0-9_\-\.])+\.([A-Za-z]{2,})$/;
                 if ( ( inp_value != '' ) && ( reg.test(inp_value) == false ) ) {
-                    wpbc_show_error_message( element ,  wpbc_global1.message_verif_email );
+                    wpbc_show_error_message( element ,  _wpbc.get_message( 'message_check_email' ) );
                     return;
                 }
             }
@@ -442,7 +536,7 @@ function wpbc_submit_client_form( submit_form, wpdev_active_locale ){
 
                         // Recheck the values of the both emails, if they do  not equla show warning                    
                         if ( jQuery('[name="' + primary_email_name  + '"]').val() !== inp_value ) {
-                            wpbc_show_error_message( element , message_verif_same_emeil );return;
+                            wpbc_show_error_message( element , _wpbc.get_message( 'message_check_same_email' ) );return;
                         }
                     }
                 }
@@ -476,7 +570,6 @@ function wpbc_submit_client_form( submit_form, wpdev_active_locale ){
     submit_form.submit();                                                       // Submit Form,  if previously  was no interuptions 
 }
 
-
 /**
  * Show message under specific element
  * 
@@ -507,8 +600,7 @@ function wpbc_show_message_under_element( element , errorMessage , message_type)
             .fadeOut( 2000 ); 
 }
 
-
-// Show Error Message in Booking Form  at Front End
+// Show Error Message in Booking Form  at Front End.
 function wpbc_show_error_message( element , errorMessage) {
 
     // Scroll to the element
@@ -544,8 +636,8 @@ function wpbc_show_error_message( element , errorMessage) {
             .css( {'vertical-align': 'sub' } ) ;
     jQuery(".wpbc-near-field-message")
             .animate( {opacity: 1}, 10000 )
-            .fadeOut( 2000 );   
-    element.focus();    // make focus to elemnt
+            .fadeOut( 2000 );
+    jQuery( element).trigger( 'focus' );    // FixIn: 8.7.11.12.
     return;
 
 }
@@ -587,8 +679,8 @@ function wpbc_reload_page_with_paramater( url, param, value ) {
     window.location.href = parser.href;
 }
 
-
-jQuery(window).load(function(){
+// Deprecated:.
+jQuery( window ).on( "load", function (){       // FixIn: 8.7.9.7.
 
     // Color Text picker ///////////////////////////////////////////////////////
     if ( jQuery('.field-text-color').length > 0 ) {
@@ -603,7 +695,7 @@ jQuery(window).load(function(){
         } ).each( function() {
             jQuery(this).css( { backgroundColor: jQuery(this).val() } );
         })
-        .click(function(){
+        .on( 'click', function(){                   // FixIn: 8.7.11.12.
             jQuery('.iris-picker').hide();
             jQuery(this).closest('div').find('.iris-picker').show();
         });
@@ -621,19 +713,19 @@ jQuery(window).load(function(){
         } ).each( function() {
             jQuery(this).css( { backgroundColor: jQuery(this).val() } );
         })
-        .click(function(){
+        .on( 'click', function(){                   // FixIn: 8.7.11.12.
             jQuery('.iris-picker').hide();
             jQuery(this).closest('div').find('.iris-picker').show();
         });
-
-        jQuery('.field-text-color, .field-background-color').click(function(event){
+        // FixIn: 8.7.11.12.
+        jQuery('.field-text-color, .field-background-color' ).on( 'click', function(event){
             event.stopPropagation();
         });
     }
 
-    ////////////////////////////////////////////////////////////////////////////
+	// -----------------------------------------------------------------------------------------------------------------
     // General Color picker in settings table //////////////////////////////////
-    ////////////////////////////////////////////////////////////////////////////
+	// -----------------------------------------------------------------------------------------------------------------
     if ( jQuery('.wpbc_colorpick').length > 0 ) {
         jQuery('.wpbc_colorpick').iris( {
             change: function(event, ui){
@@ -645,27 +737,22 @@ jQuery(window).load(function(){
         } ).each( function() {
             jQuery(this).css( { backgroundColor: jQuery(this).val() } );
         })
-        .click(function(){
+        .on( 'click', function(){                   // FixIn: 8.7.11.12.
             jQuery('.iris-picker').hide();
             jQuery(this).closest('td').find('.iris-picker').show();
         });
 
-        jQuery('body').click(function() {
+        jQuery('body' ).on( 'click', function() {
             jQuery('.iris-picker').hide();
         });
-
-        jQuery('.wpbc_colorpick').click(function(event){
+        // FixIn: 8.7.11.12.
+        jQuery('.wpbc_colorpick' ).on( 'click', function(event){
             event.stopPropagation();
         });
     }
-    
-});            
+});
 
-
-
-////////////////////////////////////////////////////////////////////////////
-// Support Functions
-////////////////////////////////////////////////////////////////////////////
+// -- Support Functions ------------------------------------------------------------------------------------------------
 
 /**
  * Reset of WP Editor or TextArea Content
@@ -674,7 +761,7 @@ jQuery(window).load(function(){
  */
 function wpbc_reset_wp_editor_content( editor_textarea_id, editor_textarea_content ) {
 
-        //FixIn: 8.4.7.18
+        // FixIn: 8.4.7.18.
 
     if  ( (typeof WPBC_CM !== 'undefined') && ( WPBC_CM.is_defined( '#' + editor_textarea_id ) ) ){
 
@@ -702,14 +789,13 @@ function wpbc_reset_wp_editor_content( editor_textarea_id, editor_textarea_conte
  * @param {type} window_id
  * @returns {undefined}
  */
-//<![CDATA[
 function wpbc_dismiss_window(us_id,  window_id ){
 
     jQuery.ajax({                                           // Start Ajax Sending                        
-            url: wpbc_ajaxurl,
+            url: wpbc_url_ajax,
             type:'POST',
             success: function (data, textStatus){if( textStatus == 'success')   jQuery('#ajax_respond').html( data );},
-            error:function (XMLHttpRequest, textStatus, errorThrown){window.status = 'Ajax sending Error status:'+ textStatus;alert(XMLHttpRequest.status + ' ' + XMLHttpRequest.statusText);if (XMLHttpRequest.status == 500) {alert('Please check at this page according this error:' + ' https://wpbookingcalendar.com/faq/#ajax-sending-error');}},
+            error:function (XMLHttpRequest, textStatus, errorThrown){window.status = 'Ajax sending Error status:'+ textStatus;console.error( XMLHttpRequest.status + ' ' + XMLHttpRequest.statusText);if (XMLHttpRequest.status == 500) {console.error( 'Please check at this page according this error:' + ' https://wpbookingcalendar.com/faq/#ajax-sending-error');}},
             // beforeSend: someFunction,
             data:{
                 //ajax_action : 'USER_SAVE_WINDOW_STATE',
@@ -721,8 +807,12 @@ function wpbc_dismiss_window(us_id,  window_id ){
             }
     });
 }
-//]]>
 
-function wpbc_hide_window(window_id ){
-    jQuery('#'+ window_id ).fadeOut(1000);
-}            
+/**
+ * Hide HTML element with animation during 0.5 second
+ *
+ * @param window_id  - HTML ID of element, such as 'wpbc_my_window' - without # symbol
+ */
+function wpbc_hide_window(window_id) {
+	jQuery( '#' + window_id ).slideUp( 800 );
+}

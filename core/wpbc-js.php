@@ -5,10 +5,12 @@
  * @author wpdevelop
  *
  * @web-site https://wpbookingcalendar.com/
- * @email info@wpbookingcalendar.com 
+ * @email info@wpbookingcalendar.com
  * 
  * @modified 19.10.2015
  */
+
+if ( ! defined( 'ABSPATH' ) ) exit;                                             // Exit if accessed directly
 
 class WPBC_JS extends WPBC_JS_CSS {
     
@@ -20,7 +22,7 @@ class WPBC_JS extends WPBC_JS_CSS {
         $this->add( array(
                             'handle' => 'wpbc-datepick',
                             'src' => wpbc_plugin_url( '/js/datepick/jquery.datepick.js'), 
-                            'deps' => array( 'wpbc-global-vars' ),
+                            'deps' => array( 'wpbc_all' ),
                             'version' => '1.1',
                             'where_to_load' => array( 'admin', 'client' ),                //Usage: array( 'admin', 'client' )
                             'condition' => false    
@@ -35,32 +37,82 @@ class WPBC_JS extends WPBC_JS_CSS {
      * @param type $where_to_load
      */
     public function enqueue( $where_to_load ) {
-        
+
+		wpbc_remove_js_conflicts();                                                                                     // FixIn: 9.5.4.2.
+
         wpbc_js_load_vars(  $where_to_load );
-        
-        // Define JavaScript varibales in all other files
-        do_action( 'wpbc_define_js_vars', $where_to_load );                         
+        do_action( 'wpbc_define_js_vars', $where_to_load );                                                             // Define JavaScript variables in all other files
 
         wpbc_js_load_libs(  $where_to_load );
         wpbc_js_load_files( $where_to_load );
-        
-        if ( wpbc_is_new_booking_page() )   
-            $where_to_load = 'both';
-        
+
+	    if ( wpbc_is_admin_page_with_frontend_booking_preview() ) {
+		    $where_to_load = 'both';
+	    }
+
         // Load JavaScript files in all other versions
-        do_action( 'wpbc_enqueue_js_files', $where_to_load );                     
+        do_action( 'wpbc_enqueue_js_files', $where_to_load );
+
+		/*
+		 * Remove `async` and `defer`  ( check more here https://javascript.info/script-async-defer )
+		 * for scripts registered or enqueued, that required for correct  working of plugin,  like
+		 * jquery and all Booking Calendar scripts
+		 * because inside content of the page can  be something like  jQuery( document ).ready( function(){ ...} which  will
+		 * generate         Uncaught ReferenceError: jQuery is not defined
+		 */
+		add_filter( 'script_loader_tag', array( $this, 'filter_script_loader_tag' ), 9000000000 , 3 );
     }
+
+
+	/**
+	 * Preserve the required execution order for Booking Calendar scripts.
+	 *
+	 * Removes asynchronous loading attributes and excludes the scripts from
+	 * Cloudflare Rocket Loader. The filter runs at a very late priority so these
+	 * protections remain present after other script-tag optimization filters.
+	 *
+	 * @param string $tag    The script tag.
+	 * @param string $handle The registered script handle.
+	 * @param string $src    The script source URL.
+	 *
+	 * @return string Filtered script HTML string.
+	 */
+	public function filter_script_loader_tag( $tag, $handle, $src ) {
+		$is_required_script = (
+			   ( 'jquery-core' === $handle )
+			|| ( 'jquery-migrate' === $handle )
+			|| ( false !== strpos( $handle, 'wpbc_' ) )                 // Booking Calendar script wpbc_all.js          // FixIn: 10.1.2.3.
+			|| ( false !== strpos( $handle, 'wpbc-' ) )                 // Booking Calendar scripts
+			|| ( false !== strpos( $handle, 'wpdevelop-' ) )
+			|| ( false !== strpos( $handle, 'wpbm-' ) )
+		);
+
+		if ( $is_required_script ) {
+			foreach ( array( 'async', 'defer' ) as $attr ) {
+				// Match only a standalone attribute, not the "async" part of data-cfasync.
+				$pattern = '/\s+' . $attr . '(?:\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+))?/i';
+				$tag     = preg_replace( $pattern, '', $tag );
+			}
+
+			// Rocket Loader can otherwise execute dependent scripts before wpbc_all.js defines _wpbc.
+			if ( false === strpos( $tag, 'data-cfasync=' ) ) {
+				$tag = preg_replace( '/<script\b/i', '<script data-cfasync="false"', $tag, 1 );
+			}
+		}
+
+		return $tag;
+	}
+
 
     /**
 	 * Deregister  some conflict  scripts from  other plugins.
-     * 
+     *
      * @param type $where_to_load
      */
     public function remove_conflicts( $where_to_load ) {
-        
+
         if ( wpbc_is_bookings_page() ) {
             if (function_exists('wp_dequeue_script')) {
-                
                 //wp_dequeue_script( 'jquery.cookie' );
                 //wp_dequeue_script( 'jquery-interdependencies' );
                 wp_dequeue_script( 'chosen' );
@@ -68,222 +120,125 @@ class WPBC_JS extends WPBC_JS_CSS {
                 wp_dequeue_script( 'cgmp-jquery-tools-tooltip' );                               // Remove this script jquery.tools.tooltip.min.js, which is load by the "Comprehensive Google Map Plugin"
 	            wp_dequeue_script( 'bootstrap-script' );
             }
-        }        
-                        
+        }
     }
 }
 
 
-
 /** Define JavaScript Varibales */
 function wpbc_js_load_vars( $where_to_load ) {
-    
-    ////////////////////////////////////////////////////////////////////////////
-    // JavaScripts Variables               
-    ////////////////////////////////////////////////////////////////////////////
 
-    wp_enqueue_script( 'wpbc-global-vars', wpbc_plugin_url( '/js/wpbc_vars.js' ), array( 'jquery' ), WP_BK_VERSION_NUM );        // Blank JS File
 
-    wp_localize_script( 'wpbc-global-vars'
-                      , 'wpbc_global1', array(
-          'wpbc_ajaxurl'                        => admin_url( 'admin-ajax.php' )
-        , 'wpdev_bk_plugin_url'                 => plugins_url( '' , WPBC_FILE )                                                     
-        , 'wpdev_bk_today'       => '['     . intval(date_i18n('Y'))            //FixIn:6.1
-                                        .','. intval(date_i18n('m')) 
-                                        .','. intval(date_i18n('d'))
-                                        .','. intval(date_i18n('H'))
-                                        .','. intval(date_i18n('i'))
-                                    .']'
-        , 'visible_booking_id_on_page'          => '[]'
-        , 'booking_max_monthes_in_calendar'     => get_bk_option( 'booking_max_monthes_in_calendar')
-        , 'user_unavilable_days'                => '['. ( ( get_bk_option( 'booking_unavailable_day0') == 'On' ) ? '0,' : '' )
-                                                    . ( ( get_bk_option( 'booking_unavailable_day1') == 'On' ) ? '1,' : '' )
-                                                    . ( ( get_bk_option( 'booking_unavailable_day2') == 'On' ) ? '2,' : '' )
-                                                    . ( ( get_bk_option( 'booking_unavailable_day3') == 'On' ) ? '3,' : '' )
-                                                    . ( ( get_bk_option( 'booking_unavailable_day4') == 'On' ) ? '4,' : '' )
-                                                    . ( ( get_bk_option( 'booking_unavailable_day5') == 'On' ) ? '5,' : '' )
-                                                    . ( ( get_bk_option( 'booking_unavailable_day6') == 'On' ) ? '6,' : '' )
-                                                    .'999]' // 999 - blank day, which will not impact  to the checking of the week days. Required for correct creation of this array.
-        , 'wpdev_bk_edit_id_hash'               => ( ( isset( $_GET['booking_hash'] ) ) ? $_GET['booking_hash'] : '' )
-        , 'wpdev_bk_plugin_filename'            => WPBC_PLUGIN_FILENAME 
-        , 'bk_days_selection_mode'              => ( ( get_bk_option('booking_type_of_day_selections') == 'range' ) ? get_bk_option('booking_range_selection_type') : get_bk_option( 'booking_type_of_day_selections') )     /* {'single', 'multiple', 'fixed', 'dynamic'} */
-        , 'wpdev_bk_personal'                   => ( ( class_exists('wpdev_bk_personal') ) ? '1' : '0' )
-        , 'block_some_dates_from_today'         => get_bk_option('booking_unavailable_days_num_from_today') 
-        , 'message_verif_requred'               => esc_js(__('This field is required' ,'booking'))
-        , 'message_verif_requred_for_check_box' => esc_js(__('This checkbox must be checked' ,'booking'))
-        , 'message_verif_requred_for_radio_box' => esc_js(__('At least one option must be selected' ,'booking'))
-        , 'message_verif_emeil'                 => esc_js(__('Incorrect email field' ,'booking'))
-        , 'message_verif_same_emeil'            => esc_js(__('Your emails do not match' ,'booking'))          // Email Addresses Do Not Match
-        , 'message_verif_selectdts'             =>  esc_js(__('Please, select booking date(s) at Calendar.' ,'booking'))
-        , 'parent_booking_resources'            => '[]'
-        , 'new_booking_title'                   => esc_js( apply_bk_filter('wpdev_check_for_active_language', get_bk_option( 'booking_title_after_reservation' ) ) )
-        , 'new_booking_title_time'              => get_bk_option('booking_title_after_reservation_time')
-        , 'type_of_thank_you_message'           => esc_js( get_bk_option( 'booking_type_of_thank_you_message' ) )        
-        , 'thank_you_page_URL'                  => wpbc_make_link_absolute( apply_bk_filter('wpdev_check_for_active_language', get_bk_option( 'booking_thank_you_page_URL' ) ) )        
-        , 'is_am_pm_inside_time'                => (
-        	                                            ( (strpos(get_bk_option('booking_time_format'), 'a')!== false) || (strpos(get_bk_option('booking_time_format'), 'A')!== false)
-	                                                 || (     ( (strpos(get_option('time_format'), 'a')!== false) || (strpos(get_option('time_format'), 'A')!== false) )
-	                                                 	   && ( ! class_exists( 'wpdev_bk_biz_s' ) )                    //FixIn: 8.7.3.11
-	                                                      )
-                                                    ) ?  'true': 'false' )                                              //FixIn:  TimeFree 2    -  in Booking Calendar Free version  show by  default times hints in AM/PM format
-        , 'is_booking_used_check_in_out_time'   => 'false'
-        , 'wpbc_active_locale'                  => wpbc_get_booking_locale()  
-        , 'wpbc_message_processing'             => esc_js( __('Processing' ,'booking') )
-        , 'wpbc_message_deleting'               => esc_js( __('Deleting' ,'booking') )
-        , 'wpbc_message_updating'               => esc_js( __('Updating' ,'booking') )
-        , 'wpbc_message_saving'                 => esc_js( __('Saving' ,'booking') )
-	    //FixIn: 8.2.1.99
-		, 'message_checkinouttime_error'        => esc_js(__('Error! Please reset your check-in/check-out dates above.' ,'booking') )  //FixIn:6.1.1.1
-		, 'message_starttime_error'             => esc_js(__('Start Time is invalid. The date or time may be booked, or already in the past! Please choose another date or time.' ,'booking') )
-		, 'message_endtime_error'               => esc_js(__('End Time is invalid. The date or time may be booked, or already in the past. The End Time may also be earlier that the start time, if only 1 day was selected! Please choose another date or time.' ,'booking') )
-		, 'message_rangetime_error'             => esc_js(__('The time(s) may be booked, or already in the past!' ,'booking') )
-		, 'message_durationtime_error'          => esc_js(__('The time(s) may be booked, or already in the past!' ,'booking') )
-		, 'bk_highlight_timeslot_word'          => esc_js( __( 'Times:', 'booking' ) )
-    ));
-        
 }
 
 
 /** Default JavaScripts Libraries */
 function wpbc_js_load_libs( $where_to_load ) {
 
-    // jQuery  
-    wp_enqueue_script( 'jquery' );
+	wp_enqueue_script( 'jquery' );                                                                                      // jQuery.
 
-    //FixIn: 8.4.7.23
-    if ( false ) {
-	    $version = wpbc_get_registered_jquery_version();
+	//	$src  = '';
+	//	$deps = '';
+	//	$ver  = false;
+	//	wp_enqueue_script( 'jquery', $src, $deps, $ver, array( 'in_footer' => WPBC_JS_IN_FOOTER ) );
 
-	    $schema = is_ssl() ? 'https://' : 'http://'; // set_url_scheme() is not defined yet									//FixIn: 7.2.1.4
-
-
-	    if ( $version !== false ) {
-
-		    if ( version_compare( $version, '1.9.1', '<' ) ) {                      // load jQuery 1.7.1, if "Theme" load older jQuery      //FixIn: 7.0.1.3
-			    wp_deregister_script( 'jquery' );
-			    wp_register_script( 'jquery', $schema . 'code.jquery.com/jquery-1.9.1.min.js', false, '1.9.1' );                   //FixIn: 7.0.1.3
-			    // wp_register_script('jquery', $schema . 'code.jquery.com/jquery-latest.min.js', false, false);
-			    wp_enqueue_script( 'jquery' );
-
-			    wp_register_script( 'jquery-migrate', $schema . 'code.jquery.com/jquery-migrate-1.4.1.min.js', false, '1.4.1' ); //FixIn: 8.2.1.29      //FixIn: 7.0.1.3
-			    wp_enqueue_script( 'jquery-migrate' );                                                                          //FixIn: 7.0.1.3
-		    }
-
-		    ////////////////////////////////////////////////////////////////////////
-		    // jQuery Migrate
-		    if ( version_compare( $version, '1.9', '>=' ) ) {                       // if the jQuery newer then 1.9,  then  need to  load this jquery-migrate-1.4.1 and NOT the jquery-migrate-3.0.0.min.js
-			    wp_register_script( 'jquery-migrate', $schema . 'code.jquery.com/jquery-migrate-1.4.1.min.js', false, '1.4.1' ); //FixIn: 8.2.1.29
-			    wp_enqueue_script( 'jquery-migrate' );
-		    }
-	    } else {
-		    do_action( 'wpbc_jquery_unknown' );                                   //FixIn: 7.0.1.33 - new hook  for sitation,  when we can  not identificate version of jQuery,  sometimes,  need manually to  load  jquery-migrate
-	    }
-    }
-
-	//Test latest version of jQuery here:   //FixIn: 8.4.7.23
-	if ( false ) {
-		wp_deregister_script( 'jquery' );
-		wp_deregister_script( 'jquery-migrate' );
-		$schema = is_ssl() ? 'https://' : 'http://';
-		//wp_register_script('jquery', $schema . 'code.jquery.com/jquery-3.4.1.min.js', false, false);
-		wp_enqueue_script( 'jquery', $schema . 'code.jquery.com/jquery-3.4.1.min.js', false, false );
-	}
-
-    // Default Admin Libs 
-    if (     ( $where_to_load == 'admin' ) 
-         // || (  is_admin() && ( defined( 'DOING_AJAX' ) ) && ( DOING_AJAX )  )
-        ) {
-        
+    // Default Admin Libs
+	if ( 'admin' == $where_to_load ) {
 		if ( wpbc_is_settings_page() ) {
-			wp_enqueue_style(  'thickbox' );										// CSS Thickbox
-			wp_enqueue_script(  'thickbox' );										// JS Thickbox
+			wp_enqueue_style( 'thickbox' );                                        // CSS Thickbox
+			wp_enqueue_script( 'thickbox' );                                       // JS Thickbox
 			wp_enqueue_media();
 		}
-		wp_enqueue_style(  'wp-color-picker' );                                 // Color Picker
-        wp_enqueue_script( 'wp-color-picker' ); 
-        wp_enqueue_script( 'jquery-ui-sortable' );                              // UI Sortable
-	    wp_enqueue_script( 'wp-util' );                                         // WP Util,  that  support wp.template,  based on underscore _.template system      //FixIn: TimeFreeGenerator
+		wp_enqueue_style(  'wp-color-picker' );                                    // Color Picker
+        wp_enqueue_script( 'wp-color-picker' );
+        wp_enqueue_script( 'jquery-ui-sortable' );                                 // UI Sortable
     }
 
+	// WP Util,  that  support wp.template,  based on underscore _.template system
+    wp_enqueue_script( 'wp-util' );                                                                                     //FixIn: TimeFreeGenerator      // FixIn: 9.4.4.11.
 }
 
 
 /** Load JavaScript Files */
 function wpbc_js_load_files( $where_to_load ) {
-    
-    // Bootstrap 
-    if (     (  (   is_admin() ) && ( get_bk_option( 'booking_is_not_load_bs_script_in_admin' )  !== 'On')  ) 
-         ||  (  ( ! is_admin() ) && ( get_bk_option( 'booking_is_not_load_bs_script_in_client' ) !== 'On' )  )
-       ) {
-        wp_enqueue_script( 'wpdevelop-bootstrap', wpbc_plugin_url( '/assets/libs/bootstrap/js/bootstrap.js' ), array( 'wpbc-global-vars' ), '3.3.5.1');
+
+	wp_enqueue_script( 'wpbc_all',          wpbc_plugin_url( '/_dist/all/_out/wpbc_all.js' ),                    array( 'jquery'  ), WP_BK_VERSION_NUM, array( 'in_footer' => WPBC_JS_IN_FOOTER ) );              // FixIn: 9.8.6.1.
+
+    /**
+     * Popover functionality.
+     * Popover based on Tippy.js ( https://atomiks.github.io/tippyjs/v6/all-props/#allowhtml ), which  is based on  popper.js ( https://popper.js.org/docs/v2/tutorial/ )
+     * Install Alt + F12 run
+     * npm i @popperjs/core
+     * npm i tippy.js
+     * Copy ..\node_modules\@popperjs\core\dist\umd     to  ..\wp-content/plugins/booking/vendors/_custom/popper
+     * Copy ..\node_modules\tippy.js\{dist && themes}   to  ..\wp-content/plugins/booking/vendors/_custom/tippy.js
+     * In popper.js  edit global.Popper  to global.wpbc_Popper
+     * In tippy-bundle.umd.js  edit global.Popper  to global.wpbc_Popper   and      global.tippy   to  global.wpbc_tippy
+     */
+	wp_enqueue_script( 'wpbc-popper', wpbc_plugin_url( '/vendors/_custom/popper/popper.js' ),                   array( 'wpbc_all'  ), WP_BK_VERSION_NUM, array( 'in_footer' => WPBC_JS_IN_FOOTER ) );            // FixIn: 9.0.1.1.
+	wp_enqueue_script( 'wpbc-tipcy',  wpbc_plugin_url( '/vendors/_custom/tippy.js/dist/tippy-bundle.umd.js' ),  array( 'wpbc-popper'  ), WP_BK_VERSION_NUM, array( 'in_footer' => WPBC_JS_IN_FOOTER ) );            //FixIn: 9.8.1
+
+	if ( $where_to_load != 'client' ) {
+		wp_enqueue_script( 'wpbc-modal', wpbc_plugin_url( '/vendors/_custom/dropdown_modal/_out/dropdown_modal.js' ),       array( 'jquery'  ), WP_BK_VERSION_NUM, array( 'in_footer' => WPBC_JS_IN_FOOTER ) );               //FixIn: 9.8.1
+	}
+
+    wp_enqueue_script( 'wpbc-datepick', wpbc_plugin_url( '/js/datepick/jquery.datepick.wpbc.9.0.js'),       array( 'wpbc_all'  ), WP_BK_VERSION_NUM, array( 'in_footer' => WPBC_JS_IN_FOOTER ) );               //FixIn: 9.8.1
+    $calendar_localization_url = wpbc_get_calendar_localization_url();                                                  // Localization
+	if ( ! empty( $calendar_localization_url ) ) {
+		wp_enqueue_script( 'wpbc-datepick-localize', $calendar_localization_url,                            array( 'wpbc-datepick'  ), WP_BK_VERSION_NUM, array( 'in_footer' => WPBC_JS_IN_FOOTER ) );                 //FixIn: 9.8.1
+	}
+
+    if (  ( $where_to_load == 'client' ) || wpbc_is_admin_page_with_frontend_booking_preview() ) {
+
+	    wp_enqueue_script( 'wpbc-main-client',  wpbc_plugin_url( '/js/client.js' ),                                  array( 'wpbc-datepick'  ), WP_BK_VERSION_NUM, array( 'in_footer' => WPBC_JS_IN_FOOTER ) );             // Client
+	    wp_enqueue_script( 'wpbc_capacity',     wpbc_plugin_url( '/includes/_capacity/_out/create_booking.js' ),     array( 'wpbc-main-client'  ), WP_BK_VERSION_NUM, array( 'in_footer' => WPBC_JS_IN_FOOTER ) );          // Add new bookings   // FixIn: 9.8.0.3.
+	    wp_enqueue_script( 'wpbc-times',        wpbc_plugin_url( '/js/wpbc_times.js' ),                              array( 'wpbc-main-client'  ), WP_BK_VERSION_NUM, array( 'in_footer' => WPBC_JS_IN_FOOTER ) );          // FixIn: TimeFree 2 //UnComment it for Booking Calendar Free version
+	    // if ( ( 'On' === get_bk_option( 'booking_timeslot_picker' ) ) || ( wpbc_is_setup_wizard_page() ) ) {
+			wp_enqueue_script( 'wpbc-time-selector',    wpbc_plugin_url( '/js/wpbc_time-selector.js'),               array( 'wpbc-times'  ), WP_BK_VERSION_NUM, array( 'in_footer' => WPBC_JS_IN_FOOTER ) );             // FixIn: 8.7.11.10.
+	    // }
+		wp_enqueue_script( 'wpbc-imask',    wpbc_plugin_url( '/vendors/imask/dist/imask.js'), array( 'wpbc-main-client'  ), WP_BK_VERSION_NUM, array( 'in_footer' => WPBC_JS_IN_FOOTER ) ); // FixIn: 10.12.4.10.
+		$booking_is_use_phone_validation = get_bk_option( 'booking_is_use_phone_validation' );
+		if ( 'On' === $booking_is_use_phone_validation ) {
+			wp_enqueue_script( 'wpbc-iphone-validator', wpbc_plugin_url( '/js/wpbc_phone_validator.js' ), array( 'wpbc-imask' ), WP_BK_VERSION_NUM, array( 'in_footer' => WPBC_JS_IN_FOOTER ) );                                // FixIn: 10.12.4.10.
+		}
     }
 
-    //Add backward compatibility for having jQuery.browser (basically  the same as in jquery-migrate
-	wp_enqueue_script( 'wpbc-migrate', wpbc_plugin_url( '/js/wpbc-migrate.js'), array( 'jquery' ), '1.1' );     //FixIn: 8.4.7.23 //FixIn: 8.3.1.3    //FixIn: 8.2.1.29
+	if ( 'admin' === $where_to_load ) {
+		wp_enqueue_script( 'wpbc-js-print', wpbc_plugin_url( '/vendors/_custom/wpbc_js_print/wpbc_js_print.js' ), array( 'jquery' ), WP_BK_VERSION_NUM, array( 'in_footer' => WPBC_JS_IN_FOOTER ) );           // FixIn: 9.8.1            //FixIn: 9.2.1.6   // FixIn: 9.1.2.13.
+		wp_enqueue_script( 'wpbc-admin-main', wpbc_plugin_url( '/js/admin.js' ), array( 'wpbc_all' ), WP_BK_VERSION_NUM, array( 'in_footer' => WPBC_JS_IN_FOOTER ) );                                      // Admin.
+		if ( wpbc_can_i_load_on_this_page__shortcode_config() ) {
+			wp_enqueue_script( 'wpbc_shortcode_popup', wpbc_plugin_url( '/includes/ui_modal__shortcodes/_out/wpbc_shortcode_popup.js' ), array( 'jquery' ), WP_BK_VERSION_NUM, array( 'in_footer' => WPBC_JS_IN_FOOTER ) ); // FixIn: 9.8.6.1.
+		}
+		wp_enqueue_script( 'wpbc-admin-support', wpbc_plugin_url( '/core/any/js/admin-support.js' ), array( 'wpbc_all' ), WP_BK_VERSION_NUM, array( 'in_footer' => WPBC_JS_IN_FOOTER ) );
+		wp_enqueue_script( 'wpbc-chosen', wpbc_plugin_url( '/vendors/chosen/chosen.jquery.js' ), array( 'wpbc_all' ), WP_BK_VERSION_NUM, array( 'in_footer' => WPBC_JS_IN_FOOTER ) );           // Chosen Library.
 
-    // Datepicker    
-    wp_enqueue_script( 'wpbc-datepick', wpbc_plugin_url( '/js/datepick/jquery.datepick.js'), array( 'wpbc-global-vars' ), '1.1');
-
-	//wp_enqueue_script( 'wpbc-datepick-plugin', wpbc_plugin_url( '/js/datepick.5.1/jquery.plugin.js'), array( 'wpbc-global-vars' ), '5.1');
-    //wp_enqueue_script( 'wpbc-datepick', wpbc_plugin_url( '/js/datepick.5.1/jquery.datepick.js'), array( 'wpbc-global-vars' ), '5.1');
-
-    // Localization
-    $calendar_localization_url = wpbc_get_calendar_localization_url();
-    if ( ! empty( $calendar_localization_url ) )
-        wp_enqueue_script( 'wpbc-datepick-localize', $calendar_localization_url, array( 'wpbc-datepick' ), '1.1');
-    //wpbc_load_calendar_localization_file();
-                
-    if (  ( $where_to_load == 'client' ) || ( wpbc_is_new_booking_page()  )   ) {
-        
-        // Client
-        wp_enqueue_script( 'wpbc-main-client', wpbc_plugin_url( '/js/client.js'),       array( 'wpbc-datepick' ), WP_BK_VERSION_NUM);
-
-		wp_enqueue_script( 'wpbc-times',       wpbc_plugin_url( '/js/wpbc_times.js'),   array( 'wpbc-main-client' ), WP_BK_VERSION_NUM);         //FixIn: TimeFree 2 //UnComment it for Booking Calendar Free version
-
-    }
-    
-    if ( $where_to_load == 'admin' ) {
-        
-        // Admin
-        wp_enqueue_script( 'wpbc-admin-main',    wpbc_plugin_url( '/js/admin.js'), array( 'wpbc-global-vars' ), WP_BK_VERSION_NUM );
-        wp_enqueue_script( 'wpbc-admin-support', wpbc_plugin_url( '/core/any/js/admin-support.js'), array( 'wpbc-global-vars' ), WP_BK_VERSION_NUM );
-    
-        // Chosen Library    
-        wp_enqueue_script( 'wpbc-chosen', wpbc_plugin_url( '/assets/libs/chosen/chosen.jquery.min.js'), array( 'wpbc-global-vars' ), WP_BK_VERSION_NUM );
-    }    
-        
+		// FixIn: 10.12.2.3.  // docs: https://www.npmjs.com/package/simplebar#5-caveats .
+		wp_enqueue_script( 'wpbc-simplebar', wpbc_plugin_url( '/vendors/simplebar/dist/simplebar.min.js' ), array( 'wpbc_all' ), WP_BK_VERSION_NUM, array( 'in_footer' => WPBC_JS_IN_FOOTER ) );           // Chosen Library.
+		wp_enqueue_style( 'wpbc-simplebar', wpbc_plugin_url(  '/vendors/simplebar/dist/simplebar.min.css' ), array(), WP_BK_VERSION_NUM );
+	}
+	if ( in_array( $where_to_load, array( 'admin', 'both' ), true ) ) {
+		wp_enqueue_script( 'wpbc_all_admin', wpbc_plugin_url( '/_dist/all/_out/wpbc_all_admin.js' ), array( 'wpbc_all' ), WP_BK_VERSION_NUM, array( 'in_footer' => WPBC_JS_IN_FOOTER ) );
+	}
 }
 
 
+/**
+ * Remove JS libraries that conflict with  Booking Calendar at the pages with booking forms.
+ *
+ * You can disable loading of all Booking Calendar  JavaScript  files at  the Booking > Settings General page in "Advanced" section.
+ * To do so, you can expand the "Show advanced settings of JavaScript loading" option and select the "Load JS and CSS files only on specific pages" checkbox.
+ * You can then specify a list of pages in a textarea where you want the Booking Calendar to appear.
+ *
+ * @return void
+ */
+function wpbc_remove_js_conflicts() {
+	//if ( wp_script_is( 'script-ID', 'registered' ) ) { }
+	wp_deregister_script( 'mphb-kbwood-datepick' );
+}
 
 ////////////////////////////////////////////////////////////////////////////////
 //  Support JavaScript functions
 ////////////////////////////////////////////////////////////////////////////////
-
-/** Load Datepicker Localization JS File */
-/*
-function wpbc_load_calendar_localization_file() {
-    
-    // Datepicker Localization - translation for calendar.                      Example:    $locale = 'fr_FR';   
-    $locale = wpbc_get_booking_locale();                                              
-    if ( ! empty( $locale ) ) {
-
-        $locale_lang    = substr( $locale, 0, 2 ); 
-        $locale_country = substr( $locale, 3 );
-
-        if (   ( $locale_lang !== 'en') && ( wpbc_is_file_exist( '/js/datepick/jquery.datepick-' . $locale_lang . '.js' ) )   ) { 
-            
-                wp_enqueue_script( 'wpbc-datepick-localize', wpbc_plugin_url( '/js/datepick/jquery.datepick-'. $locale_lang . '.js' ), array( 'wpbc-datepick' ), WP_BK_VERSION_NUM );
-
-        } else if (   ( ! in_array( $locale, array( 'en_US', 'en_CA', 'en_GB', 'en_AU' ) )   )                                      // English Exceptions 
-                   && ( wpbc_is_file_exist( '/js/datepick/jquery.datepick-'. $locale_country . '.js' ) ) 
-        ) { 
-
-                wp_enqueue_script( 'wpbc-datepick-localize', wpbc_plugin_url( '/js/datepick/jquery.datepick-'. $locale_country . '.js' ), array( 'wpbc-datepick' ), WP_BK_VERSION_NUM );
-        }          
-    }
-}*/
-
 
 /**
 	 * Get URL Datepicker Localization JS File
@@ -292,7 +247,7 @@ function wpbc_load_calendar_localization_file() {
  */
 function wpbc_get_calendar_localization_url() {
     // Datepicker Localization - translation for calendar.                      Example:    $locale = 'fr_FR';   
-    $locale = wpbc_get_booking_locale();                                              
+    $locale = wpbc_get_maybe_reloaded_booking_locale();
     
     $calendar_localization_url = false;
     
@@ -318,24 +273,6 @@ function wpbc_get_calendar_localization_url() {
 
 
 /**
-	 * Get Registred jQuery version
- * 
- * @global type $wp_scripts
- * @return string - jQuery version
- */
-function wpbc_get_registered_jquery_version() {
-    global $wp_scripts;
-    
-    $version = false;
-    
-    if (  is_a( $wp_scripts, 'WP_Scripts' ) ) 
-        if (isset( $wp_scripts->registered['jquery'] )) 
-            $version = $wp_scripts->registered['jquery']->ver;
-    return $version;
-}
-
-
-/**
 	 * Check if we activated loading of JS/CSS only on specific pages and then load or no it
  * 
  * @param boolean $is_load_scripts  - Default: true
@@ -352,36 +289,144 @@ function wpbc_is_load_css_js_on_client_page( $is_load_scripts ) {
 
             $booking_pages_for_load_js_css = preg_split('/[\r\n]+/', $booking_pages_for_load_js_css, -1, PREG_SPLIT_NO_EMPTY);
 
-            $request_uri = $_SERVER['REQUEST_URI'];                                 //FixIn:5.4.1
-	        //FixIn: 8.4.5.8
+			$server_request_uri = ( ( isset( $_SERVER['REQUEST_URI'] ) ) ? sanitize_text_field( $_SERVER['REQUEST_URI'] ) : '' );  /* phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash */ /* FixIn: sanitize_unslash */
+            $request_uri = $server_request_uri;                                 //FixIn:5.4.1
+	        // FixIn: 8.4.5.8.
             if (
             	   ( strpos( $request_uri, 'booking_hash=') !== false )
                 || ( strpos( $request_uri, 'check_in=') !== false )
             ) {
-                $request_uri = parse_url($request_uri);
+                $request_uri = wp_parse_url($request_uri);
                 if (  ( ! empty($request_uri ) ) && ( isset($request_uri['path'] ) )  ){
                     $request_uri = $request_uri['path'];
                 } else {
-                    $request_uri = $_SERVER['REQUEST_URI'];
+					$server_request_uri = ( ( isset( $_SERVER['REQUEST_URI'] ) ) ? sanitize_text_field( $_SERVER['REQUEST_URI'] ) : '' );  /* phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash */ /* FixIn: sanitize_unslash */
+                    $request_uri = $server_request_uri;
                 }
             }
 
-            if (  ( ! empty($booking_pages_for_load_js_css ) ) && ( ! in_array( $request_uri, $booking_pages_for_load_js_css ) )  )
-                    return false;
+	        if ( ( ! empty( $booking_pages_for_load_js_css ) ) && ( ! in_array( $request_uri, $booking_pages_for_load_js_css ) ) ) {
+
+		        wp_add_inline_script( 'jquery', "console.log( '== WPBC :: Loading of JS/CSS files disabled for this page at WP Booking Calendar > Settings General page in Advanced section  ==' );" );
+		        return false;
+	        }
         }
     }
     return true;
 }
 add_filter( 'wpbc_is_load_script_on_this_page', 'wpbc_is_load_css_js_on_client_page' );
 
-
-//FixIn: 8.0.1.2
 /**
- *  Force to  load jquery-migrate in case, if we do  not know Thank you. version  of jQuery which  was loaded.
+ *  Load JS and CSS files for loading modals correctly
+ *
+ * @return void
  */
-function wpbc_jquery_unknown_force_jquery_migrate(){
-	$schema = is_ssl() ? 'https://' : 'http://'; // set_url_scheme() is not defined yet									//FixIn: 7.2.1.4
-	wp_register_script('jquery-migrate', $schema . 'code.jquery.com/jquery-migrate-1.4.1.min.js', false, '1.4.1' );     //FixIn: 8.2.1.29
-	wp_enqueue_script( 'jquery-migrate' );
+function wpbc_load_js__required_for_modals() {
+
+	// JS for opening Modals.
+	wp_enqueue_script( 'wpbc-modal', wpbc_plugin_url( '/vendors/_custom/dropdown_modal/_out/dropdown_modal.js' ), array( 'jquery' ), WP_BK_VERSION_NUM, array( 'in_footer' => WPBC_JS_IN_FOOTER ) );                        // FixIn: 9.8.1.
+
+	// CSS.
+	wp_enqueue_style( 'wpdevelop-bts', wpbc_plugin_url( '/vendors/_custom/bootstrap-css/css/bootstrap.css' ), array(), WP_BK_VERSION_NUM );                                                                     // FixIn: 9.8.1.
+	wp_enqueue_style( 'wpdevelop-bts-theme', wpbc_plugin_url( '/vendors/_custom/bootstrap-css/css/bootstrap-theme.css' ), array(), WP_BK_VERSION_NUM );                                                         // FixIn: 9.8.1.
+
+	wp_enqueue_style( 'wpbc-admin-support', wpbc_plugin_url( '/core/any/css/admin-support.css' ), array(), WP_BK_VERSION_NUM );
+	wp_enqueue_style( 'wpbc-admin-menu', wpbc_plugin_url( '/core/any/css/admin-menu.css' ), array(), WP_BK_VERSION_NUM );
+	// wp_enqueue_style( 'wpbc-admin-toolbar', wpbc_plugin_url( '/core/any/css/admin-toolbar.css' ),     array(), WP_BK_VERSION_NUM );  // .
+	wp_enqueue_style( 'wpbc-flex-toolbar', wpbc_plugin_url( '/includes/_toolbar_ui/_out/toolbar_ui.css' ), array(), WP_BK_VERSION_NUM );
+	wp_enqueue_style( 'wpbc-admin-modal-popups', wpbc_plugin_url( '/css/modal.css' ), array(), WP_BK_VERSION_NUM );
+	wp_enqueue_style( 'wpbc-admin-pages', wpbc_plugin_url( '/css/admin.css' ), array(), WP_BK_VERSION_NUM );
+	wp_enqueue_style( 'wpbc-admin-skin', wpbc_plugin_url( '/css/admin-skin.css' ), array( 'wpbc-admin-pages' ), WP_BK_VERSION_NUM );                        // FixIn: 8.0.2.4.
 }
-add_action( 'wpbc_jquery_unknown', 'wpbc_jquery_unknown_force_jquery_migrate' );
+
+/**
+ * Load only the modal assets required by front-end popup shortcodes.
+ *
+ * This intentionally avoids the broader admin helper above, because front-end
+ * pages should not receive admin page/menu styles when only a modal booking
+ * form is needed.
+ *
+ * @return void
+ */
+function wpbc_load_js__required_for_front_end_modals() {
+
+	// JS for opening modals.
+	wp_enqueue_script( 'wpbc-modal', wpbc_plugin_url( '/vendors/_custom/dropdown_modal/_out/dropdown_modal.js' ), array( 'jquery' ), WP_BK_VERSION_NUM, array( 'in_footer' => WPBC_JS_IN_FOOTER ) );                        // FixIn: 9.8.1.
+
+	// Base Bootstrap CSS is already loaded by Booking Calendar in normal front-end rendering.
+	if ( ! wp_style_is( 'wpdevelop-bts', 'enqueued' ) && ! wp_style_is( 'wpdevelop-bts', 'done' ) ) {
+		wp_enqueue_style( 'wpdevelop-bts', wpbc_plugin_url( '/vendors/_custom/bootstrap-css/css/bootstrap.css' ), array(), WP_BK_VERSION_NUM );                                                                     // FixIn: 9.8.1.
+	}
+	if ( ! wp_style_is( 'wpdevelop-bts-theme', 'enqueued' ) && ! wp_style_is( 'wpdevelop-bts-theme', 'done' ) ) {
+		wp_enqueue_style( 'wpdevelop-bts-theme', wpbc_plugin_url( '/vendors/_custom/bootstrap-css/css/bootstrap-theme.css' ), array(), WP_BK_VERSION_NUM );                                                         // FixIn: 9.8.1.
+	}
+
+	wp_enqueue_style( 'wpbc-admin-modal-popups', wpbc_plugin_url( '/css/modal.css' ), array(), WP_BK_VERSION_NUM );
+}
+
+
+/**
+ *  Load JS and CSS files for opening Media Upload PopUp in Admin Panel
+ *
+ * @return void
+ */
+function wpbc_load_js__required_for_media_upload(){
+
+	/**
+	 * Internal WordPress depending on:
+	 *   'wp-util'                                -> array( 'underscore', 'jquery' )
+	 *   'wp-backbone'                            -> array( 'backbone', 'wp-util' )
+	 *    wp_enqueue_script( 'media-editor' )     -> 'wp-backbone'
+	 */
+	if ( ! wpbc_is_this_demo() ) {
+		wp_enqueue_media();
+		wp_enqueue_script( 'wpbc_ui__media_upload', wpbc_plugin_url( '/includes/_media_upload/_out/wpbc_ui__media_upload.js' ), array(
+			'jquery',
+			'media-editor'
+		 ), WP_BK_VERSION_NUM, array( 'in_footer' => WPBC_JS_IN_FOOTER ) );
+	} else {
+		$script  = "jQuery(document).ready(function() { ";
+		$script .= " jQuery( '.wpbc_media_upload_button' ).on( 'click', function( event ) { ";
+		$script .= "   alert('Warning! This feature is restricted in the public live demo.' ); ";
+		$script .= " }); ";
+		$script .= "}); ";
+		wp_add_inline_script( 'jquery', $script );
+	}
+}
+
+
+/**
+ * On jQuery(...).ready function Start
+ *
+ * @return string
+ */
+function wpbc_jq_ready_start() {
+
+	return "(function() { var a = setInterval( function() {  if ( ( 'undefined' === typeof _wpbc ) || ( 'undefined' === typeof jQuery ) || ! window.jQuery ) { return; } clearInterval( a ); jQuery( document ).ready( function (){";
+
+	// Help description:
+	?><script type="text/javascript">
+		(function (){
+			var a = setInterval( function (){
+				if ( ('undefined' === typeof jQuery) || !window.jQuery ){
+					return;
+				}
+				clearInterval( a );
+				// Here can  be executed jQuery functions
+				jQuery( document ).ready( function (){
+					// Here is my code start
+				} );
+			}, 500 );
+		})();
+	</script><?php
+}
+
+
+/**
+ * On jQuery(...).ready function end
+ * @return string
+ */
+function wpbc_jq_ready_end() {
+
+	return "} ); }, 500 ); })();";
+}
