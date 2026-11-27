@@ -33,6 +33,8 @@ class WPBC_Google_Calendar {
 
     public $events;
 
+	public $messages_arr;
+
     private $feed_url;    
     private $booking_gcal_events_from;
     private $booking_gcal_events_until;
@@ -44,22 +46,30 @@ class WPBC_Google_Calendar {
     private $user_id;
     private $is_silent;
     function __construct() {
+
+	    $this->messages_arr = array();
         $this->error = '';    
         $this->bktype = 1;
         $this->is_silent = false;
-        $user = wp_get_current_user();         
+		$this->events = array();
+        $user = wpbc_get_current_user();
         $this->setUserID( $user->ID );
         
         if ( ! $this->start_of_week = get_option('start_of_week') ) 
                $this->start_of_week = 0;        
     }
 
-    public function show_message( $message ,  $is_spin = false, $is_error = false ) {        
+    public function show_message( $message ,  $is_spin = false, $is_error = false ) {
+
+		$this->messages_arr[] = $message;
+
         if ( $this->is_silent )
             return;
 
       ?><script type="text/javascript">
-            var my_message = '<?php echo html_entity_decode( esc_js( $message ),ENT_QUOTES) ; ?>';
+            var my_message = '<?php
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo html_entity_decode( esc_js( $message ),ENT_QUOTES) ; ?>';
             wpbc_admin_show_message( my_message, '<?php echo ( $is_error ? 'error' : 'info' ); ?>', <?php echo ( $is_error ? '60000' : '3000' ); ?> );                                                                      
         </script><?php
 
@@ -69,10 +79,11 @@ class WPBC_Google_Calendar {
         $message = esc_js($message);
      
         ?>  <script type="text/javascript"> if (jQuery('#ajax_message').length > 0 ) { 
-                <?php if ($is_spin ) { ?>        
-                    jQuery('#ajax_message').html('<div class="updated ajax_message<?php echo ($is_error?' error':''); ?>" id="ajax_message"><div style="float:left;"><?php echo $message;  ?></div><div class="wpbc_spin_loader"><img style="vertical-align:middle;box-shadow:none;width:14px;" src="'+wpdev_bk_plugin_url+'/assets/img/ajax-loader.gif"></div></div>');
+                <?php if ($is_spin ) { ?>
+                    jQuery('#ajax_message').html('<div class="updated ajax_message<?php echo ($is_error?' error':''); ?>" id="ajax_message"><div style="float:left;"><?php echo esc_js( $message ); ?></div><div id="ajax_message_wpbc_spin_loader" class="wpbc_spin_loader"></div></div>');
+					wpbc__spin_loader__mini__show( 'ajax_message_wpbc_spin_loader', {'show_here': {'where': 'inside'}} );
                 <?php } else { ?>
-                    jQuery('#ajax_message').html('<div class="updated ajax_message<?php echo ($is_error?' error':''); ?>" id="ajax_message"><?php echo $message;  ?></div>'); 
+                    jQuery('#ajax_message').html('<div class="updated ajax_message<?php echo ($is_error?' error':''); ?>" id="ajax_message"><?php echo esc_js( $message ); ?></div>');
                 <?php } ?>
             }</script> <?php
     }
@@ -103,7 +114,9 @@ class WPBC_Google_Calendar {
         return $this->bktype;
     }
         
-    
+    public function getErrorMessage(){
+        return $this->error;
+    }
     public function set_events_from_with_array( $booking_gcal_events_from ) {   // array( 'from type', 'offset', 'offset type' );
   
         if ($booking_gcal_events_from[0]=='date') {
@@ -114,13 +127,13 @@ class WPBC_Google_Calendar {
                     $booking_gcal_events_from_offset = intval( $booking_gcal_events_from[1] );
                     break;
                 case "minute":  
-                    $booking_gcal_events_from_offset = intval( $booking_gcal_events_from[1] * 60 );
+                    $booking_gcal_events_from_offset = intval( $booking_gcal_events_from[1] ) * 60 ;                    // FixIn: 9.7.3.15.
                     break;
                 case "hour":  
-                    $booking_gcal_events_from_offset = intval( $booking_gcal_events_from[1] * 3600 );
+                    $booking_gcal_events_from_offset = intval( $booking_gcal_events_from[1] ) * 3600 ;
                     break;
                 case "day":  
-                    $booking_gcal_events_from_offset = intval( $booking_gcal_events_from[1] * 86400 );
+                    $booking_gcal_events_from_offset = intval( $booking_gcal_events_from[1] ) * 86400 ;
                     break;
                 default:
                     $booking_gcal_events_from_offset = intval( $booking_gcal_events_from[1] );
@@ -137,23 +150,23 @@ class WPBC_Google_Calendar {
         switch ( $booking_gcal_events_from ) {
             //Don't just use time() for 'now', as this will effectively make cache duration 1 second. Instead set to previous minute. Events in Google Calendar cannot be set to precision of seconds anyway
             case 'now':
-                $this->booking_gcal_events_from = mktime( date( 'H' ), date( 'i' ), 0, date( 'm' ), date( 'j' ), date( 'Y' ) ) + $offset ;
+	            $this->booking_gcal_events_from = mktime( intval( gmdate( 'H' ) ), intval( gmdate( 'i' ) ), 0, intval( gmdate( 'm' ) ), intval( gmdate( 'j' ) ), intval( gmdate( 'Y' ) ) ) + $offset;
                 break;
             case 'today':
-                $this->booking_gcal_events_from = mktime( 0, 0, 0, date( 'm' ), date( 'j' ), date( 'Y' ) ) + $offset ;
+	            $this->booking_gcal_events_from = mktime( 0, 0, 0, intval( gmdate( 'm' ) ), intval( gmdate( 'j' ) ), intval( gmdate( 'Y' ) ) ) + $offset;
                 break;
             case 'week':
-                $this->booking_gcal_events_from = mktime( 0, 0, 0, date( 'm' ), ( date( 'j' ) - date( 'w' ) + $this->start_of_week ), date( 'Y' ) ) + $offset ;
+	            $this->booking_gcal_events_from = mktime( 0, 0, 0, intval( gmdate( 'm' ) ), ( intval( gmdate( 'j' ) ) - intval( gmdate( 'w' ) ) + intval( $this->start_of_week ) ), intval( gmdate( 'Y' ) ) ) + $offset;
                 break;
             case 'month-start':
-                $this->booking_gcal_events_from =  mktime( 0, 0, 0, date( 'm' ), 1, date( 'Y' ) ) + $offset ;
+	            $this->booking_gcal_events_from = mktime( 0, 0, 0, intval( gmdate( 'm' ) ), 1, intval( gmdate( 'Y' ) ) ) + $offset;
                 break;
             case 'month-end':
-                $this->booking_gcal_events_from =  mktime( 0, 0, 0, date( 'm' ) + 1, 1, date( 'Y' ) ) + $offset ;
+	            $this->booking_gcal_events_from = mktime( 0, 0, 0, intval( gmdate( 'm' ) ) + 1, 1, intval( gmdate( 'Y' ) ) ) + $offset;
                 break;
             case 'date':
                 $offset = explode('-', $offset);
-                $this->booking_gcal_events_from = mktime( 0, 0, 0, $offset[1], $offset[2], $offset[0] );
+	            $this->booking_gcal_events_from = mktime( 0, 0, 0, intval( $offset[1] ), intval( $offset[2] ), intval( $offset[0] ) );
                 break;
             default:
                 $this->booking_gcal_events_from =  0 ; //any - 1970-01-01 00:00
@@ -167,17 +180,17 @@ class WPBC_Google_Calendar {
            $booking_gcal_events_until_offset =  $booking_gcal_events_until[1] ; 
         } else {
             switch ($booking_gcal_events_until[2]) {
-                case "second":  
-                    $booking_gcal_events_until_offset = intval( $booking_gcal_events_until[1] );
+                case "second":
+	                $booking_gcal_events_until_offset = intval( $booking_gcal_events_until[1] );
                     break;
-                case "minute":  
-                    $booking_gcal_events_until_offset = intval( $booking_gcal_events_until[1] * 60 );
+                case "minute":
+	                $booking_gcal_events_until_offset = intval( $booking_gcal_events_until[1] ) * 60;                   // FixIn: 9.8.15.1.
                     break;
-                case "hour":  
-                    $booking_gcal_events_until_offset = intval( $booking_gcal_events_until[1] * 3600);
+                case "hour":
+	                $booking_gcal_events_until_offset = intval( $booking_gcal_events_until[1] ) * 3600;
                     break;
-                case "day":  
-                    $booking_gcal_events_until_offset = intval( $booking_gcal_events_until[1] * 86400);
+                case "day":
+	                $booking_gcal_events_until_offset = intval( $booking_gcal_events_until[1] ) * 86400;
                     break;
                 default:
                     $booking_gcal_events_until_offset = intval( $booking_gcal_events_until[1] );
@@ -192,23 +205,23 @@ class WPBC_Google_Calendar {
         
         switch ( $booking_gcal_events_until ) {        
             case 'now':
-                $this->booking_gcal_events_until = mktime( date( 'H' ), date( 'i' ), 0, date( 'm' ), date( 'j' ), date( 'Y' ) ) + $offset;
+	            $this->booking_gcal_events_until = mktime( intval( gmdate( 'H' ) ), intval( gmdate( 'i' ) ), 0, intval( gmdate( 'm' ) ), intval( gmdate( 'j' ) ), intval( gmdate( 'Y' ) ) ) + $offset;
                 break;
             case 'today':
-                $this->booking_gcal_events_until = mktime( 0, 0, 0, date( 'm' ), date( 'j' ), date( 'Y' ) ) + $offset;
+	            $this->booking_gcal_events_until = mktime( 0, 0, 0, intval( gmdate( 'm' ) ), intval( gmdate( 'j' ) ), intval( gmdate( 'Y' ) ) ) + $offset;
                 break;
             case 'week':
-                $this->booking_gcal_events_until = mktime( 0, 0, 0, date( 'm' ), ( date( 'j' ) - date( 'w' ) + $this->start_of_week ), date( 'Y' ) ) + $offset;
+	            $this->booking_gcal_events_until = mktime( 0, 0, 0, intval( gmdate( 'm' ) ), ( intval( gmdate( 'j' ) ) - intval( gmdate( 'w' ) ) + intval( $this->start_of_week ) ), intval( gmdate( 'Y' ) ) ) + $offset;
                 break;
             case 'month-start':
-                $this->booking_gcal_events_until = mktime( 0, 0, 0, date( 'm' ), 1, date( 'Y' ) ) + $offset;
+	            $this->booking_gcal_events_until = mktime( 0, 0, 0, intval( gmdate( 'm' ) ), 1, intval( gmdate( 'Y' ) ) ) + $offset;
                 break;
             case 'month-end':
-                $this->booking_gcal_events_until = mktime( 0, 0, 0, date( 'm' ) + 1, 1, date( 'Y' ) ) + $offset;
+	            $this->booking_gcal_events_until = mktime( 0, 0, 0, intval( gmdate( 'm' ) ) + 1, 1, intval( gmdate( 'Y' ) ) ) + $offset;
                 break;
             case 'date':
                 $offset = explode('-', $offset);
-                $this->booking_gcal_events_until = mktime( 0, 0, 0, $offset[1], $offset[2], $offset[0] );
+	            $this->booking_gcal_events_until = mktime( 0, 0, 0, intval( $offset[1] ), intval( $offset[2] ), intval( $offset[0] ) );
                 break;
             case 'any':
                 $this->booking_gcal_events_until = 2145916800; //any - 2038-01-01 00:00
@@ -228,6 +241,12 @@ class WPBC_Google_Calendar {
     //Convert an ISO date/time to a UNIX timestamp
     private function iso_to_ts( $iso ) {
         sscanf( $iso, "%u-%u-%uT%u:%u:%uZ", $year, $month, $day, $hour, $minute, $second );
+	    $year   = intval((string) $year);        // FixIn: 9.6.3.7.
+	    $month  = intval((string) $month);
+	    $day    = intval((string) $day);
+	    $hour   = intval((string) $hour);
+	    $minute = intval((string) $minute);
+	    $second = intval((string) $second);
         return mktime( $hour, $minute, $second, $month, $day, $year );
     }   
     
@@ -243,7 +262,7 @@ class WPBC_Google_Calendar {
 //        $url = $this->feed_url;
 //
 //        // Break the feed URL up into its parts (scheme, host, path, query)
-//        $url_parts = parse_url( $url );
+//        $url_parts = wp_parse_url( $url );
 //        
 //        if (! isset($url_parts['path']))                                        // Something wrong with  URL
 //            return  false;
@@ -270,9 +289,9 @@ class WPBC_Google_Calendar {
         $url .= '?key=' . $api_key;
 
 
-        $args['timeMin'] = urlencode( date( 'c', $this->booking_gcal_events_from - $gmt_offset ) );
+        $args['timeMin'] = urlencode( gmdate( 'c', $this->booking_gcal_events_from - $gmt_offset ) );
 
-        $args['timeMax'] = urlencode( date( 'c', $this->booking_gcal_events_until - $gmt_offset ) );
+        $args['timeMax'] = urlencode( gmdate( 'c', $this->booking_gcal_events_until - $gmt_offset ) );
 
         $args['maxResults'] = $this->booking_gcal_events_max;
         
@@ -285,8 +304,8 @@ class WPBC_Google_Calendar {
         
 
 //        //Append the feed specific parameters to the querystring
-//        $query .= '&start-min=' . date( 'Y-m-d\TH:i:s', $this->booking_gcal_events_from - $gmt_offset );
-//        $query .= '&start-max=' . date( 'Y-m-d\TH:i:s', $this->booking_gcal_events_until - $gmt_offset );
+//        $query .= '&start-min=' . gmdate( 'Y-m-d\TH:i:s', $this->booking_gcal_events_from - $gmt_offset );
+//        $query .= '&start-max=' . gmdate( 'Y-m-d\TH:i:s', $this->booking_gcal_events_until - $gmt_offset );
 //        $query .= '&max-results=' . $this->booking_gcal_events_max;
 //
 //        if ( ! empty( $this->booking_gcal_timezone ) )
@@ -342,26 +361,52 @@ class WPBC_Google_Calendar {
                                 else
                                     continue;                                   // Skip  if we gave no dates
 
-//debuge($range_dates, $range_time);                                
+//debuge($range_dates, $range_time);
                                 $bktype = $this->getResource();
-                                
-                                
-                                    $previous_active_user = -1;
-                                    // MU
-                                    if ( class_exists('wpdev_bk_multiuser') )  {
-                                        // Get  the owner of this booking resource                                    
-                                        $user_bk_id = apply_bk_filter('get_user_of_this_bk_resource', false, $bktype );
 
-                                        // Check if its different user
-                                        if ( ($user_bk_id !== false) && ($this->getUserID() != $user_bk_id) ){                                             
-                                            // Get possible other active user settings
-                                            $previous_active_user = apply_bk_filter('get_client_side_active_params_of_user'); 
+	                            $previous_active_user = -1;
+	                            // MultiUser options and Resource policy must be read in the Resource owner's context.
+	                            if ( class_exists( 'wpdev_bk_multiuser' ) ) {
+	                                $user_bk_id = apply_bk_filter( 'get_user_of_this_bk_resource', false, $bktype );
+	                                if ( ( false !== $user_bk_id ) && ( $this->getUserID() != $user_bk_id ) ) {
+	                                    $previous_active_user = apply_bk_filter( 'get_client_side_active_params_of_user' );
+	                                    make_bk_action( 'check_multiuser_params_for_client_side_by_user_id', $user_bk_id );
+	                                }
+	                            }
 
-                                            // Set active user of that specific booking resource
-                                            make_bk_action('check_multiuser_params_for_client_side_by_user_id', $user_bk_id);
+                                // FixIn: 8.6.1.4.
+//								if (   ( class_exists( 'wpdev_bk_biz_s' ) )
+//									&& ( get_bk_option( 'booking_range_selection_time_is_active')  == 'On' )
+//									&& ( get_bk_option( 'booking_ics_import_add_change_over_time' ) !== 'Off' )
+//									&& ( get_bk_option( 'booking_ics_import_append_checkout_day' ) !== 'Off' )
+//								) {
+								if ( 'On' == get_bk_option( 'booking_ics_import_append_checkout_day' ) ) {                                      //FixIn: 2.0.27.1		// FixIn: 9.5.4.1.
+									// Add one additional  day  to .ics event (useful in some cases for bookings with  change-over days),
+									//  if the imported .ics dates is coming without check  in/our times
+									// Later system is adding check  in/out times from  Booking Calendar to  this event
+									$range_dates_arr = explode( ',', $range_dates );
+									$ics_event_check_out = trim( $range_dates_arr[ ( count( $range_dates_arr ) - 1 ) ] );
+									$ics_event_check_out = explode( '.', $ics_event_check_out );
+									$ics_event_check_out = $ics_event_check_out[2] . '-' . $ics_event_check_out[1] . '-' . $ics_event_check_out[0];
 
-                                        }     
-                                    }                                
+									$ics_event_check_out = strtotime( $ics_event_check_out );
+									$ics_event_check_out = strtotime( '+1 day', $ics_event_check_out );
+									$ics_event_check_out = date_i18n( "d.m.Y", $ics_event_check_out );
+									$range_dates .= ', ' . $ics_event_check_out;
+								}
+
+	                            // FixIn: 8.6.1.1.
+	                            if ( empty( $range_time ) ) {
+
+									if ( class_exists( 'wpdev_bk_biz_s' ) && ( get_bk_option( 'booking_ics_import_add_change_over_time' ) !== 'Off' ) ) {    // FixIn: 2.0.5.1.
+										$changeover_contract = wpbc_get_changeover_time_field_contract_compat( $bktype, 'wpbc-gcal-import' );
+										if ( ! empty( $changeover_contract['is_active'] ) && ! empty( $changeover_contract['is_valid'] ) ) {
+											$range_time = $changeover_contract['start_time'] . ' - ' . $changeover_contract['end_time'];
+											$range_time = "selectbox-one^rangetime{$bktype}^{$range_time}~";
+										}
+									}
+	                            }
+//debuge($range_dates, $range_time); 		//  array(  [0] => 07.08.2017, 08.08.2017,  [1] => selectbox-one^rangetime4^03:00 - 07:00~ )
                                     
                                 $booking_gcal_events_form_fields = get_bk_option( 'booking_gcal_events_form_fields'); 
                                 if ( is_serialized( $booking_gcal_events_form_fields ) )   
@@ -420,7 +465,7 @@ class WPBC_Google_Calendar {
                         
                     } else {
                         //json_decode failed
-                        $this->error = __( 'Some data was retrieved, but could not be parsed successfully. Please ensure your feed URL is correct.', GCE_TEXT_DOMAIN );
+                        $this->error = __( 'Some data was retrieved, but could not be parsed successfully. Please ensure your feed URL is correct.', 'booking' );
                     }
             } else {
 //debuge($raw_data['response']['code']);                
@@ -433,10 +478,11 @@ class WPBC_Google_Calendar {
                         $this->error = __( 'Access to this feed was denied (403). Please ensure you have public sharing enabled for your calendar.' ,'booking');
                         break;
                     default:
+                        /* translators: 1: ... */
                         $this->error = sprintf( __( 'The feed data could not be retrieved. Error code: %s. Please ensure your feed URL is correct.' ,'booking'), '<strong>' . $raw_data['response']['code'] . '</strong>' );
                         
                         if (isset( $raw_data['body'] ))
-                            $this->error .= '<br><br><strong>' . __( 'Info', 'booking' ) . '</strong>: <code>' . $raw_data['body'] . '</code>';
+                            $this->error .= '<br><br><strong>' . esc_html__( 'Info', 'booking' ) . '</strong>: <code>' . $raw_data['body'] . '</code>';
 
                 }
             }
@@ -450,9 +496,12 @@ class WPBC_Google_Calendar {
         if ( ! empty($this->error) ) {
             $is_spin = false;
             $is_error = true;            
-            $this->show_message(  $this->error , $is_spin, $is_error);    
+            $this->show_message(  $this->error , $is_spin, $is_error);
+	        // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing
+	        if (  ( isset( $_REQUEST['action'] ) ) && ( 'WPBC_AJX_BOOKING_ACTIONS' == $_REQUEST['action'] )  ) {
+				return  false;
+	        }
             die;
-            return false;
         } else 
             $this->show_message(  __('Done' ,'booking') );
         
@@ -487,9 +536,31 @@ class WPBC_Google_Calendar {
         }
         
         if ( isset($event_dates_start['dateTime']) &&  isset($event_dates_end['dateTime']) ) {
-            $start_date = $this->iso_to_ts( $event_dates_start['dateTime'] );
+
+
+			$start_date = $this->iso_to_ts( $event_dates_start['dateTime'] );
             $end_date   = $this->iso_to_ts( $event_dates_end['dateTime'] );
-            
+
+	        // FixIn: 8.9.4.2.
+	        /**
+	         * Check  for situation,  when  we are having times starting or ending at  the midnight: 00:00:00
+			 * Because in this "IF section" we are checking events dates with  times (in the previous "IF section" was FULL day  events,
+			 * we need to  be sure that  the event do  not start  or end at  00:00 Otherwise Booking Calendar will
+			 * show such  date as fully  booked!
+	         */
+			$start_date_unix = $start_date;
+			$check_start_date = wpbc_datetime_localized( gmdate( 'Y-m-d H:i:s', $start_date_unix ), 'Y-m-d H:i:s' );
+			if ( substr( $check_start_date, 11 ) === '00:00:00' ) {
+				$start_date_unix = $start_date_unix + 61;
+				$start_date = $start_date_unix;
+			}
+			$end_date_unix = $end_date;
+			$check_end_date   = wpbc_datetime_localized( gmdate( 'Y-m-d H:i:s', $end_date_unix ), 'Y-m-d H:i:s' );
+			if ( substr( $check_end_date, 11 ) === '00:00:00' ) {
+				$end_date_unix = $end_date_unix - 2;
+				$end_date = $end_date_unix;
+			}
+
             $range_time  = date_i18n('H:i', $start_date ) . ' - ' . date_i18n('H:i', $end_date );
             
             //$start_date = date_i18n('Y-m-d', $start_date );
@@ -514,7 +585,7 @@ class WPBC_Google_Calendar {
 //        $range_time  = date_i18n('H:i', $start_time ) . ' - ' . date_i18n('H:i', $end_time );
         if ( $range_time != '00:00 - 00:00' ) { 
             $bktype = $this->getResource();
-            $range_time = "select-one^rangetime{$bktype}^{$range_time}~";
+            $range_time = "selectbox-one^rangetime{$bktype}^{$range_time}~";
         } else
              $range_time = '';
 
@@ -522,33 +593,85 @@ class WPBC_Google_Calendar {
     }
     
     
-    ////////////////////////////////////////////////////////////////////////////
+	// -----------------------------------------------------------------------------------------------------------------
     // Create New bookings based on $this->events array.
-    ////////////////////////////////////////////////////////////////////////////
+	// -----------------------------------------------------------------------------------------------------------------
     public function createNewBookingsFromEvents( $exist_bookings_guid = array() ) {
                 
         foreach ($this->events as $key => $event) {
             
-            if ( ! in_array( $event['sync_gid'], $exist_bookings_guid ) ) {   
-                
-                $submit_array = $event['booking_submit_data'];
-//debuge($submit_array);                
-                $booking_id = apply_bk_filter('wpbc_add_new_booking_filter' , $submit_array ); 
-                
-                $this->events[$key]['id'] = $booking_id;
+            if ( ! in_array( $event['sync_gid'], $exist_bookings_guid ) ) {
 
-                //if (  ( defined( 'WP_BK_AUTO_APPROVE_WHEN_IMPORT_GCAL' ) ) && ( WP_BK_AUTO_APPROVE_WHEN_IMPORT_GCAL )  ){   // Auto  approve booking if imported
-				if ( get_bk_option( 'booking_auto_approve_bookings_when_import' ) == 'On' ) {		//FixIn: 8.1.3.27
-                    // Auto  approve booking,  when  imported.                                      //FixIn:7.0.1.59
-                    global $wpdb;
-                    if ( false === $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->prefix}bookingdates SET approved = %s WHERE booking_id IN ({$booking_id})", '1' ) ) ){                
-                        ?> <script type="text/javascript">
-                            var my_message = '<?php echo html_entity_decode( esc_js( get_debuge_error('Error during updating to DB' ,__FILE__,__LINE__) ),ENT_QUOTES) ; ?>';
-                            wpbc_admin_show_message( my_message, 'error', 30000 );                                                                                                                                                                                                 
-                           </script> <?php
-                        die();
-                    }                
-                }
+				$submit_array = $event['booking_submit_data'];
+
+				// Create a new booking
+				$request_save_params = array(
+											 'resource_id'         => $submit_array['bktype'],					// 2
+											 'dates_ddmmyy_csv'    => $submit_array['dates'],					// '04.10.2023, 05.10.2023, 06.10.2023'
+											 'form_data'           => $submit_array['form'],					// 'text^cost_hint2^150.00฿~selectbox-multiple^rangetime2[]^14:00...'
+											 'booking_hash'        => '',										// 'sdfsf34534rf'
+											 'custom_form'         => '',										// 'custom_form_name'
+											 'is_emails_send'       => $submit_array['is_send_emeils'],			// 0 | 1
+											 'is_show_payment_form' => 0,										// 0 | 1
+												//'request_uri'          => $_SERVER['HTTP_REFERER']
+												//'user_id' 			 => wpbc_get_current_user_id()
+											 'sync_gid' 		    => $submit_array['sync_gid'],
+											 'is_approve_booking'   => intval( 'On' === get_bk_option( 'booking_auto_approve_bookings_when_import' ) )		// Auto  approve booking if imported
+										);
+
+				if (  'On' != get_bk_option( 'booking_condition_import_if_available' ) ) {		//FixIn: 9.8.15.8     -  'Import only, if days are available'
+					$request_save_params['save_booking_even_if_unavailable'] = 1;
+				}
+
+				$booking_save_arr = wpbc_booking_save( $request_save_params );
+
+				if ( 'ok' === $booking_save_arr['ajx_data']['status'] ) {												// Everything Cool :) - booking has been created
+					$booking_id = $booking_save_arr['booking_id'];
+					$this->events[$key]['id'] = $booking_id;
+
+					// Add notes to the booking relative source of imported booking
+					if (
+						class_exists( 'wpdev_bk_personal' )
+						&& ( ! function_exists( 'wpbc_booking_activity_table_exists' ) || ! wpbc_booking_activity_table_exists() )
+					) {
+						/* translators: 1: ... */
+						$remark_text = '[' . wpbc_datetime_localized( gmdate( 'Y-m-d H:i:s' ), 'Y-m-d H:i:s' ) . '] ' . sprintf( __( 'Imported from %s ', 'booking' ), 'Google Calendar' );
+						$remark_text = str_replace( '%', '&#37;', $remark_text );
+						$remark_text = str_replace( array( '"', "'" ), '', $remark_text );
+						$remark_text = trim( $remark_text );
+						$is_append   = true;
+						make_bk_action( 'wpdev_make_update_of_remark', $booking_id, $remark_text, $is_append );
+					}
+
+				} else {																								// Error
+					// Error message: 		$booking_save_arr['ajx_data']['ajx_after_action_message'];
+					$parsed_booking_data_arr = wpbc_get_parsed_booking_data_arr( $request_save_params['form_data'], $request_save_params['resource_id'], array( 'get' => 'value' ) );
+
+					$plain_form_data_show = wpbc_get__booking_form_data__show( $request_save_params['form_data'], $request_save_params['resource_id'], array( 'unknown_shortcodes_replace_by' => ' ... ' ) );
+
+					// Replace <p> | <br> to ' '
+					$plain_form_data_show = preg_replace( '/<(br|p)[\t\s]*[\/]?>/i', ' ', $plain_form_data_show );
+
+					// Replace \r \n \t
+					$plain_form_data_show = preg_replace( '/(\\r|\\n|\\t)/i', ' ', $plain_form_data_show );
+
+					$this->error .=   '<div style="border:1px solid #ccc;padding:10px 1em;margin:1em 0;">'
+									  	. '<strong> Google Calendar ' . __( 'Event', 'booking' ) . '</strong> '.  'UID'  . ': ' . $request_save_params['sync_gid']
+									  	. '<hr/>'
+									    . ' <span style="color:#8b2122;">' . $booking_save_arr['ajx_data']['ajx_after_action_message'] . '</span>'
+									  	. '<hr/>'
+					                  	. ' <strong>' . esc_html__( 'Resource', 'booking' ) . ' ID : ' . '</strong>' . $request_save_params['resource_id']
+										. ' <strong>' . esc_html__( 'Dates', 'booking' )         .': ' . '</strong>' . $request_save_params['dates_ddmmyy_csv']
+									  	. (   ( ! empty( $parsed_booking_data_arr['rangetime'] ) )
+											? ( ' <strong>' . esc_html__( 'Times', 'booking' )  . ': ' . '</strong>' . $parsed_booking_data_arr['rangetime']  )
+											: ''
+									      )
+									  	//. ' <strong>' . esc_html__( 'Data', 'booking' ) . ': ' . ' </strong>'
+									  	. $plain_form_data_show
+									. '</div>';
+
+					unset( $this->events[ $key ] );
+				}
             } else {
                 unset($this->events[$key]);
             }
@@ -556,91 +679,108 @@ class WPBC_Google_Calendar {
 
         return $this->events;
     }
-    
-    
-    ////////////////////////////////////////////////////////////////////////////
-    // Get Already  exist same bookings
-    ////////////////////////////////////////////////////////////////////////////
-    public function getExistBookings_gid( $events_array ) {
-        
-        $sql_sync_gid = array();
-        foreach ($events_array as $event) {
-            $sql_sync_gid[] = $event['sync_gid'];
-        }        
-        $sql_sync_gid= implode( "','",$sql_sync_gid );
-        
-        $exist_bookings_guid = array();
-        if (! empty($sql_sync_gid)) {        
-            global $wpdb;       
-            $exist_bookings = $wpdb->get_results( "SELECT * FROM {$wpdb->prefix}booking WHERE sync_gid IN ('{$sql_sync_gid}')" );
-            foreach ($exist_bookings as $bk) {
-                $exist_bookings_guid[]=$bk->sync_gid;
-            }
-        }
-        return $exist_bookings_guid;        
-    }
-    
-    
-    ////////////////////////////////////////////////////////////////////////////
-    // Show Table of imported Events
-    ////////////////////////////////////////////////////////////////////////////    
-    public function showImportedEvents( ) {
-                ////////////////////////////////////////////////////////////////////////
-        ?>        
-        <div id="gcal_imported_events<?php echo $this->getResource(); ?>" class="table-responsive">
+
+
+	// -----------------------------------------------------------------------------------------------------------------
+	// Get Already  exist same bookings
+	// -----------------------------------------------------------------------------------------------------------------
+	public function getExistBookings_gid( $events_array ) {
+
+		$sql_sync_gid = array();
+		foreach ( $events_array as $event ) {
+			$sql_sync_gid[] = $event['sync_gid'];
+		}
+		$sql_sync_gid = implode( "','", $sql_sync_gid );
+
+		$exist_bookings_guid = array();
+
+		$booking_condition_import_only_new = get_bk_option( 'booking_condition_import_only_new' );                                                        // FixIn: 9.8.15.8.
+		if ( ( ! empty( $sql_sync_gid ) ) && ( 'On' === $booking_condition_import_only_new ) ) {
+			global $wpdb;
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$exist_bookings = $wpdb->get_results( "SELECT * FROM {$wpdb->prefix}booking WHERE sync_gid IN ('{$sql_sync_gid}') AND trash != 1" );          // FixIn: 9.8.15.8.
+			foreach ( $exist_bookings as $bk ) {
+				$exist_bookings_guid[] = $bk->sync_gid;
+			}
+		}
+
+		return $exist_bookings_guid;
+	}
+
+
+	// -----------------------------------------------------------------------------------------------------------------
+	// Show Table of imported Events
+	// -----------------------------------------------------------------------------------------------------------------
+	public function showImportedEvents() {
+		?>
+        <div id="gcal_imported_events<?php echo esc_attr( $this->getResource() ); ?>" class="table-responsive">
         <table style="width:99%;margin-top:45px;border:1px solid #ccc;" 
                
                class="resource_table0 booking_table0 table table-striped " 
                cellpadding="0" cellspacing="0">
             <?php
             
-                if (function_exists ('get_booking_title')) {
-                    echo '<tr><td colspan="6" style="padding:5px 10px;font-style:italic;"> <h4>' , get_booking_title( $this->getResource() ) , '</h4></td></tr>';
+                if (function_exists ('wpbc_db__get_resource_title')) {
+                    echo '<tr><td colspan="6" style="padding:5px 10px;font-style:italic;"> <h4>' , wp_kses_post( wpbc_get_resource_title( $this->getResource() ) ) , '</h4></td></tr>';
                 }
 
             ?>
             <?php // Headers  ?>
             <tr>
-                <th style="text-align:center;width:15px;"><input type="checkbox" onclick="javascript:jQuery('#gcal_imported_events<?php echo $this->getResource(); ?> .events_items').attr('checked', this.checked);" class="" id="events_items_all"  name="events_items_all" /></th>
-                <th style="text-align:center;width:10px;height:35px;"> <?php _e('ID' ,'booking'); ?> </th>
-                <th style="text-align:center;height:35px;width:220px;" style="border-left: 1px solid #ccc;"> <?php _e('Title' ,'booking'); ?> </th>                
-                <th style="text-align:center;"> <?php _e('Info' ,'booking'); ?> </th>
-                <th style="text-align:center;"> <?php _e('Dates' ,'booking'); ?> </th>
-                <th style="text-align:center;width:10px;height:35px;"> <?php _e('GID' ,'booking'); ?> </th>
+                <th style="text-align:center;width:15px;"><input type="checkbox" onclick="javascript:jQuery('#gcal_imported_events<?php echo esc_attr( $this->getResource() ); ?> .events_items').attr('checked', this.checked);" class="" id="events_items_all"  name="events_items_all" /></th>
+                <th style="text-align:center;width:10px;height:35px;"> <?php esc_html_e('ID' ,'booking'); ?> </th>
+                <th style="text-align:center;height:35px;width:220px;" style="border-left: 1px solid #ccc;"> <?php esc_html_e('Title' ,'booking'); ?> </th>
+                <th style="text-align:center;"> <?php esc_html_e('Info' ,'booking'); ?> </th>
+                <th style="text-align:center;"> <?php esc_html_e('Dates' ,'booking'); ?> </th>
+                <th style="text-align:center;width:10px;height:35px;"> <?php esc_html_e('GID' ,'booking'); ?> </th>
             </tr>
             <?php
             $alternative_color = '';
             if (! empty($this->events))
               foreach ($this->events as $bt) {
-                
-                if ( $alternative_color == '')    
-                    $alternative_color = ' class="alternative_color" ';
-                else                              
-                    $alternative_color = '';
-                ?>
-                   <tr id="gcal_imported_events_id_<?php echo $bt['id']; ?>"> 
-                        <td <?php echo $alternative_color; ?> style="border-left: 0;border-right: 1px solid #ccc;">
-<!--                            <span class="wpbc_mobile_legend"><?php _e('Selection' ,'booking'); ?>:</span>-->
-                            <input type="checkbox" class="events_items" id="events_items_<?php echo $bt['id']; ?>" value="<?php echo $bt['id']; ?>"  name="events_items_<?php echo $bt['id']; ?>" /></td>
-                        <td style="border-right: 0;border-left: 1px solid #ccc;text-align: center;" <?php echo $alternative_color; ?> >
-<!--                            <span class="wpbc_mobile_legend"><?php _e('ID' ,'booking'); ?>:</span>-->
-                            <?php echo $bt['id']; ?></td>
-                        <td <?php echo $alternative_color; ?> style="border-right: 0;border-left: 1px solid #ccc;">
-<!--                            <span class="wpbc_mobile_legend"><?php _e('Title' ,'booking'); ?>:</span>-->
-                            <span ><?php echo $bt['title']; ?></span>
+
+				  if ( $alternative_color == '' ) {
+					  $alternative_color = ' class="alternative_color" ';
+				  } else {
+					  $alternative_color = '';
+				  }
+				  ?>
+                   <tr id="gcal_imported_events_id_<?php echo esc_attr( $bt['id'] ); ?>">
+                        <td <?php
+						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						echo $alternative_color; ?> style="border-left: 0;border-right: 1px solid #ccc;">
+<!--                            <span class="wpbc_mobile_legend"><?php esc_html_e('Selection' ,'booking'); ?>:</span>-->
+                            <input type="checkbox" class="events_items" id="events_items_<?php echo esc_attr( $bt['id'] ); ?>" value="<?php
+	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo $bt['id']; ?>"  name="events_items_<?php echo esc_attr( $bt['id'] ); ?>" /></td>
+                        <td style="border-right: 0;border-left: 1px solid #ccc;text-align: center;" <?php
+						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						echo $alternative_color; ?> >
+<!--                            <span class="wpbc_mobile_legend"><?php esc_html_e('ID' ,'booking'); ?>:</span>-->
+                            <?php echo esc_attr( $bt['id'] ); ?></td>
+                        <td <?php
+						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						echo $alternative_color; ?> style="border-right: 0;border-left: 1px solid #ccc;">
+<!--                            <span class="wpbc_mobile_legend"><?php esc_html_e('Title' ,'booking'); ?>:</span>-->
+                            <span ><?php echo esc_html( $bt['title'] ); ?></span>
                         </td>                        
-                        <td style="border-right: 0;border-left: 1px solid #ccc;text-align: center;" <?php echo $alternative_color; ?> >
-<!--                            <span class="wpbc_mobile_legend"><?php _e('Info' ,'booking'); ?>:</span>-->
-                            <span ><?php echo $bt['description']; ?></span><br/>
-                            <?php 
-                            if (! empty($bt['location']) )
-                                echo '<span >', __('Location:' ,'booking'), ': ' , $bt['location'], '</span>'; 
+                        <td style="border-right: 0;border-left: 1px solid #ccc;text-align: center;" <?php
+						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						echo $alternative_color; ?> >
+<!--                            <span class="wpbc_mobile_legend"><?php esc_html_e('Info' ,'booking'); ?>:</span>-->
+                            <span ><?php echo esc_html( $bt['description'] ); ?></span><br/>
+                            <?php
+							if ( ! empty( $bt['location'] ) ) {
+								echo wp_kses_post( '<span >' . esc_html__( 'Location:', 'booking' ) . ': ' . $bt['location'] . '</span>' );
+							}
                             ?>
                         </td>
 
-                        <td style="border-right: 0;border-left: 1px solid #ccc;text-align: center;" <?php echo $alternative_color; ?> >                                         
+                        <td style="border-right: 0;border-left: 1px solid #ccc;text-align: center;" <?php
+						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						echo $alternative_color; ?> >
                             <span class="wpbc-listing-collumn booking-dates field-dates field-booking-date">
-<!--                                <span class="wpbc_mobile_legend"><?php _e('Dates' ,'booking'); ?>:</span>-->
+<!--                                <span class="wpbc_mobile_legend"><?php esc_html_e('Dates' ,'booking'); ?>:</span>-->
                                 <div class="booking_dates_full" ><?php 
                                     $bt['dates'] = explode(', ', $bt['dates']);
                                     foreach ($bt['dates'] as $keyd=>$valued) {
@@ -651,41 +791,42 @@ class WPBC_Google_Calendar {
                                         $bt['dates'][$keyd] = '<a href="javascript:void(0)" class="field-booking-date">' . $valued[0] . '</a>';
                                     }
                                     $bt['dates'] = implode('<span class="date_tire">, </span>', $bt['dates']);
-                                    echo $bt['dates'];//date_i18n('d.m.Y H:i',$bt['start_time'] ), ' - ', date_i18n('d.m.Y H:i',$bt['end_time']); ?>
+                                    echo wp_kses_post( $bt['dates'] );//date_i18n('d.m.Y H:i',$bt['start_time'] ), ' - ', date_i18n('d.m.Y H:i',$bt['end_time']); ?>
                                 </div>
                             </span>
                         </td>
-                        <td style="border-right: 0;border-left: 1px solid #ccc;text-align: center;" <?php echo $alternative_color; ?> >
-<!--                            <span class="wpbc_mobile_legend"><?php _e('GID' ,'booking'); ?>:</span>-->
-                            <?php echo $bt['sync_gid']; ?></td>
+                        <td style="border-right: 0;border-left: 1px solid #ccc;text-align: center;" <?php
+						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						echo $alternative_color; ?> >
+<!--                            <span class="wpbc_mobile_legend"><?php esc_html_e('GID' ,'booking'); ?>:</span>-->
+                            <?php echo wp_kses_post( $bt['sync_gid'] ); ?></td>
                    </tr>                   
             <?php } ?>
 
             <tr class="wpbc_table_footer">
                 <td colspan="6" style="text-align: center;"> 
                     <a href="javascript:void(0)" class="button button-primary" style="float:none;margin:10px;" 
-                       onclick="javascript:location.reload();" ><?php _e('Reload page' ,'booking'); ?></a>                    
+                       onclick="javascript:location.reload();" ><?php esc_html_e('Reload page' ,'booking'); ?></a>
                     <a href="javascript:void(0)" class="button" style="float:none;margin:10px;" 
-                       onclick="javascript:jQuery('#gcal_imported_events<?php echo $this->getResource(); ?>').remove();" ><?php _e('Hide' ,'booking'); ?></a>                    
+                       onclick="javascript:jQuery('#gcal_imported_events<?php echo esc_attr( $this->getResource() ); ?>').remove();" ><?php esc_html_e('Hide' ,'booking'); ?></a>
                     <a href="javascript:void(0)" class="button"  style="float:none;margin:10px;"                                        
                        onclick="javascript: if ( wpbc_are_you_sure('<?php echo esc_js(__('Do you really want to delete selected booking(s) ?' ,'booking')); ?>') ) {
                                                     //delete_booking( 
                                                     trash__restore_booking( 1,         <?php //FixIn: 7.0.1  ?>
-                                                                    get_selected_bookings_id_in_this_list('#gcal_imported_events<?php echo $this->getResource(); ?> .events_items', 13) 
-                                                                    , <?php echo $this->getUserID(); ?>
-                                                                    , '<?php echo wpbc_get_booking_locale(); ?>' 
+                                                                    get_selected_bookings_id_in_this_list('#gcal_imported_events<?php echo esc_attr( $this->getResource() ); ?> .events_items', 13)
+                                                                    , <?php echo esc_attr( $this->getUserID() ); ?>
+                                                                    , '<?php echo esc_attr( wpbc_get_maybe_reloaded_booking_locale() ); ?>'
                                                                     , 1  
                                                     ); 
                                             } "
-                       ><?php _e('Delete selected booking(s)' ,'booking'); ?></i></a>
-                    
+                       ><?php esc_html_e('Delete selected booking(s)' ,'booking'); ?></i></a>
                 </td>
             </tr>
 
         </table>
         </div>
         <script type="text/javascript"> 
-            jQuery("#gcal_imported_events<?php echo $this->getResource(); ?>").insertAfter("#toolbar_booking_listing");
+            jQuery("#gcal_imported_events<?php echo esc_attr( $this->getResource() ); ?>").insertAfter("#toolbar_booking_listing");
         </script>
         <?php   
     }

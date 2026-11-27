@@ -20,98 +20,14 @@ if ( ! defined( 'ABSPATH' ) ) exit;                                             
 //  A J A X
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-function wpbc_import_gcal_events(){ global $wpdb;
-/*   $_POST
- * 
- *   [action] => WPBC_IMPORT_GCAL_EVENTS
-            [user_id] => 1
-            [booking_gcal_events_from] => Array
-                (
-                    [0] => date
-                    [1] => 2014-07-01
-                    [2] => hour
-                )
-
-            [booking_gcal_events_until] => Array
-                (
-                    [0] => month-start
-                    [1] => 
-                    [2] => minute
-                )
-
-            [booking_gcal_events_max] => 5
-            [wpbc_booking_resource] => 
- * 
- */       
-    $user_id = (int) $_POST['user_id'];
-
-    
-    $wpbc_Google_Calendar = new WPBC_Google_Calendar();
-    
-    $wpbc_Google_Calendar->set_timezone( get_bk_option('booking_gcal_timezone') );
-    
-    $wpbc_Google_Calendar->set_events_from_with_array( $_POST['booking_gcal_events_from'] ); 
-    
-    $wpbc_Google_Calendar->set_events_until_with_array( $_POST['booking_gcal_events_until'] ); 
-    
-    $wpbc_Google_Calendar->set_events_max(   $_POST['booking_gcal_events_max']  );
-        
-
-    if ( ( isset($_POST['wpbc_booking_resource']) ) && ( empty($_POST['wpbc_booking_resource']) ) ) {
-        
-        $wpbc_Google_Calendar->setUrl( get_bk_option( 'booking_gcal_feed') );
-        $import_result = $wpbc_Google_Calendar->run();
-        
-    } else {
-        
-        if ( $_POST['wpbc_booking_resource'] != 'all' ) {                             // One resource
-            
-            $wpbc_booking_resource_id = intval( $_POST['wpbc_booking_resource'] );    
-            
-            $wpbc_Google_Calendar->setResource($wpbc_booking_resource_id);
-            
-            $wpbc_booking_resource_feed = get_booking_resource_attr( $wpbc_booking_resource_id );      
-            $wpbc_booking_resource_feed = $wpbc_booking_resource_feed->import;
-            $wpbc_Google_Calendar->setUrl($wpbc_booking_resource_feed);
-            
-            $import_result = $wpbc_Google_Calendar->run();
-        } else {                                                                // All  resources
-            
-            
-            $where = '';                                                        // Where for the different situation: BL and MU
-            $where = apply_bk_filter('multiuser_modify_SQL_for_current_user', $where);
-            if ($where != '') 
-                $where = ' WHERE ' . $where;
-            $my_sql = "SELECT booking_type_id, import FROM {$wpdb->prefix}bookingtypes {$where}";
-
-            $types_list = $wpdb->get_results( $my_sql );
-
-            foreach ($types_list as $wpbc_booking_resource) {
-                $wpbc_booking_resource_id = $wpbc_booking_resource->booking_type_id;
-                $wpbc_booking_resource_feed = $wpbc_booking_resource->import;
-                if ( (! empty($wpbc_booking_resource_feed) ) && ($wpbc_booking_resource_feed != NULL ) && ( $wpbc_booking_resource_feed != '/' ) ) {
-                    
-                    $wpbc_Google_Calendar->setUrl($wpbc_booking_resource_feed);
-                    $wpbc_Google_Calendar->setResource($wpbc_booking_resource_id);
-                    $import_result = $wpbc_Google_Calendar->run();                
-                }
-            }            
-        }        
-    }
-    if ( (isset($import_result)) && ( $import_result!= false ) )
-        $wpbc_Google_Calendar->show_message( __('Done' ,'booking') );
-    // else $wpbc_Google_Calendar->show_message( __('Imported 0 events.' ,'booking') );
-    ?> <script type="text/javascript">        
-            jQuery('#ajax_message').animate({opacity:1},5000).fadeOut(1000);
-       </script> <?php        
-}
-add_bk_action('wpbc_import_gcal_events' , 'wpbc_import_gcal_events' ); 
-
+// FixIn: 9.6.3.5.
 
 function wpbc_silent_import_all_events() {
 
+
+
     global $wpdb;
-//    debuge(1);
+
     $wpbc_Google_Calendar = new WPBC_Google_Calendar();
     
     $wpbc_Google_Calendar->setSilent();
@@ -138,8 +54,9 @@ function wpbc_silent_import_all_events() {
         $import_result = $wpbc_Google_Calendar->run();
         
     } else {
-        
-        $types_list = $wpdb->get_results( "SELECT booking_type_id, import FROM {$wpdb->prefix}bookingtypes" );
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+		$types_list = $wpdb->get_results( "SELECT booking_type_id, import FROM {$wpdb->prefix}bookingtypes" );
 
         foreach ($types_list as $wpbc_booking_resource) {
             $wpbc_booking_resource_id = $wpbc_booking_resource->booking_type_id;
@@ -148,6 +65,11 @@ function wpbc_silent_import_all_events() {
 
                 $wpbc_Google_Calendar->setUrl($wpbc_booking_resource_feed);
                 $wpbc_Google_Calendar->setResource($wpbc_booking_resource_id);
+
+				// FixIn: 9.9.0.25.
+	            if ( function_exists( 'wpbm_delete_all_imported_bookings' ) ) {
+		            wpbm_delete_all_imported_bookings( array( 'resource_id' => $wpbc_booking_resource_id ) );
+	            }
                 $import_result = $wpbc_Google_Calendar->run();                
             }
         }                    
@@ -168,7 +90,7 @@ add_bk_action('wpbc_silent_import_all_events' , 'wpbc_silent_import_all_events' 
         }        
         ?>
         <tr valign="top">
-            <th scope="row"><label for="booking_gcal_events_from" ><?php _e('From' ,'booking'); ?>:</label></th>
+            <th scope="row"><label for="booking_gcal_events_from" ><?php esc_html_e('From' ,'booking'); ?>:</label></th>
             <td class="booking_gcal_events_from">                        
                 <select id="booking_gcal_events_from" name="booking_gcal_events_from"
                         onchange="javascript: if(this.value=='date') {
@@ -190,14 +112,18 @@ add_bk_action('wpbc_silent_import_all_events' , 'wpbc_silent_import_all_events' 
                                           , "date" => __('Specific date / time' ,'booking')
                                     );
                     foreach ($wpbc_options as $key => $value) {
-                        ?><option <?php if( $booking_gcal_events_from == $key ) echo "selected"; ?> value="<?php echo $key; ?>"><?php echo $value; ?></option><?php
+                        ?><option <?php if( $booking_gcal_events_from == $key ) echo "selected"; ?> value="<?php
+	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo $key; ?>"><?php echo esc_html( $value ); ?></option><?php
                     }
                     ?>
                 </select>
-                <span class="description"><?php _e('Select option, when to start retrieving events.' ,'booking');?></span>                
+                <span class="description"><?php esc_html_e('Select option, when to start retrieving events.' ,'booking'); ?></span>
                 <div class="booking_gcal_events_from_offset" style="margin:10px 0 0;">
-                    <label for="booking_gcal_events_from_offset"> <span class="wpbc_offset_value"><?php _e('Offset' ,'booking'); ?></span><span class="wpbc_offset_datetime" ><?php _e('Enter date / time' ,'booking'); ?></span>: </label>
-                    <input type="text"  id="booking_gcal_events_from_offset" name="booking_gcal_events_from_offset" value="<?php echo $booking_gcal_events_from_offset; ?>" style="width:100px;text-align: right;" />
+                    <label for="booking_gcal_events_from_offset"> <span class="wpbc_offset_value"><?php esc_html_e('Offset' ,'booking'); ?></span><span class="wpbc_offset_datetime" ><?php esc_html_e('Enter date / time' ,'booking'); ?></span>: </label>
+                    <input type="text"  id="booking_gcal_events_from_offset" name="booking_gcal_events_from_offset" value="<?php
+	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo $booking_gcal_events_from_offset; ?>" style="width:100px;text-align: right;" />
                     <span class="wpbc_offset_value">
                         <select id="booking_gcal_events_from_offset_type" name="booking_gcal_events_from_offset_type" style="margin-top: -2px;width: 99px;">
                             <?php 
@@ -208,14 +134,18 @@ add_bk_action('wpbc_silent_import_all_events' , 'wpbc_silent_import_all_events' 
                                                   , "day" => __('days' ,'booking')
                                             );
                             foreach ($wpbc_options as $key => $value) {
-                                ?><option <?php if( $booking_gcal_events_from_offset_type == $key ) echo "selected"; ?> value="<?php echo $key; ?>"><?php echo $value; ?></option><?php
+                                ?><option <?php if( $booking_gcal_events_from_offset_type == $key ) echo "selected"; ?> value="<?php
+	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo $key; ?>"><?php echo esc_html( $value ); ?></option><?php
                             }
                             ?>
                         </select>
-                        <span class="description"><?php _e('You can specify an additional offset from you chosen start point. The offset can be negative.' ,'booking');?></span>
+                        <span class="description"><?php esc_html_e('You can specify an additional offset from you chosen start point. The offset can be negative.' ,'booking'); ?></span>
                     </span>
                     <span class="wpbc_offset_datetime">
-                        <em><?php printf(__('Type your date in format %s. Example: %s' ,'booking'),'Y-m-d','2014-08-01'); ?></em>
+                        <em><?php
+							/* translators: 1: ... */
+							echo wp_kses_post( sprintf( __( 'Type your date in format %1$s. Example: %2$s', 'booking' ), 'Y-m-d', '2014-08-01' ) ); ?></em>
                     </span>
                 </div>
             </td>
@@ -232,7 +162,7 @@ add_bk_action('wpbc_silent_import_all_events' , 'wpbc_silent_import_all_events' 
         }
         ?>
         <tr valign="top">
-            <th scope="row"><label for="booking_gcal_events_until" ><?php _e('Until' ,'booking'); ?>:</label></th>
+            <th scope="row"><label for="booking_gcal_events_until" ><?php esc_html_e('Until' ,'booking'); ?>:</label></th>
             <td class="booking_gcal_events_until">                                
                 <select id="booking_gcal_events_until" name="booking_gcal_events_until"
                         onchange="javascript: if(this.value=='date') {
@@ -254,14 +184,18 @@ add_bk_action('wpbc_silent_import_all_events' , 'wpbc_silent_import_all_events' 
                                           , "date" => __('Specific date / time' ,'booking')
                                     );
                     foreach ($wpbc_options as $key => $value) {
-                        ?><option <?php if( $booking_gcal_events_until == $key ) echo "selected"; ?> value="<?php echo $key; ?>"><?php echo $value; ?></option><?php
+                        ?><option <?php if( $booking_gcal_events_until == $key ) echo "selected"; ?> value="<?php
+	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo $key; ?>"><?php echo esc_html( $value ); ?></option><?php
                     }
                     ?>
                 </select>
-                <span class="description"><?php _e('Select option, when to stop retrieving events.' ,'booking');?></span>
+                <span class="description"><?php esc_html_e('Select option, when to stop retrieving events.' ,'booking'); ?></span>
                 <div class="booking_gcal_events_until_offset" style="margin:10px 0 0;">
-                    <label for="booking_gcal_events_until_offset" > <span class="wpbc_offset_value"><?php _e('Offset' ,'booking'); ?></span><span class="wpbc_offset_datetime" ><?php _e('Enter date / time' ,'booking'); ?></span>: </label>
-                    <input type="text" id="booking_gcal_events_until_offset" name="booking_gcal_events_until_offset" value="<?php echo $booking_gcal_events_until_offset; ?>" style="width:100px;text-align: right;" />
+                    <label for="booking_gcal_events_until_offset" > <span class="wpbc_offset_value"><?php esc_html_e('Offset' ,'booking'); ?></span><span class="wpbc_offset_datetime" ><?php esc_html_e('Enter date / time' ,'booking'); ?></span>: </label>
+                    <input type="text" id="booking_gcal_events_until_offset" name="booking_gcal_events_until_offset" value="<?php
+	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo $booking_gcal_events_until_offset; ?>" style="width:100px;text-align: right;" />
                     <span class="wpbc_offset_value">
                         <select id="booking_gcal_events_until_offset_type" name="booking_gcal_events_until_offset_type" style="margin-top: -2px;width: 99px;">
                             <?php 
@@ -272,14 +206,18 @@ add_bk_action('wpbc_silent_import_all_events' , 'wpbc_silent_import_all_events' 
                                                   , "day" => __('days' ,'booking')
                                             );
                             foreach ($wpbc_options as $key => $value) {
-                                ?><option <?php if( $booking_gcal_events_until_offset_type == $key ) echo "selected"; ?> value="<?php echo $key; ?>"><?php echo $value; ?></option><?php
+                                ?><option <?php if( $booking_gcal_events_until_offset_type == $key ) echo "selected"; ?> value="<?php
+	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo $key; ?>"><?php echo esc_html( $value ); ?></option><?php
                             }
                             ?>
                         </select>
-                        <span class="description"><?php _e('You can specify an additional offset from you chosen end point. The offset can be negative.' ,'booking');?></span>
+                        <span class="description"><?php esc_html_e('You can specify an additional offset from you chosen end point. The offset can be negative.' ,'booking'); ?></span>
                     </span>
                     <span class="wpbc_offset_datetime">
-                        <em><?php  printf(__('Type your date in format %s. Example: %s' ,'booking'),'Y-m-d','2014-08-30'); ?></em>
+                        <em><?php
+							/* translators: 1: ... */
+							echo wp_kses_post( sprintf( __( 'Type your date in format %1$s. Example: %2$s', 'booking' ),'Y-m-d','2014-08-30') ); ?></em>
                     </span>
                     
                 </div>
@@ -292,10 +230,12 @@ add_bk_action('wpbc_silent_import_all_events' , 'wpbc_silent_import_all_events' 
     function wpbc_gcal_settings_content_field_max_feeds($booking_gcal_events_max) {
         ?>
         <tr valign="top">
-            <th scope="row"><label for="booking_gcal_events_max" ><?php _e('Maximum number' ,'booking'); ?>:</label></th>
-            <td><input id="booking_gcal_events_max"  name="booking_gcal_events_max" class="regular-text" type="text" value="<?php echo $booking_gcal_events_max; ?>" />
+            <th scope="row"><label for="booking_gcal_events_max" ><?php esc_html_e('Maximum number' ,'booking'); ?>:</label></th>
+            <td><input id="booking_gcal_events_max"  name="booking_gcal_events_max" class="regular-text" type="text" value="<?php
+	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo $booking_gcal_events_max; ?>" />
                 <span class="description"><?php 
-                    _e('You can specify the maximum number of events to import during one session.' ,'booking');
+                    esc_html_e('You can specify the maximum number of events to import during one session.' ,'booking');
               ?></span>
             </td>
         </tr>                
@@ -306,7 +246,7 @@ add_bk_action('wpbc_silent_import_all_events' , 'wpbc_silent_import_all_events' 
     function wpbc_gcal_settings_content_field_timezone($booking_gcal_timezone) {
         ?>
         <tr valign="top">
-            <th scope="row"><label for="booking_gcal_timezone" ><?php _e('Timezone' ,'booking'); ?>:</label></th>
+            <th scope="row"><label for="booking_gcal_timezone" ><?php esc_html_e('Timezone' ,'booking'); ?>:</label></th>
             <td>                                
                 <select id="booking_gcal_timezone" name="booking_gcal_timezone">
                     <?php 
@@ -314,15 +254,18 @@ add_bk_action('wpbc_silent_import_all_events' , 'wpbc_silent_import_all_events' 
                                             "" => __('Default' ,'booking')
                                     );
                     foreach ($wpbc_options as $key => $value) {
-                        ?><option <?php if( $booking_gcal_timezone == $key ) echo "selected"; ?> value="<?php echo $key; ?>"><?php echo $value; ?></option><?php
+                        ?><option <?php if( $booking_gcal_timezone == $key ) echo "selected"; ?> value="<?php
+	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo $key; ?>"><?php echo esc_html( $value ); ?></option><?php
                     }
-                    
-                    
-                    global $wpbc_booking_region_cities_list;                    // structure: $wpbc_booking_region_cities_list["Pacific"]["Fiji"] = "Fiji";
+
+
+                    // structure: $wpbc_booking_region_cities_list["Pacific"]["Fiji"] = "Fiji";
+                    $wpbc_booking_region_cities_list = wpbc_get_booking_region_cities_list();							// FixIn: 8.9.4.9.
                     
                     foreach ($wpbc_booking_region_cities_list as $region => $region_cities) {
                         
-                        echo '<optgroup label="'. $region .'">';
+                        echo '<optgroup label="'. esc_attr( $region ) .'">';
                         
                         foreach ($region_cities as $city_key => $city_title) {
                             
@@ -330,8 +273,9 @@ add_bk_action('wpbc_silent_import_all_events' , 'wpbc_silent_import_all_events' 
                                 $is_selected = 'selected'; 
                             else 
                                 $is_selected = '';
-                            
-                            echo '<option '.$is_selected.' value="'. $region .'/'. $city_key .'">' . $city_title . '</option>';
+
+							// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							echo '<option ' . $is_selected . ' value="' . $region . '/' . $city_key . '">' . $city_title . '</option>';
                             
                         }
                         echo '</optgroup>';
@@ -340,153 +284,13 @@ add_bk_action('wpbc_silent_import_all_events' , 'wpbc_silent_import_all_events' 
                     
                     ?>
                 </select>
-                <span class="description"><?php _e('Select a city in your required timezone, if you are having problems with dates and times.' ,'booking');?></span>
+                <span class="description"><?php esc_html_e('Select a city in your required timezone, if you are having problems with dates and times.' ,'booking'); ?></span>
             </td>
         </tr>                        
         <?php
     }
-    
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Actions Toolbar Import Buttons
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function wpbc_gcal_extend_buttons_in_action_toolbar_booking_listing() {
-    
-    $booking_gcal_feed = get_bk_option( 'booking_gcal_feed');
-    
-    if ( ( ! class_exists('wpdev_bk_personal') ) && ( $booking_gcal_feed == '' ) ) 
-         $is_this_btn_disabled = true;                                      
-    else $is_this_btn_disabled = false;
-    
-    wpbc_toolbar_action_import_buttons( $is_this_btn_disabled );     
-}
-add_bk_action('wpbc_extend_buttons_in_action_toolbar_booking_listing', 'wpbc_gcal_extend_buttons_in_action_toolbar_booking_listing' ); 
-
-
-/** Import Google Calendar Events Loyout - Modal Window structure */ 
-function wpbc_write_content_for_modal_import_gce() {
-    
-    $booking_gcal_feed = get_bk_option( 'booking_gcal_feed');
-    $is_this_btn_disabled = false;
-
-    if ( ( ! class_exists('wpdev_bk_personal') ) && ( $booking_gcal_feed == '' ) ) {
-
-        $is_this_btn_disabled = true;                              
-        $settigns_link = wpbc_get_settings_url() ."&tab=sync" ;
-    } else {
-        $booking_gcal_events_from = get_bk_option( 'booking_gcal_events_from');
-        $booking_gcal_events_from_offset = get_bk_option( 'booking_gcal_events_from_offset' );
-        $booking_gcal_events_from_offset_type = get_bk_option( 'booking_gcal_events_from_offset_type' );
-        
-        $booking_gcal_events_until = get_bk_option( 'booking_gcal_events_until');
-        $booking_gcal_events_until_offset = get_bk_option( 'booking_gcal_events_until_offset' );
-        $booking_gcal_events_until_offset_type = get_bk_option( 'booking_gcal_events_until_offset_type' );
-        
-        $booking_gcal_events_max = get_bk_option( 'booking_gcal_events_max');
-        // $booking_gcal_timezone = get_bk_option( 'booking_gcal_timezone');
-
-
-    }        
-    ?><div id="wpbc_gcal_import_events_modal" class="modal wpbc_popup_modal" tabindex="-1" role="dialog">
-          <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">   
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title"><?php 
-                        if ( $is_this_btn_disabled )    _e('Warning!' ,'booking'); 
-                        else                            _e('Retrieve Google Calendar Events ' ,'booking'); 
-                    ?></h4>                    
-                </div>
-                <div class="modal-body">
-                    <?php if ($is_this_btn_disabled) { ?>   
-                       <label class="help-block" style="display:block;">
-                           <?php printf(__('Please configure settings for import Google Calendar events' ,'booking'),'<b>',',</b>'); ?> 
-                           <a href="<?php echo $settigns_link; ?>"><?php _e('here' ,'booking');?></a>
-                       </label>
-                     <?php } else { ?>
-
-                           <table class="visibility_gcal_feeds_settings form-table0 settings-table0 table"  >
-                               <tbody>
-                               <?php 
-                                   if ( function_exists('wpbc_gcal_settings_content_field_selection_booking_resources') ) 
-                                       wpbc_gcal_settings_content_field_selection_booking_resources(); 
-                                   else {                                                     
-                                       ?><input type="hidden" name="wpbc_booking_resource" id="wpbc_booking_resource" value="" /><?php
-                                   }
-                                   wpbc_gcal_settings_content_field_from( $booking_gcal_events_from, $booking_gcal_events_from_offset, $booking_gcal_events_from_offset_type ); 
-                                   wpbc_gcal_settings_content_field_until( $booking_gcal_events_until, $booking_gcal_events_until_offset, $booking_gcal_events_until_offset_type ); 
-                                   wpbc_gcal_settings_content_field_max_feeds( $booking_gcal_events_max ); 
-                                   // wpbc_gcal_settings_content_field_timezone($booking_gcal_timezone);
-
-                               ?>  
-                               </tbody>
-                           </table>
-
-                     <?php }  ?>                     
-                </div>
-                <div class="modal-footer" style="text-align:center;"> 
-                    <?php if ($is_this_btn_disabled) { ?>   
-                    <a href="<?php  echo $settigns_link; ?>" 
-                       class="button button-primary"  style="float:none;" >
-                        <?php _e('Configure' ,'booking'); ?>
-                    </a>
-                    <?php } else { ?>
-                    <a href="javascript:void(0)" class="button button-primary"  style="float:none;"                                        
-                       onclick="javascript:wpbc_import_gcal_events('<?php echo get_bk_current_user_id(); ?>'
-                                                                       , [ jQuery('#booking_gcal_events_from').val(), jQuery('#booking_gcal_events_from_offset').val(), jQuery('#booking_gcal_events_from_offset_type').val() ]
-                                                                   , [ jQuery('#booking_gcal_events_until').val(), jQuery('#booking_gcal_events_until_offset').val(), jQuery('#booking_gcal_events_until_offset_type').val() ]
-                                                                   , jQuery('#booking_gcal_events_max').val()
-                                                                   , jQuery('#wpbc_booking_resource').val()
-                            );jQuery('#wpbc_gcal_import_events_modal').modal('hide');"
-                       ><?php _e('Import Google Calendar Events' ,'booking'); ?></a>
-                    <?php } ?>   
-                    <a href="javascript:void(0)" class="button" style="float:none;" data-dismiss="modal"><?php _e('Close' ,'booking'); ?></a>
-               </div>
-            </div><!-- /.modal-content -->
-          </div><!-- /.modal-dialog -->
-    </div><!-- /.modal -->
-    <?php         
-     
-}
-add_bk_action( 'wpbc_write_content_for_modals', 'wpbc_write_content_for_modal_import_gce');    
-
-// <editor-fold     defaultstate="collapsed"                        desc=" I m p o r  t     A c t i o n s     B u t t o n  "  >
-function wpbc_toolbar_action_import_buttons( $is_this_btn_disabled ) {
-         
-    $params = array(  
-                      'label_for' => 'actions'                              // "For" parameter  of button group element
-                    , 'label' => '' //__('Actions:', 'booking')                  // Label above the button group
-                    , 'style' => ''                                         // CSS Style of entire div element
-                    , 'items' => array(
-                                        array(                                                 
-                                              'type' => 'button' 
-                                            , 'title' => __('Import', 'booking') . '&nbsp;&nbsp;'    // Title of the button
-                                            , 'hint' => array( 'title' => __('Import Google Calendar Events' ,'booking') , 'position' => 'top' ) // Hint
-                                            , 'link' => 'javascript:void(0)'        // Direct link or skip  it
-                                            , 'action' => " if ( jQuery.isFunction( jQuery('#wpbc_gcal_import_events_modal').modal ) ) {
-                                                                jQuery('#wpbc_gcal_import_events_modal').modal('show');
-                                                            } else {
-                                                                alert('Warning! Booking Calendar. Its seems that  you have deactivated loading of Bootstrap JS files at Booking Settings General page in Advanced section.')
-                                                            }"
-                                                                                // Some JavaScript to execure, for example run  the function        //FixIn: 7.0.1.10
-                                            , 'class' => ( $is_this_btn_disabled ? ' disabled' : '' )                        // button-secondary  | button-primary
-                                            , 'icon' => ''
-                                            , 'font_icon' => 'glyphicon glyphicon-import'
-                                            , 'icon_position' => 'right'     // Position  of icon relative to Text: left | right
-                                            , 'style' => ''                 // Any CSS class here
-                                            , 'mobile_show_text' => true       // Show  or hide text,  when viewing on Mobile devices (small window size).
-                                            , 'attr' => array()
-                                        )
-                                    )
-    );             
-    wpbc_bs_button_group( $params );            
-}
-// </editor-fold>
-
-
-
+// FixIn: 9.6.3.5.
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Activation

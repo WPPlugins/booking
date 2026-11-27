@@ -23,26 +23,6 @@
 }
 
 /* Row */
-.wpbc-listing-row {
-    border: 1px solid #C6C6C6;
-    border-top: none;
-    margin: 0px;
-    padding: 0px;
-}
-.wpbc-listing-row.row_alternative_color.row,
-.wpbc-listing-row.row_alternative_color {
-    background: #F7F7F7;
-}
-.wpbc-listing-row.row.row_selected_color {
-    background: #9cf;
-    border-color: #aaa !important;
-}
-.wpbc-listing-row.wpbc-listing-last_row {
-    border-radius: 0 0 4px 4px;
-    -moz-border-radius: 0 0 4px 4px;
-    -webkit-border-radius: 0 0 4px 4px;
-    -ms-border-radius: 0 0 4px 4px;
-}
 
 /* Columns */
 .wpbc-listing-collumn {
@@ -55,7 +35,7 @@
     font-weight: 600;
     text-align: right;
     
-/*    background-color: #777;
+/*  background-color: #777;
     border: 1px solid #FFF;
     border-radius: 10px 10px 10px 10px;
     box-shadow: 0 0 2px #888;
@@ -66,19 +46,17 @@
     text-shadow: 0 0 3px #333;*/
 }
 .wpbc-listing-collumn .field-id span.label {
-    border-radius: 10px;
-    -moz-border-radius: 10px;
-    -webkit-border-radius: 10px;
+    border-radius: 5px;
     background: #bbb;    
     color: #fff;
     margin: 0;
     padding: 2px 5px;
     background: #888;
     border:none;
-    line-height:2.8em;
+    margin: 1px 1px 1px -10px;
 }
 .wpbc-listing-collumn.field-system-info {
-    font-size: 9px;
+    font-size: 10px;
     font-style: italic;
     line-height: 1.2em;
     text-align: left;
@@ -105,15 +83,15 @@
 }
 /* Data Titles style - Yellow Values*/
 .wpbc-listing-collumn .fieldvalue {
-    background: #FE9;    
+    background: #FFF3C3; /*#FE9;*/                                              /* FixIn: 8.5.2.5 */
     color: #333;
     font-size: 0.9em;
     font-weight: 400;
-    margin: 0 3px 0 0;
+    margin: 0 2px 0 1px;
     padding: 2px 3px;
-    border-radius: 3px;
-    -moz-border-radius: 3px;
-    -webkit-border-radius: 3px;
+    border-radius: 2px;
+    -moz-border-radius: 2px;
+    -webkit-border-radius: 2px;
 /*    text-shadow: 0 1px 1px #EEE;*/
 }
 
@@ -166,9 +144,13 @@
 .wpbc-listing-collumn .payment-label-error {
     background-color: #FA773D !important;
 }
+/* //FixIn: 8.4.7.2 */
+.wpbc-listing-collumn .label-imported {
+    background-color: #81A6C6 !important;
+}
 
 /* Pagination */ 
-.wpbc-pagination .button{    
+.wpdevelop.wpbc-pagination a.button{
     box-shadow: none;
     height: 32px;
     line-height: 30px;
@@ -209,7 +191,10 @@
 
 /* C U S T O M ****************************************************************/
 
-/* New Label */
+/* New Label   //FixIn 8.7.9.6 */
+.new-label {
+    display: block;
+}
 .wpbc-listing-collumn.new-label {
     margin: 5px 0 0 -32px;
     position: absolute !important;
@@ -217,9 +202,9 @@
 .wpbc-listing-collumn.new-label a{
     font-size:13px;
 }
-.wpbc-listing-collumn.new-label a i.glyphicon{
-    color:#8ac;
-}
+/*.wpbc-listing-collumn.new-label a i.glyphicon{*/
+/*    color:#8ac;*/
+/*}*/
 /* Dates */
 .wpbc-listing-collumn.field-dates .field-booking-date,
 .wpbc-listing-collumn.field-dates .field-booking-date:hover {
@@ -263,8 +248,11 @@
 }
 .wpbc-listing-collumn.field-action-buttons a.button {
     margin:0 5px 5px 0;
-} 
-.wpbc-listing-collumn .glyphicon.red_icon_color {
+}
+.wpbc-listing-collumn .red_icon_color::before {
+    color: #d54e21;
+}
+.wpbc-listing-collumn .red_icon_color {
     color:#d54e21;
 }
 .wpbc-listing-collumn .wpbc-buttons-separator {
@@ -314,21 +302,7 @@
     font-weight: 600;
     text-transform: uppercase;
 }
-.wpbc-listing-row .booking_row_modification_element {
-    display: none;
-    clear: both;
-    width: 100%;
-}
-.wpbc-listing-row .booking_row_modification_element_changing_resource {
-    height: auto;
-}
-.wpbc-listing-row .booking_row_modification_element .btn-save-cost,
-.wpbc-listing-row .booking_row_modification_element.booking_edit_note a,
-.wpbc-listing-row .booking_row_modification_element select{
-    float: left;
-    margin: 0 0 5px 5px;
-}
-#hided_boking_modifications_elements, 
+#hided_boking_modifications_elements,
 .hided_boking_modifications_elements {    /* FixIn:5.4.5.1 */
     display: none;
 }
@@ -347,6 +321,7 @@
     }    
     .wpbc-listing-collumn.field-action-buttons .control-group a.button {
         height: 34px;
+        line-height: 2.2;
     }
     /* Cost Group */
     .wpbc-listing-collumn.field-action-buttons .cost-fields-group .field-currency {
